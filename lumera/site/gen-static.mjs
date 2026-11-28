@@ -819,7 +819,13 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
   /* /test19/ (the house, 26 Nov 2026): the film on one half, a daylight studio with the four pieces on a stone ledge on the other (src/t19) */
   const t19 = path.join(path.dirname(path.resolve(src)), "src", "t19");
   if (fs.existsSync(path.join(t19, "stage19.css"))) heroTest("test19", "hero-desire-hd", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT, T3, T13, T14, T15,
-    { css: fs.readFileSync(path.join(t19, "stage19.css"), "utf8"), js: "<script>" + fs.readFileSync(path.join(t19, "stage19.js"), "utf8") + "</script>" }]); }
+    { css: fs.readFileSync(path.join(t19, "stage19.css"), "utf8"), js: "<script>" + fs.readFileSync(path.join(t19, "stage19.js"), "utf8") + "</script>" }]);
+  /* /test20/ (the house, 28 Nov 2026: "another simulation of building the bracelet"): test15 whose builder makes the
+     bracelet from nothing in front of the reader (src/t20; the engine's part is window.__build20 in script8.html) */
+  const t20 = path.join(path.dirname(path.resolve(src)), "src", "t20");
+  if (fs.existsSync(path.join(t20, "build20.css"))) heroTest("test20", "hero-desire-hd", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT, T3, T13, T14, T15,
+    { css: fs.readFileSync(path.join(t20, "build20.css"), "utf8"), js: "<script>" + fs.readFileSync(path.join(t20, "build20.js"), "utf8") + "</script>",
+      inject: [['<header class="sh"', "<script>window.__build20 = 1</script>"]] }]); }
 /* /about13/: "Behind SILAVU" redesigned with /test13/ (src/t13/about13.mjs) */
 { const { markDefs } = await import("./src/body.mjs");
   const { about13Page } = await import("./src/t13/about13.mjs");

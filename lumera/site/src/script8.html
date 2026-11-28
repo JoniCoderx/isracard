@@ -1328,9 +1328,11 @@
        line; a change of metal alone does not move them (see draw) */
     if (window.__assemble && !reduce) {
       var akey = cut + "|" + n + "|" + L + "|" + W + "|" + wrist;
-      if (state.akey && state.akey !== akey) state.asm = { t0: performance.now(), base: si2, n: n, depth: depth };
+      if (state.akey && state.akey !== akey) { if (window.__build20) state.b20run = { t0: performance.now(), full: false }; else state.asm = { t0: performance.now(), base: si2, n: n, depth: depth }; }
       state.akey = akey; state.sBase = si2; state.sN = n; state.sDepth = depth;
     }
+    /* (test20) the bracelet built from nothing: the parts are kept so the build can be played over them */
+    if (window.__build20) { state.b20 = { s: si2, h: hi, l: li, c: ci, n: n, depth: depth }; if (state.b20run) state.b20run.n = n; }
     if (snake) snakeRing();
     dirty = true;
   }
@@ -1530,6 +1532,7 @@
     }
     requestAnimationFrame(tick);
     if (snake) { snakeStep(performance.now()); dirty = true; }
+    if (state.b20run && state.b20) b20step();
     if (state.asm) {
       var A = state.asm, anow = performance.now(), aarr = new Float32Array(A.base), adone = true;
       for (var aq = 0; aq < A.n; aq++) {
@@ -1661,7 +1664,55 @@
   size(); build(); requestAnimationFrame(tick);
   addEventListener("silavu:build", build);
   /* the page can ask to see the stones set again (after the close-up of a new cut, /test13/) */
-  addEventListener("silavu:reassemble", function () { if (window.__assemble && !reduce && state.sBase) { state.asm = { t0: performance.now(), base: state.sBase, n: state.sN, depth: state.sDepth }; dirty = true; if (asleep8) { asleep8 = false; requestAnimationFrame(tick); } } });
+  /* (test20) the build: the clasp first, then the line runs out from it both ways round to the front, the settings
+     rise into it, and the stones come down one by one, turning as they fall, each set with a small kick of light;
+     a change of the stones plays the last part alone. The page (src/t20) hears silavu:b20 to show where it is. */
+  function b20ease(u) { return 1 - Math.pow(1 - u, 3); }
+  function b20back(u) { var c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); }
+  function b20put(src, dst, o, sc, ox, oy, oz, spin) {
+    var t0 = src[o], t1 = src[o + 1], t2 = src[o + 2], a0 = src[o + 6], a1 = src[o + 7], a2 = src[o + 8];
+    if (spin) { var cs = Math.cos(spin), sn = Math.sin(spin); var n0 = t0 * cs + a0 * sn, n1 = t1 * cs + a1 * sn, n2 = t2 * cs + a2 * sn; a0 = a0 * cs - t0 * sn; a1 = a1 * cs - t1 * sn; a2 = a2 * cs - t2 * sn; t0 = n0; t1 = n1; t2 = n2; }
+    dst[o] = t0 * sc; dst[o + 1] = t1 * sc; dst[o + 2] = t2 * sc; dst[o + 3] = src[o + 3] * sc; dst[o + 4] = src[o + 4] * sc; dst[o + 5] = src[o + 5] * sc;
+    dst[o + 6] = a0 * sc; dst[o + 7] = a1 * sc; dst[o + 8] = a2 * sc; dst[o + 9] = src[o + 9] + ox; dst[o + 10] = src[o + 10] + oy; dst[o + 11] = src[o + 11] + oz;
+  }
+  function b20step() {
+    var B = state.b20, R = state.b20run, n = B.n, d = B.depth, t = performance.now() - R.t0, full = R.full, i, o, u, e;
+    var c0 = Math.round(n * 0.5) % n, half = Math.max(1, n / 2), K = function (i) { var k = Math.abs(i - c0); return Math.min(k, n - k) / half; };
+    var sp = full ? 3200 : 1300, s0 = full ? 2300 : 0, T = s0 + sp + 900, set = 0;
+    var S = new Float32Array(B.s.length);
+    for (i = 0; i < n; i++) {
+      o = i * 12; var ts = s0 + K(i) * sp; u = Math.min(1, Math.max(0, (t - ts) / 720)); e = b20ease(u);
+      if (u >= 1) set++;
+      /* down from above the line and a little outward, turning about its own table as it falls; a kick as it seats */
+      var fall = (1 - e) * d * 6.5, kick = u < 1 ? 0 : Math.max(0, 1 - (t - ts - 720) / 260);
+      var sc = u <= 0 ? 0.0005 : Math.min(1, 0.35 + e * 0.65) * (1 + 0.16 * Math.sin(Math.PI * Math.min(1, kick)) * (kick > 0 ? 1 : 0));
+      b20put(B.s, S, o, sc, B.s[o + 3] * fall, B.s[o + 4] * fall + (1 - e) * d * 4, B.s[o + 5] * fall, (1 - e) * Math.PI * 3);
+    }
+    pStone.instances(S);
+    if (full) {
+      var H = new Float32Array(B.h.length), L = new Float32Array(B.l.length), C = new Float32Array(B.c.length);
+      u = Math.min(1, t / 520); b20put(B.c, C, 0, u <= 0 ? 0.0005 : b20back(u), 0, 0, 0, 0);
+      for (i = 0; i < n; i++) {
+        o = i * 12; var k = K(i);
+        u = Math.min(1, Math.max(0, (t - (300 + k * 1900)) / 480)); e = u <= 0 ? 0.0005 : b20back(u);
+        b20put(B.l, L, o, e, 0, 0, 0, 0);
+        u = Math.min(1, Math.max(0, (t - (900 + k * 1900)) / 600)); e = b20ease(u); var rise = -(1 - e) * d * 1.6;
+        b20put(B.h, H, o, u <= 0 ? 0.0005 : 0.4 + e * 0.6, B.h[o + 3] * rise, B.h[o + 4] * rise, B.h[o + 5] * rise, 0);
+      }
+      pHead.instances(H); pLink.instances(L); pClasp.instances(C);
+      /* the camera goes once round the work while it is made */
+      var cu = Math.min(1, t / T), ce = cu < .5 ? 2 * cu * cu : 1 - Math.pow(-2 * cu + 2, 2) / 2, cd = (ce - (R.ce || 0)) * 1.25; R.ce = ce; cam.th += cd;
+    }
+    var ph = !full ? 3 : t < 300 ? 0 : t < 900 ? 1 : t < s0 ? 2 : 3;
+    if (ph !== R.ph || set !== R.set) { R.ph = ph; R.set = set; dispatchEvent(new CustomEvent("silavu:b20", { detail: { phase: ph, set: set, n: n, done: false, full: full } })); }
+    dirty = true;
+    if (t > T) {
+      pStone.instances(B.s); pHead.instances(B.h); pLink.instances(B.l); pClasp.instances(B.c); state.b20run = null;
+      dispatchEvent(new CustomEvent("silavu:b20", { detail: { phase: 4, set: n, n: n, done: true, full: full } }));
+    }
+  }
+  addEventListener("silavu:build20", function (ev) { if (!window.__build20 || reduce || !state.b20) return; state.b20run = { t0: performance.now(), full: !(ev.detail && ev.detail.full === false) }; dirty = true; if (asleep8) { asleep8 = false; requestAnimationFrame(tick); } });
+  addEventListener("silavu:reassemble", function () { if (window.__build20 && !reduce && state.b20) { state.b20run = { t0: performance.now(), full: false }; dirty = true; if (asleep8) { asleep8 = false; requestAnimationFrame(tick); } return; } if (window.__assemble && !reduce && state.sBase) { state.asm = { t0: performance.now(), base: state.sBase, n: state.sN, depth: state.sDepth }; dirty = true; if (asleep8) { asleep8 = false; requestAnimationFrame(tick); } } });
   /* ── the stage ──────────────────────────────────────────────────────────
      A surface where a drag can only mean one thing. The chapter moves into a
      fixed panel — the same canvas, the same state, no second renderer to keep

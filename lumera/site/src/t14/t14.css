@@ -3067,3 +3067,6 @@ html body #configure .glfb.ref .glfbcv { display: none !important; }
 html body #configure .glfb .glfbref { -webkit-mask-image: radial-gradient(ellipse 62% 60% at 50% 52%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 62% 60% at 50% 52%, #000 62%, transparent 100%); }
 html body .c16nav.c16off .c16w { animation-play-state: paused; }
 html body #hero.h14off .hlight { animation-play-state: paused; visibility: hidden; }
+/* bug sweep, 28 Nov 2026: on a phone in Hebrew the diamond's name and "save the design" sat on the same spot (both at
+   the left); in Hebrew the name goes to the right, as English mirrored */
+@media (max-width: 899px) { html[dir="rtl"] body #configure.b16.b16.b16.b16 #stripwrap .b14pv { left: auto !important; right: 14px !important; } }

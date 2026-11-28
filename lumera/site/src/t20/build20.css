@@ -1,0 +1,50 @@
+/* /test20/: the build's own words on the stage (src/t20/build20.js) */
+#stripwrap .b20hud { position: absolute; z-index: 6; left: clamp(16px, 2.4vw, 34px); top: clamp(76px, 7vw, 96px); display: grid; gap: 12px; pointer-events: none;
+  opacity: 0; transform: translateY(6px); transition: opacity .3s cubic-bezier(.2,.8,.2,1), transform .3s cubic-bezier(.2,.8,.2,1); color: #f6f1e6; }
+html[dir="rtl"] #stripwrap .b20hud { left: auto; right: clamp(16px, 2.4vw, 34px); }
+#stripwrap .b20hud.on { opacity: 1; transform: none; }
+.b20steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 18px; font-size: .62rem; letter-spacing: .26em; text-transform: uppercase; }
+html[data-ns] .b20steps { letter-spacing: 0; font-size: .78rem; }
+.b20steps li { display: flex; align-items: center; gap: 8px; color: rgba(246,241,230,.38); transition: color .25s ease; }
+.b20steps li i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; transition: transform .25s ease, background .25s ease; }
+.b20steps li.now { color: #f6f1e6; } .b20steps li.now i { transform: scale(1.6); background: #e9c9a0; box-shadow: 0 0 10px #e9c9a0; }
+.b20steps li.did { color: rgba(246,241,230,.72); }
+.b20count { margin: 0; display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; opacity: .25; transition: opacity .3s ease; }
+.b20hud.stones .b20count { opacity: 1; }
+.b20count b { font-weight: 300; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1; letter-spacing: .02em; }
+.b20count .sl, .b20count .nn { font-weight: 300; font-size: 1rem; color: rgba(246,241,230,.6); }
+.b20count em { font-style: normal; font-size: .62rem; letter-spacing: .26em; text-transform: uppercase; color: rgba(246,241,230,.6); margin-inline-start: 6px; }
+html[data-ns] .b20count em { letter-spacing: 0; font-size: .78rem; }
+.b20bar { width: clamp(160px, 18vw, 260px); height: 1px; background: rgba(246,241,230,.18); overflow: hidden; }
+.b20bar i { display: block; height: 100%; background: linear-gradient(90deg, #e9c9a0, #fff); transform: scaleX(0); transform-origin: 0 50%; transition: transform .12s linear; }
+html[dir="rtl"] .b20bar i { transform-origin: 100% 50%; }
+#stripwrap .b20again { position: absolute; z-index: 6; left: clamp(16px, 2.4vw, 34px); top: clamp(84px, 7.4vw, 104px); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border: 1px solid rgba(246,241,230,.32); border-radius: 999px; background: rgba(12,10,9,.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #f6f1e6; font: inherit; font-size: .62rem; letter-spacing: .24em; text-transform: uppercase; cursor: pointer;
+  transition: opacity .2s ease, border-color .15s ease, transform .12s ease; }
+html[dir="rtl"] #stripwrap .b20again { left: auto; right: clamp(16px, 2.4vw, 34px); }
+html[data-ns] #stripwrap .b20again { letter-spacing: 0; font-size: .8rem; }
+#stripwrap .b20again svg { width: 16px; height: 16px; }
+#stripwrap .b20again:disabled { opacity: 0; pointer-events: none; }
+#stripwrap .b20again:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { #stripwrap .b20again:hover { border-color: rgba(246,241,230,.7); } }
+#stripwrap .b20again:focus-visible { outline: 1px solid #f6f1e6; outline-offset: 3px; }
+/* a phone: one quiet line in the strip of floor between the bracelet and the view controls; the button, a small
+   pill, takes the same strip when the work is done */
+@media (max-width: 899px) {
+  #stripwrap .b20hud, html[dir="rtl"] #stripwrap .b20hud { top: auto; bottom: 58px; left: 50%; right: auto; transform: translate(-50%, 4px); display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  #stripwrap .b20hud.on { transform: translate(-50%, 0); }
+  .b20steps { gap: 7px; font-size: .56rem; letter-spacing: .14em; } .b20steps li span { display: none; } .b20steps li.now span { display: inline; }
+  .b20count { gap: 3px; } .b20count b { font-size: .9rem; } .b20count .sl, .b20count .nn { font-size: .72rem; } .b20count em, .b20bar { display: none; }
+  .b20hud:not(.stones) .b20count { display: none; }
+  #stripwrap .b20again, html[dir="rtl"] #stripwrap .b20again { top: auto; bottom: 54px; left: 50%; right: auto; transform: translateX(-50%); min-height: 0; height: 30px; padding: 0 12px; gap: 6px; font-size: .54rem; }
+  html[data-ns] #stripwrap .b20again { font-size: .72rem; }
+  #stripwrap .b20again svg { width: 13px; height: 13px; }
+  #stripwrap .b20again:active { transform: translateX(-50%) scale(.97); }
+}
+/* the pass of light when the bracelet is finished */
+#stripwrap .b20glint { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; mix-blend-mode: screen; opacity: 0; }
+#stripwrap .b20glint::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: -40%; width: 30%; transform: skewX(-18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,244,226,.22) 45%, rgba(255,255,255,.42) 50%, rgba(255,244,226,.22) 55%, rgba(255,255,255,0)); }
+#stripwrap .b20glint.go { animation: b20gl 1.1s cubic-bezier(.4,0,.2,1) forwards; }
+#stripwrap .b20glint.go::before { animation: b20sw 1.1s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes b20gl { 0% { opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes b20sw { from { left: -40%; } to { left: 120%; } }
