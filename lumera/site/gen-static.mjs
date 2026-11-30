@@ -820,6 +820,20 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
   const t19 = path.join(path.dirname(path.resolve(src)), "src", "t19");
   if (fs.existsSync(path.join(t19, "stage19.css"))) heroTest("test19", "hero-desire-hd", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT, T3, T13, T14, T15,
     { css: fs.readFileSync(path.join(t19, "stage19.css"), "utf8"), js: "<script>" + fs.readFileSync(path.join(t19, "stage19.js"), "utf8") + "</script>" }]);
+  /* /test21/ (the house, 30 Nov 2026: "put it in the home page"): test15 whose "Design yours" is the 3D Line Designer
+     (public/d21: the engine, its helpers and the section's own script; src/t21: the section and its styles). The old
+     builder's section is replaced whole; the rest of the page is test15's. */
+  const t21 = path.join(path.dirname(path.resolve(src)), "src", "t21");
+  if (fs.existsSync(path.join(t21, "section21.html"))) {
+    const sec21 = fs.readFileSync(path.join(t21, "section21.html"), "utf8");
+    heroTest("test21", "hero-desire-hd", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT, T3, T13, T14, T15, {
+      css: fs.readFileSync(path.join(t21, "design21.css"), "utf8") + "\n#build-old.old21 { position: absolute !important; left: 0; top: -200000px; width: 1200px; height: 900px; visibility: hidden; pointer-events: none; overflow: hidden; contain: strict; }",
+      js: '<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }</script>\n<script type="module" src="d21/design21.js"></script>\n',
+      /* the old builder stays in the page, out of sight, inert and asleep (its scripts still find what they expect
+         and stay quiet); the new section takes its place and its name */
+      edit: (h) => { const a = h.indexOf('<section id="build" data-n'); if (a < 0) return null; const open = h.slice(a, h.indexOf(">", a) + 1);
+        return h.slice(0, a) + sec21 + '<section id="build-old" class="old21" aria-hidden="true" inert>' + h.slice(a + open.length); }
+    }]); }
   /* /test20/ (the house, 28 Nov 2026: "another simulation of building the bracelet"): test15 whose builder makes the
      bracelet from nothing in front of the reader (src/t20; the engine's part is window.__build20 in script8.html) */
   const t20 = path.join(path.dirname(path.resolve(src)), "src", "t20");

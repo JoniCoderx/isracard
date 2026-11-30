@@ -1,0 +1,132 @@
+import re, sys
+B, SITE = sys.argv[1], sys.argv[2]
+page = open(B + '/designer/index.html').read()
+uicss = open(B + '/ui.css').read()
+pstyle = page[page.index('<style>') + 7: page.index('</style>')]
+
+# ---------- CSS: scope everything to the section; fixed -> absolute ----------
+def scope_sel(sel):
+    sel = sel.strip()
+    if not sel: return sel
+    out = []
+    for part in sel.split(','):
+        p = part.strip()
+        if p.startswith(':root'): out.append('#build.d21'); continue
+        if p in ('html, body', 'html', 'body'): return None
+        m = re.match(r'html\[(lang|dir)="([^"]+)"\]\s*(.*)', p)
+        if m:
+            rest = m.group(3)
+            if rest.startswith('body.wearing'): rest = rest.replace('body.wearing', '').strip(); out.append(f'html[{m.group(1)}="{m.group(2)}"] #build.d21.wearing {rest}'.strip()); continue
+            out.append(f'html[{m.group(1)}="{m.group(2)}"] #build.d21 {rest}'.strip()); continue
+        if p.startswith('body.wearing'): out.append('#build.d21.wearing ' + p[len('body.wearing'):].strip()); continue
+        if p.startswith('body'): continue
+        if p.startswith('.top') or p.startswith('.mark') or p.startswith('.lang'): continue
+        p = p.replace('#c', '#d21-c').replace('#shot', '#d21-shot')
+        out.append('#build.d21 ' + p)
+    return ', '.join(out) if out else None
+
+def scope_css(css):
+    res = []
+    i = 0
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    while i < len(css):
+        if css[i].isspace(): i += 1; continue
+        if css.startswith('@media', i) or css.startswith('@keyframes', i):
+            j = css.index('{', i); head = css[i:j]
+            depth, k = 1, j + 1
+            while depth: 
+                if css[k] == '{': depth += 1
+                elif css[k] == '}': depth -= 1
+                k += 1
+            inner = css[j + 1:k - 1]
+            res.append(head + '{' + (scope_css(inner) if head.startswith('@media') else inner) + '}')
+            i = k; continue
+        j = css.index('{', i); k = css.index('}', j)
+        sel, body = css[i:j], css[j + 1:k]
+        s2 = scope_sel(sel)
+        if s2: res.append(s2 + ' {' + body.replace('position: fixed', 'position: absolute') + '}')
+        i = k + 1
+    return '\n'.join(res)
+
+css = scope_css(uicss + '\n' + pstyle)
+css = '''/* /test21/: the Line Designer in the home page, in place of the old builder (generated from the side demo by b3d/gen21.py) */
+#build.d21 { position: relative; height: 100svh; min-height: 660px; max-height: 1080px; overflow: hidden; background: #060606; color: #f3ede2; font-family: var(--sans); isolation: isolate; }
+#build.d21 .d21head { position: absolute; z-index: 4; top: 104px; inset-inline-start: max(24px, env(safe-area-inset-left, 0px)); max-width: 46%; pointer-events: none; }
+#build.d21 .d21head small { display: block; font-size: .62rem; letter-spacing: .32em; text-transform: uppercase; color: rgba(243,237,226,.56); }
+html[lang="he"] #build.d21 .d21head small { letter-spacing: 0; font-size: .8rem; }
+#build.d21 .d21head h2 { margin: 8px 0 0; font-family: var(--sans); font-weight: 300; font-size: clamp(1.5rem, 2.6vw, 2.3rem); line-height: 1.1; letter-spacing: .01em !important; text-transform: none; color: #f3ede2; }
+#build.d21 .panel { top: 96px; }
+#build.d21 .hint { top: auto !important; bottom: 132px !important; }
+#build.d21 .d21wait { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(243,237,226,.4); font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; }
+#build.d21 .d21fail { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: rgba(243,237,226,.6); }
+#build.d21:fullscreen { max-height: none; height: 100vh; }
+@media (max-width: 760px) {
+  #build.d21 { height: 100svh; min-height: 600px; }
+  #build.d21 .d21head { top: 78px; max-width: 70%; } #build.d21 .d21head h2 { font-size: 1.2rem; }
+  #build.d21 .views { top: 146px !important; } #build.d21 .lightbar, #build.d21 .wearbar { top: 194px !important; }
+}
+''' + css
+open(SITE + '/src/t21/design21.css', 'w').write(css)
+
+# ---------- markup ----------
+body = page[page.index('<canvas id="c"'): page.index('<script type="importmap">')]
+body = re.sub(r'<header class="top">.*?</header>', '', body, flags=re.S)
+body = re.sub(r'\bid="', 'id="d21-', body)
+body = re.sub(r'\bfor="', 'for="d21-', body)
+sect = '''<section id="build" class="d21" data-n="03" data-title-en="Design yours" data-title-he="עצבו בעצמכם" aria-label="Design your bracelet">
+  <div class="d21head"><small data-en="Design yours" data-he="עצבו בעצמכם">Design yours</small><h2 data-en="Compose your own line" data-he="הלחינו קו משלכם">Compose your own line</h2></div>
+  <p class="d21wait" id="d21-wait" data-en="The studio is opening" data-he="הסטודיו נפתח">The studio is opening</p>
+''' + body + '''
+</section>
+'''
+open(SITE + '/src/t21/section21.html', 'w').write(sect)
+
+# ---------- script ----------
+js = page[page.index('<script type="module">') + len('<script type="module">'): page.rindex('</script>')]
+js = js.replace('import { createStudio, layout, CUTS, METALS, CUT_INFO } from "./engine.js";\nimport { T, fmt, applyLang, wireLang, onLang, cutIcon, cutName, metalName, metalShort, seg, enquire, watchPanel } from "./ui.js";', '')
+js = js.replace('const $ = (s) => document.querySelector(s);', 'const $ = (s) => sec.querySelector(s.replace(/#([\\w-]+)/g, "#d21-$1"));')
+js = js.replace('const st = createStudio($("#c")); watchPanel(st, $(".panel"));', 'const st = createStudio($("#c"), { site: true }); watchPanel(st, $(".panel")); site(st);')
+js = re.sub(r'id="(?!\$\{el)', 'id="d21-', js)
+js = js.replace('document.body.classList.toggle("wearing", on)', 'sec.classList.toggle("wearing", on)')
+js = js.replace('onLang(ui); wireLang();', 'onLang(ui); followDocLang();')
+js = js.replace('rebuild(true); applyLang();', 'rebuild(true);')
+js = js.replace('window.__ok = true; window.__D = D; window.__rebuild = rebuild;', 'window.__d21 = { st, D, rebuild }; $("#wait").remove();')
+js = js.replace('`wrist/wrist-${kind}', '`img/wrist-${kind}')
+js = js.replace('d.documentElement.requestFullscreen()', 'sec.requestFullscreen()')
+# save-as-image: crop relative to the canvas, and download directly on the site
+js = js.replace('const src = st.snapshot(), k = src.width / innerWidth, pr = $(".panel").getBoundingClientRect(), mob = innerWidth <= 760;\n  const box = mob ? { x: 0, y: 60, w: innerWidth, h: Math.max(200, pr.top - 60) } : (pr.left > innerWidth / 2 ? { x: 0, y: 0, w: pr.left - 10, h: innerHeight } : { x: pr.right + 10, y: 0, w: innerWidth - pr.right - 10, h: innerHeight });',
+ 'const cr = $("#c").getBoundingClientRect(), src = st.snapshot(), k = src.width / cr.width, p0 = $(".panel").getBoundingClientRect(), mob = innerWidth <= 760, pr = { left: p0.left - cr.left, right: p0.right - cr.left, top: p0.top - cr.top };\n  const box = mob ? { x: 0, y: 130, w: cr.width, h: Math.max(200, pr.top - 130) } : (pr.left > cr.width / 2 ? { x: 0, y: 0, w: pr.left - 10, h: cr.height } : { x: pr.right + 10, y: 0, w: cr.width - pr.right - 10, h: cr.height });')
+js = js.replace('$("#shotImg").src = out.toDataURL("image/jpeg", 0.93);', 'const url = out.toDataURL("image/jpeg", 0.93); try { const a = document.createElement("a"); a.href = url; a.download = "silavu-design.jpg"; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {} $("#shotImg").src = url;')
+js = js.replace('"Press and hold the picture (or right-click it) to save it.", "לחצו לחיצה ארוכה על התמונה (או קליק ימני) כדי לשמור אותה."', '"Saved to your downloads. You can also press and hold the picture to keep it.", "נשמר בהורדות שלכם. אפשר גם ללחוץ לחיצה ארוכה על התמונה כדי לשמור אותה."')
+# enquire: fill the page's own enquiry form and go to it
+js = js.replace('''$("#enq").onclick = () => { let ct = 0; for (const s of L.list) ct += Math.pow(s.W / CUT_INFO[s.cut].oneCt, 3);
+  enquire([''', '''$("#enq").onclick = () => { let ct = 0; for (const s of L.list) ct += Math.pow(s.W / CUT_INFO[s.cut].oneCt, 3);
+  toForm([''')
+assert 'toForm([' in js and 'img/wrist-' in js and 'sec.requestFullscreen' in js and 'pr = { left' in js
+mod = '''/* /test21/: the Line Designer as the home page's "Design yours" (generated from the side demo by b3d/gen21.py).
+   It wakes only when the reader comes near it, sleeps when it is off screen, and on a phone a vertical swipe still
+   scrolls the page: only a sideways drag turns the piece. */
+import { createStudio, layout, CUTS, METALS, CUT_INFO } from "./engine.js";
+import { T, fmt, onLang, followDocLang, cutIcon, cutName, metalName, metalShort, seg, watchPanel } from "./ui.js";
+const sec = document.getElementById("build");
+function site(st) {
+  st.controls.enableZoom = false; st.__siteTop = innerWidth <= 760 ? 236 : 96; st.renderer.domElement.style.touchAction = "pan-y";
+  new IntersectionObserver((es) => es.forEach((e) => st.setActive(e.isIntersecting)), { rootMargin: "120px" }).observe(sec);
+}
+function toForm(rows) {
+  const txt = rows.map(([k, v]) => `${k}: ${v}`).join("\\n"), m = document.getElementById("fMsg");
+  if (m) { m.value = (T("I would like to talk about this design:", "אשמח לדבר על העיצוב הזה:")) + "\\n" + txt + (m.value ? "\\n\\n" + m.value : ""); m.dispatchEvent(new Event("input", { bubbles: true })); }
+  /* to the form the way the page's own links go there (the page steers its own scrolling) */
+  const link = document.querySelector('a.hbook[href="#concierge"]') || document.querySelector('a[href="#concierge"]'), f = document.getElementById("enquire");
+  if (link) link.click(); setTimeout(() => { if (f && Math.abs(f.getBoundingClientRect().top) > innerHeight) f.scrollIntoView(); }, 1400);
+}
+function start() {
+  try {
+''' + js + '''
+  } catch (e) { console.error(e); const w = document.getElementById("d21-wait"); if (w) { w.className = "d21fail"; w.textContent = T("This needs WebGL, which this browser has turned off.", "כדי לראות את זה צריך WebGL, וכבוי בדפדפן הזה."); } }
+}
+/* wake when near, after the reader pauses */
+if (sec) { let t = 0; const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { clearTimeout(t); t = setTimeout(() => { io.disconnect(); start(); }, 180); } }, { rootMargin: "700px 0px" }); io.observe(sec); }
+'''
+open(SITE + '/public/d21/design21.js', 'w').write(mod)
+print('ok', len(css), len(sect), len(mod))

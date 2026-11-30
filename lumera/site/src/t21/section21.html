@@ -1,0 +1,45 @@
+<section id="build" class="d21" data-n="03" data-title-en="Design yours" data-title-he="עצבו בעצמכם" aria-label="Design your bracelet">
+  <div class="d21head"><small data-en="Design yours" data-he="עצבו בעצמכם">Design yours</small><h2 data-en="Compose your own line" data-he="הלחינו קו משלכם">Compose your own line</h2></div>
+  <p class="d21wait" id="d21-wait" data-en="The studio is opening" data-he="הסטודיו נפתח">The studio is opening</p>
+<canvas id="d21-c" aria-label="Your bracelet in 3D. Drag to turn it, pinch or scroll to come closer."></canvas>
+
+
+<aside class="panel" aria-label="Design">
+  <button type="button" class="sheet-handle" id="d21-sheet" aria-expanded="false"><span data-en="Design" data-he="עיצוב">Design</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <div class="grp"><div class="lbl"><span data-en="Start from" data-he="נקודת התחלה">Start from</span></div><div class="presets" id="d21-presets"></div></div>
+  <div class="grp">
+    <div class="lbl"><span data-en="The rhythm of the line" data-he="המקצב של הקו">The rhythm of the line</span><b id="d21-slotName"></b></div>
+    <div class="rhythm" id="d21-rhythm"></div>
+    <div class="cuts" id="d21-cuts"></div>
+    <div class="slot-tools"><div class="seg" id="d21-size"></div><button type="button" class="del" id="d21-del" aria-label="Remove this stone from the rhythm">✕</button></div>
+  </div>
+  <div class="grp range"><div class="lbl"><span data-en="Graduation to the front" data-he="הדרגה לכיוון המרכז">Graduation to the front</span><b id="d21-gradV"></b></div><input type="range" id="d21-grad" min="0" max="100" step="1" value="0"></div>
+  <div class="grp"><div class="lbl"><span data-en="Stone size" data-he="גודל האבן">Stone size</span><span data-en="mm" data-he="מ״מ">mm</span></div><div class="seg" id="d21-base"></div></div>
+  <div class="grp"><div class="lbl"><span data-en="Metal" data-he="מתכת">Metal</span><b id="d21-metalName"></b></div><div class="metals" id="d21-metals"></div></div>
+  <div class="grp"><div class="lbl"><span data-en="Wrist" data-he="פרק יד">Wrist</span><span data-en="cm" data-he="ס״מ">cm</span></div><div class="seg" id="d21-wrist"></div></div>
+  <div class="read"><span class="big" id="d21-r1"></span><span class="mix" id="d21-mix"></span></div>
+  <div class="cta"><button type="button" class="ghost" id="d21-save" data-en="Save as image" data-he="שמירה כתמונה">Save as image</button><span class="price" data-en="Price on request" data-he="מחיר לפי פנייה">Price on request</span><button type="button" class="go" id="d21-enq" data-en="Enquire about this design" data-he="פנייה על העיצוב הזה">Enquire about this design</button></div>
+</aside>
+
+<nav class="views" aria-label="View">
+  <button type="button" id="d21-v-all" aria-pressed="true" data-en="Whole piece" data-he="כל הצמיד">Whole piece</button>
+  <button type="button" id="d21-v-side" aria-pressed="false" data-en="Side" data-he="צד">Side</button>
+  <button type="button" id="d21-v-close" aria-pressed="false" data-en="Up close" data-he="מקרוב">Up close</button>
+  <button type="button" id="d21-v-wrist" aria-pressed="false" data-en="On the wrist" data-he="על היד">On the wrist</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" class="ic" id="d21-z-out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M7.5 10.5h6M15.5 15.5l4.5 4.5"/></svg></button>
+  <button type="button" class="ic" id="d21-z-in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M7.5 10.5h6M10.5 7.5v6M15.5 15.5l4.5 4.5"/></svg></button>
+  <button type="button" class="ic" id="d21-spin" aria-label="Spin it"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button>
+  <button type="button" class="ic" id="d21-full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</nav>
+<div class="wearbar" id="d21-wearbar" hidden>
+  <div class="tones" role="group" aria-label="Skin tone" id="d21-tones"></div>
+  <div class="seg who" id="d21-who"></div>
+  <span class="wh" data-en="Drag to turn it on the wrist" data-he="גררו כדי לסובב על היד">Drag to turn it on the wrist</span>
+</div>
+<div class="lightbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><label for="d21-light" data-en="Turn the light" data-he="סובבו את האור">Turn the light</label><input type="range" id="d21-light" min="0" max="360" step="1" value="0"></div>
+<dialog id="d21-shot"><h2 data-en="Your design" data-he="העיצוב שלכם">Your design</h2><img id="d21-shotImg" alt=""><p id="d21-shotHint"></p><div class="row"><button type="button" class="go" id="d21-shotClose" data-en="Close" data-he="סגירה">Close</button></div></dialog>
+<p class="hint" data-en="Drag to turn · double-tap a stone to go close" data-he="גררו כדי לסובב · הקישו פעמיים על אבן כדי להתקרב">Drag to turn · double-tap a stone to go close</p>
+
+
+</section>

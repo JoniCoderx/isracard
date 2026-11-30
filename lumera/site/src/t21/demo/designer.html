@@ -1,0 +1,210 @@
+<title>SILAVU Line Designer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Heebo:wght@300;400&display=swap">
+<link rel="stylesheet" href="ui.css">
+<style>
+/* the rhythm editor: the repeating stones of the line, one card each */
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.presets button { min-height: 34px; padding: 0 12px; border: 1px solid var(--faint); border-radius: 999px; background: transparent; color: var(--dim); font-size: .72rem; cursor: pointer; }
+.presets button[aria-pressed="true"] { border-color: var(--line); color: var(--ink); background: rgba(243,237,226,.07); }
+.rhythm { display: flex; align-items: center; gap: 6px; min-height: 70px; padding: 8px; border: 1px solid var(--faint); border-radius: 14px; overflow-x: auto; }
+.slot { position: relative; display: grid; justify-items: center; gap: 2px; min-width: 56px; padding: 8px 4px 6px; border: 1px solid transparent; border-radius: 10px; background: rgba(243,237,226,.03); color: var(--dim); cursor: pointer; font-size: .6rem; }
+.slot svg { width: calc(22px * var(--s, 1)); height: calc(22px * var(--s, 1)); transition: width .2s var(--ease), height .2s var(--ease); }
+.slot[aria-pressed="true"] { border-color: var(--champ); color: var(--ink); }
+.add { min-width: 40px; min-height: 40px; border: 1px dashed var(--line); border-radius: 10px; background: transparent; color: var(--dim); cursor: pointer; font-size: 1.1rem; }
+.slot-tools { display: flex; gap: 6px; }
+.slot-tools .seg { flex: 1; }
+.del { min-width: 44px; border: 1px solid var(--faint); border-radius: 12px; background: transparent; color: var(--dim); cursor: pointer; }
+.range { display: grid; gap: 6px; }
+.range input { width: 100%; accent-color: var(--champ); height: 28px; }
+.mix { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--dim); font-size: .78rem; }
+.mix b { color: var(--ink); font-weight: 400; }
+.views .sep { width: 1px; align-self: stretch; margin: 6px 4px; background: var(--faint); }
+.views .ic { width: 38px; padding: 0; display: grid; place-items: center; }
+.views .ic svg, .lightbar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.views .ic:active { transform: scale(.94); }
+.lightbar { position: fixed; z-index: 3; bottom: calc(env(safe-area-inset-bottom, 0px) + 80px); left: max(20px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: 10px; padding: 6px 14px; border: 1px solid var(--faint); border-radius: 999px; background: var(--glass); color: var(--dim); font-size: .7rem; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+html[dir="rtl"] .lightbar { left: auto; right: max(20px, env(safe-area-inset-right, 0px)); }
+.lightbar input { width: 150px; accent-color: var(--champ); }
+.wearbar { position: fixed; z-index: 3; left: max(20px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 80px); display: flex; align-items: center; gap: 12px; padding: 6px 10px; border: 1px solid var(--faint); border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+html[dir="rtl"] .wearbar { left: auto; right: max(20px, env(safe-area-inset-right, 0px)); }
+.wearbar[hidden] { display: none; }
+.tones { display: flex; gap: 6px; } .tones button { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+.tones button[aria-pressed="true"] { border-color: var(--ink); }
+.who { min-width: 150px; } .who button { min-height: 32px; font-size: .7rem; }
+.wh { color: var(--dim); font-size: .68rem; white-space: nowrap; }
+body.wearing .lightbar, body.wearing .hint { display: none; }
+.hint { bottom: auto !important; top: calc(env(safe-area-inset-top, 0px) + 74px); }
+#shot img { display: block; width: 100%; height: auto; border-radius: 10px; margin: 0 0 12px; }
+@media (max-width: 760px) {
+  .wearbar { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 114px); left: 12px; right: 12px !important; transform: none; justify-content: center; flex-wrap: wrap; gap: 6px 8px; border-radius: 18px; }
+  html[dir="rtl"] .wearbar { left: 12px; }
+  .tones button { width: 26px; height: 26px; }
+  .wearbar .wh { display: none; } .who { min-width: 120px; }
+  .views { flex-wrap: nowrap; max-width: calc(100vw - 24px); overflow-x: auto; }
+  .views button { padding: 0 10px; font-size: .66rem; }
+  .lightbar { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 116px); left: 50%; transform: translateX(-50%); padding: 4px 12px; }
+  html[dir="rtl"] .lightbar { right: auto; left: 50%; }
+  .lightbar label { display: none; } .lightbar input { width: 120px; }
+}
+</style>
+
+<canvas id="c" aria-label="Your bracelet in 3D. Drag to turn it, pinch or scroll to come closer."></canvas>
+<header class="top">
+  <span class="mark">SILAVU<small data-en="LINE DESIGNER" data-he="מעצב הקו">LINE DESIGNER</small></span>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="l-en" data-l="en" aria-pressed="true">EN</button><button type="button" id="l-he" data-l="he" aria-pressed="false">עב</button></div>
+</header>
+
+<aside class="panel" aria-label="Design">
+  <button type="button" class="sheet-handle" id="sheet" aria-expanded="false"><span data-en="Design" data-he="עיצוב">Design</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <div class="grp"><div class="lbl"><span data-en="Start from" data-he="נקודת התחלה">Start from</span></div><div class="presets" id="presets"></div></div>
+  <div class="grp">
+    <div class="lbl"><span data-en="The rhythm of the line" data-he="המקצב של הקו">The rhythm of the line</span><b id="slotName"></b></div>
+    <div class="rhythm" id="rhythm"></div>
+    <div class="cuts" id="cuts"></div>
+    <div class="slot-tools"><div class="seg" id="size"></div><button type="button" class="del" id="del" aria-label="Remove this stone from the rhythm">✕</button></div>
+  </div>
+  <div class="grp range"><div class="lbl"><span data-en="Graduation to the front" data-he="הדרגה לכיוון המרכז">Graduation to the front</span><b id="gradV"></b></div><input type="range" id="grad" min="0" max="100" step="1" value="0"></div>
+  <div class="grp"><div class="lbl"><span data-en="Stone size" data-he="גודל האבן">Stone size</span><span data-en="mm" data-he="מ״מ">mm</span></div><div class="seg" id="base"></div></div>
+  <div class="grp"><div class="lbl"><span data-en="Metal" data-he="מתכת">Metal</span><b id="metalName"></b></div><div class="metals" id="metals"></div></div>
+  <div class="grp"><div class="lbl"><span data-en="Wrist" data-he="פרק יד">Wrist</span><span data-en="cm" data-he="ס״מ">cm</span></div><div class="seg" id="wrist"></div></div>
+  <div class="read"><span class="big" id="r1"></span><span class="mix" id="mix"></span></div>
+  <div class="cta"><button type="button" class="ghost" id="save" data-en="Save as image" data-he="שמירה כתמונה">Save as image</button><span class="price" data-en="Price on request" data-he="מחיר לפי פנייה">Price on request</span><button type="button" class="go" id="enq" data-en="Enquire about this design" data-he="פנייה על העיצוב הזה">Enquire about this design</button></div>
+</aside>
+
+<nav class="views" aria-label="View">
+  <button type="button" id="v-all" aria-pressed="true" data-en="Whole piece" data-he="כל הצמיד">Whole piece</button>
+  <button type="button" id="v-side" aria-pressed="false" data-en="Side" data-he="צד">Side</button>
+  <button type="button" id="v-close" aria-pressed="false" data-en="Up close" data-he="מקרוב">Up close</button>
+  <button type="button" id="v-wrist" aria-pressed="false" data-en="On the wrist" data-he="על היד">On the wrist</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" class="ic" id="z-out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M7.5 10.5h6M15.5 15.5l4.5 4.5"/></svg></button>
+  <button type="button" class="ic" id="z-in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M7.5 10.5h6M10.5 7.5v6M15.5 15.5l4.5 4.5"/></svg></button>
+  <button type="button" class="ic" id="spin" aria-label="Spin it"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button>
+  <button type="button" class="ic" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</nav>
+<div class="wearbar" id="wearbar" hidden>
+  <div class="tones" role="group" aria-label="Skin tone" id="tones"></div>
+  <div class="seg who" id="who"></div>
+  <span class="wh" data-en="Drag to turn it on the wrist" data-he="גררו כדי לסובב על היד">Drag to turn it on the wrist</span>
+</div>
+<div class="lightbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><label for="light" data-en="Turn the light" data-he="סובבו את האור">Turn the light</label><input type="range" id="light" min="0" max="360" step="1" value="0"></div>
+<dialog id="shot"><h2 data-en="Your design" data-he="העיצוב שלכם">Your design</h2><img id="shotImg" alt=""><p id="shotHint"></p><div class="row"><button type="button" class="go" id="shotClose" data-en="Close" data-he="סגירה">Close</button></div></dialog>
+<p class="hint" data-en="Drag to turn · double-tap a stone to go close" data-he="גררו כדי לסובב · הקישו פעמיים על אבן כדי להתקרב">Drag to turn · double-tap a stone to go close</p>
+
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }</script>
+<script type="module">
+import { createStudio, layout, CUTS, METALS, CUT_INFO } from "./engine.js";
+import { T, fmt, applyLang, wireLang, onLang, cutIcon, cutName, metalName, metalShort, seg, enquire, watchPanel } from "./ui.js";
+const $ = (s) => document.querySelector(s);
+const st = createStudio($("#c")); watchPanel(st, $(".panel"));
+const SIZES = { S: 0.72, M: 1, L: 1.3 };
+const PRESETS = [
+  { id: "classic", en: "Classic", he: "קלאסי", p: [["round", "M"]], g: 0 },
+  { id: "alt", en: "Round & baguette", he: "עגול ובאגט", p: [["round", "M"], ["baguette", "S"]], g: 0 },
+  { id: "marq", en: "Marquise duet", he: "מרקיזה בדואט", p: [["marquise", "M"], ["round", "S"], ["round", "S"]], g: 0 },
+  { id: "pear", en: "Pear & round", he: "טיפה ועגול", p: [["pear", "M"], ["round", "S"]], g: 0 },
+  { id: "grad", en: "Graduated", he: "מדורג", p: [["round", "M"]], g: 80 },
+  { id: "emer", en: "Emerald line", he: "קו אמרלד", p: [["emerald", "M"]], g: 0 }
+];
+const D = { pattern: [{ cut: "round", size: "M" }], sel: 0, base: 3, grad: 0, metal: "white", wrist: 17, preset: "classic" };
+let L = null, timer = 0;
+const slotsFn = (k, frac) => { const s = D.pattern[k % D.pattern.length], g = 1 + (D.grad / 100) * 0.75 * Math.exp(-Math.pow((frac - 0.5) / 0.2, 2)); return { cut: s.cut, W: D.base * SIZES[s.size] * g }; };
+function rebuild(now) { clearTimeout(timer); const go = () => { L = layout(slotsFn, D.wrist); st.build(L, D.wrist); readout(); if (typeof W !== "undefined" && W.on) wearNow(); }; if (now) go(); else timer = setTimeout(go, 120); ui(); }
+function readout() {
+  if (!L) return; const by = {}; let ct = 0;
+  for (const s of L.list) { by[s.cut] = (by[s.cut] || 0) + 1; ct += Math.pow(s.W / CUT_INFO[s.cut].oneCt, 3); }
+  $("#r1").textContent = T(`${L.list.length} stones · ≈${fmt(ct, 2)} ct`, `${L.list.length} אבנים · ≈${fmt(ct, 2)} קראט`);
+  $("#mix").innerHTML = Object.entries(by).map(([c, n]) => `<span><b>${n}</b> ${cutName(c)}</span>`).join("");
+}
+function ui() {
+  $("#presets").innerHTML = PRESETS.map((p) => `<button type="button" id="pre-${p.id}" aria-pressed="${p.id === D.preset}">${T(p.en, p.he)}</button>`).join("");
+  $("#presets").querySelectorAll("button").forEach((b, i) => b.onclick = () => { const p = PRESETS[i]; D.preset = p.id; D.pattern = p.p.map(([cut, size]) => ({ cut, size })); D.grad = p.g; D.sel = 0; $("#grad").value = p.g; rebuild(); });
+  $("#rhythm").innerHTML = D.pattern.map((s, i) => `<button type="button" class="slot" id="slot-${i}" aria-pressed="${i === D.sel}" style="--s:${SIZES[s.size]}" aria-label="${cutName(s.cut)}">${cutIcon(s.cut)}<span>${s.size}</span></button>`).join("") + (D.pattern.length < 5 ? `<button type="button" class="add" id="add" aria-label="${T("Add a stone to the rhythm", "הוספת אבן למקצב")}">+</button>` : "");
+  $("#rhythm").querySelectorAll(".slot").forEach((b, i) => b.onclick = () => { D.sel = i; ui(); });
+  const add = $("#add"); if (add) add.onclick = () => { D.pattern.push({ ...D.pattern[D.pattern.length - 1] }); D.sel = D.pattern.length - 1; D.preset = ""; rebuild(); };
+  const cur = D.pattern[D.sel];
+  $("#slotName").textContent = cutName(cur.cut);
+  $("#cuts").innerHTML = CUTS.map((c) => `<button type="button" id="cut-${c}" aria-pressed="${c === cur.cut}" aria-label="${cutName(c)}">${cutIcon(c)}<span>${cutName(c).split(" ")[0]}</span></button>`).join("");
+  $("#cuts").querySelectorAll("button").forEach((b, i) => b.onclick = () => { cur.cut = CUTS[i]; D.preset = ""; rebuild(); });
+  seg($("#size"), ["S", "M", "L"], cur.size, (v) => ({ S: T("Small", "קטנה"), M: T("Medium", "בינונית"), L: T("Large", "גדולה") })[v], (v) => { cur.size = v; D.preset = ""; rebuild(); });
+  $("#del").disabled = D.pattern.length < 2; $("#del").style.opacity = D.pattern.length < 2 ? 0.35 : 1;
+  $("#gradV").textContent = D.grad ? `${D.grad}%` : T("None", "בלי");
+  seg($("#base"), [2.5, 3, 3.5, 4], D.base, (v) => fmt(v), (v) => { D.base = v; rebuild(); });
+  $("#metalName").textContent = metalName(D.metal);
+  $("#metals").innerHTML = Object.keys(METALS).map((m) => `<button type="button" id="metal-${m}" aria-pressed="${m === D.metal}"><i style="background:#${METALS[m].c.toString(16)}"></i><span>${metalShort(m)}</span></button>`).join("");
+  $("#metals").querySelectorAll("button").forEach((b, i) => b.onclick = () => { D.metal = Object.keys(METALS)[i]; st.setMetal(D.metal); ui(); });
+  seg($("#wrist"), [15, 16, 17, 18, 19, 20], D.wrist, (v) => v, (v) => { D.wrist = v; rebuild(); });
+  readout();
+}
+$("#del").onclick = () => { if (D.pattern.length < 2) return; D.pattern.splice(D.sel, 1); D.sel = Math.max(0, D.sel - 1); D.preset = ""; rebuild(); };
+$("#grad").addEventListener("input", (e) => { D.grad = +e.target.value; D.preset = ""; rebuild(); });
+onLang(ui); wireLang();
+const V = st.THREE.Vector3;
+function view(k) { ["all", "close"].forEach((x) => $("#v-" + x).setAttribute("aria-pressed", String(x === k))); st.controls.autoRotate = k === "all";
+  if (k === "all") { const p = st.fitPose(); st.flyTo(p.pos, p.target); } else { const f = L.list[Math.floor(L.list.length / 2)].f; st.flyTo(f.p.clone().addScaledVector(f.U, 2.1).add(new V(0, 0.75, 0)), f.p.clone()); } }
+$("#v-all").onclick = () => view("all"); $("#v-close").onclick = () => view("close");
+$("#v-side").onclick = () => { ["all", "close", "side"].forEach((x) => $("#v-" + x).setAttribute("aria-pressed", String(x === "side"))); st.controls.autoRotate = false; const p = st.fitPose(new V(0.95, 0.06, 0.3)); st.flyTo(p.pos, p.target); };
+$("#z-in").onclick = () => { if (!W.on) st.zoom(0.72); }; $("#z-out").onclick = () => { if (!W.on) st.zoom(1.38); }; $("#spin").onclick = () => { if (W.on) st.turnOnWrist(0.35); else st.spin(); };
+$("#full").onclick = () => { const d = document; try { if (d.fullscreenElement) d.exitFullscreen(); else d.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
+$("#light").addEventListener("input", (e) => st.setLight((+e.target.value * Math.PI) / 180));
+/* double-tap (or double-click) a stone: the camera goes to it */
+let lastTap = { t: 0, x: 0, y: 0 }, downAt = null;
+$("#c").addEventListener("pointerdown", (e) => { downAt = { x: e.clientX, y: e.clientY }; });
+$("#c").addEventListener("pointerup", (e) => {
+  if (!downAt || Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 8) return; const n = performance.now();
+  if (n - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) { const i = st.pick(e.clientX, e.clientY); if (i >= 0) { st.focus(i); ["all", "close", "side"].forEach((x) => $("#v-" + x).setAttribute("aria-pressed", "false")); } lastTap.t = 0; }
+  else lastTap = { t: n, x: e.clientX, y: e.clientY };
+});
+/* save as image: the piece at full quality, cropped to where it sits, with its name and its design underneath */
+$("#save").onclick = async () => {
+  const src = st.snapshot(), k = src.width / innerWidth, pr = $(".panel").getBoundingClientRect(), mob = innerWidth <= 760;
+  const box = mob ? { x: 0, y: 60, w: innerWidth, h: Math.max(200, pr.top - 60) } : (pr.left > innerWidth / 2 ? { x: 0, y: 0, w: pr.left - 10, h: innerHeight } : { x: pr.right + 10, y: 0, w: innerWidth - pr.right - 10, h: innerHeight });
+  const W = Math.round(box.w * k), H = Math.round(box.h * k), foot = Math.round(Math.max(110, W * 0.11)), out = document.createElement("canvas"); out.width = W; out.height = H + foot;
+  const x = out.getContext("2d"); x.fillStyle = "#060606"; x.fillRect(0, 0, out.width, out.height);
+  x.drawImage(src, box.x * k, box.y * k, W, H, 0, 0, W, H);
+  try { await document.fonts.load(`300 ${foot * 0.2}px Jost`); } catch (e) {}
+  const by = {}; let ct = 0; for (const s of L.list) { by[s.cut] = (by[s.cut] || 0) + 1; ct += Math.pow(s.W / CUT_INFO[s.cut].oneCt, 3); }
+  x.fillStyle = "#f3ede2"; x.textAlign = "center"; x.direction = "ltr";
+  x.font = `300 ${Math.round(foot * 0.2)}px Jost, Heebo, sans-serif`; x.letterSpacing = `${Math.round(foot * 0.09)}px`; x.fillText("SILAVU", W / 2, H + foot * 0.36);
+  x.letterSpacing = "0px"; x.fillStyle = "rgba(243,237,226,.62)"; x.font = `300 ${Math.round(foot * 0.13)}px Jost, Heebo, sans-serif`; x.direction = document.documentElement.dir;
+  x.fillText(`${Object.entries(by).map(([c, n]) => `${n} ${cutName(c)}`).join(" · ")} · ≈${fmt(ct, 2)} ${T("ct", "קראט")} · ${metalName(D.metal)}`, W / 2, H + foot * 0.66);
+  $("#shotImg").src = out.toDataURL("image/jpeg", 0.93); $("#shotImg").alt = T("Your SILAVU design", "העיצוב שלכם ב-SILAVU");
+  $("#shotHint").textContent = T("Press and hold the picture (or right-click it) to save it.", "לחצו לחיצה ארוכה על התמונה (או קליק ימני) כדי לשמור אותה.");
+  $("#shot").showModal();
+};
+$("#shotClose").onclick = () => $("#shot").close();
+/* on the wrist: the house's own photographs of a bare arm, a woman's and a man's, five skin tones; the wrist's centre,
+   half width and axes were measured off each photograph */
+const PLATE = { f: { cx: 0.4771, cy: 0.6615, r: 0.1060, u: [0.9589, 0.2836], k: 0.24 }, m: { cx: 0.4866, cy: 0.7040, r: 0.1272, u: [0.9589, 0.2836], k: 0.24 } };
+const TONES = ["#e9c3a6", "#d7a47f", "#b47c56", "#8a5a3c", "#5e3c28"];
+const W = { on: false, kind: "f", tone: 2 };
+const imgCache = {};
+function plateImg(kind, tone) { const src = `wrist/wrist-${kind}${tone}-${innerWidth < 700 ? 1000 : 1900}.jpg`; if (!imgCache[src]) imgCache[src] = new Promise((res, rej) => { const im = new Image(); im.decoding = "async"; im.onload = () => res(im); im.onerror = rej; im.src = src; }); return imgCache[src]; }
+async function wearNow() { try { const im = await plateImg(W.kind, W.tone); if (!W.on) return; st.wear({ img: im, plate: PLATE[W.kind], wrist: D.wrist }); } catch (e) { setWear(false); } }
+function wearUI() {
+  $("#tones").innerHTML = TONES.map((c, i) => `<button type="button" id="tone-${i + 1}" aria-pressed="${i + 1 === W.tone}" aria-label="${T("Skin tone", "גוון עור")} ${i + 1}" style="background:${c}"></button>`).join("");
+  $("#tones").querySelectorAll("button").forEach((b, i) => b.onclick = () => { W.tone = i + 1; wearUI(); wearNow(); });
+  seg($("#who"), ["f", "m"], W.kind, (v) => (v === "f" ? T("Her wrist", "יד אישה") : T("His wrist", "יד גבר")), (v) => { W.kind = v; wearNow(); });
+}
+function setWear(on) {
+  W.on = on; document.body.classList.toggle("wearing", on); $("#wearbar").hidden = !on;
+  ["all", "side", "close", "wrist"].forEach((x) => $("#v-" + x).setAttribute("aria-pressed", String(on ? x === "wrist" : false)));
+  if (on) { wearUI(); wearNow(); } else { st.unwear(); $("#v-all").setAttribute("aria-pressed", "true"); }
+}
+$("#v-wrist").onclick = () => setWear(!W.on);
+["all", "side", "close"].forEach((k) => $("#v-" + k).addEventListener("click", () => { if (W.on) setWear(false); }, true));
+/* turning it on the wrist with a finger */
+let wd = null;
+$("#c").addEventListener("pointerdown", (e) => { if (!W.on) return; wd = { x: e.clientX }; $("#c").setPointerCapture(e.pointerId); });
+$("#c").addEventListener("pointermove", (e) => { if (!W.on || !wd) return; const dx = e.clientX - wd.x; wd.x = e.clientX; st.turnOnWrist(dx * 0.012); });
+$("#c").addEventListener("pointerup", () => { wd = null; });
+onLang(() => { if (W.on) wearUI(); });
+/* the phone's sheet */
+$("#sheet").onclick = () => { const p = $(".panel"), o = !p.classList.contains("open"); p.classList.toggle("open", o); $("#sheet").setAttribute("aria-expanded", String(o)); };
+$("#enq").onclick = () => { let ct = 0; for (const s of L.list) ct += Math.pow(s.W / CUT_INFO[s.cut].oneCt, 3);
+  enquire([[T("Rhythm", "מקצב"), D.pattern.map((s) => `${cutName(s.cut)} (${s.size})`).join(" · ")], [T("Graduation", "הדרגה"), D.grad ? `${D.grad}%` : T("None", "בלי")], [T("Stone size", "גודל האבן"), `${fmt(D.base)} ${T("mm", "מ״מ")}`],
+    [T("Metal", "מתכת"), metalName(D.metal)], [T("Wrist", "פרק יד"), `${D.wrist} ${T("cm", "ס״מ")}`], [T("Stones", "אבנים"), `${L.list.length} · ≈${fmt(ct, 2)} ${T("ct", "קראט")}`]]); };
+rebuild(true); applyLang();
+window.__ok = true; window.__D = D; window.__rebuild = rebuild;
+</script>
