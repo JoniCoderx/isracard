@@ -5,7 +5,7 @@ import { createStudio, layout, CUTS, METALS, CUT_INFO } from "./engine.js";
 import { T, fmt, onLang, followDocLang, cutIcon, cutName, metalName, metalShort, seg, watchPanel } from "./ui.js";
 const sec = document.getElementById("build");
 function site(st) {
-  st.controls.enableZoom = false; st.__siteTop = innerWidth <= 760 ? 236 : 96; st.renderer.domElement.style.touchAction = "pan-y";
+  st.controls.enableZoom = false; st.__siteTop = innerWidth <= 760 ? 1 : 96; st.__siteBottom = innerWidth <= 760 ? 64 : 0; st.renderer.domElement.style.touchAction = "pan-y";
   new IntersectionObserver((es) => es.forEach((e) => st.setActive(e.isIntersecting)), { rootMargin: "120px" }).observe(sec);
 }
 function toForm(rows) {
@@ -82,7 +82,7 @@ $("#c").addEventListener("pointerup", (e) => {
 /* save as image: the piece at full quality, cropped to where it sits, with its name and its design underneath */
 $("#save").onclick = async () => {
   const cr = $("#c").getBoundingClientRect(), src = st.snapshot(), k = src.width / cr.width, p0 = $(".panel").getBoundingClientRect(), mob = innerWidth <= 760, pr = { left: p0.left - cr.left, right: p0.right - cr.left, top: p0.top - cr.top };
-  const box = mob ? { x: 0, y: 130, w: cr.width, h: Math.max(200, pr.top - 130) } : (pr.left > cr.width / 2 ? { x: 0, y: 0, w: pr.left - 10, h: cr.height } : { x: pr.right + 10, y: 0, w: cr.width - pr.right - 10, h: cr.height });
+  const box = mob ? { x: 0, y: 0, w: cr.width, h: Math.min(cr.height, Math.max(200, pr.top)) } : (pr.left > cr.width / 2 ? { x: 0, y: 0, w: pr.left - 10, h: cr.height } : { x: pr.right + 10, y: 0, w: cr.width - pr.right - 10, h: cr.height });
   const W = Math.round(box.w * k), H = Math.round(box.h * k), foot = Math.round(Math.max(110, W * 0.11)), out = document.createElement("canvas"); out.width = W; out.height = H + foot;
   const x = out.getContext("2d"); x.fillStyle = "#060606"; x.fillRect(0, 0, out.width, out.height);
   x.drawImage(src, box.x * k, box.y * k, W, H, 0, 0, W, H);
