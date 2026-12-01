@@ -5,7 +5,9 @@
 html[lang="he"] #build.d21 .d21head small { letter-spacing: 0; font-size: .8rem; }
 #build.d21 .d21head h2 { margin: 8px 0 0; font-family: var(--sans); font-weight: 300; font-size: clamp(1.5rem, 2.6vw, 2.3rem); line-height: 1.1; letter-spacing: .01em !important; text-transform: none; color: #f3ede2; }
 #build.d21 .panel { top: 96px; }
-#build.d21 .hint { top: auto !important; bottom: 132px !important; }
+html body #build.d21 .hint { top: auto !important; bottom: 96px !important; }
+#build.d21 { scroll-margin-top: 0; }
+@media (max-width: 760px) { #build.d21 { scroll-margin-top: 64px; } }
 #build.d21 .d21wait { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(243,237,226,.4); font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; }
 #build.d21 .d21fail { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: rgba(243,237,226,.6); }
 #build.d21:fullscreen { max-height: none; height: 100vh; }

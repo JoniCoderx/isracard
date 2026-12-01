@@ -832,7 +832,10 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
       /* the old builder stays in the page, out of sight, inert and asleep (its scripts still find what they expect
          and stay quiet); the new section takes its place and its name */
       edit: (h) => { const a = h.indexOf('<section id="build" data-n'); if (a < 0) return null; const open = h.slice(a, h.indexOf(">", a) + 1);
-        return h.slice(0, a) + sec21 + '<section id="build-old" class="old21" aria-hidden="true" inert>' + h.slice(a + open.length); }
+        h = h.slice(0, a) + '<section id="build-old" class="old21" aria-hidden="true" inert>' + h.slice(a + open.length);
+        /* the house, 1 Dec 2026: the box of diamonds comes first, then the designer ("then made to your measure") */
+        const b = h.indexOf('<section id="inside"'), n = b < 0 ? -1 : h.indexOf('<section', b + 10);
+        return n < 0 ? null : h.slice(0, n) + sec21 + h.slice(n); }
     }]); }
   /* /test20/ (the house, 28 Nov 2026: "another simulation of building the bracelet"): test15 whose builder makes the
      bracelet from nothing in front of the reader (src/t20; the engine's part is window.__build20 in script8.html) */
