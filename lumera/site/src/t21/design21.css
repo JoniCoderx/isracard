@@ -167,12 +167,14 @@ html[dir="rtl"] #build.d21 .lightbar { right: auto; left: 50%; }
 #build.d21 .grp:has(#d21-grad), #build.d21 .grp:has(#d21-wrist), #build.d21 .read, #build.d21 #d21-save,
 #build.d21 #d21-v-side, #build.d21 #d21-v-close, #build.d21 .views .sep, #build.d21 .views .ic, #build.d21 .lightbar, html body #build.d21 .hint { display: none !important; }
 @media (min-width: 761px) {
-  #build.d21 { height: 700px; min-height: 0; max-height: none; }
+  #build.d21 { height: clamp(560px, calc(100svh - 40px), 700px); min-height: 0; max-height: none; }
+  #build.d21 .panel { overflow-y: auto; }
   #build.d21 .d21head { top: 72px; }
   #build.d21 .panel { top: 72px !important; bottom: auto !important; max-height: calc(100% - 96px); width: 300px; gap: 16px; padding: 20px; }
   #build.d21 .panel .cta { margin-top: 4px; }
   #build.d21 .views { bottom: 28px; }
 }
+#build.d21.wearing #d21-c { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 84%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 84%, transparent 100%); }
 @media (max-width: 760px) {
   #build.d21 { height: auto; padding: 8px 0 32px; }
   #build.d21 .d21head h2 { font-size: 1.5rem; }

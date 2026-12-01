@@ -464,7 +464,13 @@ export function createStudio(canvas, opt = {}) {
       if (!built) return; const keep = tryOn && tryOn.keep;
       tryOn = { ...o, spinV: 0, keep: keep || { pos: camera.position.clone(), target: controls.target.clone(), fov: camera.fov, rot: root.rotation.y, auto: controls.autoRotate } };
       controls.enabled = false; controls.autoRotate = false; fly = null;
-      const tex = new THREE.Texture(o.img); tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true; tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping; tex.matrixAutoUpdate = true;
+      /* the photograph's edges fade to the studio's black, so wherever the frame ends no hard edge shows */
+      const fc = document.createElement("canvas"), iw = o.img.naturalWidth, ih = o.img.naturalHeight; fc.width = iw; fc.height = ih; const g = fc.getContext("2d"); g.drawImage(o.img, 0, 0);
+      const fade = (x0, y0, x1, y1) => { const gr = g.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, "#000"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, iw, ih); };
+      fade(0, 0, 0, ih * 0.16); fade(0, ih, 0, ih * 0.84); fade(0, 0, iw * 0.1, 0); fade(iw, 0, iw * 0.9, 0);
+      g.fillStyle = "#000"; g.fillRect(0, 0, iw, 2); g.fillRect(0, ih - 2, iw, 2); g.fillRect(0, 0, 2, ih); g.fillRect(iw - 2, 0, 2, ih);
+      renderer.toneMappingExposure = 1.3;
+      const tex = new THREE.Texture(fc); tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true; tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping; tex.matrixAutoUpdate = true;
       if (tryOn.tex) tryOn.tex.dispose(); tryOn.tex = tex; scene.background = tex; floor.visible = shadow.visible = false;
       /* the arm, drawn into depth only */
       if (!occ) { occ = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48, 1, true), new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide })); occ.renderOrder = -1; scene.add(occ); }
@@ -472,7 +478,7 @@ export function createStudio(canvas, opt = {}) {
       placeTry(); needRender = true;
     },
     unwear() {
-      if (!tryOn) return; const k = tryOn.keep; if (tryOn.tex) tryOn.tex.dispose(); tryOn = null; scene.background = new THREE.Color(opt.bg ?? 0x060606); floor.visible = shadow.visible = true; if (occ) occ.visible = false;
+      if (!tryOn) return; const k = tryOn.keep; if (tryOn.tex) tryOn.tex.dispose(); tryOn = null; renderer.toneMappingExposure = 1.0; scene.background = new THREE.Color(opt.bg ?? 0x060606); floor.visible = shadow.visible = true; if (occ) occ.visible = false;
       camera.fov = k.fov; camera.up.set(0, 1, 0); root.rotation.y = k.rot; camera.position.copy(k.pos); controls.target.copy(k.target); camera.lookAt(k.target); applyOffset(); controls.enabled = true; controls.autoRotate = k.auto; needRender = true;
     },
     turnOnWrist(d) { if (tryOn) { root.rotation.y += d; tryOn.spinV = d; needRender = true; } },
