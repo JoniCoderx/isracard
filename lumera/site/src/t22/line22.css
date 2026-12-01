@@ -1,0 +1,56 @@
+/* /test22/: "Design yours" as the house's own photographs of the tennis bracelet, one for every shape in every metal.
+   The diamonds that left the box fly in and become the bracelet; a tap changes the shape or the metal. */
+#build.l22 { position: relative; background: #000; color: #f3ede2; padding: clamp(40px, 5vh, 72px) 0 clamp(40px, 6vh, 72px); overflow: hidden; }
+#build.l22 .l22in { width: min(1120px, calc(100% - 48px)); margin: 0 auto; display: grid; justify-items: center; }
+#build.l22 .l22hd { position: relative; z-index: 2; text-align: center; display: grid; gap: 10px; }
+#build.l22 .l22k { margin: 0; font-size: .64rem; letter-spacing: .36em; text-transform: uppercase; color: rgba(230,214,186,.7); }
+#build.l22 .l22h { margin: 0; font-weight: 300; font-size: clamp(1.7rem, 3vw, 2.6rem); letter-spacing: .02em !important; word-spacing: normal !important; text-transform: none; color: #f3ede2; }
+html[data-ns] #build.l22 .l22k, html[lang="he"] #build.l22 .l22k { letter-spacing: .04em; font-size: .85rem; }
+#build.l22 .l22stage { position: relative; width: min(100%, 820px, calc((100svh - 370px) * 1.339)); min-width: min(100%, 480px); aspect-ratio: 1600 / 1195; margin: -2vh 0 -4vh; }
+#build.l22 .l22ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s cubic-bezier(.2,.8,.2,1); }
+#build.l22 .l22ph.on { opacity: 1; }
+/* the photographs' black meets the section's black: soften every edge */
+#build.l22 .l22stage { -webkit-mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 70%, transparent 100%); }
+/* a streak of light along the piece when it changes */
+#build.l22 .l22sweep { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,248,236,.0) 42%, rgba(255,248,236,.32) 50%, rgba(255,248,236,0) 58%, transparent 62%); background-size: 260% 100%; background-position: 120% 0; }
+#build.l22 .l22sweep.go { animation: l22sweep .9s cubic-bezier(.4,0,.2,1); }
+@keyframes l22sweep { 0% { opacity: 1; background-position: 120% 0; } 100% { opacity: 1; background-position: -20% 0; } }
+#build.l22 .l22fly { position: absolute; inset: 0; pointer-events: none; }
+#build.l22 .l22fly img { position: absolute; left: 0; top: 0; width: 5%; height: auto; mix-blend-mode: screen; will-change: transform, opacity; }
+/* the choices: one quiet row of stones, one of metals */
+#build.l22 .l22ctl { display: grid; justify-items: center; gap: 14px; width: 100%; margin-top: clamp(4px, 1.5vh, 18px); }
+#build.l22 .l22cuts { display: flex; gap: 6px; justify-content: center; max-width: 100%; }
+#build.l22 .l22cut { display: grid; justify-items: center; gap: 6px; width: 76px; padding: 8px 2px 8px; border: 1px solid transparent; border-radius: 14px; background: none; color: rgba(243,237,226,.55); font: inherit; font-size: .66rem; letter-spacing: .08em; cursor: pointer; transition: color .15s ease, border-color .15s ease; -webkit-tap-highlight-color: transparent; }
+#build.l22 .l22cut img { width: 40px; height: 40px; object-fit: contain; mix-blend-mode: screen; opacity: .78; transition: opacity .15s ease, transform .15s ease; }
+#build.l22 .l22cut[aria-pressed="true"] { color: #f3ede2; border-color: rgba(243,237,226,.28); }
+#build.l22 .l22cut[aria-pressed="true"] img { opacity: 1; }
+#build.l22 .l22cut:active img { transform: scale(.94); }
+#build.l22 .l22mets { display: flex; gap: 4px; padding: 4px; border: 1px solid rgba(243,237,226,.16); border-radius: 999px; }
+#build.l22 .l22met { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 10px; border: 0; border-radius: 999px; background: none; color: rgba(243,237,226,.55); font: inherit; font-size: .72rem; cursor: pointer; white-space: nowrap; transition: background .15s ease, color .15s ease; -webkit-tap-highlight-color: transparent; }
+#build.l22 .l22met i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 1px 2px rgba(255,255,255,.6), inset 0 -2px 3px rgba(0,0,0,.35); }
+#build.l22 .l22met[aria-pressed="true"] { background: rgba(243,237,226,.1); color: #f3ede2; }
+#build.l22 button:focus-visible, #build.l22 a:focus-visible { outline: 1px solid #f3ede2; outline-offset: 3px; }
+#build.l22 .l22foot { display: grid; grid-template-columns: auto auto auto; align-items: center; justify-content: center; column-gap: 22px; margin-top: 18px; text-align: center; }
+#build.l22 .l22foot .l22go { margin-top: 0; }
+#build.l22 .l22name { margin: 0; font-weight: 300; font-size: 1.15rem; letter-spacing: .02em; }
+#build.l22 .l22price { margin: 0; font-size: .8rem; color: rgba(243,237,226,.55); }
+#build.l22 .l22go { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 12px; padding: 0 30px; border-radius: 999px; background: #f3ede2; color: #0b0a09; text-decoration: none; font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; transition: transform .12s ease; }
+html[data-ns] #build.l22 .l22go, html[lang="he"] #build.l22 .l22go { letter-spacing: .02em; font-size: .9rem; }
+#build.l22 .l22go:active { transform: scale(.97); }
+@media (max-width: 760px) {
+  #build.l22 { padding: 48px 0 52px; }
+  #build.l22 .l22in { width: 100%; }
+  #build.l22 .l22hd { padding: 0 20px; }
+  #build.l22 .l22stage { width: 112%; min-width: 0; margin: -2vh 0 -3vh; }
+  #build.l22 .l22foot { grid-template-columns: 1fr; row-gap: 6px; margin-top: 22px; }
+  #build.l22 .l22foot .l22go { margin-top: 10px; }
+  #build.l22 .l22cuts { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 0 16px; width: 100%; box-sizing: border-box; scroll-snap-type: x proximity; }
+  #build.l22 .l22cuts::-webkit-scrollbar { display: none; }
+  #build.l22 .l22cut { flex: none; width: 68px; scroll-snap-align: center; }
+  #build.l22 .l22mets { margin: 0 12px; }
+  #build.l22 .l22met { padding: 0 10px 0 8px; gap: 6px; font-size: .68rem; }
+  #build.l22 .l22met span { display: none; }
+  #build.l22 .l22met[aria-pressed="true"] span { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) { #build.l22 .l22sweep.go { animation: none; } #build.l22 .l22ph { transition: none; } }

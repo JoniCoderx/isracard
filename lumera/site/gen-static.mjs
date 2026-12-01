@@ -837,6 +837,20 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
         const b = h.indexOf('<section id="inside"'), n = b < 0 ? -1 : h.indexOf('<section', b + 10);
         return n < 0 ? null : h.slice(0, n) + sec21 + h.slice(n); }
     }]); }
+  /* /test22/ (the house, 1 Dec 2026: "something that has never been"): test15 with the box first, then "Design yours" as
+     the house's own photographs of the tennis bracelet (public/line, every shape in every metal; src/t22). The old
+     builder stays in the page, hidden and inert, as on /test21/. */
+  const t22 = path.join(path.dirname(path.resolve(src)), "src", "t22");
+  if (fs.existsSync(path.join(t22, "line22.html"))) {
+    const sec22 = fs.readFileSync(path.join(t22, "line22.html"), "utf8");
+    heroTest("test22", "hero-desire-hd", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT, T3, T13, T14, T15, {
+      css: fs.readFileSync(path.join(t22, "line22.css"), "utf8") + "\n#build-old.old21 { position: absolute !important; left: 0; top: -200000px; width: 1200px; height: 900px; visibility: hidden; pointer-events: none; overflow: hidden; contain: strict; }",
+      js: "<script>" + fs.readFileSync(path.join(t22, "line22.js"), "utf8") + "</script>",
+      edit: (h) => { const a = h.indexOf('<section id="build" data-n'); if (a < 0) return null; const open = h.slice(a, h.indexOf(">", a) + 1);
+        h = h.slice(0, a) + '<section id="build-old" class="old21" aria-hidden="true" inert>' + h.slice(a + open.length);
+        const b = h.indexOf('<section id="inside"'), n = b < 0 ? -1 : h.indexOf('<section', b + 10);
+        return n < 0 ? null : h.slice(0, n) + sec22 + h.slice(n); }
+    }]); }
   /* /test20/ (the house, 28 Nov 2026: "another simulation of building the bracelet"): test15 whose builder makes the
      bracelet from nothing in front of the reader (src/t20; the engine's part is window.__build20 in script8.html) */
   const t20 = path.join(path.dirname(path.resolve(src)), "src", "t20");
