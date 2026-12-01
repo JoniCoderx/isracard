@@ -160,3 +160,24 @@ html[dir="rtl"] #build.d21 .lightbar { right: auto; left: 50%; }
   html body #details.ar15 .ar15k { letter-spacing: .2em; font-size: .58rem; }
   html[data-ns] body #details.ar15 .ar15k { letter-spacing: .04em; font-size: .8rem; }
 }
+
+/* the house, 1 Dec 2026 ("too big, too complicated"): a small, simple designer. Three choices (shape, size, metal),
+   the whole piece or on the wrist, and the enquiry. Everything else stays in the code, out of sight. */
+#build.d21 .sheet-handle, #build.d21 .grp:has(#d21-presets), #build.d21 #d21-rhythm, #build.d21 #d21-slotName, #build.d21 .slot-tools,
+#build.d21 .grp:has(#d21-grad), #build.d21 .grp:has(#d21-wrist), #build.d21 .read, #build.d21 #d21-save,
+#build.d21 #d21-v-side, #build.d21 #d21-v-close, #build.d21 .views .sep, #build.d21 .views .ic, #build.d21 .lightbar, html body #build.d21 .hint { display: none !important; }
+@media (min-width: 761px) {
+  #build.d21 { height: 700px; min-height: 0; max-height: none; }
+  #build.d21 .d21head { top: 72px; }
+  #build.d21 .panel { top: 72px !important; bottom: auto !important; max-height: calc(100% - 96px); width: 300px; gap: 16px; padding: 20px; }
+  #build.d21 .panel .cta { margin-top: 4px; }
+  #build.d21 .views { bottom: 28px; }
+}
+@media (max-width: 760px) {
+  #build.d21 { height: auto; padding: 8px 0 32px; }
+  #build.d21 .d21head h2 { font-size: 1.5rem; }
+  #build.d21 .views { width: auto; justify-self: center; margin: 0 auto; border-radius: 999px; flex-wrap: nowrap; }
+  #build.d21 .views button:not(.ic) { flex: none; padding: 0 20px; }
+  #build.d21 #d21-c, #build.d21 .d21wait, #build.d21 .d21fail { height: min(46svh, 380px); min-height: 280px; }
+  #build.d21 .panel { top: auto !important; width: auto; padding: 18px 16px; gap: 16px; margin-top: 4px; }
+}
