@@ -845,7 +845,7 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
     const sec22 = fs.readFileSync(path.join(t22, "line22.html"), "utf8");
     heroTest("test22", "hero-desire-hd", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT, T3, T13, T14, T15, {
       css: fs.readFileSync(path.join(t22, "line22.css"), "utf8") + "\n#build-old.old21 { position: absolute !important; left: 0; top: -200000px; width: 1200px; height: 900px; visibility: hidden; pointer-events: none; overflow: hidden; contain: strict; }",
-      js: "<script>" + fs.readFileSync(path.join(t22, "line22.js"), "utf8") + "</script>",
+      js: "<script>" + fs.readFileSync(path.join(t22, "line22.js"), "utf8") + "</script><script>" + fs.readFileSync(path.join(t22, "live22.js"), "utf8") + "</script>",
       edit: (h) => { const a = h.indexOf('<section id="build" data-n'); if (a < 0) return null; const open = h.slice(a, h.indexOf(">", a) + 1);
         h = h.slice(0, a) + '<section id="build-old" class="old21" aria-hidden="true" inert>' + h.slice(a + open.length);
         const b = h.indexOf('<section id="inside"'), n = b < 0 ? -1 : h.indexOf('<section', b + 10);

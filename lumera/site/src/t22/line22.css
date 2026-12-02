@@ -54,3 +54,8 @@ html[data-ns] #build.l22 .l22go, html[lang="he"] #build.l22 .l22go { letter-spac
   #build.l22 .l22met[aria-pressed="true"] span { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) { #build.l22 .l22sweep.go { animation: none; } #build.l22 .l22ph { transition: none; } }
+/* the living photograph over the still one (the still stays beneath, for the first frame and for a browser without WebGL) */
+#build.l22 .l22gl, #build.l22 .l22sp { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+#build.l22 .l22sp { mix-blend-mode: screen; }
+#build.l22.live:not(.pre) .l22gl, #build.l22.live:not(.pre) .l22sp { opacity: 1; }
+#build.l22.live .l22stage { cursor: grab; }
