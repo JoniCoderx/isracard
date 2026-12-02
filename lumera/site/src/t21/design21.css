@@ -167,13 +167,31 @@ html[dir="rtl"] #build.d21 .lightbar { right: auto; left: 50%; }
 #build.d21 .grp:has(#d21-grad), #build.d21 .grp:has(#d21-wrist), #build.d21 .read, #build.d21 #d21-save,
 #build.d21 #d21-v-side, #build.d21 #d21-v-close, #build.d21 .views .sep, #build.d21 .views .ic, #build.d21 .lightbar, html body #build.d21 .hint { display: none !important; }
 @media (min-width: 761px) {
-  #build.d21 { height: clamp(560px, calc(100svh - 40px), 700px); min-height: 0; max-height: none; }
-  #build.d21 .panel { overflow-y: auto; }
-  #build.d21 .d21head { top: 72px; }
-  #build.d21 .panel { top: 72px !important; bottom: auto !important; max-height: calc(100% - 96px); width: 300px; gap: 16px; padding: 20px; }
-  #build.d21 .panel .cta { margin-top: 4px; }
-  #build.d21 .views { bottom: 28px; }
+  #build.d21 { height: auto !important; min-height: 0 !important; max-height: none !important; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "stage" "panel"; padding: 64px 0 72px; overflow: hidden; }
+  #build.d21 .d21head { grid-area: head; position: static; max-width: none; text-align: center; padding: 0 24px 6px; }
+  #build.d21 .d21head h2 { font-size: clamp(1.9rem, 2.6vw, 2.7rem); }
+  #build.d21 #d21-c, #build.d21 .d21wait, #build.d21 .d21fail { grid-area: stage; position: relative; inset: auto; width: 100%; height: clamp(480px, 66vh, 780px); }
+  #build.d21 #d21-c { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 86%, transparent 100%), linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 86%, transparent 100%), linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%); mask-composite: intersect; }
+  #build.d21 { background: #060606; }
+  #build.d21 .views, #build.d21 .wearbar { grid-area: stage; position: relative; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; transform: none; align-self: end; justify-self: center; margin: 0 0 22px; z-index: 3; }
+  #build.d21 .wearbar { margin-bottom: 78px; }
+  #build.d21 .panel { grid-area: panel; position: relative; inset: auto !important; top: auto !important; bottom: auto !important; width: min(1200px, calc(100% - 64px)) !important; max-height: none !important; overflow: visible; box-sizing: border-box;
+    margin: 26px auto 0; padding: 28px 0 0; border: 0; border-top: 1px solid var(--faint); border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+    display: flex !important; flex-direction: row !important; flex-wrap: wrap; justify-content: center !important; align-items: flex-start !important; gap: 28px 48px; }
+  #build.d21 .panel > * { flex: none; margin: 0; }
+  #build.d21 .panel .lbl { min-height: 20px; align-items: center; }
+  #build.d21 .panel .cta { flex-basis: 100%; }
+  #build.d21 .panel .grp { gap: 12px; }
+  #build.d21 .panel .lbl { justify-content: flex-start; gap: 14px; }
+  #build.d21 .cuts { grid-template-columns: repeat(8, 60px); gap: 4px; }
+  #build.d21 .cuts button { padding: 9px 0 7px; }
+  #build.d21 .seg button { min-width: 54px; min-height: 44px; }
+  #build.d21 .metals { grid-template-columns: repeat(4, 60px); gap: 4px; }
+  #build.d21 .metals button { min-height: 62px; }
+  #build.d21 .cta { margin: 0; display: grid; gap: 10px; justify-items: center; }
+  #build.d21 .go { white-space: nowrap; padding: 0 28px; }
 }
+
 #build.d21.wearing #d21-c { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 84%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 84%, transparent 100%); }
 @media (max-width: 760px) {
   #build.d21 { height: auto; padding: 8px 0 32px; }

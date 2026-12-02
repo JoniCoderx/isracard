@@ -256,7 +256,17 @@ export function createStudio(canvas, opt = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance", preserveDrawingBuffer: false });
   const DPR = Math.min(devicePixelRatio || 1, phone ? 1.6 : 1.75);
   renderer.setPixelRatio(DPR); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(opt.bg ?? 0x060606);
+  const scene = new THREE.Scene();
+  /* the studio's back wall (opt.backdrop): a soft light from above, warm, falling to dark at the sides, grain against banding */
+  const backTex = opt.backdrop ? (() => { const W = 1024, H = 640, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+    x.fillStyle = "#070605"; x.fillRect(0, 0, W, H);
+    let g = x.createRadialGradient(W * 0.5, -H * 0.15, 0, W * 0.5, -H * 0.15, H * 1.25); g.addColorStop(0, "rgba(92,82,70,.62)"); g.addColorStop(0.45, "rgba(46,41,36,.42)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    g = x.createRadialGradient(W * 0.5, H * 0.78, 0, W * 0.5, H * 0.78, W * 0.42); g.addColorStop(0, "rgba(60,54,48,.55)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.save(); x.scale(1, 0.42); x.translate(0, H * 0.78 / 0.42 - H * 0.78); x.fillStyle = g; x.fillRect(0, 0, W, H / 0.42); x.restore();
+    g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, "rgba(0,0,0,.7)"); g.addColorStop(0.22, "rgba(0,0,0,0)"); g.addColorStop(0.78, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.7)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const im = x.getImageData(0, 0, W, H), d = im.data; for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - 0.5) * 3; d[i] += n; d[i + 1] += n; d[i + 2] += n; } x.putImageData(im, 0, 0);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })() : null;
+  const homeBg = () => backTex || new THREE.Color(opt.bg ?? 0x060606);
+  scene.background = homeBg();
   const studio = studioScene();
   const cubeRT = new THREE.WebGLCubeRenderTarget(512, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
   const cubeCam = new THREE.CubeCamera(0.1, 50, cubeRT); cubeCam.update(renderer, studio);
@@ -271,8 +281,8 @@ export function createStudio(canvas, opt = {}) {
   const shTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"); const g = x.createRadialGradient(128, 128, 60, 128, 128, 128);
     g.addColorStop(0, "rgba(0,0,0,.85)"); g.addColorStop(0.55, "rgba(0,0,0,.5)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); return t; })();
   const poolTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 512; const x = c.getContext("2d"); const g = x.createRadialGradient(256, 256, 0, 256, 256, 256);
-    g.addColorStop(0, "rgba(48,45,42,1)"); g.addColorStop(0.45, "rgba(22,21,20,1)"); g.addColorStop(1, "rgba(6,6,6,1)"); x.fillStyle = g; x.fillRect(0, 0, 512, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshBasicMaterial({ map: poolTex, toneMapped: false })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+    g.addColorStop(0, "rgba(48,45,42,1)"); g.addColorStop(0.45, opt.backdrop ? "rgba(22,21,20,.55)" : "rgba(22,21,20,1)"); g.addColorStop(1, opt.backdrop ? "rgba(6,6,6,0)" : "rgba(6,6,6,1)"); x.fillStyle = g; x.fillRect(0, 0, 512, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshBasicMaterial({ map: poolTex, toneMapped: false, transparent: !!opt.backdrop, depthWrite: !opt.backdrop })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, opacity: 0.9 })); shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
 
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: phone ? 0 : 2 }));
@@ -494,7 +504,7 @@ export function createStudio(canvas, opt = {}) {
       placeTry(); needRender = true;
     },
     unwear() {
-      if (!tryOn) return; const k = tryOn.keep; if (tryOn.tex) tryOn.tex.dispose(); tryOn = null; renderer.toneMappingExposure = 1.0; scene.background = new THREE.Color(opt.bg ?? 0x060606); floor.visible = shadow.visible = true; if (occ) occ.visible = false;
+      if (!tryOn) return; const k = tryOn.keep; if (tryOn.tex) tryOn.tex.dispose(); tryOn = null; renderer.toneMappingExposure = 1.0; scene.background = homeBg(); floor.visible = shadow.visible = true; if (occ) occ.visible = false;
       camera.fov = k.fov; camera.up.set(0, 1, 0); root.rotation.y = k.rot; camera.position.copy(k.pos); controls.target.copy(k.target); camera.lookAt(k.target); applyOffset(); controls.enabled = true; controls.autoRotate = k.auto; needRender = true;
     },
     turnOnWrist(d) { if (tryOn) { root.rotation.y += d; tryOn.spinV = d; needRender = true; } },
@@ -510,7 +520,7 @@ export function createStudio(canvas, opt = {}) {
       for (const { mesh } of built.stoneMeshes) mesh.visible = !on;
       for (const { mesh } of built.setMeshes) mesh.visible = !on;
       const wm = new THREE.MeshBasicMaterial({ color: 0x1d3550, wireframe: true }); built.links.material = on ? wm : metalMat; built.clasp.material = on ? wm : claspMat;
-      needRender = true; floor.visible = shadow.visible = !on; scene.background = new THREE.Color(on ? 0x07111d : (opt.bg ?? 0x060606));
+      needRender = true; floor.visible = shadow.visible = !on; scene.background = on ? new THREE.Color(0x07111d) : homeBg();
     },
     project(v) { const p = v.clone().applyMatrix4(root.matrixWorld).project(camera); return { x: (p.x * 0.5 + 0.5) * canvas.clientWidth, y: (-p.y * 0.5 + 0.5) * canvas.clientHeight, behind: p.z > 1 }; },
   };

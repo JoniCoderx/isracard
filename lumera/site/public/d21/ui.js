@@ -50,6 +50,6 @@ export function enquire(rows) {
 export function watchPanel(st, panel) {
   /* measured against the canvas, so it holds whether the studio fills the window or one section of a page */
   const upd = () => { const c = st.renderer.domElement.getBoundingClientRect(), r = panel.getBoundingClientRect(), w = c.width, h = c.height;
-    const top = st.__siteTop || (innerWidth <= 760 ? 60 : 0); if (innerWidth <= 760) st.setFree({ bottom: Math.max(st.__siteBottom || 0, c.bottom - r.top), top }); else if (r.left - c.left > w / 2) st.setFree({ right: c.right - r.left + 10, top }); else st.setFree({ left: r.right - c.left + 10, top }); };
+    const top = st.__siteTop || (innerWidth <= 760 ? 60 : 0); if (r.top >= c.bottom - 2) { st.setFree({ top, bottom: st.__siteBottom || 0 }); return; } if (innerWidth <= 760) st.setFree({ bottom: Math.max(st.__siteBottom || 0, c.bottom - r.top), top }); else if (r.left - c.left > w / 2) st.setFree({ right: c.right - r.left + 10, top }); else st.setFree({ left: r.right - c.left + 10, top }); };
   upd(); addEventListener("resize", upd); onLang(upd); if (window.ResizeObserver) new ResizeObserver(upd).observe(panel); panel.addEventListener("transitionend", upd); return upd;
 }

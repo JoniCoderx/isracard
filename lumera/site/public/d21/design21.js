@@ -5,7 +5,7 @@ import { createStudio, layout, CUTS, METALS, CUT_INFO } from "./engine.js";
 import { T, fmt, onLang, followDocLang, cutIcon, cutName, metalName, metalShort, seg, watchPanel } from "./ui.js";
 const sec = document.getElementById("build");
 function site(st) {
-  st.controls.enableZoom = false; st.__siteTop = innerWidth <= 760 ? 1 : 96; st.__siteBottom = innerWidth <= 760 ? 64 : 0; st.renderer.domElement.style.touchAction = "pan-y";
+  st.controls.enableZoom = false; st.__siteTop = 1; st.__siteBottom = innerWidth <= 760 ? 64 : 84; st.renderer.domElement.style.touchAction = "pan-y";
   new IntersectionObserver((es) => es.forEach((e) => st.setActive(e.isIntersecting)), { rootMargin: "120px" }).observe(sec);
   /* the build: hidden until the reader is really looking, then the settings grow around the line and the diamonds fall in */
   if (st.holdShow && !matchMedia("(prefers-reduced-motion: reduce)").matches) { st.holdShow();
@@ -23,7 +23,7 @@ function start() {
 
 
 const $ = (s) => sec.querySelector(s.replace(/#([\w-]+)/g, "#d21-$1"));
-const st = createStudio($("#c"), { site: true }); watchPanel(st, $(".panel")); site(st);
+const st = createStudio($("#c"), { site: true, backdrop: true }); watchPanel(st, $(".panel")); site(st);
 const SIZES = { S: 0.72, M: 1, L: 1.3 };
 const PRESETS = [
   { id: "classic", en: "Classic", he: "קלאסי", p: [["round", "M"]], g: 0 },
