@@ -198,7 +198,7 @@ function studioScene() {
 function settingGeometry(cut) {
   const parts = [], o = outline(cut, 64), sc = 1 / acrossLen(cut);
   const loop = (s, y, r) => { const pts = o.map(([x, z]) => new THREE.Vector3(x * sc * s, y, z * sc * s)); const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 64, r, 6, true); parts.push(g); };
-  loop(1.0, -0.07, 0.034); loop(0.62, -0.33, 0.03);
+  loop(1.0, -0.07, 0.052); loop(0.86, -0.2, 0.05); loop(0.66, -0.33, 0.046);
   /* the claws: at the four corners of square and step cuts, at 45° on rounded ones, at the tips of a marquise or pear */
   const fam = CUT_INFO[cut].family, claws = [];
   if (fam !== "brilliant") { const G = OUT[cut](); const corners = [G[0], G[2], G[4], G[6]].map(([x, z]) => [x * 0.97, z * 0.97]); claws.push(...corners); }
@@ -207,12 +207,12 @@ function settingGeometry(cut) {
   else for (let k = 0; k < 4; k++) { const a = TAU / 8 + (k * TAU) / 4; const q = OUT[cut](1, a)[0]; claws.push(q); }
   for (const [x, z] of claws) {
     const tx = x * sc, tz = z * sc, b = new THREE.Vector3(tx * 0.62, -0.35, tz * 0.62), t = new THREE.Vector3(tx * 1.02, 0.11, tz * 1.02);
-    const c = new THREE.CylinderGeometry(0.036, 0.045, b.distanceTo(t), 8); c.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), t.clone().sub(b).normalize())); c.translate((b.x + t.x) / 2, (b.y + t.y) / 2, (b.z + t.z) / 2); parts.push(c);
-    const tip = new THREE.SphereGeometry(0.048, 10, 8); tip.scale(1, 0.8, 1); tip.translate(tx * 0.96, 0.115, tz * 0.96); parts.push(tip);
+    const c = new THREE.CylinderGeometry(0.058, 0.07, b.distanceTo(t), 10); c.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), t.clone().sub(b).normalize())); c.translate((b.x + t.x) / 2, (b.y + t.y) / 2, (b.z + t.z) / 2); parts.push(c);
+    const tip = new THREE.SphereGeometry(0.072, 12, 10); tip.scale(1, 0.75, 1); tip.translate(tx * 0.96, 0.115, tz * 0.96); parts.push(tip);
   }
   /* the hinge lugs underneath, along the line */
   const al = alongLen(cut) * sc;
-  for (const s of [-1, 1]) { const g = new THREE.BoxGeometry(0.16, 0.1, 0.34); g.translate(s * (al * 0.5 - 0.02), -0.3, 0); parts.push(g); }
+  for (const s of [-1, 1]) { const g = new THREE.BoxGeometry(0.22, 0.16, 0.5); g.translate(s * (al * 0.5 - 0.02), -0.3, 0); parts.push(g); }
   return mergeGeometries(parts.map((g) => { const n = g.index ? g.toNonIndexed() : g; n.deleteAttribute("uv"); return n; }));
 }
 const setCache = {};
@@ -230,7 +230,7 @@ export function caratSolve(cut, totalCt, wrist) {
 export function layout(slots, wrist) {
   /* slots: [{cut, W (mm across)}] repeating; returns each stone placed on the ellipse */
   const Lmm = (wrist + 1.5) * 10, P1 = Math.PI * (3 * (1 + RATIO) - Math.sqrt((3 + RATIO) * (1 + 3 * RATIO))), A = Lmm / 10 / P1, B = A * RATIO;
-  const pitch = (s) => (s.W * alongLen(s.cut) / acrossLen(s.cut) + 0.45) / 10;
+  const pitch = (s) => (s.W * alongLen(s.cut) / acrossLen(s.cut) + 0.28) / 10;
   const list = []; let used = 0, k = 0;
   while (true) { const s = typeof slots === "function" ? slots(k, used / (Lmm / 10)) : slots[k % slots.length]; const p = pitch(s); if (used + p > Lmm / 10 + p * 0.5) break; list.push({ ...s, p }); used += p; k++; if (k > 400) break; }
   const fit = Lmm / 10 / used;
@@ -314,7 +314,7 @@ export function createStudio(canvas, opt = {}) {
     stones.list.forEach((s, i) => { const t = stones.list[(i + 1) % n]; const a = s.f.p.clone().addScaledVector(s.f.U, -s.w * 0.33), b = t.f.p.clone().addScaledVector(t.f.U, -t.w * 0.33);
       const mid = a.clone().add(b).multiplyScalar(0.5), dir = b.clone().sub(a), len = Math.max(0.01, dir.length() * 0.9); dir.normalize();
       const U = s.f.U.clone().add(t.f.U).normalize(), Z = new THREE.Vector3().crossVectors(dir, U).normalize(), U2 = new THREE.Vector3().crossVectors(Z, dir);
-      const th = Math.min(s.w, t.w) * 0.12; s.link = new THREE.Matrix4().makeBasis(dir, U2, Z).multiply(new THREE.Matrix4().makeScale(len, th, th * 2.2)); s.link.setPosition(mid); });
+      const th = Math.min(s.w, t.w) * 0.2; s.link = new THREE.Matrix4().makeBasis(dir, U2, Z).multiply(new THREE.Matrix4().makeScale(len, th, th * 2.2)); s.link.setPosition(mid); });
     /* the clasp: a box under the back, its tongue and the safety latch */
     const back = stones.list[0], cw = back.w;
     const claspG = mergeGeometries([new RoundedBoxGeometry(1.15, 0.62, 0.78, 3, 0.08), (() => { const g = new THREE.BoxGeometry(0.5, 0.06, 0.6); g.translate(0.36, 0.33, 0); return g; })(), (() => { const g = new THREE.TorusGeometry(0.16, 0.035, 6, 16, Math.PI); g.rotateY(Math.PI / 2); g.translate(0.6, -0.05, 0); return g; })()].map((g) => { const x = g.index ? g.toNonIndexed() : g; x.deleteAttribute("uv"); return x; }));
@@ -337,12 +337,21 @@ export function createStudio(canvas, opt = {}) {
       const se = new THREE.LineSegments(new THREE.EdgesGeometry(settingGeo(s.cut), 30), lineMat2); se.matrixAutoUpdate = false; s.blueSet = se; g.add(e, se); });
   }
   /* where everything sits this frame: the entrance wave, the exploded view */
+  let show = 0, showT0 = 0; const SHOW = 4.8, UPV = new THREE.Vector3(0, 1, 0);
+  const ord = (i, n) => { const a = i / n; return Math.min(a, 1 - a) * 2; };
+  const smooth = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
   function place(force) {
     if (!built) return false;
-    const t = performance.now() / 1000 - born, L = built.stones.list, n = L.length; let moving = false;
+    const t = show === 2 ? 0 : performance.now() / 1000 - (show ? showT0 : born), L = built.stones.list, n = L.length; let moving = show > 0;
+    if (show === 1 && t > SHOW + 0.8) { show = 0; born = performance.now() / 1000 - 10; }
     const e = explode;
     for (const { mesh, idx } of built.stoneMeshes) {
-      idx.forEach((i, k) => { const s = L[i]; const delay = (Math.abs(((i / n) * 2 + 1) % 2 - 1)) * 0.0 + (1 - Math.abs((i / n) * 2 - 1)) * 0.9;
+      idx.forEach((i, k) => { const s = L[i];
+        if (show) { const d0 = 1.4 + ord(i, n) * 2.6, u = Math.min(1, Math.max(0, (t - d0) / 0.7)), f = 1 - Math.pow(1 - u, 3), sc = u <= 0 ? 0.0001 : 1;
+          M.copy(s.base); if (sc !== 1) { S.makeScale(sc, sc, sc); M.multiply(S); }
+          const drop = (1 - f) * s.w * 9, bounce = u > 0.7 ? Math.sin((u - 0.7) / 0.3 * Math.PI) * s.w * 0.12 : 0; M.elements[13] += drop + bounce;
+          mesh.setMatrixAt(k, M); if (s.blueStone) s.blueStone.matrix.copy(M); return; }
+        const delay = (Math.abs(((i / n) * 2 + 1) % 2 - 1)) * 0.0 + (1 - Math.abs((i / n) * 2 - 1)) * 0.9;
         const u = Math.min(1, Math.max(0, (t - delay) / 0.45)); if (u < 1) moving = true; const ee = u <= 0 ? 0.0001 : 1 + 2.4 * Math.pow(u - 1, 3) + 1.4 * Math.pow(u - 1, 2);
         M.copy(s.base); if (ee !== 1) { S.makeScale(ee, ee, ee); M.multiply(S); }
         V.copy(s.f.U).multiplyScalar(e * s.w * 5.5 + (1 - Math.min(1, u * 1.4)) * s.w * 2.5); M.elements[12] += V.x; M.elements[13] += V.y + e * s.w * 1.2; M.elements[14] += V.z;
@@ -350,11 +359,14 @@ export function createStudio(canvas, opt = {}) {
       mesh.instanceMatrix.needsUpdate = true;
     }
     for (const { mesh, idx } of built.setMeshes) {
-      idx.forEach((i, k) => { const s = L[i]; M.copy(s.base); V.copy(s.f.U).multiplyScalar(e * s.w * 2.4); M.elements[12] += V.x; M.elements[13] += V.y + e * s.w * 0.5; M.elements[14] += V.z; mesh.setMatrixAt(k, M); if (s.blueSet) s.blueSet.matrix.copy(M); });
+      idx.forEach((i, k) => { const s = L[i]; M.copy(s.base);
+        if (show) { const g = smooth((t - ord(i, n) * 2.0) / 0.5), sc = Math.max(0.0001, g); S.makeScale(sc, sc, sc); M.multiply(S); M.elements[13] += (1 - g) * s.w * 0.6; mesh.setMatrixAt(k, M); if (s.blueSet) s.blueSet.matrix.copy(M); return; }
+        V.copy(s.f.U).multiplyScalar(e * s.w * 2.4); M.elements[12] += V.x; M.elements[13] += V.y + e * s.w * 0.5; M.elements[14] += V.z; mesh.setMatrixAt(k, M); if (s.blueSet) s.blueSet.matrix.copy(M); });
       mesh.instanceMatrix.needsUpdate = true;
     }
-    L.forEach((s, i) => built.links.setMatrixAt(i, s.link)); built.links.instanceMatrix.needsUpdate = true;
-    M.copy(built.claspBase); V.set(0, -e * 1.2, 0); M.elements[13] += V.y; built.clasp.matrix.copy(M);
+    L.forEach((s, i) => { if (show) { const g = smooth((t - ord(i, n) * 2.0 - 0.25) / 0.45); M.copy(s.link); S.makeScale(Math.max(0.0001, g), Math.max(0.0001, g), Math.max(0.0001, g)); M.multiply(S); built.links.setMatrixAt(i, M); } else built.links.setMatrixAt(i, s.link); });
+    built.links.instanceMatrix.needsUpdate = true;
+    M.copy(built.claspBase); V.set(0, -e * 1.2, 0); M.elements[13] += V.y; if (show) { const g = Math.max(0.0001, smooth((t - 0.1) / 0.5)); S.makeScale(g, g, g); M.multiply(S); } built.clasp.matrix.copy(M);
     return moving;
   }
 
@@ -391,10 +403,11 @@ export function createStudio(canvas, opt = {}) {
     const dt = lastT ? now - lastT : 0; lastT = now; if (!dt || dt > 0.25) return;
     fts.push(dt); if (fts.length < 40) return; const avg = fts.reduce((a, b) => a + b, 0) / fts.length; fts = [];
     if (avg > 0.026) {
-      if (dpr > 1.01) { dpr = Math.max(1, dpr - 0.25); renderer.setPixelRatio(dpr); resize(); }
-      else if (QU.disp.value > 0) QU.disp.value = 0;
-      else if (dpr > 0.76) { dpr = Math.max(0.75, dpr - 0.125); renderer.setPixelRatio(dpr); resize(); }
+      if (QU.disp.value > 0) QU.disp.value = 0;
+      else if (QU.bounces.value > 3) QU.bounces.value--;
+      else if (dpr > 1.26) { dpr = Math.max(1.25, dpr - 0.25); renderer.setPixelRatio(dpr); resize(); }
       else if (QU.bounces.value > 2) QU.bounces.value--;
+      else if (dpr > 1.01) { dpr = 1; renderer.setPixelRatio(dpr); resize(); }
     } else if (avg < 0.0135 && ++settleUp > 2) { settleUp = 0;
       if (QU.bounces.value < (quality > 0 ? 4 : 3)) QU.bounces.value++;
       else if (dpr < DPR - 0.01 && (QU.disp.value > 0 || quality === 0)) { dpr = Math.min(DPR, dpr + 0.125); renderer.setPixelRatio(dpr); resize(); }
@@ -440,6 +453,9 @@ export function createStudio(canvas, opt = {}) {
     THREE, scene, camera, controls, renderer, root, floor, shadow,
     build, flyTo, onFrame: (f) => hooks.push(f),
     get built() { return built; },
+    holdShow() { show = 2; placing = true; needRender = true; kick(); },
+    playShow() { show = 1; showT0 = performance.now() / 1000; placing = true; needRender = true; kick(); },
+    get showing() { return show > 0; },
     setMetal(k) { metalTarget.set(METALS[k].c); metalMat.roughness = METALS[k].rough; needRender = true; },
     /* play: a spin that slows on its own, the studio light turned by hand, a stone picked to look at */
     spin() { spinKeep = controls.autoRotate; spinV = 26; controls.autoRotate = true; controls.autoRotateSpeed = spinV; },
