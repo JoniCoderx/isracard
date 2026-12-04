@@ -139,3 +139,4 @@ html[lang="he"] #pieces24 .pr { letter-spacing: 0; font-size: .82rem; }
 #pieces24 .ph { background: #f1ece4; }
 #pieces24 .ph img:not(.b) { clip-path: inset(2.5%); }
 #pieces24 .ph img:not(.b) { inset: 10% 0 0 0; height: 90%; }
+#pieces24, #pieces24 .ph { background: #fff; }
