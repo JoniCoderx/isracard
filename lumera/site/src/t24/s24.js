@@ -15,3 +15,11 @@ window.__d21NoShow = 1;
   /* "book a private viewing" opens the same concierge as the header's button */
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("#how24 a[data-book]"); if (!a) return; var h = document.querySelector('header a.hbook, a.hbook[href="#concierge"]'); if (h && h !== a) { e.preventDefault(); h.click(); } });
 })();
+(function () {
+  var sec = document.getElementById("pieces24"); if (!sec) return;
+  sec.querySelectorAll(".card").forEach(function (c, i) { c.style.setProperty("--i", i);
+    c.addEventListener("pointermove", function (e) { var r = c.getBoundingClientRect(); c.style.setProperty("--ry", (((e.clientX - r.left) / r.width - .5) * 6).toFixed(2) + "deg"); });
+    c.addEventListener("pointerleave", function () { c.style.setProperty("--ry", "0deg"); }); });
+  if (!window.IntersectionObserver) { sec.classList.add("seen", "on"); return; }
+  new IntersectionObserver(function (es) { es.forEach(function (e) { sec.classList.toggle("on", e.isIntersecting); if (e.isIntersecting) sec.classList.add("seen"); }); }, { threshold: .15 }).observe(sec);
+})();
