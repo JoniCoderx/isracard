@@ -1,0 +1,68 @@
+/* /test24/: the home page calmer and fuller: three new sections (the pieces, the house, how it works) and fewer effects */
+.s24 { position: relative; background: #050505; color: #f1ebdf; font-family: var(--sans, "Jost", "Heebo", sans-serif); }
+.s24 .in { width: min(1240px, calc(100% - 2 * max(5vw, 20px))); margin: 0 auto; }
+.s24 .k24 { margin: 0; font-size: .64rem; letter-spacing: .34em; text-transform: uppercase; color: rgba(230,214,186,.72); }
+html[lang="he"] .s24 .k24 { letter-spacing: .04em; font-size: .86rem; }
+.s24 h2 { margin: 10px 0 0; font-weight: 300; font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.1; letter-spacing: .01em !important; text-transform: none; color: #f1ebdf; }
+.s24 .lead { margin: 14px 0 0; max-width: 56ch; font-size: 1.02rem; line-height: 1.7; color: rgba(241,235,223,.78); }
+.s24 a.more { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; color: #f1ebdf; text-decoration: none; font-size: .68rem; letter-spacing: .28em; text-transform: uppercase; border-bottom: 1px solid rgba(241,235,223,.4); padding-bottom: 8px; }
+html[lang="he"] .s24 a.more { letter-spacing: .02em; font-size: .92rem; }
+.s24 a.more:hover { border-color: #f1ebdf; }
+
+/* the pieces: one row of the house's own photographs, each to its page */
+#pieces24 { padding: clamp(72px, 10vh, 120px) 0 clamp(64px, 9vh, 104px); }
+#pieces24 .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+#pieces24 .arr { display: flex; gap: 8px; }
+#pieces24 .arr button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(241,235,223,.3); background: none; color: #f1ebdf; font-size: 1.1rem; cursor: pointer; transition: border-color .15s ease; }
+#pieces24 .arr button:hover { border-color: #f1ebdf; }
+#pieces24 .row { display: grid; align-items: start; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 20px) / 4); gap: 20px; margin-top: 36px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+#pieces24 .row::-webkit-scrollbar { display: none; }
+#pieces24 .card { scroll-snap-align: start; display: grid; gap: 14px; align-content: start; color: inherit; text-decoration: none; }
+#pieces24 .ph { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: #111; }
+#pieces24 .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .4s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+#pieces24 .ph img.b { opacity: 0; }
+@media (hover: hover) { #pieces24 .card:hover .ph img.b { opacity: 1; } #pieces24 .card:hover .ph img { transform: scale(1.03); } }
+#pieces24 .nm { font-size: 1rem; letter-spacing: .08em; }
+#pieces24 .nm em { font-style: normal; letter-spacing: .18em; }
+#pieces24 .sb { margin-top: -8px; font-size: .86rem; line-height: 1.5; color: rgba(241,235,223,.6); }
+#pieces24 .pr { font-size: .78rem; color: rgba(241,235,223,.5); }
+
+/* the house: a quiet page of words beside one photograph */
+#house24 { padding: clamp(72px, 11vh, 132px) 0; background: #0b0a09; }
+#house24 .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+#house24 figure { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; }
+#house24 figure img { width: 100%; height: 100%; object-fit: cover; }
+#house24 .lead + .lead { margin-top: 16px; }
+#house24 blockquote { margin: 30px 0 0; padding: 0 0 0 20px; border-inline-start: 1px solid rgba(230,214,186,.45); font-size: 1.25rem; font-weight: 300; line-height: 1.5; color: #f1ebdf; max-width: 34ch; }
+html[dir="rtl"] #house24 blockquote { padding: 0 20px 0 0; }
+
+/* how it works: three steps, in order */
+#how24 { padding: clamp(72px, 10vh, 120px) 0; }
+#how24 ol { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid rgba(241,235,223,.16); }
+#how24 li { padding: 30px 32px 6px 0; display: grid; gap: 10px; align-content: start; }
+html[dir="rtl"] #how24 li { padding: 30px 0 6px 32px; }
+#how24 li + li { border-inline-start: 1px solid rgba(241,235,223,.16); padding-inline-start: 32px; }
+#how24 .n { font-size: 2.4rem; font-weight: 300; line-height: 1; color: rgba(230,214,186,.85); font-variant-numeric: tabular-nums; }
+#how24 h3 { margin: 6px 0 0; font-weight: 400; font-size: 1.2rem; letter-spacing: .02em; }
+#how24 p { margin: 0; font-size: .95rem; line-height: 1.65; color: rgba(241,235,223,.68); max-width: 34ch; }
+#how24 .go { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 44px; }
+#how24 .go a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; text-decoration: none; font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; }
+html[lang="he"] #how24 .go a { letter-spacing: .02em; font-size: .9rem; }
+#how24 .go a.p { background: #f1ebdf; color: #0b0a09; }
+#how24 .go a.g { border: 1px solid rgba(241,235,223,.35); color: #f1ebdf; }
+
+/* calmer: no moving stars behind the collections, no empty band under them */
+#collection canvas.c14sky { display: none !important; }
+#collection { padding-bottom: 24px !important; min-height: 0 !important; }
+#collection .c14wrap { padding-bottom: 0 !important; }
+
+@media (max-width: 760px) {
+  #pieces24 .row { grid-auto-columns: 72%; gap: 14px; margin-top: 26px; }
+  #pieces24 .arr { display: none; }
+  #house24 .in { grid-template-columns: 1fr; }
+  #house24 figure { aspect-ratio: 4 / 3; }
+  #how24 ol { grid-template-columns: 1fr; }
+  #how24 li, html[dir="rtl"] #how24 li { padding: 24px 0 18px; }
+  #how24 li + li { border-inline-start: 0; border-top: 1px solid rgba(241,235,223,.16); padding-inline-start: 0; }
+}
+@media (prefers-reduced-motion: reduce) { #pieces24 .ph img { transition: none; } }

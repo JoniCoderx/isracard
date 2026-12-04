@@ -595,9 +595,9 @@ const T13 = (() => {
     <div class="f13house"><a class="f13brand" href="#hero" aria-label="SILAVU, back to the top">${markUse("f13mk")}</a>
       <p class="f13line" data-en="Diamond jewellery and bespoke bracelets, designed around you and finished by hand. Seen in private, by appointment, in Dubai and Tel Aviv." data-he="תכשיטי יהלומים וצמידים בעיצוב אישי, מעוצבים סביבכם ומוגמרים בעבודת יד. בפגישה פרטית, בתיאום מראש, בדובאי ובתל אביב.">Diamond jewellery and bespoke bracelets, designed around you and finished by hand. Seen in private, by appointment, in Dubai and Tel Aviv.</p>
       <a class="f13cta" href="#concierge" data-en="Book a private viewing" data-he="קביעת פגישה פרטית">Book a private viewing</a></div>
-    <nav class="f13col" aria-label="Explore"><p class="k" data-en="Explore" data-he="גלו">Explore</p>${a2("#collection", "Collection", "הקולקציה")}${a2("#build", "Design your bracelet", "עצבו את הצמיד שלכם")}${a2("#inside", "The box", "הקופסה")}${a2("about/", "About SILAVU", "אודות SILAVU")}</nav>
-    <nav class="f13col" aria-label="Client care"><p class="k" data-en="Client care" data-he="שירות לקוחות">Client care</p>${FOOTER_DOCS.map(d => a2(d.slug + "/", d.title.en, d.title.he)).join("")}</nav>
-    <div class="f13col"><p class="k" data-en="Contact" data-he="יצירת קשר">Contact</p><a href="mailto:concierge@silavu.com">concierge@silavu.com</a><span class="f13city" data-en="Dubai · Tel Aviv · By appointment" data-he="דובאי · תל אביב · בתיאום מראש">Dubai · Tel Aviv · By appointment</span>
+    <nav class="f13col" aria-label="Explore"><p class="k24" data-en="Explore" data-he="גלו">Explore</p>${a2("#collection", "Collection", "הקולקציה")}${a2("#build", "Design your bracelet", "עצבו את הצמיד שלכם")}${a2("#inside", "The box", "הקופסה")}${a2("about/", "About SILAVU", "אודות SILAVU")}</nav>
+    <nav class="f13col" aria-label="Client care"><p class="k24" data-en="Client care" data-he="שירות לקוחות">Client care</p>${FOOTER_DOCS.map(d => a2(d.slug + "/", d.title.en, d.title.he)).join("")}</nav>
+    <div class="f13col"><p class="k24" data-en="Contact" data-he="יצירת קשר">Contact</p><a href="mailto:concierge@silavu.com">concierge@silavu.com</a><span class="f13city" data-en="Dubai · Tel Aviv · By appointment" data-he="דובאי · תל אביב · בתיאום מראש">Dubai · Tel Aviv · By appointment</span>
       <p class="k f13fk" data-en="Follow" data-he="עקבו">Follow</p>
       <ul class="f13soc">${SOC.map(n => `<li class="soon" title="${n} · soon">${icon(n)}<span class="vh">${n}, coming soon</span></li>`).join("")}</ul>
       <p class="f13soon" data-en="Our channels open soon." data-he="הערוצים שלנו ייפתחו בקרוב.">Our channels open soon.</p></div>
@@ -836,6 +836,42 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
         /* the house, 1 Dec 2026: the box of diamonds comes first, then the designer ("then made to your measure") */
         const b = h.indexOf('<section id="inside"'), n = b < 0 ? -1 : h.indexOf('<section', b + 10);
         return n < 0 ? null : h.slice(0, n) + sec21 + h.slice(n); }
+    }]); }
+  /* /test24/ (the house, 4 Dec 2026: "something is missing; maybe too messy with the effects"): /test21/ calmer and fuller.
+     Three new sections from the house's own content (the pieces from PIECES, the house from ABOUT's letter, how it works);
+     no moving stars, the SILAVU word still, the builder opening ready. src/t24. */
+  const t24 = path.join(path.dirname(path.resolve(src)), "src", "t24");
+  if (fs.existsSync(path.join(t24, "s24.css")) && fs.existsSync(path.join(t21, "section21.html"))) {
+    const sec21 = fs.readFileSync(path.join(t21, "section21.html"), "utf8");
+    const q = v => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    const B = (o, tag = "span", cls = "") => `<${tag}${cls ? ` class="${cls}"` : ""} data-en="${q(o.en)}" data-he="${q(o.he)}">${o.en}</${tag}>`;
+    const cards = PIECES.filter(p => !p.exceptional && p.shots && p.shots.length).map(p => { const a = p.shots[0], b = p.shots[1] || p.shots[0];
+      return `<a class="card" href="pieces14/${p.id}/"><div class="ph"><img src="img/${a.img}-900.jpg" alt="${q(a.alt.en)}" data-alt-he="${q(a.alt.he)}" width="900" height="1125" loading="lazy" decoding="async"><img class="b" src="img/${b.img}-900.jpg" alt="" width="900" height="1125" loading="lazy" decoding="async"></div>${B(p.name, "span", "nm")}${B(p.sub, "span", "sb")}<span class="pr" data-en="Price on request" data-he="מחיר לפי פנייה">Price on request</span></a>`; }).join("");
+    const PIE = `<section id="pieces24" class="s24" data-title-en="The pieces" data-title-he="התכשיטים" aria-labelledby="p24h"><div class="in">
+  <div class="top"><div><p class="k24" data-en="The pieces" data-he="התכשיטים">The pieces</p><h2 id="p24h" data-en="Every piece, one signature" data-he="כל תכשיט, חתימה אחת">Every piece, one signature</h2></div>
+  <div class="arr"><button type="button" data-d="-1" aria-label="Previous">&#8592;</button><button type="button" data-d="1" aria-label="Next">&#8594;</button></div></div>
+  <div class="row">${cards}</div></div></section>`;
+    const L = ABOUT.letter || [];
+    const quote = { en: "Jewellery with a strong identity, designed to feel as good on the body as it looks.", he: "תכשיטים בעלי זהות חזקה, שמעוצבים להרגיש על הגוף טוב כפי שהם נראים." };
+    const HOUSE = `<section id="house24" class="s24" data-title-en="The house" data-title-he="הבית" aria-labelledby="h24h"><div class="in">
+  <figure><img src="models/bracelet-1400.jpg" srcset="models/bracelet-900.jpg 900w, models/bracelet-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 50vw" width="1400" height="1750" loading="lazy" decoding="async" alt="The SILAVU MOMENT bracelet, worn" data-alt-he="צמיד SILAVU MOMENT, על היד"></figure>
+  <div><p class="k24" data-en="The house" data-he="הבית">The house</p><h2 id="h24h" data-en="Brought to life in Dubai" data-he="קמים לחיים בדובאי">Brought to life in Dubai</h2>
+  ${L[2] ? B(L[2], "p", "lead") : ""}${L[3] ? B(L[3], "p", "lead") : ""}
+  <blockquote data-en="${q(quote.en)}" data-he="${q(quote.he)}">${quote.en}</blockquote>
+  <a class="more" href="about14/" data-en="About SILAVU" data-he="אודות SILAVU">About SILAVU</a></div></div></section>`;
+    const step = (n, t, d) => `<li><span class="n">${n}</span>${B(t, "h3")}${B(d, "p")}</li>`;
+    const HOW = `<section id="how24" class="s24" data-title-en="How it works" data-title-he="איך זה עובד" aria-labelledby="w24h"><div class="in">
+  <p class="k24" data-en="How it works" data-he="איך זה עובד">How it works</p><h2 id="w24h" data-en="From the first look to your wrist" data-he="מהמבט הראשון ועד היד שלכם">From the first look to your wrist</h2>
+  <ol>${step(1, { en: "Choose", he: "בוחרים" }, { en: "A piece from the collections, or a tennis bracelet you design yourself.", he: "תכשיט מהקולקציות, או צמיד טניס שאתם מעצבים בעצמכם." })}${step(2, { en: "Enquire", he: "פונים" }, { en: "Send us a few words. Every price is given on request.", he: "שולחים לנו כמה מילים. כל מחיר נמסר לפי פנייה." })}${step(3, { en: "See it in private", he: "רואים בפרטיות" }, { en: "Book a private viewing and see the piece up close.", he: "קובעים צפייה פרטית ורואים את התכשיט מקרוב." })}</ol>
+  <div class="go"><a class="p" href="#concierge" data-book data-en="Book a private viewing" data-he="לקביעת צפייה פרטית">Book a private viewing</a><a class="g" href="#enquire" data-en="Enquire" data-he="פנייה">Enquire</a></div></div></section>`;
+    heroTest("test24", "hero-desire-hd", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT, T3, T13, T14, T15, {
+      css: fs.readFileSync(path.join(t21, "design21.css"), "utf8") + "\n#build-old.old21 { position: absolute !important; left: 0; top: -200000px; width: 1200px; height: 900px; visibility: hidden; pointer-events: none; overflow: hidden; contain: strict; }\n" + fs.readFileSync(path.join(t24, "s24.css"), "utf8"),
+      js: "<script>" + fs.readFileSync(path.join(t24, "s24.js"), "utf8") + "</script>" + '<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }</script>\n<script type="module" src="d21/design21.js"></script>\n',
+      edit: (h) => { const a = h.indexOf('<section id="build" data-n'); if (a < 0) return null; const open = h.slice(a, h.indexOf(">", a) + 1);
+        h = h.slice(0, a) + PIE + '\n<section id="build-old" class="old21" aria-hidden="true" inert>' + h.slice(a + open.length);
+        const b = h.indexOf('<section id="inside"'), n = b < 0 ? -1 : h.indexOf('<section', b + 10); if (n < 0) return null;
+        h = h.slice(0, n) + sec21 + HOUSE + h.slice(n);
+        return h.includes('<section id="enquire"') ? h.replace('<section id="enquire"', HOW + '\n<section id="enquire"') : null; }
     }]); }
   /* /test22/ (the house, 1 Dec 2026: "something that has never been"): test15 with the box first, then "Design yours" as
      the house's own photographs of the tennis bracelet (public/line, every shape in every metal; src/t22). The old

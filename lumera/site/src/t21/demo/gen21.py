@@ -120,7 +120,7 @@ function site(st) {
   st.controls.enableZoom = false; st.__siteTop = 1; st.__siteBottom = innerWidth <= 760 ? 64 : 84; st.renderer.domElement.style.touchAction = "pan-y";
   new IntersectionObserver((es) => es.forEach((e) => st.setActive(e.isIntersecting)), { rootMargin: "120px" }).observe(sec);
   /* the build: hidden until the reader is really looking, then the settings grow around the line and the diamonds fall in */
-  if (st.holdShow && !matchMedia("(prefers-reduced-motion: reduce)").matches) { st.holdShow();
+  if (st.holdShow && !window.__d21NoShow && !matchMedia("(prefers-reduced-motion: reduce)").matches) { st.holdShow();
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.intersectionRatio >= 0.5)) { io.disconnect(); setTimeout(() => st.playShow(), 250); } }, { threshold: [0, 0.5] }); io.observe(st.renderer.domElement); }
 }
 function toForm(rows) {
