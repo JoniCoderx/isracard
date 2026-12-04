@@ -864,15 +864,33 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
   <p class="k24" data-en="How it works" data-he="איך זה עובד">How it works</p><h2 id="w24h" data-en="From the first look to your wrist" data-he="מהמבט הראשון ועד היד שלכם">From the first look to your wrist</h2>
   <ol>${step(1, { en: "Choose", he: "בוחרים" }, { en: "A piece from the collections, or a tennis bracelet you design yourself.", he: "תכשיט מהקולקציות, או צמיד טניס שאתם מעצבים בעצמכם." })}${step(2, { en: "Enquire", he: "פונים" }, { en: "Send us a few words. Every price is given on request.", he: "שולחים לנו כמה מילים. כל מחיר נמסר לפי פנייה." })}${step(3, { en: "See it in private", he: "רואים בפרטיות" }, { en: "Book a private viewing and see the piece up close.", he: "קובעים צפייה פרטית ורואים את התכשיט מקרוב." })}</ol>
   <div class="go"><a class="p" href="#concierge" data-book data-en="Book a private viewing" data-he="לקביעת צפייה פרטית">Book a private viewing</a><a class="g" href="#enquire" data-en="Enquire" data-he="פנייה">Enquire</a></div></div></section>`;
-    heroTest("test24", "hero-desire-hd", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT, T3, T13, T14, T15, {
-      css: fs.readFileSync(path.join(t21, "design21.css"), "utf8") + "\n#build-old.old21 { position: absolute !important; left: 0; top: -200000px; width: 1200px; height: 900px; visibility: hidden; pointer-events: none; overflow: hidden; contain: strict; }\n" + fs.readFileSync(path.join(t24, "s24.css"), "utf8"),
-      js: "<script>" + fs.readFileSync(path.join(t24, "s24.js"), "utf8") + "</script>" + '<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }</script>\n<script type="module" src="d21/design21.js"></script>\n',
+    const mk24 = (NAME, PIE, xcss, xjs) => heroTest(NAME, "hero-desire-hd", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT, T3, T13, T14, T15, {
+      css: fs.readFileSync(path.join(t21, "design21.css"), "utf8") + "\n#build-old.old21 { position: absolute !important; left: 0; top: -200000px; width: 1200px; height: 900px; visibility: hidden; pointer-events: none; overflow: hidden; contain: strict; }\n" + fs.readFileSync(path.join(t24, "s24.css"), "utf8") + xcss,
+      js: "<script>" + fs.readFileSync(path.join(t24, "s24.js"), "utf8") + "</script>" + xjs + '<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }</script>\n<script type="module" src="d21/design21.js"></script>\n',
       edit: (h) => { const a = h.indexOf('<section id="build" data-n'); if (a < 0) return null; const open = h.slice(a, h.indexOf(">", a) + 1);
         h = h.slice(0, a) + PIE + '\n<section id="build-old" class="old21" aria-hidden="true" inert>' + h.slice(a + open.length);
         const b = h.indexOf('<section id="inside"'), n = b < 0 ? -1 : h.indexOf('<section', b + 10); if (n < 0) return null;
         h = h.slice(0, n) + sec21 + HOUSE + h.slice(n);
         return h.includes('<section id="enquire"') ? h.replace('<section id="enquire"', HOW + '\n<section id="enquire"') : null; }
-    }]); }
+    }]); 
+    mk24("test24", PIE, "", "");
+    /* /test25/ (the house, 4 Dec 2026: "a better idea, something amazing"): the pieces as a vitrine with a jeweller's loupe (src/t25) */
+    const t25 = path.join(path.dirname(path.resolve(src)), "src", "t25");
+    if (fs.existsSync(path.join(t25, "v25.css"))) {
+      const ps = PIECES.filter(p => !p.exceptional && p.shots && p.shots.length);
+      const plain = h => String(h).replace(/<[^>]+>/g, "");
+      const word = p => plain(p.name.en).replace(/^SILAVU\s*/, "");
+      const slides = ps.map((p, i) => { const a = p.shots[0];
+        return `<div class="sl" data-nm-en="${q(p.name.en)}" data-nm-he="${q(p.name.he)}" data-ln-en="${q(p.line.en)}" data-ln-he="${q(p.line.he)}" data-href="pieces14/${p.id}/" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${ps.length}"><p class="big" aria-hidden="true">${q(word(p))}</p><div class="pic"><img src="img/${a.img}-1254.jpg" width="1254" height="1254" alt="${q(a.alt.en)}" data-alt-he="${q(a.alt.he)}" ${i > 1 ? 'loading="lazy" ' : ""}decoding="async" draggable="false"></div></div>`; }).join("");
+      const thumbs = ps.map((p, i) => `<button type="button" aria-label="${q(plain(p.name.en))}" aria-current="${i === 0}"><img src="img/${p.shots[0].img}-900.jpg" alt="" loading="lazy" decoding="async"></button>`).join("");
+      const VIT = `<section id="vit25" data-title-en="The pieces" data-title-he="התכשיטים" aria-labelledby="v25h"><div class="in">
+  <div class="hd"><div><p class="k" data-en="The pieces" data-he="התכשיטים">The pieces</p><h2 id="v25h" data-en="Look closer" data-he="הביטו מקרוב">Look closer</h2></div><span class="count"><b>01</b> / ${String(ps.length).padStart(2, "0")}</span></div>
+  <div class="track" tabindex="0" aria-label="The pieces">${slides}</div>
+  <div class="foot"><div class="txt"><p class="nm"></p><p class="ln"></p><div class="row2"><span class="pr" data-en="Price on request" data-he="מחיר לפי פנייה">Price on request</span><a class="go" href="pieces14/knot/" data-en="Discover" data-he="לגלות">Discover</a></div></div>
+  <div class="nav"><button type="button" class="arr" data-d="-1" aria-label="Previous">&#8592;</button><div class="strip">${thumbs}</div><button type="button" class="arr" data-d="1" aria-label="Next">&#8594;</button></div></div>
+  </div><i class="loupe" aria-hidden="true"></i><span class="hint" data-en="Move over the piece to look closer" data-he="העבירו מעל התכשיט כדי להתקרב">Move over the piece to look closer</span></section>`;
+      mk24("test25", VIT, "\n" + fs.readFileSync(path.join(t25, "v25.css"), "utf8"), "<script>" + fs.readFileSync(path.join(t25, "v25.js"), "utf8") + "</script>");
+    } }
   /* /test22/ (the house, 1 Dec 2026: "something that has never been"): test15 with the box first, then "Design yours" as
      the house's own photographs of the tennis bracelet (public/line, every shape in every metal; src/t22). The old
      builder stays in the page, hidden and inert, as on /test21/. */
