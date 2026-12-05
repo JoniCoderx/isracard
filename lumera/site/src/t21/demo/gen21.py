@@ -109,6 +109,8 @@ js = js.replace('"Press and hold the picture (or right-click it) to save it.", "
 js = js.replace('''$("#enq").onclick = () => { let ct = 0; for (const s of L.list) ct += Math.pow(s.W / CUT_INFO[s.cut].oneCt, 3);
   enquire([''', '''$("#enq").onclick = () => { let ct = 0; for (const s of L.list) ct += Math.pow(s.W / CUT_INFO[s.cut].oneCt, 3);
   toForm([''')
+js = re.sub(r'toForm\(\[\[T\("Rhythm", "מקצב"\).*?\[T\("Stone size"', 'toForm([[T("Shape", "צורת האבן"), cutName(D.pattern[0].cut)], [T("Stone size"', js, flags=re.S)
+assert 'T("Shape", "צורת האבן"), cutName(D.pattern[0].cut)' in js
 assert 'toForm([' in js and 'img/wrist-' in js and 'sec.requestFullscreen' in js and 'pr = { left' in js
 mod = '''/* /test21/: the Line Designer as the home page's "Design yours" (generated from the side demo by b3d/gen21.py).
    It wakes only when the reader comes near it, sleeps when it is off screen, and on a phone a vertical swipe still

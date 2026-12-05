@@ -161,3 +161,6 @@ html[lang="he"] #pieces24 .pr { letter-spacing: 0; font-size: .82rem; }
 #pieces24 .ph::before { bottom: 84%; height: calc(var(--th) + 16% - 2px); transform: none; z-index: 1; }
 #pieces24 .ph > img { z-index: 2; }
 #pieces24 .rail { right: auto; }
+/* QA 5 Dec 2026: every link a thumb can reach */
+.s24 a.more { min-height: 44px; padding-bottom: 0; border-bottom: 0; background: linear-gradient(currentColor, currentColor) 0 calc(50% + 12px) / 100% 1px no-repeat; }
+@media (max-width: 760px) { html body #pmodal .mbuy #pmPage.mpage { display: inline-flex !important; align-items: center; min-height: 44px !important; } }

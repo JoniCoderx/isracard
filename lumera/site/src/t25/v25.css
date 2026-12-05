@@ -72,3 +72,5 @@ html[lang="he"] #vit25 .go { letter-spacing: .02em; font-size: .9rem; }
 #vit25 .pic { z-index: auto; height: auto; width: min(100%, var(--h)); aspect-ratio: 1 / 1; }
 #vit25 .big { color: #efebe5; }
 @media (max-width: 600px) { #vit25 .sl { --h: min(92vw, 400px); } }
+/* QA 5 Dec 2026: every link a thumb can reach */
+#vit25 .go { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border-bottom: 0; background: linear-gradient(currentColor, currentColor) 0 calc(50% + 12px) / 100% 1px no-repeat; }

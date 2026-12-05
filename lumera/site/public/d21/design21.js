@@ -129,7 +129,7 @@ onLang(() => { if (W.on) wearUI(); });
 /* the phone's sheet */
 $("#sheet").onclick = () => { const p = $(".panel"), o = !p.classList.contains("open"); p.classList.toggle("open", o); $("#sheet").setAttribute("aria-expanded", String(o)); };
 $("#enq").onclick = () => { let ct = 0; for (const s of L.list) ct += Math.pow(s.W / CUT_INFO[s.cut].oneCt, 3);
-  toForm([[T("Rhythm", "מקצב"), D.pattern.map((s) => `${cutName(s.cut)} (${s.size})`).join(" · ")], [T("Graduation", "הדרגה"), D.grad ? `${D.grad}%` : T("None", "בלי")], [T("Stone size", "גודל האבן"), `${fmt(D.base)} ${T("mm", "מ״מ")}`],
+  toForm([[T("Shape", "צורת האבן"), cutName(D.pattern[0].cut)], [T("Stone size", "גודל האבן"), `${fmt(D.base)} ${T("mm", "מ״מ")}`],
     [T("Metal", "מתכת"), metalName(D.metal)], [T("Wrist", "פרק יד"), `${D.wrist} ${T("cm", "ס״מ")}`], [T("Stones", "אבנים"), `${L.list.length} · ≈${fmt(ct, 2)} ${T("ct", "קראט")}`]]); };
 rebuild(true);
 window.__d21 = { st, D, rebuild }; $("#wait").remove();
