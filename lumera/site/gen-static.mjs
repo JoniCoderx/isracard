@@ -864,14 +864,14 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
   <p class="k24" data-en="How it works" data-he="איך זה עובד">How it works</p><h2 id="w24h" data-en="From the first look to your wrist" data-he="מהמבט הראשון ועד היד שלכם">From the first look to your wrist</h2>
   <ol>${step(1, { en: "Choose", he: "בוחרים" }, { en: "A piece from the collections, or a tennis bracelet you design yourself.", he: "תכשיט מהקולקציות, או צמיד טניס שאתם מעצבים בעצמכם." })}${step(2, { en: "Enquire", he: "פונים" }, { en: "Send us a few words. Every price is given on request.", he: "שולחים לנו כמה מילים. כל מחיר נמסר לפי פנייה." })}${step(3, { en: "See it in private", he: "רואים בפרטיות" }, { en: "Book a private viewing and see the piece up close.", he: "קובעים צפייה פרטית ורואים את התכשיט מקרוב." })}</ol>
   <div class="go"><a class="p" href="#concierge" data-book data-en="Book a private viewing" data-he="לקביעת צפייה פרטית">Book a private viewing</a><a class="g" href="#enquire" data-en="Enquire" data-he="פנייה">Enquire</a></div></div></section>`;
-    const mk24 = (NAME, PIE, xcss, xjs) => heroTest(NAME, "hero-desire-hd", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT, T3, T13, T14, T15, {
+    const mk24 = (NAME, PIE, xcss, xjs, post) => heroTest(NAME, "hero-desire-hd", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT, T3, T13, T14, T15, {
       css: fs.readFileSync(path.join(t21, "design21.css"), "utf8") + "\n#build-old.old21 { position: absolute !important; left: 0; top: -200000px; width: 1200px; height: 900px; visibility: hidden; pointer-events: none; overflow: hidden; contain: strict; }\n" + fs.readFileSync(path.join(t24, "s24.css"), "utf8") + xcss,
       js: "<script>" + fs.readFileSync(path.join(t24, "s24.js"), "utf8") + "</script>" + xjs + '<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }</script>\n<script type="module" src="d21/design21.js"></script>\n',
       edit: (h) => { const a = h.indexOf('<section id="build" data-n'); if (a < 0) return null; const open = h.slice(a, h.indexOf(">", a) + 1);
         h = h.slice(0, a) + PIE + '\n<section id="build-old" class="old21" aria-hidden="true" inert>' + h.slice(a + open.length);
         const b = h.indexOf('<section id="inside"'), n = b < 0 ? -1 : h.indexOf('<section', b + 10); if (n < 0) return null;
         h = h.slice(0, n) + sec21 + HOUSE + h.slice(n);
-        return h.includes('<section id="enquire"') ? h.replace('<section id="enquire"', HOW + '\n<section id="enquire"') : null; }
+        if (!h.includes('<section id="enquire"')) return null; h = h.replace('<section id="enquire"', HOW + '\n<section id="enquire"'); return post ? post(h) : h; }
     }]); 
     mk24("test24", PIE, "", "");
     /* /test25/ (the house, 4 Dec 2026: "a better idea, something amazing"): the pieces as a vitrine with a jeweller's loupe (src/t25) */
@@ -890,6 +890,23 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
   <div class="nav"><button type="button" class="arr" data-d="-1" aria-label="Previous">&#8592;</button><div class="strip">${thumbs}</div><button type="button" class="arr" data-d="1" aria-label="Next">&#8594;</button></div></div>
   </div><i class="loupe" aria-hidden="true"></i><span class="hint" data-en="Move over the piece to look closer" data-he="העבירו מעל התכשיט כדי להתקרב">Move over the piece to look closer</span></section>`;
       mk24("test25", VIT, "\n" + fs.readFileSync(path.join(t25, "v25.css"), "utf8"), "<script>" + fs.readFileSync(path.join(t25, "v25.js"), "utf8") + "</script>");
+      /* /test26/ (the house, 6 Dec 2026: "do what you said"): test25 with the house's word (its own care pages, in four lines)
+         and the founder named in the house section. src/t26 */
+      const t26 = path.join(path.dirname(path.resolve(src)), "src", "t26");
+      if (fs.existsSync(path.join(t26, "w26.css"))) {
+        const w = (t, d, href, ic) => `<a class="w26i" href="${href}/"><span class="w26ic" aria-hidden="true">${ic}</span>${B(t, "h3")}${B(d, "p")}<span class="w26go" data-en="Read more" data-he="לקריאה">Read more</span></a>`;
+        const IC = { gem: '<svg viewBox="0 0 32 32"><path d="M9 6h14l5 7-12 14L4 13z M4 13h24 M12 6l-2 7 6 14 6-14-2-7"/></svg>', shield: '<svg viewBox="0 0 32 32"><path d="M16 4l10 4v7c0 7-4.5 11-10 13C10.5 26 6 22 6 15V8z M11 16l3.5 3.5L21 13"/></svg>', hand: '<svg viewBox="0 0 32 32"><path d="M5 13h22v14H5z M3 8h26v5H3z M16 8v19 M16 8c-3-5-8-4-7-1s7 1 7 1c0-0 6 2 7-1s-4-4-7 1"/></svg>', loupe: '<svg viewBox="0 0 32 32"><circle cx="13" cy="13" r="8"/><path d="M19 19l9 9"/></svg>' };
+        const TRUST = `<section id="word26" data-title-en="The house's word" data-title-he="ההתחייבות שלנו" aria-labelledby="w26h"><div class="in">
+  <p class="k24" data-en="The house's word" data-he="ההתחייבות שלנו">The house's word</p><h2 id="w26h" data-en="What comes with every piece" data-he="מה מגיע עם כל תכשיט">What comes with every piece</h2>
+  <div class="w26g">${w({ en: "Graded by GIA or IGI", he: "אבנים מדורגות ב־GIA או IGI" }, { en: "Every stone is graded independently, and you see the report before it is set.", he: "כל אבן מדורגת באופן עצמאי, ואתם רואים את הדוח לפני השיבוץ." }, "authenticity", IC.gem)}${w({ en: "Guaranteed for as long as you own it", he: "אחריות כל עוד הוא בבעלותכם" }, { en: "Any fault in the making or the materials is repaired, at no charge.", he: "כל פגם בייצור או בחומר יתוקן, ללא תשלום." }, "warranty", IC.shield)}${w({ en: "Brought by hand", he: "נמסר ביד" }, { en: "In Dubai and Tel Aviv, by appointment. Everywhere else, insured door to door.", he: "בדובאי ובתל אביב, בתיאום מראש. בכל מקום אחר, במשלוח מבוטח עד הדלת." }, "delivery", IC.hand)}${w({ en: "Cared for, on the house", he: "טיפול על חשבון הבית" }, { en: "Cleaning, polishing and a check of every setting, with no charge and no time limit.", he: "ניקוי, ליטוש ובדיקת כל שיבוץ, ללא תשלום וללא הגבלת זמן." }, "care", IC.loupe)}</div></div></section>`;
+        const nameOf = ABOUT.name || { en: "Ariel Silas", he: "אריאל סיילס" };
+        const FOUND = `<a class="f26" href="about14/"><img src="ariel-silas-800.jpg" width="800" height="1000" alt="${q(nameOf.en)}" data-alt-he="${q(nameOf.he)}" loading="lazy" decoding="async"><span><b data-en="${q(nameOf.en)}" data-he="${q(nameOf.he)}">${nameOf.en}</b><small data-en="Designer and founder" data-he="מעצב ומייסד">Designer and founder</small></span></a>`;
+        mk24("test26", VIT, "\n" + fs.readFileSync(path.join(t25, "v25.css"), "utf8") + "\n" + fs.readFileSync(path.join(t26, "w26.css"), "utf8"), "<script>" + fs.readFileSync(path.join(t25, "v25.js"), "utf8") + "</script>",
+          h => { h = h.replace('<section id="enquire"', TRUST + '\n<section id="enquire"');
+            /* lighter (QA 6 Dec): one copy of three.js for the emblem and the builder, and every picture below the opening loaded only when near */
+            h = h.replace('"three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"', '"three": "./3d/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"');
+            const hs = h.indexOf('<section id="collection"'); if (hs > 0) h = h.slice(0, hs) + h.slice(hs).replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy"'); const k = h.indexOf('<a class="more" href="about14/"'); return k < 0 ? h : h.slice(0, k) + FOUND + h.slice(k); });
+      }
     } }
   /* /test22/ (the house, 1 Dec 2026: "something that has never been"): test15 with the box first, then "Design yours" as
      the house's own photographs of the tennis bracelet (public/line, every shape in every metal; src/t22). The old
