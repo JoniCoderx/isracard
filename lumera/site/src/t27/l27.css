@@ -1,0 +1,14 @@
+/* /test27/: the designer on a pale studio paper instead of black (the house asks to compare) */
+#build.d21 { --void: #ece7df; --ink: #1c1915; --dim: rgba(28,25,21,.58); --faint: rgba(28,25,21,.14); --line: rgba(28,25,21,.26); --glass: rgba(244,240,234,.82); --champ: #9c7f57; color-scheme: light; background: #ece7df !important; color: #1c1915; }
+#build.d21 .d21head small { color: rgba(28,25,21,.56); }
+#build.d21 .d21head h2 { color: #1c1915; }
+#build.d21 .go { background: #1c1915; color: #f4f0ea; }
+#build.d21 .cuts button { background: rgba(28,25,21,.03); }
+#build.d21 .cuts button[aria-pressed="true"], #build.d21 .presets button[aria-pressed="true"] { background: rgba(28,25,21,.06); }
+#build.d21 .seg button[aria-pressed="true"], #build.d21 .views button[aria-pressed="true"], #build.d21 .ghost[aria-pressed="true"] { background: rgba(28,25,21,.09); }
+#build.d21 .metals button i { box-shadow: inset 0 2px 3px rgba(255,255,255,.7), inset 0 -3px 5px rgba(0,0,0,.25), 0 0 0 1px rgba(28,25,21,.12); }
+#build.d21 .d21wait { color: rgba(28,25,21,.4); }
+@media (min-width: 761px) { #build.d21 #d21-c { -webkit-mask-image: none; mask-image: none; } }
+#build.d21 { background: #e4dfd6 !important; }
+@media (min-width: 761px) { #build.d21 #d21-c { -webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #000 62%, transparent 100%); } }
+@media (max-width: 760px) { #build.d21 .panel { background: #f4f0ea !important; border-color: rgba(28,25,21,.12) !important; color: #1c1915; } #build.d21 #d21-c { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent); } }
