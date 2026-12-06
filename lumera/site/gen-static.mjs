@@ -910,7 +910,7 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
   <div class="stage" data-n="36" data-src="turn26/round-white/f{i}.webp" tabindex="0" role="img" aria-label="A tennis bracelet of round diamonds in white gold, turning" data-aria-he="צמיד טניס של יהלומים עגולים בזהב לבן, מסתובב"><img src="turn26/round-white/f00.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas><span class="bar" aria-hidden="true"><i></i></span><span class="ph26" data-en="Preview render · final 360° to come" data-he="הדמיה זמנית · ה־360° הסופי בקרוב">Preview render · final 360° to come</span></div>
   <p class="dial"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6h32M5 2L1 6l4 4M29 2l4 4-4 4"/></svg><span data-en="Drag to turn" data-he="גררו כדי לסובב">Drag to turn</span><span class="deg">0°</span></p>
   <a class="go26" href="#build" data-en="Design your own" data-he="עצבו משלכם">Design your own</a></section>`;
-            h = h.replace('<section id="build" class="d21"', R + '\n<section id="build" class="d21"');
+            /* the 360° section was removed (the house, 6 Dec 2026) */
             const hs = h.indexOf('<section id="collection"'); if (hs > 0) h = h.slice(0, hs) + h.slice(hs).replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy"'); const k = h.indexOf('<a class="more" href="about14/"'); return k < 0 ? h : h.slice(0, k) + FOUND + h.slice(k); });
       }
     } }
