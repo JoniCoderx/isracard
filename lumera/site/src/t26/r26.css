@@ -1,0 +1,32 @@
+/* /test26/: "In the round": a 360° player of frames, held as decoded bitmaps and drawn to a canvas.
+   The frames now are placeholders rendered by the house's own engine; the workshop's turntable renders replace them. */
+#round26 { position: relative; background: #050505; color: #f1ebdf; padding: clamp(60px, 9vh, 104px) 0 clamp(48px, 7vh, 80px); text-align: center; overflow: hidden; }
+#round26 .k24 { margin: 0; font-size: .64rem; letter-spacing: .34em; text-transform: uppercase; color: rgba(230,214,186,.72); }
+html[lang="he"] #round26 .k24 { letter-spacing: .04em; font-size: .86rem; }
+#round26 h2 { margin: 10px 0 0; font-weight: 300; font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: .01em !important; text-transform: none; color: #f1ebdf; }
+#round26 .stage { position: relative; width: min(1000px, 100%); aspect-ratio: 3 / 2; margin: 10px auto 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+#round26 .stage:active { cursor: grabbing; }
+#round26 canvas, #round26 .stage > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+#round26 .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 70% at 50% 50%, transparent 60%, #050505 100%); }
+#round26 .bar { position: absolute; left: 50%; bottom: 10%; width: 160px; height: 1px; margin-left: -80px; background: rgba(241,235,223,.15); z-index: 2; transition: opacity .5s ease; }
+#round26 .bar i { display: block; height: 100%; width: 0; background: #c9ad83; transition: width .2s linear; }
+#round26.ready .bar { opacity: 0; }
+#round26 .dial { display: inline-flex; align-items: center; gap: 12px; margin-top: 6px; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(241,235,223,.6); }
+html[lang="he"] #round26 .dial { letter-spacing: .02em; font-size: .86rem; }
+#round26 .dial svg { width: 34px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1; }
+#round26 .deg { font-variant-numeric: tabular-nums; min-width: 3.2em; color: #c9ad83; }
+#round26 .ph26 { position: absolute; top: 14px; inset-inline-end: 14px; z-index: 3; padding: 5px 10px; border: 1px dashed rgba(201,173,131,.6); border-radius: 999px; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: #c9ad83; background: rgba(5,5,5,.6); }
+html[lang="he"] #round26 .ph26 { letter-spacing: 0; font-size: .78rem; }
+#round26 .go26 { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; color: #f1ebdf; text-decoration: none; font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; background: linear-gradient(currentColor, currentColor) 0 calc(50% + 12px) / 100% 1px no-repeat; }
+html[lang="he"] #round26 .go26 { letter-spacing: .02em; font-size: .9rem; }
+@media (max-width: 600px) { #round26 .stage { aspect-ratio: 1 / 1; width: 136%; margin-inline: -18%; } }
+@media (max-width: 600px) {
+  #round26 .stage { aspect-ratio: 3 / 2; width: 118%; margin: 18px -9% 0; }
+  #round26 > .ph26, #round26 h2 + br + .ph26 { position: static; margin-top: 12px; font-size: .58rem; letter-spacing: .1em; }
+  #round26 .stage .ph26 { display: none; }
+  #round26 h2 { font-size: 1.7rem; padding: 0 16px; }
+}
+#round26 > .ph26 { display: none; }
+@media (max-width: 600px) { #round26 > .ph26 { display: inline-block; } }
+#round26 h2 + br, #round26 h2 + br + .ph26 { display: none; }
+@media (max-width: 600px) { #round26 h2 + br { display: block; } #round26 h2 + br + .ph26 { display: inline-block; } }
