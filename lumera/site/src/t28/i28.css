@@ -1,0 +1,51 @@
+/* /test28/ (the house, 7 Dec 2026: the ivory direction): warm ivory and sand, a classical serif for the titles,
+   the designer kept as one dark band for the diamonds' fire; the films (opening, box, drawer, SOUL) stay as they are */
+:root { --iv: #ffffff; --iv2: #f7f7f6; --ink28: #221d17; --dim28: #6e6457; --gold28: #9c7f57; }
+html body #collection, html body #vit25, html body #house24, html body #how24, html body #word26 { background: var(--iv) !important; color: var(--ink28) !important; }
+html body #vit25, html body #how24 { background: var(--iv2) !important; }
+/* titles: a classical serif, larger and lighter */
+html body #collection .c14h, html body #vit25 h2, html body #house24 h2, html body #how24 h2, html body #word26 h2, html body #build.d21 .d21head h2 {
+  font-family: "Cormorant Garamond", "Frank Ruhl Libre", Georgia, serif !important; font-weight: 400 !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--ink28); }
+html body #collection .c14h { font-size: clamp(2.4rem, 3.6vw, 3.6rem) !important; line-height: 1.02 !important; }
+html body #vit25 h2, html body #house24 h2, html body #how24 h2, html body #word26 h2 { font-size: clamp(2.3rem, 3.6vw, 3.4rem) !important; line-height: 1.05; }
+html body #build.d21 .d21head h2 { color: #f3ede2; font-size: clamp(2.2rem, 3.2vw, 3rem) !important; }
+html[lang="he"] body #collection .c14h, html[lang="he"] body #vit25 h2, html[lang="he"] body #house24 h2, html[lang="he"] body #how24 h2, html[lang="he"] body #word26 h2, html[lang="he"] body #build.d21 .d21head h2 { font-family: "Frank Ruhl Libre", Georgia, serif !important; font-weight: 300 !important; }
+/* the collection on ivory */
+html body #collection .c14eyb, html body #collection .c14eyb * { color: var(--dim28) !important; }
+html body #collection .c14lead, html body #collection .c14more { color: var(--ink28) !important; }
+html body #collection .c14more { color: var(--dim28) !important; }
+html body #collection .c14rule { background: var(--gold28) !important; }
+html body #collection canvas.c14sky { display: none !important; }
+html body #collection .c14card { box-shadow: 0 24px 50px -28px rgba(60,40,20,.45); }
+html body #collection a, html body #collection .c16nav, html body #collection .c16nav * { color: var(--ink28) !important; border-color: rgba(34,29,23,.25) !important; }
+html body #collection .c14card, html body #collection .c14card * { color: #fff !important; }
+html body #collection .c14go { border-color: rgba(255,255,255,.7) !important; }
+/* the vitrine and the house on ivory */
+html body #vit25 .big { color: #efefee; }
+html body #vit25 .pic img { mix-blend-mode: multiply; }
+html body #vit25 .strip button img { mix-blend-mode: multiply; }
+html body #house24 { background: var(--iv) !important; }
+html body #house24 .lead, html body #house24 blockquote { color: var(--ink28) !important; }
+html body #house24 .lead { color: #4d4439 !important; }
+html body #house24 .k24, html body #how24 .k24, html body #word26 .k24, html body #vit25 .k { color: var(--gold28) !important; }
+html body #house24 a.more, html body #house24 .f26, html body #how24 a.g { color: var(--ink28) !important; }
+html body #house24 .f26 small { color: var(--dim28); }
+html body #house24 figure { box-shadow: 0 40px 70px -40px rgba(60,40,20,.5); }
+html body #house24 figure::after { display: none; }
+/* how it works and the house's word */
+html body #how24 p, html body #word26 p { color: var(--dim28) !important; }
+html body #how24 h3, html body #word26 h3 { color: var(--ink28); }
+html body #how24 ol, html body #word26 .w26g { border-top-color: rgba(156,127,87,.45) !important; }
+html body #how24 li + li, html body #word26 .w26i + .w26i { border-color: rgba(156,127,87,.3) !important; }
+html body #how24 .go a.p { background: var(--ink28) !important; color: var(--iv) !important; }
+html body #how24 .go a.g { border-color: rgba(34,29,23,.35) !important; }
+html body #word26 { border-top: 0; }
+html body #word26 .w26go { color: var(--gold28); }
+html body #word26 .w26ic svg { stroke: var(--gold28); }
+html body #word26 .w26i:hover h3 { color: #000; }
+html body section#collection.c14col.c15, html body section#collection.c14col.c15::before, html body section#collection.c14col.c15::after { background: var(--iv) !important; background-image: none !important; }
+html body section#collection.c14col.c15 .c16w { background: linear-gradient(100deg, #3a3128 0, #3a3128 40%, #9c7f57 50%, #3a3128 60%, #3a3128 100%) !important; background-size: 260% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
+html body section#collection.c14col.c15 .c16ln { background: rgba(34,29,23,.6) !important; }
+html body section#collection.c14col.c15 .c14lead, html body section#collection.c14col.c15 .c14h { color: var(--ink28) !important; -webkit-text-fill-color: var(--ink28) !important; }
+html body section#collection.c14col.c15 .c15all i { border-color: rgba(34,29,23,.5) !important; color: var(--ink28) !important; filter: invert(1); }
+html body section#collection.c14col.c15 .c15all { border-color: rgba(34,29,23,.4) !important; }

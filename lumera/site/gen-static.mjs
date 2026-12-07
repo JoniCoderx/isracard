@@ -925,6 +925,19 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
   <a class="go26" href="#build" data-en="Design your own" data-he="עצבו משלכם">Design your own</a></section>`;
             /* the 360° section was removed (the house, 6 Dec 2026) */
             const hs = h.indexOf('<section id="collection"'); if (hs > 0) h = h.slice(0, hs) + h.slice(hs).replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy"'); const k = h.indexOf('<a class="more" href="about14/"'); return k < 0 ? h : h.slice(0, k) + FOUND + h.slice(k); });
+        /* /test28/ (the house, 7 Dec 2026): test26 in the ivory direction (src/t28) */
+        const t28 = path.join(path.dirname(path.resolve(src)), "src", "t28");
+        if (fs.existsSync(path.join(t28, "i28.css"))) mk24("test28", VIT, "\n" + fs.readFileSync(path.join(t25, "v25.css"), "utf8") + "\n" + fs.readFileSync(path.join(t26, "w26.css"), "utf8") + "\n" + fs.readFileSync(path.join(t28, "i28.css"), "utf8") + "\n" + fs.readFileSync(path.join(t26, "r26.css"), "utf8"), '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Frank+Ruhl+Libre:wght@300;400&display=swap">' + "<script>" + fs.readFileSync(path.join(t25, "v25.js"), "utf8") + "</script><script>" + fs.readFileSync(path.join(t26, "r26.js"), "utf8") + "</script>",
+          h => { h = h.replace('<section id="enquire"', TRUST + '\n<section id="enquire"');
+            /* lighter (QA 6 Dec): one copy of three.js for the emblem and the builder, and every picture below the opening loaded only when near */
+            h = h.replace('"three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"', '"three": "./3d/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"');
+            /* In the round: the 360° player before the designer (placeholder frames until the workshop's arrive) */
+            const R = `<section id="round26" data-title-en="In the round" data-title-he="מכל הכיוונים" aria-labelledby="r26h"><p class="k24" data-en="In the round" data-he="מכל הכיוונים">In the round</p><h2 id="r26h" data-en="The tennis bracelet, turned in your hand" data-he="צמיד הטניס, מסתובב ביד שלכם">The tennis bracelet, turned in your hand</h2><br><span class="ph26" data-en="Preview render · final 360° to come" data-he="הדמיה זמנית · ה־360° הסופי בקרוב">Preview render · final 360° to come</span>
+  <div class="stage" data-n="36" data-src="turn26/round-white/f{i}.webp" tabindex="0" role="img" aria-label="A tennis bracelet of round diamonds in white gold, turning" data-aria-he="צמיד טניס של יהלומים עגולים בזהב לבן, מסתובב"><img src="turn26/round-white/f00.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas><span class="bar" aria-hidden="true"><i></i></span><span class="ph26" data-en="Preview render · final 360° to come" data-he="הדמיה זמנית · ה־360° הסופי בקרוב">Preview render · final 360° to come</span></div>
+  <p class="dial"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6h32M5 2L1 6l4 4M29 2l4 4-4 4"/></svg><span data-en="Drag to turn" data-he="גררו כדי לסובב">Drag to turn</span><span class="deg">0°</span></p>
+  <a class="go26" href="#build" data-en="Design your own" data-he="עצבו משלכם">Design your own</a></section>`;
+            /* the 360° section was removed (the house, 6 Dec 2026) */
+            const hs = h.indexOf('<section id="collection"'); if (hs > 0) h = h.slice(0, hs) + h.slice(hs).replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy"'); const k = h.indexOf('<a class="more" href="about14/"'); return k < 0 ? h : h.slice(0, k) + FOUND + h.slice(k); });
       }
     } }
   /* /test22/ (the house, 1 Dec 2026: "something that has never been"): test15 with the box first, then "Design yours" as
