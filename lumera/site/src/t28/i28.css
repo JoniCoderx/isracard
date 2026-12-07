@@ -240,3 +240,46 @@ html body section#enquire.enq form#cform button#csend.btn.solid:hover { backgrou
 html body section#enquire.enq form#cform button#csend.btn.solid:hover, html body section#enquire.enq form#cform button#csend.btn.solid:hover * { -webkit-text-fill-color: #fff !important; color: #fff !important; }
 html body section#enquire.enq form#cform button#csend.btn.solid i { border-color: rgba(0,0,0,.4) !important; }
 html body #end svg, html body #end img { filter: invert(1) brightness(.08) !important; }
+/* round 8: no fade between the opening and the collections: a clean cut to white */
+html body section#collection.c14col.c15 { background: #fff !important; background-image: none !important; padding-top: clamp(110px, 13vh, 150px) !important; }
+@media (max-width: 760px) { html body section#collection.c14col.c15 { background: #fff !important; padding-top: 90px !important; } }
+/* round 8: no fade at the seam; the opening keeps only its light shade, then white */
+html body section#collection.c14col.c15 { background: #fff !important; background-image: none !important; padding-top: clamp(110px, 13vh, 150px) !important; }
+@media (max-width: 760px) { html body section#collection.c14col.c15 { padding-top: 90px !important; } }
+html body #hero::after { display: none !important; }
+/* the designer: no colour tricks on the render, the studio itself is light now */
+html body #build.d21 #d21-c { filter: none !important; }
+
+/* the vitrine, rebuilt: a gallery. The piece large in the middle with its neighbours softly at the sides, the title and
+   counter above, the name and words centred below; no faint word, no halo, no floating shadow, no thumbnails */
+@media (min-width: 1000px) {
+  html body #vit25 .in { display: block !important; width: 100% !important; }
+  html body #vit25 .hd { display: flex !important; align-items: flex-end; justify-content: space-between; width: min(1500px, calc(100% - 2 * max(4vw, 24px))); margin: 0 auto; }
+  html body #vit25 .count { margin: 0 !important; }
+  html body #vit25 .count b { font-size: 1.8rem !important; }
+  html body #vit25 .track { width: 100%; margin-top: 30px !important; grid-auto-columns: 44% !important; padding-inline: 28%; scroll-padding-inline: 28%; box-sizing: border-box; }
+  html body #vit25 .sl { --h: clamp(440px, 62vh, 700px) !important; }
+  html body #vit25 .foot { width: min(760px, calc(100% - 48px)); margin: 18px auto 0 !important; display: grid !important; justify-items: center; text-align: center; gap: 22px !important; padding: 0 !important; }
+  html body #vit25 .txt { border-top: 0 !important; padding-top: 0 !important; display: grid; justify-items: center; }
+  html body #vit25 .ln { margin-inline: auto; }
+  html body #vit25 .row2 { justify-content: center; }
+  html body #vit25 .hint { right: auto; left: 50%; transform: translateX(-50%); }
+}
+html body #vit25 .big, html body #vit25 .sl::before, html body #vit25 .sl::after { display: none !important; }
+html body #vit25 .strip { display: none !important; }
+html body #vit25 .sl:not(.on) .pic img { transform: scale(.78) !important; opacity: .35 !important; }
+html body #vit25 .sl .pic { cursor: zoom-in; }
+html body #vit25 .nav { justify-content: center; gap: 18px !important; }
+html body #vit25 .arr { width: 52px; height: 52px; }
+/* the gallery: the chosen piece always in the centre */
+@media (min-width: 1000px) {
+  html body #vit25 .track { padding-inline: 0 !important; scroll-padding-inline: 0 !important; }
+  html body #vit25 .sl:first-child { margin-inline-start: 28vw; }
+  html body #vit25 .sl:last-child { margin-inline-end: 28vw; }
+  html body #vit25 .foot { grid-template-columns: 1fr !important; }
+}
+@media (min-width: 1000px) {
+  html body #vit25 .track { grid-auto-columns: 60% !important; }
+  html body #vit25 .sl:first-child { margin-inline-start: 20% !important; }
+  html body #vit25 .sl:last-child { margin-inline-end: 20% !important; }
+}

@@ -177,8 +177,8 @@ function diamondMaterial(env, data, quality) {
 }
 
 /* ───────── the studio the stones see: black, with softboxes and small hard lights for fire ───────── */
-function studioScene() {
-  const s = new THREE.Scene(); s.background = new THREE.Color(0x000000);
+function studioScene(light) {
+  const s = new THREE.Scene(); s.background = light ? new THREE.Color(0.1, 0.1, 0.104) : new THREE.Color(0x000000);
   const box = (w, h, x, y, z, I, col = [1, 1, 1]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col[0] * I, col[1] * I, col[2] * I), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); return m; };
   box(9, 9, 0, 9, 0, 2.6);                                 /* the big overhead softbox */
   box(2.2, 10, -9, 2.5, 2, 3.2, [1, 0.97, 0.92]);          /* strips left and right */
@@ -190,7 +190,7 @@ function studioScene() {
   for (let i = 0; i < 46; i++) { const u = rnd() * TAU, v = Math.acos(rnd() * 1.6 - 0.6), r = 8; const sz = 0.18 + rnd() * 0.35;
     box(sz, sz, Math.sin(v) * Math.cos(u) * r, Math.cos(v) * r, Math.sin(v) * Math.sin(u) * r, 6 + rnd() * 10); }
   /* a dim floor so the pavilions are not pure black */
-  const fl = new THREE.Mesh(new THREE.CircleGeometry(14, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.035, 0.034, 0.033) })); fl.rotation.x = -Math.PI / 2; fl.position.y = -4; s.add(fl);
+  const fl = new THREE.Mesh(new THREE.CircleGeometry(14, 48), new THREE.MeshBasicMaterial({ color: light ? new THREE.Color(0.05, 0.05, 0.05) : new THREE.Color(0.035, 0.034, 0.033) })); fl.rotation.x = -Math.PI / 2; fl.position.y = -4; s.add(fl);
   return s;
 }
 
@@ -270,9 +270,9 @@ export function createStudio(canvas, opt = {}) {
     g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, "rgba(0,0,0,.7)"); g.addColorStop(0.22, "rgba(0,0,0,0)"); g.addColorStop(0.78, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.7)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
     const im = x.getImageData(0, 0, W, H), d = im.data; for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - 0.5) * 3; d[i] += n; d[i + 1] += n; d[i + 2] += n; } x.putImageData(im, 0, 0);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })() : null;
-  const homeBg = () => backTex || new THREE.Color(opt.bg ?? 0x060606);
+  const homeBg = () => (LIGHT ? new THREE.Color(8, 8, 8) : backTex) || new THREE.Color(opt.bg ?? 0x060606);
   scene.background = homeBg();
-  const studio = studioScene();
+  const studio = studioScene(LIGHT);
   const cubeRT = new THREE.WebGLCubeRenderTarget(512, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
   const cubeCam = new THREE.CubeCamera(0.1, 50, cubeRT); cubeCam.update(renderer, studio);
   const pmrem = new THREE.PMREMGenerator(renderer); const envPM = pmrem.fromScene(studio, 0.02).texture;
@@ -292,7 +292,7 @@ export function createStudio(canvas, opt = {}) {
 
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: phone ? 0 : 2 }));
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.32, 0.28, 0.95); composer.addPass(bloom); if (LIGHT) { bloom.strength = 0.08; bloom.threshold = 0.99; }
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.32, 0.28, 0.95); composer.addPass(bloom); if (LIGHT) bloom.enabled = false;
   composer.addPass(new OutputPass());
 
   const root = new THREE.Group(); scene.add(root);
