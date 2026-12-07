@@ -172,3 +172,71 @@ html body #enquire input:focus::placeholder, html body #enquire textarea:focus::
 html body #details.ar15::before, html body #details.ar15::after { background: none !important; }
 html body section#enquire.enq form#cform button#csend.btn.solid { background: #221d17 !important; background-image: none !important; border: 1px solid #221d17 !important; color: #fff !important; }
 html body section#enquire.enq form#cform button#csend.btn.solid::before { background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.18) 50%, transparent 60%) !important; }
+/* the seam after the opening (the house, 7 Dec 2026: "add a gap, make it nice"): a short, clean fade that ends well before the content */
+html body section#collection.c14col.c15 { background: linear-gradient(to bottom, #000 0, #000 6px, #3b3833 26px, #a9a6a1 56px, #ecebe9 84px, #fff 110px, #fff 100%) !important; padding-top: clamp(150px, 16vh, 190px) !important; }
+@media (max-width: 760px) { html body section#collection.c14col.c15 { padding-top: 120px !important; background: linear-gradient(to bottom, #000 0, #3b3833 18px, #a9a6a1 40px, #ecebe9 62px, #fff 80px, #fff 100%) !important; } }
+/* the vitrine, wide (the house, 7 Dec 2026: "much prettier and wider"): the piece large on the right, its words and the
+   strip on the left, the whole width of the screen */
+@media (min-width: 1000px) {
+  html body #vit25 { padding: clamp(80px, 11vh, 130px) 0 clamp(70px, 10vh, 120px) !important; }
+  html body #vit25 .in { width: min(1680px, calc(100% - 2 * max(4vw, 24px))); display: grid; grid-template-columns: minmax(300px, 30%) minmax(0, 1fr); grid-template-areas: "hd stage" "foot stage"; grid-template-rows: auto 1fr; column-gap: clamp(40px, 5vw, 96px); }
+  html body #vit25 .hd { grid-area: hd; display: block; }
+  html body #vit25 .count { display: block; margin-top: 34px; }
+  html body #vit25 .count b { font-size: 3.2rem; }
+  html body #vit25 .track { grid-area: stage; margin: 0; }
+  html body #vit25 .sl { --h: clamp(520px, 74vh, 860px); }
+  html body #vit25 .pic { width: min(100%, calc(var(--h) * 1.02)); }
+  html body #vit25 .big { font-size: clamp(7rem, 15vw, 17rem); }
+  html body #vit25 .foot { grid-area: foot; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 30px; margin: 0; border-top: 0; padding: 0 0 18px; }
+  html body #vit25 .txt { min-height: 0; border-top: 1px solid rgba(156,127,87,.3); padding-top: 26px; }
+  html body #vit25 .nm { font-size: 1.6rem; letter-spacing: .18em; }
+  html body #vit25 .ln { font-size: 1.04rem; max-width: 36ch; }
+  html body #vit25 .row2 { margin-top: 22px; }
+  html body #vit25 .nav { flex-wrap: wrap; gap: 10px; }
+  html body #vit25 .strip { flex-wrap: wrap; max-width: 330px; gap: 6px; }
+  html body #vit25 .strip button { width: 60px; height: 60px; border-radius: 50%; border: 1px solid transparent !important; background: #fafafa !important; transition: border-color .2s ease, opacity .2s ease, transform .2s ease; }
+  html body #vit25 .strip button[aria-current="true"] { border-color: rgba(156,127,87,.7) !important; transform: scale(1.06); }
+  html body #vit25 .hint { left: auto; right: 4vw; transform: none; bottom: 22px; }
+}
+/* softer light behind the piece, and a finer reflection under it */
+html body #vit25 .sl::before { width: min(70%, 820px) !important; background: radial-gradient(closest-side, #f3efe9 0%, #f9f7f4 50%, rgba(255,255,255,0) 100%) !important; }
+html body #vit25 .sl::after { bottom: 7% !important; width: 40% !important; height: 22px !important; background: radial-gradient(closest-side, rgba(60,45,30,.13), rgba(60,45,30,0)) !important; }
+/* round 5 (7 Dec): the designer truly white and the stones crisp: the render lifted to white, its darks deepened */
+html body #build.d21 { background: #fff !important; }
+html body #build.d21 #d21-c { filter: brightness(1.085) contrast(1.22) saturate(1.08); }
+/* the house: the words wider, easier to read */
+@media (min-width: 901px) {
+  html body section#craft14.sg16.m28 { grid-template-columns: minmax(0, 52%) minmax(0, 1fr) !important; gap: clamp(40px, 5vw, 96px) !important; }
+  html body #craft14.m28 .cr28 { max-width: 640px; }
+  html body #craft14.m28 .cr28 .lead { font-size: 1.08rem; line-height: 1.75; max-width: 58ch; }
+  html body #craft14.m28 .cr28 blockquote { font-size: 1.45rem; }
+}
+/* the film: alive, and it answers the hand: it tilts toward the pointer, lifts, and a light runs across the glass */
+html body #craft14.m28 { perspective: 1600px; }
+html body #craft14.m28 .sg16reel { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1)); transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.8,.2,1), box-shadow .7s ease; will-change: transform; border-radius: 4px; }
+html body #craft14.m28 .sg16reel.hov { transition: transform .2s ease-out, box-shadow .7s ease; --sc: 1.02; box-shadow: 0 60px 90px -40px rgba(60,40,20,.55), 0 0 0 1px rgba(201,173,131,.25); }
+html body #craft14.m28 .sg16reel::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .4s ease;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,250,240,.32), rgba(255,250,240,0) 45%), linear-gradient(105deg, transparent 40%, rgba(255,255,255,.14) 50%, transparent 60%); background-size: 100% 100%, 250% 100%; background-position: 0 0, var(--sx, 120%) 0; }
+html body #craft14.m28 .sg16reel.hov::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { html body #craft14.m28 .sg16reel { transform: none !important; } }
+/* round 6 (7 Dec): the drawer back to its own black, whole, no white band; the vitrine strip in one row */
+html body #details.ar15 { background: #000 !important; }
+html body #details.ar15 .ar15pin { -webkit-mask-image: none !important; mask-image: none !important; }
+html body #details.ar15 .ar15hd .ar15h { color: #f1ebdf !important; }
+html body #details.ar15 .ar15hd .ar15k { color: rgba(230,214,186,.7) !important; }
+@media (min-width: 1000px) {
+  html body #vit25 .nav { flex-wrap: nowrap; }
+  html body #vit25 .strip { flex-wrap: nowrap; max-width: none; overflow-x: auto; scrollbar-width: none; gap: 4px; }
+  html body #vit25 .strip button { width: 48px; height: 48px; flex: none; }
+}
+/* round 7: the form and the footer clearer (true black text), the send button lighter (outline, fills on hover) */
+html body #enquire *, html body #end * { color: #111 !important; -webkit-text-fill-color: #111 !important; }
+html body #enquire .fine, html body #enquire label, html body #enquire label *, html body #end a, html body #end a * { color: #2b2b2b !important; -webkit-text-fill-color: #2b2b2b !important; }
+html body #enquire .k.gold, html body #enquire .eq14k, html body #enquire .k.gold *, html body #end .f13col > p, html body #end h3, html body #end .k24 { color: #8a6d45 !important; -webkit-text-fill-color: #8a6d45 !important; }
+html body #enquire .field { background: #fff !important; border-color: rgba(0,0,0,.22) !important; }
+html body section#enquire.enq form#cform button#csend.btn.solid { background: #fff !important; border: 1px solid #111 !important; color: #111 !important; transition: background .25s ease, color .25s ease; }
+html body section#enquire.enq form#cform button#csend.btn.solid, html body section#enquire.enq form#cform button#csend.btn.solid * { -webkit-text-fill-color: #111 !important; color: #111 !important; }
+html body section#enquire.enq form#cform button#csend.btn.solid:hover { background: #111 !important; }
+html body section#enquire.enq form#cform button#csend.btn.solid:hover, html body section#enquire.enq form#cform button#csend.btn.solid:hover * { -webkit-text-fill-color: #fff !important; color: #fff !important; }
+html body section#enquire.enq form#cform button#csend.btn.solid i { border-color: rgba(0,0,0,.4) !important; }
+html body #end svg, html body #end img { filter: invert(1) brightness(.08) !important; }

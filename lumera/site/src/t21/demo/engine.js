@@ -288,11 +288,11 @@ export function createStudio(canvas, opt = {}) {
   const poolTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 512; const x = c.getContext("2d"); const g = x.createRadialGradient(256, 256, 0, 256, 256, 256);
     if (LIGHT) { g.addColorStop(0, "rgba(255,255,255,.35)"); g.addColorStop(0.5, "rgba(255,255,255,.12)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 512, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; } g.addColorStop(0, "rgba(48,45,42,1)"); g.addColorStop(0.45, opt.backdrop ? "rgba(22,21,20,.55)" : "rgba(22,21,20,1)"); g.addColorStop(1, opt.backdrop ? "rgba(6,6,6,0)" : "rgba(6,6,6,1)"); x.fillStyle = g; x.fillRect(0, 0, 512, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
   const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshBasicMaterial({ map: poolTex, toneMapped: false, transparent: !!opt.backdrop, depthWrite: !opt.backdrop })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, opacity: 0.9 })); shadow.rotation.x = -Math.PI / 2; scene.add(shadow); if (LIGHT) { shadow.material.opacity = 0.12; }
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, opacity: 0.9 })); shadow.rotation.x = -Math.PI / 2; scene.add(shadow); if (LIGHT) { shadow.material.opacity = 0.1; }
 
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: phone ? 0 : 2 }));
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.32, 0.28, 0.95); composer.addPass(bloom);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.32, 0.28, 0.95); composer.addPass(bloom); if (LIGHT) { bloom.strength = 0.08; bloom.threshold = 0.99; }
   composer.addPass(new OutputPass());
 
   const root = new THREE.Group(); scene.add(root);
