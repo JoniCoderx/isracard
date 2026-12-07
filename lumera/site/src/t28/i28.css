@@ -49,3 +49,126 @@ html body section#collection.c14col.c15 .c16ln { background: rgba(34,29,23,.6) !
 html body section#collection.c14col.c15 .c14lead, html body section#collection.c14col.c15 .c14h { color: var(--ink28) !important; -webkit-text-fill-color: var(--ink28) !important; }
 html body section#collection.c14col.c15 .c15all i { border-color: rgba(34,29,23,.5) !important; color: var(--ink28) !important; filter: invert(1); }
 html body section#collection.c14col.c15 .c15all { border-color: rgba(34,29,23,.4) !important; }
+/* the opening's black melts into the white of the collections (the house, 7 Dec 2026) */
+html body section#collection.c14col.c15 { background: linear-gradient(to bottom, #000 0, #2a2723 50px, #b9b6b1 130px, #fff 220px) !important; }
+html body section#collection.c14col.c15::before, html body section#collection.c14col.c15::after { background: transparent !important; }
+/* titles in a Futura-style geometric face (the house asked for the Louis Vuitton feel): Jost, light, in capitals */
+html body #collection .c14h, html body #vit25 h2, html body #house24 h2, html body #how24 h2, html body #word26 h2, html body #build.d21 .d21head h2 {
+  font-family: "Jost", "Futura", "Century Gothic", sans-serif !important; font-weight: 300 !important; text-transform: uppercase !important; letter-spacing: .12em !important; line-height: 1.12 !important; }
+html body #collection .c14h { font-size: clamp(1.9rem, 2.8vw, 2.8rem) !important; }
+html body #vit25 h2, html body #house24 h2, html body #how24 h2, html body #word26 h2 { font-size: clamp(1.7rem, 2.6vw, 2.5rem) !important; }
+html body #build.d21 .d21head h2 { font-size: clamp(1.5rem, 2.2vw, 2.1rem) !important; }
+html[lang="he"] body #collection .c14h, html[lang="he"] body #vit25 h2, html[lang="he"] body #house24 h2, html[lang="he"] body #how24 h2, html[lang="he"] body #word26 h2, html[lang="he"] body #build.d21 .d21head h2 { font-family: "Heebo", sans-serif !important; font-weight: 300 !important; letter-spacing: .02em !important; }
+
+/* the vitrine, prettier: pure white, a soft pool of light behind the piece and a shadow under it, the name larger,
+   the counter as a fine dial, the strip without boxes */
+html body #vit25 { background: #fff !important; }
+html body #vit25 .sl::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(78%, 760px); aspect-ratio: 1.6; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(closest-side, #f4f1ec 0%, #faf9f7 55%, rgba(255,255,255,0) 100%); pointer-events: none; }
+html body #vit25 .sl::after { content: ""; position: absolute; left: 50%; bottom: 9%; width: 34%; height: 18px; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(60,45,30,.16), rgba(60,45,30,0)); pointer-events: none; transition: opacity .6s ease; }
+html body #vit25 .sl:not(.on)::after { opacity: 0; }
+html body #vit25 .big { color: #f1eeea !important; letter-spacing: .14em; }
+html body #vit25 .pic { z-index: 1; }
+html body #vit25 .nm { font-size: 1.35rem; letter-spacing: .2em; }
+html body #vit25 .count { font-size: .78rem; letter-spacing: .3em; }
+html body #vit25 .count b { font-size: 1.6rem; letter-spacing: .04em; font-weight: 300; margin-inline-end: 4px; }
+html body #vit25 .strip button { background: none !important; border-bottom-width: 1px; }
+html body #vit25 .strip button img { mix-blend-mode: multiply; }
+html body #vit25 .arr { border-color: rgba(34,29,23,.18); }
+html body #vit25 .foot { border-top: 1px solid rgba(156,127,87,.25); padding-top: 26px; }
+/* the vitrine: the photograph blends into the white again */
+html body #vit25 .pic { z-index: auto; }
+/* the designer on white */
+html body #build.d21 { background: #fff !important; }
+html body #build.d21 .d21head h2 { color: var(--ink28) !important; }
+@media (max-width: 760px) { html body #build.d21 .panel { background: #fafafa !important; } }
+/* the house beside the SILAVU word: the film on one half, the words on the other, on white */
+html body #craft14.m28 { display: grid !important; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 80px); background: #fff !important; padding: clamp(64px, 9vh, 110px) max(5vw, 20px) !important; height: auto !important; }
+html body #craft14.m28 .sg16reel { height: clamp(360px, 40vw, 620px) !important; border-radius: 2px; box-shadow: 0 40px 70px -40px rgba(60,40,20,.45); }
+html body #craft14.m28 .cr28 { color: var(--ink28); max-width: 520px; }
+html body #craft14.m28 .cr28 h2 { margin: 10px 0 14px; color: var(--ink28); font-family: "Jost", "Futura", sans-serif; font-weight: 300; text-transform: uppercase; letter-spacing: .12em; line-height: 1.12; font-size: clamp(1.7rem, 2.6vw, 2.5rem); }
+html[lang="he"] body #craft14.m28 .cr28 h2 { font-family: "Heebo", sans-serif; letter-spacing: .02em; }
+html body #craft14.m28 .cr28 .k24 { margin: 0; font-size: .64rem; letter-spacing: .34em; text-transform: uppercase; color: var(--gold28); }
+html body #craft14.m28 .cr28 .lead { margin: 12px 0 0; font-size: 1rem; line-height: 1.7; color: #4d4439; max-width: 52ch; }
+html body #craft14.m28 .cr28 blockquote { margin: 26px 0 0; padding-inline-start: 20px; border-inline-start: 1px solid var(--gold28); font-size: 1.3rem; font-weight: 300; line-height: 1.5; color: var(--ink28); }
+html body #craft14.m28 .cr28 .f26 { display: inline-flex; align-items: center; gap: 14px; margin: 26px 0 4px; color: var(--ink28); text-decoration: none; }
+html body #craft14.m28 .cr28 .f26 img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; }
+html body #craft14.m28 .cr28 .f26 span { display: grid; gap: 2px; } html body #craft14.m28 .cr28 .f26 b { font-weight: 400; letter-spacing: .06em; } html body #craft14.m28 .cr28 .f26 small { color: var(--dim28); font-size: .82rem; }
+html body #craft14.m28 .cr28 a.more { display: flex; width: max-content; min-height: 44px; align-items: center; color: var(--ink28); text-decoration: none; font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; background: linear-gradient(currentColor, currentColor) 0 calc(50% + 12px) / 100% 1px no-repeat; }
+html body #craft14.m28 figcaption { display: none; }
+@media (max-width: 900px) { html body #craft14.m28 { grid-template-columns: 1fr; } html body #craft14.m28 .sg16reel { height: min(80vw, 420px) !important; } }
+/* the drawer on white: the room around the drawer melts into white */
+html body #details.ar15 { background: #fff !important; }
+html body #details.ar15 .ar15hd .ar15h { color: var(--ink28) !important; text-shadow: none !important; }
+html body #details.ar15 .ar15hd .ar15k { color: var(--gold28) !important; }
+html body #details.ar15 .ar15pin { -webkit-mask-image: radial-gradient(ellipse 58% 62% at 50% 52%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 58% 62% at 50% 52%, #000 70%, transparent 100%); }
+
+/* ---- round 2 (7 Dec) ---- */
+/* the house beside the SILAVU word: really half and half */
+html body section#craft14.sg16.m28 > figure { grid-column: 1 !important; grid-row: 1 !important; width: 100% !important; margin: 0 !important; }
+html body section#craft14.sg16.m28 > .cr28 { grid-column: 2 !important; grid-row: 1 !important; }
+@media (max-width: 900px) { html body section#craft14.sg16.m28 > .cr28 { grid-column: 1 !important; grid-row: 2 !important; } }
+/* the designer: one even white, no grey ring */
+html body #build.d21 #d21-c { -webkit-mask-image: none !important; mask-image: none !important; }
+/* the drawer stays a dark film, set into the white page with soft top and bottom edges */
+html body #details.ar15 .ar15pin { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%) !important; mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%) !important; }
+/* the enquiry and the footer on white */
+html body #enquire.enq, html body #enquire .egrid, html body #enquire .cwrap, html body #end { background: #fff !important; color: var(--ink28) !important; }
+html body #enquire h2, html body #enquire .k, html body #enquire .fine, html body #enquire .clock .c, html body #enquire label, html body #enquire .sg14tag { color: var(--ink28) !important; }
+html body #enquire .k.gold, html body #enquire .eq14k { color: var(--gold28) !important; }
+html body #enquire .fine, html body #enquire label { color: var(--dim28) !important; }
+html body #enquire .field { background: #fafafa !important; border-color: rgba(34,29,23,.18) !important; }
+html body #enquire input, html body #enquire textarea { color: var(--ink28) !important; caret-color: var(--ink28); }
+html body #enquire .field svg, html body #enquire .field i { color: var(--dim28) !important; stroke: currentColor; }
+html body #enquire button.btn { background: var(--ink28) !important; color: #fff !important; border-color: var(--ink28) !important; }
+html body #enquire svg:not(.field svg) { filter: invert(1) brightness(.35) sepia(.4); }
+html body #end, html body #end * { color: var(--ink28) !important; border-color: rgba(34,29,23,.14) !important; }
+html body #end a { color: #4d4439 !important; }
+html body #end svg, html body #end img { filter: invert(1) brightness(.25); }
+
+/* "What comes with every piece": a deep band, four glass plaques in 3D that tilt toward the hand and catch the light;
+   on the way in they rise out of the dark one after another */
+html body #word26 { position: relative; background: radial-gradient(ellipse 80% 90% at 50% 0%, #1d1712 0%, #0a0806 55%, #040302 100%) !important; color: #f1ebdf !important; padding: clamp(84px, 12vh, 140px) 0 !important; overflow: hidden; perspective: 1400px; }
+html body #word26::before { content: ""; position: absolute; left: 50%; top: -30%; width: 70vw; height: 70vw; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(201,173,131,.18), rgba(201,173,131,0)); pointer-events: none; }
+html body #word26 h2 { color: #f1ebdf !important; }
+html body #word26 .k24 { color: #c9ad83 !important; }
+html body #word26 .w26g { gap: 22px; border: 0 !important; margin-top: 52px; transform-style: preserve-3d; }
+html body #word26 .w26i, html[dir="rtl"] body #word26 .w26i { position: relative; padding: 34px 28px 22px !important; border: 1px solid rgba(201,173,131,.22) !important; border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.015) 45%, rgba(0,0,0,.25)); box-shadow: 0 40px 60px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .5s ease; will-change: transform; }
+html body #word26 .w26i + .w26i { border-inline-start: 1px solid rgba(201,173,131,.22) !important; }
+html body #word26 .w26i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255,236,200,.22), rgba(255,236,200,0) 55%); }
+html body #word26 .w26i:hover { border-color: rgba(201,173,131,.6) !important; box-shadow: 0 60px 80px -30px rgba(0,0,0,.9), 0 0 40px -10px rgba(201,173,131,.25), inset 0 1px 0 rgba(255,255,255,.12); }
+html body #word26 .w26i:hover::after { opacity: 1; }
+html body #word26 .w26ic { transform: translateZ(40px); display: inline-grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,236,200,.16), rgba(201,173,131,.04) 70%); border: 1px solid rgba(201,173,131,.35); }
+html body #word26 .w26ic svg { width: 28px; height: 28px; stroke: #e3c89e !important; }
+html body #word26 h3 { transform: translateZ(28px); color: #f6f1e8 !important; font-size: 1.12rem; }
+html body #word26 p { transform: translateZ(18px); color: rgba(241,235,223,.66) !important; }
+html body #word26 .w26go { transform: translateZ(22px); color: #c9ad83 !important; }
+html body #word26 .w26i:hover h3 { color: #fff !important; }
+/* the entrance */
+html body #word26 .w26i { opacity: 0; transform: translateY(70px) rotateX(24deg) scale(.94); transition: opacity 1s ease, transform 1.3s cubic-bezier(.16,1,.3,1), border-color .3s ease, box-shadow .5s ease; transition-delay: calc(var(--i, 0) * 120ms); }
+html body #word26.in28 .w26i { opacity: 1; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+html body #word26.in28 .w26i.tilt { transition: transform .18s ease-out, border-color .3s ease, box-shadow .5s ease; }
+@media (prefers-reduced-motion: reduce) { html body #word26 .w26i { opacity: 1 !important; transform: none !important; transition: none !important; } }
+@media (max-width: 560px) { html body #word26 .w26g { gap: 14px; } html body #word26 .w26i + .w26i { border-top: 1px solid rgba(201,173,131,.22) !important; } }
+/* round 3 */
+html body section#craft14.sg16.m28 { grid-template-columns: minmax(0, 56%) minmax(0, 1fr) !important; }
+html body section#craft14.sg16.m28 > .cr28 { min-width: 0; }
+html body #enquire *, html body #end * { color: var(--ink28) !important; -webkit-text-fill-color: var(--ink28) !important; }
+html body #enquire .k.gold, html body #enquire .eq14k, html body #enquire .k.gold *, html body #end .k24 { color: var(--gold28) !important; -webkit-text-fill-color: var(--gold28) !important; }
+html body #enquire .fine, html body #enquire label, html body #enquire label *, html body #end a, html body #end a * { color: #5c5348 !important; -webkit-text-fill-color: #5c5348 !important; }
+html body #enquire button.btn, html body #enquire button.btn * { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body #end .f13col a[href^="mailto"]::before, html body #end .f13col .f13city::before { background: var(--ink28) !important; }
+html body #end svg, html body #end img { filter: invert(1) brightness(.2) !important; }
+/* round 4: the designer's band in the same near-white the renderer gives (pure white would wash the diamonds out) */
+html body #build.d21 { background: #efefef !important; }
+html body #enquire button.btn { background: var(--ink28) !important; background-image: none !important; box-shadow: none !important; }
+html body #enquire button.btn i, html body #enquire button.btn span { border-color: rgba(255,255,255,.5) !important; }
+html body #enquire input::placeholder, html body #enquire textarea::placeholder { -webkit-text-fill-color: transparent !important; }
+html body #enquire input:focus::placeholder, html body #enquire textarea:focus::placeholder { -webkit-text-fill-color: #9a9087 !important; }
+html body #details.ar15::before, html body #details.ar15::after { background: none !important; }
+html body section#enquire.enq form#cform button#csend.btn.solid { background: #221d17 !important; background-image: none !important; border: 1px solid #221d17 !important; color: #fff !important; }
+html body section#enquire.enq form#cform button#csend.btn.solid::before { background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.18) 50%, transparent 60%) !important; }

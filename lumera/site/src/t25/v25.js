@@ -39,3 +39,10 @@
 })();
 (function () { var h = document.querySelector("#vit25 .hint"); if (!h || !(window.matchMedia && matchMedia("(hover: none)").matches)) return;
   h.dataset.en = "Press and hold the piece to look closer"; h.dataset.he = "לחצו לחיצה ארוכה על התכשיט כדי להתקרב"; h.textContent = document.documentElement.lang === "he" ? h.dataset.he : h.dataset.en; })();
+/* the faint name behind each piece always fits its stage (a long name shrinks, never cropped) */
+(function () {
+  var sec = document.getElementById("vit25"); if (!sec) return;
+  function fit() { sec.querySelectorAll(".sl").forEach(function (s) { var b = s.querySelector(".big"); if (!b) return; b.style.fontSize = "";
+    var w = s.clientWidth * 0.94, bw = b.scrollWidth; if (bw > w) b.style.fontSize = (parseFloat(getComputedStyle(b).fontSize) * w / bw) + "px"; }); }
+  fit(); addEventListener("resize", fit); if (document.fonts) document.fonts.ready.then(fit);
+})();

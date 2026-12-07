@@ -261,7 +261,7 @@ export function createStudio(canvas, opt = {}) {
   const LIGHT = opt.backdrop === "light" || (typeof window !== "undefined" && window.__d21Light);
   if (LIGHT) opt.backdrop = "light";
   const backTex = LIGHT ? (() => { const W = 1024, H = 640, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
-    let g = x.createRadialGradient(W * 0.5, H * 0.3, 0, W * 0.5, H * 0.3, W * 0.75); g.addColorStop(0, "#f7f4ef"); g.addColorStop(0.6, "#e9e4dc"); g.addColorStop(1, "#d6d0c6"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    let g = x.createRadialGradient(W * 0.5, H * 0.3, 0, W * 0.5, H * 0.3, W * 0.75); g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#ffffff"); x.fillStyle = g; x.fillRect(0, 0, W, H);
     const im = x.getImageData(0, 0, W, H), d = im.data; for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - 0.5) * 3; d[i] += n; d[i + 1] += n; d[i + 2] += n; } x.putImageData(im, 0, 0);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })() : opt.backdrop ? (() => { const W = 1024, H = 640, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
     x.fillStyle = "#070605"; x.fillRect(0, 0, W, H);
@@ -288,7 +288,7 @@ export function createStudio(canvas, opt = {}) {
   const poolTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 512; const x = c.getContext("2d"); const g = x.createRadialGradient(256, 256, 0, 256, 256, 256);
     if (LIGHT) { g.addColorStop(0, "rgba(255,255,255,.35)"); g.addColorStop(0.5, "rgba(255,255,255,.12)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 512, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; } g.addColorStop(0, "rgba(48,45,42,1)"); g.addColorStop(0.45, opt.backdrop ? "rgba(22,21,20,.55)" : "rgba(22,21,20,1)"); g.addColorStop(1, opt.backdrop ? "rgba(6,6,6,0)" : "rgba(6,6,6,1)"); x.fillStyle = g; x.fillRect(0, 0, 512, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
   const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshBasicMaterial({ map: poolTex, toneMapped: false, transparent: !!opt.backdrop, depthWrite: !opt.backdrop })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, opacity: 0.9 })); shadow.rotation.x = -Math.PI / 2; scene.add(shadow); if (LIGHT) shadow.material.opacity = 0.22;
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, opacity: 0.9 })); shadow.rotation.x = -Math.PI / 2; scene.add(shadow); if (LIGHT) { shadow.material.opacity = 0.12; }
 
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: phone ? 0 : 2 }));
   composer.addPass(new RenderPass(scene, camera));
