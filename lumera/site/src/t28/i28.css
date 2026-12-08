@@ -283,3 +283,41 @@ html body #vit25 .arr { width: 52px; height: 52px; }
   html body #vit25 .sl:first-child { margin-inline-start: 20% !important; }
   html body #vit25 .sl:last-child { margin-inline-end: 20% !important; }
 }
+
+/* ---- phone pass (8 Dec): every section a full, confident screen ---- */
+@media (max-width: 760px) {
+  /* the house: one column, the film full width and tall, the words full width */
+  html body section#craft14.sg16.m28 { grid-template-columns: minmax(0, 1fr) !important; padding: 64px 20px 72px !important; gap: 32px !important; }
+  html body section#craft14.sg16.m28 > figure, html body section#craft14.sg16.m28 > .cr28 { grid-column: 1 !important; }
+  html body section#craft14.sg16.m28 > .cr28 { grid-row: 2 !important; max-width: none !important; }
+  html body #craft14.m28 .sg16reel { height: 118vw !important; max-height: 560px; border-radius: 2px; }
+  html body #craft14.m28 .cr28 h2 { font-size: 1.9rem !important; }
+  html body #craft14.m28 .cr28 .lead { font-size: 1rem; }
+  html body #craft14.m28 .cr28 blockquote { font-size: 1.25rem; }
+  /* the collections: the emblem out, the words tight under the title */
+  html body #collection .c14sym { display: none !important; }
+  html body #collection .c14lead { margin-top: 14px !important; }
+  /* the gallery: the piece large, the title clear of the bar, the counter beside it */
+  html body #vit25 { padding: 56px 0 60px !important; }
+  html body #vit25 .hd { padding: 0 20px; display: flex !important; align-items: flex-end; justify-content: space-between; }
+  html body #vit25 h2 { font-size: 1.9rem !important; }
+  html body #vit25 .count b { font-size: 1.4rem !important; }
+  html body #vit25 .sl { --h: 92vw !important; }
+  html body #vit25 .pic { width: 92vw !important; }
+  html body #vit25 .foot { padding: 0 20px; display: grid !important; grid-template-columns: 1fr !important; justify-items: center; text-align: center; gap: 18px; }
+  html body #vit25 .txt { display: grid; justify-items: center; min-height: 0 !important; }
+  html body #vit25 .nm { font-size: 1.15rem; }
+  html body #vit25 .row2 { justify-content: center; }
+  html body #vit25 .nav { justify-content: center; gap: 16px; }
+  html body #vit25 .arr { display: inline-grid !important; place-items: center; width: 48px; height: 48px; }
+  html body #vit25 .hint { display: none; }
+  /* the designer: the bracelet big and first, the choices on a clean white card below */
+  html body #build.d21 { padding: 48px 0 40px !important; }
+  html body #build.d21 .d21head { text-align: center; padding: 0 20px 4px !important; }
+  html body #build.d21 .d21head h2 { font-size: 1.6rem !important; }
+  html body #build.d21 #d21-c, html body #build.d21 .d21wait, html body #build.d21 .d21fail { height: 72vw !important; min-height: 260px !important; }
+  html body #build.d21 .views { margin-top: 4px !important; }
+  html body #build.d21 .panel { background: #fff !important; border: 0 !important; border-top: 1px solid rgba(0,0,0,.08) !important; border-radius: 0 !important; margin: 10px 0 0 !important; padding: 22px 20px 8px !important; }
+  /* the enquiry: the signature smaller, the form first in view */
+  html body #enquire .sg14sig, html body #enquire svg.sg14 { max-height: 120px; }
+}
