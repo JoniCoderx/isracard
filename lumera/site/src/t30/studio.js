@@ -188,10 +188,13 @@ async function start() {
     if (failed || !canvas.getContext("webgl2",{powerPreference:"high-performance"})) return fallback();
     studio = engine.createStudio(canvas,{site:true,backdrop:"light"});
     studio.controls.enableZoom = false;
+    // A higher eye: the ring reads round and fills the white stage instead of a thin ellipse.
+    { const fp = studio.fitPose, V = studio.THREE.Vector3; studio.fitPose = d => fp(d || new V(0, innerWidth <= 1050 ? .8 : .72, innerWidth <= 1050 ? .6 : .69)); }
     studio.controls.autoRotate = !motion.matches;
     canvas.style.touchAction = "pan-y";
     build();
     if (!studio) return;
+    fit();
     studio.setActive(active);
     let ready = false;
     studio.onFrame(()=>{

@@ -18,7 +18,10 @@ export function preview30(outDir) {
     .replace('window.__route="test28/"', 'window.__route="test30/"')
     .replace('>SILAVU · hero test</title>', '>SILAVU | Fine Jewellery</title>')
     .replace(map, "").replace('<base href="../">', m => m + '\n' + map)
-    .replace("</head>", () => '<style>\n' + read("salon.css") + '\n</style></head>')
+    .replace("</head>", () => '<style>\n' + read("salon.css") + '\n' + read("anat30.css") + '\n' + read("x30.css") + '\n</style></head>')
+    // The drawer is retired; "The anatomy of a line" follows the box and leads into the studio.
+    .replace(/<section id="details"[\s\S]*?(?=<section )/, "")
+    .replace(/(<section id="inside"[\s\S]*?)(?=<section )/, m => m + read("anat30.html"))
     .replace(/<section id="collection"[\s\S]*?<\/section>/, section => section
       .replaceAll("Personal expressions", "Personal pieces")
       .replaceAll("אייקונים לכל יום", "ליום־יום")
@@ -30,7 +33,7 @@ export function preview30(outDir) {
     .replace('var w = wantOn(), design = sel && !sel.hidden && w === "Bespoke commission";',
       'var w = wantOn(), design = (box.hasAttribute("data-studio") || (sel && !sel.hidden)) && w === "Bespoke commission";')
     .replace(/<section id="build" class="d21"[\s\S]*?<\/section>/, () => read("studio.html"))
-    .replace('<script type="module" src="d21/design21.js"></script>', () => '<script type="module">\n' + read("studio.js") + '\n</script>');
+    .replace('<script type="module" src="d21/design21.js"></script>', () => '<script type="module">\n' + read("studio.js") + '\n</script><script>' + read("anat30.js") + '</script>');
   const target = path.join(outDir, "test30");
   fs.mkdirSync(target, {recursive: true});
   fs.writeFileSync(path.join(target, "index.html"), html);

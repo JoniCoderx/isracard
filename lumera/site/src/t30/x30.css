@@ -1,0 +1,33 @@
+/* test30 · 14 Dec 2026: the drawer out, "The anatomy of a line" after the box, a calmer gallery, a white studio
+   that dissolves at its edges, aligned categories, and phone rhythm */
+/* collections: the "coming soon" note no longer pushes its word off the baseline */
+html body #collection.c15 .c16nav .c16soon { position: relative; }
+html body #collection.c15 .c16nav .c16soon small { position: absolute; left: 0; right: 0; top: calc(100% + 2px); text-align: center; white-space: nowrap; }
+html body #collection.c15 .c14card .c14pic { border-radius: 2px; }
+html body #collection.c15 .c14card .c14go { transition: background-color .15s ease, border-color .15s ease !important; }
+/* the gallery: the piece large, its name and line inside the first screen */
+@media (min-width: 761px) { html body #vit25 { padding-top: calc(var(--top30) + 8px) !important; } }
+/* the studio: no hard edge round the piece; a larger, rounder view */
+.stage30::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(118% 100% at 50% 50%, rgba(255,255,255,0) 58%, #fcfcfc 98%); opacity: 0; transition: opacity .4s ease-out; }
+.scene30.live .stage30::after { opacity: 1; }
+.scene30.wear .stage30::after { opacity: 0; }
+html body #build.d21.salon, .scene30.live .stage30 { background: #fcfcfc !important; }
+@media (min-width: 1051px) { .stage30 { min-height: min(72vh, 720px); } }
+#build.salon .options30 button { transition: background .15s ease, color .15s ease, transform .12s ease !important; }
+#build.salon .options30 button:active, #build.salon #d21-enq:active, #build.salon .angles30 button:active { transform: scale(.97); }
+#build.salon #d21-enq { transition: background .15s ease, transform .12s ease; }
+#build.salon #d21-cuts img { width: 30px; height: 30px; object-fit: contain; }
+@media (max-width: 1050px) {
+  #build.salon .stage30 { height: min(92vw, 440px) !important; }
+  #build.salon .angles30 { margin-top: 2px; }
+  #build.salon .options30 button { min-height: 52px; }
+}
+/* the anatomy sits on the box's black and hands over to the white studio */
+html body #anatomy.an21 { background: #060606; padding-top: clamp(80px, 11vh, 130px); }
+html body #anatomy .an21go { color: #f3ede2; }
+html[lang="he"] body #anatomy .an21hd h2, html[lang="he"] body #anatomy .an21steps h3 { letter-spacing: 0; }
+html[dir="rtl"] body #anatomy .an21go { align-self: flex-end; }
+@media (max-width: 760px) { html[dir="rtl"] body #anatomy .an21go { align-self: stretch; } }
+/* enquiry on a phone: the hand-drawn signature smaller, so the heading leads */
+@media (max-width: 760px) { html body #enquire.enq :is(svg.sig, .sig, .enqsig) { max-height: 90px; } }
