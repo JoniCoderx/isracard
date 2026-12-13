@@ -4,7 +4,7 @@
 :root { --bg: #000; --line: rgba(236,232,223,.08); }
 html, body { background: #000; }
 .bar { background: rgba(0,0,0,.72); }
-/* the opening: Ariel full height on the right, the words on the left; the photograph settles as it arrives */
+/* the opening: the ring full height on the right, the words on the left; the photograph settles as it arrives */
 .open { grid-template-columns: minmax(0, 1fr); min-height: 100svh; padding: 0 var(--pad); align-items: end; }
 .open::before { display: none; }
 .por { position: absolute; top: 0; right: 0; bottom: 0; width: min(62vw, 980px); max-width: none; justify-self: auto; order: 0; margin: 0; }
@@ -82,7 +82,7 @@ html, body { background: #000; }
 .bar14 .pill { grid-column: 3; grid-row: 1; justify-self: end; height: 42px; padding: 0 24px; border: 1px solid rgba(214,219,226,.34); background: rgba(255,255,255,.045); font-size: .6rem; letter-spacing: .26em; text-transform: uppercase; color: #f4f2ee; }
 .bar14 .pill:hover { background: rgba(255,255,255,.09); border-color: rgba(232,236,242,.8); color: #fff; }
 .bar14 .hback { display: none; }
-/* the opening, in the frame: the words and Ariel side by side, centred however wide the screen */
+/* the opening, in the frame: the words and the ring side by side, centred however wide the screen */
 .open { max-width: var(--frame); margin: 0 auto; box-sizing: border-box; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr) !important; align-items: center !important; gap: clamp(32px, 4vw, 80px) !important;
   min-height: min(100svh, 1080px); padding: 110px clamp(20px, 3.4vw, 64px) 40px !important; overflow: visible; }
 .por { position: relative !important; inset: auto !important; width: 100% !important; height: min(82svh, 920px); order: 2; }

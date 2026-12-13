@@ -728,16 +728,6 @@ const T14 = (() => {
   </figure>
 </section>
 `;
-  const ABOUT = `<section id="about14" data-n="05" data-title-en="The founder" data-title-he="המייסד" aria-labelledby="abh">
-  <figure class="abpic"><img src="ariel-silas-1100.jpg" srcset="ariel-silas-800.jpg 800w, ariel-silas-1100.jpg 1100w" sizes="(min-width: 900px) 46vw, 100vw" width="1100" height="1375" loading="lazy" decoding="async" alt="Ariel Silas, founder of SILAVU" data-alt-he="אריאל סיילס, מייסד SILAVU"></figure>
-  <div class="abtxt">
-    <p class="k14" data-en="The founder" data-he="המייסד">The founder</p>
-    <h2 class="ab14n" id="abh" data-en="Ariel Silas" data-he="אריאל סיילס">Ariel Silas</h2>
-    <p class="abp" data-en="Designer and founder of SILAVU, with a background in 3D and visual design and creative collaborations with Jacob &amp; Co." data-he="מעצב ומייסד SILAVU, עם רקע בעיצוב תלת־ממדי וחזותי ושיתופי פעולה יצירתיים עם Jacob &amp; Co.">Designer and founder of SILAVU, with a background in 3D and visual design and creative collaborations with Jacob &amp; Co.</p>
-    <a class="ab14go" href="about13/" data-en="About SILAVU" data-he="אודות SILAVU">About SILAVU</a>
-  </div>
-</section>
-`;
   const edit = h => {
     h = h.replace('<div class="h13fade" aria-hidden="true"></div>', "").replace('<div class="c13fade" aria-hidden="true"></div>', "");
     /* the reference's order: the film, the collections, the builder, the box, the craft, up close, the founder, the enquiry */
@@ -891,7 +881,7 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
   </div><i class="loupe" aria-hidden="true"></i><span class="hint" data-en="Move over the piece to look closer" data-he="העבירו מעל התכשיט כדי להתקרב">Move over the piece to look closer</span></section>`;
       mk24("test25", VIT, "\n" + fs.readFileSync(path.join(t25, "v25.css"), "utf8"), "<script>" + fs.readFileSync(path.join(t25, "v25.js"), "utf8") + "</script>");
       /* /test26/ (the house, 6 Dec 2026: "do what you said"): test25 with the house's word (its own care pages, in four lines)
-         and the founder named in the house section. src/t26 */
+         and the house section. src/t26 */
       const t26 = path.join(path.dirname(path.resolve(src)), "src", "t26");
       if (fs.existsSync(path.join(t26, "w26.css"))) {
         const w = (t, d, href, ic) => `<a class="w26i" href="${href}/"><span class="w26ic" aria-hidden="true">${ic}</span>${B(t, "h3")}${B(d, "p")}<span class="w26go" data-en="Read more" data-he="לקריאה">Read more</span></a>`;
@@ -899,8 +889,6 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
         const TRUST = `<section id="word26" data-title-en="The house's word" data-title-he="ההתחייבות שלנו" aria-labelledby="w26h"><div class="in">
   <p class="k24" data-en="The house's word" data-he="ההתחייבות שלנו">The house's word</p><h2 id="w26h" data-en="What comes with every piece" data-he="מה מגיע עם כל תכשיט">What comes with every piece</h2>
   <div class="w26g">${w({ en: "Graded by GIA or IGI", he: "אבנים מדורגות ב־GIA או IGI" }, { en: "Every stone is graded independently, and you see the report before it is set.", he: "כל אבן מדורגת באופן עצמאי, ואתם רואים את הדוח לפני השיבוץ." }, "authenticity", IC.gem)}${w({ en: "Guaranteed for as long as you own it", he: "אחריות כל עוד הוא בבעלותכם" }, { en: "Any fault in the making or the materials is repaired, at no charge.", he: "כל פגם בייצור או בחומר יתוקן, ללא תשלום." }, "warranty", IC.shield)}${w({ en: "Brought by hand", he: "נמסר ביד" }, { en: "In Dubai and Tel Aviv, by appointment. Everywhere else, insured door to door.", he: "בדובאי ובתל אביב, בתיאום מראש. בכל מקום אחר, במשלוח מבוטח עד הדלת." }, "delivery", IC.hand)}${w({ en: "Cared for, on the house", he: "טיפול על חשבון הבית" }, { en: "Cleaning, polishing and a check of every setting, with no charge and no time limit.", he: "ניקוי, ליטוש ובדיקת כל שיבוץ, ללא תשלום וללא הגבלת זמן." }, "care", IC.loupe)}</div></div></section>`;
-        const nameOf = ABOUT.name || { en: "Ariel Silas", he: "אריאל סיילס" };
-        const FOUND = `<a class="f26" href="about14/"><img src="ariel-silas-800.jpg" width="800" height="1000" alt="${q(nameOf.en)}" data-alt-he="${q(nameOf.he)}" loading="lazy" decoding="async"><span><b data-en="${q(nameOf.en)}" data-he="${q(nameOf.he)}">${nameOf.en}</b><small data-en="Designer and founder" data-he="מעצב ומייסד">Designer and founder</small></span></a>`;
         mk24("test26", VIT, "\n" + fs.readFileSync(path.join(t25, "v25.css"), "utf8") + "\n" + fs.readFileSync(path.join(t26, "w26.css"), "utf8") + "\n" + fs.readFileSync(path.join(t26, "r26.css"), "utf8"), "<script>" + fs.readFileSync(path.join(t25, "v25.js"), "utf8") + "</script><script>" + fs.readFileSync(path.join(t26, "r26.js"), "utf8") + "</script>",
           h => { h = h.replace('<section id="enquire"', TRUST + '\n<section id="enquire"');
             /* lighter (QA 6 Dec): one copy of three.js for the emblem and the builder, and every picture below the opening loaded only when near */
@@ -911,7 +899,7 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
   <p class="dial"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6h32M5 2L1 6l4 4M29 2l4 4-4 4"/></svg><span data-en="Drag to turn" data-he="גררו כדי לסובב">Drag to turn</span><span class="deg">0°</span></p>
   <a class="go26" href="#build" data-en="Design your own" data-he="עצבו משלכם">Design your own</a></section>`;
             /* the 360° section was removed (the house, 6 Dec 2026) */
-            const hs = h.indexOf('<section id="collection"'); if (hs > 0) h = h.slice(0, hs) + h.slice(hs).replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy"'); const k = h.indexOf('<a class="more" href="about14/"'); return k < 0 ? h : h.slice(0, k) + FOUND + h.slice(k); });
+            const hs = h.indexOf('<section id="collection"'); if (hs > 0) h = h.slice(0, hs) + h.slice(hs).replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy"'); return h; });
         /* /test27/ (the house, 6 Dec 2026: "would the builder be prettier in white?"): test26 with the designer on pale paper (src/t27) */
         const t27 = path.join(path.dirname(path.resolve(src)), "src", "t27");
         if (fs.existsSync(path.join(t27, "l27.css"))) mk24("test27", VIT, "\n" + fs.readFileSync(path.join(t25, "v25.css"), "utf8") + "\n" + fs.readFileSync(path.join(t26, "w26.css"), "utf8") + "\n" + fs.readFileSync(path.join(t27, "l27.css"), "utf8") + "\n" + fs.readFileSync(path.join(t26, "r26.css"), "utf8"), "<script>window.__d21Light = 1</script><script>" + fs.readFileSync(path.join(t25, "v25.js"), "utf8") + "</script><script>" + fs.readFileSync(path.join(t26, "r26.js"), "utf8") + "</script>",
@@ -924,7 +912,7 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
   <p class="dial"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6h32M5 2L1 6l4 4M29 2l4 4-4 4"/></svg><span data-en="Drag to turn" data-he="גררו כדי לסובב">Drag to turn</span><span class="deg">0°</span></p>
   <a class="go26" href="#build" data-en="Design your own" data-he="עצבו משלכם">Design your own</a></section>`;
             /* the 360° section was removed (the house, 6 Dec 2026) */
-            const hs = h.indexOf('<section id="collection"'); if (hs > 0) h = h.slice(0, hs) + h.slice(hs).replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy"'); const k = h.indexOf('<a class="more" href="about14/"'); return k < 0 ? h : h.slice(0, k) + FOUND + h.slice(k); });
+            const hs = h.indexOf('<section id="collection"'); if (hs > 0) h = h.slice(0, hs) + h.slice(hs).replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy"'); return h; });
         /* /test28/ (the house, 7 Dec 2026): test26 in the ivory direction (src/t28) */
         const t28 = path.join(path.dirname(path.resolve(src)), "src", "t28");
         if (fs.existsSync(path.join(t28, "i28.css"))) mk24("test28", VIT, "\n" + fs.readFileSync(path.join(t25, "v25.css"), "utf8") + "\n" + fs.readFileSync(path.join(t26, "w26.css"), "utf8") + "\n" + fs.readFileSync(path.join(t27, "l27.css"), "utf8") + "\n" + fs.readFileSync(path.join(t28, "i28.css"), "utf8") + "\n" + fs.readFileSync(path.join(t26, "r26.css"), "utf8"), '<script>window.__d21Light = 1</script><script>' + fs.readFileSync(path.join(t28, "s28.js"), "utf8") + '</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Frank+Ruhl+Libre:wght@300;400&display=swap">' + "<script>" + fs.readFileSync(path.join(t25, "v25.js"), "utf8") + "</script><script>" + fs.readFileSync(path.join(t26, "r26.js"), "utf8") + "</script>",
@@ -937,7 +925,7 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
   <p class="dial"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6h32M5 2L1 6l4 4M29 2l4 4-4 4"/></svg><span data-en="Drag to turn" data-he="גררו כדי לסובב">Drag to turn</span><span class="deg">0°</span></p>
   <a class="go26" href="#build" data-en="Design your own" data-he="עצבו משלכם">Design your own</a></section>`;
             /* the 360° section was removed (the house, 6 Dec 2026) */
-            const hs = h.indexOf('<section id="collection"'); if (hs > 0) h = h.slice(0, hs) + h.slice(hs).replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy"'); const k = h.indexOf('<a class="more" href="about14/"'); return k < 0 ? h : h.slice(0, k) + FOUND + h.slice(k); });
+            const hs = h.indexOf('<section id="collection"'); if (hs > 0) h = h.slice(0, hs) + h.slice(hs).replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy"'); return h; });
       }
     } }
   /* /test22/ (the house, 1 Dec 2026: "something that has never been"): test15 with the box first, then "Design yours" as
@@ -1284,9 +1272,7 @@ fs.writeFileSync(path.join(outDir, ".nojekyll"), "");
   }
   {
     const a = ABOUT;
-    const portrait = a.portrait
-      ? `<img src="${a.portrait}-1100.jpg" srcset="${a.portrait}-800.jpg 800w, ${a.portrait}-1100.jpg 1100w" sizes="(min-width:900px) 38vw, 92vw" width="1100" height="1375" fetchpriority="high" alt="${escA(a.name.en)}, ${escA(a.role.en)} of SILAVU" data-alt-he="${escA(a.name.he)}, ${escA(a.role.he)} SILAVU">`
-      : `<div class="aph" role="img" aria-label="${escA(a.name.en)}">${mark("aphmk", "b")}</div>`;
+    const portrait = `<img src="img/ring-worn-900.jpg" srcset="img/ring-worn-640.jpg 640w, img/ring-worn-900.jpg 900w, img/ring-worn-1254.jpg 1254w" sizes="(min-width:900px) 38vw, 92vw" width="1254" height="1254" fetchpriority="high" alt="The SILAVU ICON ring worn on the hand" data-alt-he="טבעת SILAVU ICON על היד">`;
     const inner = `<main class="doc about">
 <span data-doc-title hidden ${A(a.seo)}>${a.seo.en}</span>
 <section class="ahero2 aletterpage">
