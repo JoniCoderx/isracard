@@ -1,0 +1,61 @@
+/* /test21/ (the house, 13 Dec 2026): the drawer out, "The anatomy of a line" in its place, the designer smoother */
+/* designer: the title clears the fixed header; the edges fade with a cheap overlay instead of a mask on the WebGL canvas */
+@media (min-width: 761px) { #build.d21 { padding-top: 120px; } #build.d21 #d21-c { -webkit-mask-image: none !important; mask-image: none !important; } }
+#build.d21 .d21fade { grid-area: stage; position: relative; z-index: 1; pointer-events: none; background:
+  linear-gradient(to bottom, #060606 0, transparent 12%, transparent 86%, #060606 100%), linear-gradient(to right, #060606 0, transparent 8%, transparent 92%, #060606 100%); }
+#build.d21 #d21-c { transition: opacity .18s ease-out; }
+#build.d21.swap #d21-c { opacity: .72; transition-duration: .1s; }
+#build.d21 .cuts button, #build.d21 .metals button, #build.d21 .seg button { transition: border-color .15s ease, color .15s ease, background .15s ease, transform .12s ease; }
+#build.d21 .cuts button:active, #build.d21 .metals button:active, #build.d21 .seg button:active { transform: scale(.97); }
+@media (hover: hover) { #build.d21 .cuts button:hover, #build.d21 .metals button:hover { color: var(--ink); background: rgba(243,237,226,.06); } }
+@media (max-width: 760px) {
+  #build.d21 { padding: 24px 0 36px; }
+  #build.d21 .d21head { text-align: center; padding-bottom: 14px; }
+  #build.d21 .d21head h2 { font-size: 1.75rem; }
+  #build.d21 #d21-c, #build.d21 .d21wait, #build.d21 .d21fail { height: min(98vw, 430px) !important; min-height: 0 !important; }
+  #build.d21 .views { margin-bottom: 4px; }
+  #build.d21 .panel { background: #0b0a09; }
+  #build.d21 .cuts button, #build.d21 .metals button { min-height: 64px; }
+  #build.d21 .go { min-height: 52px; }
+}
+/* the anatomy */
+#anatomy.an21 { background: #060606; color: #f3ede2; padding: clamp(96px, 13vh, 150px) 0 clamp(80px, 11vh, 130px); font-family: "Jost", "Heebo", system-ui, sans-serif; }
+html[lang="he"] #anatomy.an21 { font-family: "Heebo", "Jost", system-ui, sans-serif; }
+.an21in { width: min(1240px, calc(100% - 64px)); margin: 0 auto; }
+.an21hd { text-align: center; margin-bottom: clamp(48px, 7vh, 80px); }
+.an21hd small { display: block; font-size: .62rem; letter-spacing: .32em; text-transform: uppercase; color: rgba(243,237,226,.56); }
+html[lang="he"] .an21hd small { letter-spacing: 0; font-size: .82rem; }
+.an21hd h2 { margin: 12px 0 0; font-weight: 300; font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1.08; letter-spacing: .01em; text-wrap: balance; }
+.an21grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.an21stage { position: sticky; top: max(96px, calc(50vh - 17vw)); aspect-ratio: 1.4; border-radius: 4px; overflow: hidden; background: #060606; }
+.an21stage picture { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity .6s cubic-bezier(.2,.8,.2,1), transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.an21stage picture.on { opacity: 1; transform: none; }
+.an21stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.an21stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 50%, transparent 60%, #060606 100%); }
+.an21cap { position: absolute; z-index: 1; bottom: 14px; inset-inline-start: 16px; margin: 0; font-size: .7rem; color: rgba(243,237,226,.5); }
+.an21steps { list-style: none; margin: 0; padding: 0; }
+.an21steps li { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; padding: 0 0 0; opacity: .32; transition: opacity .4s ease-out; }
+.an21steps li.on { opacity: 1; }
+.an21steps li:first-child { min-height: 46vh; justify-content: flex-start; padding-top: 4vh; }
+#anatomy .an21m { display: none !important; }
+.an21n { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1rem; color: #c9a878; letter-spacing: .2em; }
+.an21steps h3 { margin: 10px 0 14px; font-weight: 300; font-size: clamp(1.6rem, 2.4vw, 2.3rem); line-height: 1.1; }
+.an21steps p { margin: 0; max-width: 40ch; font-size: 1.05rem; line-height: 1.7; color: #e6dfd3; }
+.an21go { align-self: flex-start; margin-top: 28px; display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 1px solid rgba(243,237,226,.4); border-radius: 999px; color: #f3ede2; text-decoration: none; font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; transition: background .15s ease, color .15s ease; }
+html[lang="he"] .an21go { letter-spacing: 0; font-size: .95rem; }
+.an21go:hover { background: #f3ede2; color: #0b0a09; }
+.an21go:active { transform: scale(.97); }
+@media (max-width: 760px) {
+  #anatomy.an21 { padding: 72px 0 64px; }
+  .an21in { width: calc(100% - 32px); }
+  .an21hd { margin-bottom: 36px; }
+  .an21grid { display: block; }
+  .an21stage { display: none; }
+  .an21steps { display: grid; gap: 44px; }
+  .an21steps li, .an21steps li:first-child { min-height: 0; opacity: 1; padding: 0; justify-content: flex-start; }
+  #anatomy .an21m { display: block !important; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; margin-bottom: 20px; }
+  .an21steps h3 { font-size: 1.7rem; }
+  .an21steps p { font-size: 1rem; }
+  .an21go { align-self: stretch; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .an21stage picture, .an21steps li { transition: none; } .an21stage picture { transform: none; } }

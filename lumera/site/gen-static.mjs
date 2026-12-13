@@ -835,8 +835,13 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
         h = h.slice(0, a) + '<section id="build-old" class="old21" aria-hidden="true" inert>' + h.slice(a + open.length);
         /* the house, 1 Dec 2026: the box of diamonds comes first, then the designer ("then made to your measure") */
         const b = h.indexOf('<section id="inside"'), n = b < 0 ? -1 : h.indexOf('<section', b + 10);
-        return n < 0 ? null : h.slice(0, n) + sec21 + h.slice(n); }
-    }]); }
+        h = n < 0 ? null : h.slice(0, n) + sec21 + h.slice(n); if (!h) return null;
+        /* the house, 13 Dec 2026: the drawer out; "The anatomy of a line" in its place (src/t21x) */
+        const x21 = path.join(t21, "..", "t21x"); if (!fs.existsSync(path.join(x21, "anat.html"))) return h;
+        const d = h.indexOf('<section id="details"'), e = d < 0 ? -1 : h.indexOf('<section', d + 10);
+        return e < 0 ? h : h.slice(0, d) + fs.readFileSync(path.join(x21, "anat.html"), "utf8") + h.slice(e); }
+    }, ...(fs.existsSync(path.join(t21, "..", "t21x", "x21.css")) ? [{ css: fs.readFileSync(path.join(t21, "..", "t21x", "x21.css"), "utf8"),
+      js: "<script>addEventListener('DOMContentLoaded',function(){" + fs.readFileSync(path.join(t21, "..", "t21x", "x21.js"), "utf8") + "})</script>" }] : [])]); }
   /* /test24/ (the house, 4 Dec 2026: "something is missing; maybe too messy with the effects"): /test21/ calmer and fuller.
      Three new sections from the house's own content (the pieces from PIECES, the house from ABOUT's letter, how it works);
      no moving stars, the SILAVU word still, the builder opening ready. src/t24. */
