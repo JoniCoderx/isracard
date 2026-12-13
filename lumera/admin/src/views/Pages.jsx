@@ -250,7 +250,7 @@ function AboutEdit() {
       <h3>{t("The letter")}</h3>
       <ListEdit items={a.letter} onChange={(v) => set("letter", v)} add={() => S()} addLabel={t("Add a paragraph")} render={(x, up) => <Bi label={t("Paragraph")} value={sh(x)} onInput={(v) => up(st(v))} multiline rows={4} />} />
       <div class="grid2"><Bi label={t("First button")} value={a.cta1} onInput={(v) => set("cta1", v)} wide={false} /><Bi label={t("Second button")} value={a.cta2} onInput={(v) => set("cta2", v)} wide={false} /></div>
-      <p class="hint">{t("The portrait is a file in the site's code (public/ariel-silas-*.jpg); replacing it is a code change.")}</p>
+      <p class="hint">{t("The public About page uses the house copy and ring photograph in the site code. Changes to this draft stay in the editor.")}</p>
     </section>
     <Revisions docKey="about" onRestored={d.reload} compact />
     <SaveBar d={d} onPreview={() => setPrev(true)} />

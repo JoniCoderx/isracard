@@ -48,6 +48,24 @@ function load() {
 }
 
 const { docs, info, seed } = load();
+/* Use the reviewed public description for both the HTML and the public
+   fallback snapshot. A previously published biography can outlive a seed
+   edit in the CMS. Keep private records in the CMS unchanged. */
+const previousAbout = docs.about?.data;
+if (docs.about) docs.about = { ...docs.about, data: seed.about.data };
+if (docs.translations) {
+  const dictionaries = structuredClone(docs.translations.data);
+  const oldNames = Object.values(previousAbout?.name || {}).filter(name =>
+    typeof name === "string" && name.length > 1 && !Object.values(seed.about.data.name).includes(name));
+  for (const dictionary of Object.values(dictionaries || {})) {
+    if (!dictionary || typeof dictionary !== "object") continue;
+    for (const [key, value] of Object.entries(dictionary)) {
+      if (/was founded by|created SILAVU with|Founder of SILAVU/i.test(key)
+          || oldNames.some(name => key.includes(name) || String(value).includes(name))) delete dictionary[key];
+    }
+  }
+  docs.translations = { ...docs.translations, data: dictionaries };
+}
 export const CONTENT_INFO = info;
 export const DOCS = docs;
 

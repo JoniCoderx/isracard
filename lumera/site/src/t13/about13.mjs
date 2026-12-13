@@ -1,16 +1,10 @@
-/* /about13/: "Behind SILAVU", redesigned for /test13/ (the house's note of
-   3 Nov 2026: "it needs to be WOW"). Only the house's own words (src/about.mjs)
-   and its own photographs: Ariel Silas's portrait, ICON's pavé close, and the
-   three signature pieces. One idea per screen: the founder over Dubai at
-   night; the vision said once, large and quiet, its words coming up one by
-   one; the making, beside the pavé; the three collections joined by the
-   knot; the way in. Dark, calm, Jost; the same chrome as /test13/. */
+/* About previews use the same house copy as the public About page. */
 import fs from "node:fs";
 import path from "node:path";
 import { phoneMenu } from "../t14/phonemenu.mjs";
 
 export function about13Page({ ABOUT, PIECES, markDefs, markUse, root, v14 = false }) {
-  /* v14: the same page in /test14/'s black, with the founder full height, the facts in a line, the worn pieces and the way in with the mark */
+  /* v14: the same page in /test14/'s black, with the jewellery full height, the facts in a line, the worn pieces and the way in with the mark */
   const a = ABOUT, R = "../", HOME = v14 ? "test14/" : "test13/", COLL = v14 ? "collection14/" : "test13/#collection";
   const PM = phoneMenu(R, "about14/");
   const fontsDir = path.join(root, "public/fonts");
@@ -50,7 +44,7 @@ export function about13Page({ ABOUT, PIECES, markDefs, markUse, root, v14 = fals
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="${R}favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="${R}${a.portrait}-1100.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="${R}img/ring-worn-1254.jpg" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="${R}fonts/${jost}">${v14 ? `<script>try{var l=localStorage.getItem("silavu-lang");if(l==="he"||l==="ar"){document.documentElement.lang=l;document.documentElement.dir="rtl";document.documentElement.setAttribute("data-ns","")}}catch(e){}</script>` : ""}
 <script>document.documentElement.classList.add("js")</script>
 <style>@font-face{font-family:'Jost';font-style:normal;font-weight:300 600;font-display:swap;src:url(${R}fonts/${jost}) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -71,7 +65,7 @@ ${PM.html}` : `<header class="bar">
 </header>`}
 <main>
   <section class="open" aria-labelledby="ah">
-    <figure class="por"><img src="${R}${a.portrait}-1100.jpg" srcset="${R}${a.portrait}-800.jpg 800w, ${R}${a.portrait}-1100.jpg 1100w" sizes="(max-width: 860px) 100vw, 50vw" width="1100" height="1375" alt="${q(a.name.en)}, ${q(a.role.en)} of SILAVU, in Dubai at night"${v14 ? ` data-alt-he="${q(a.name.he)}, ${q(a.role.he)} של SILAVU, בדובאי בלילה"` : ""}><figcaption><b${EX(a.name)}>${q(a.name.en)}</b><span${EX(a.role)}>${q(a.role.en)}</span></figcaption></figure>
+    <figure class="por"><img src="${R}img/ring-worn-1254.jpg" srcset="${R}img/ring-worn-900.jpg 900w, ${R}img/ring-worn-1254.jpg 1254w" sizes="(max-width: 860px) 100vw, 50vw" width="1254" height="1254" alt="The SILAVU ICON ring worn on the hand"${v14 ? ` data-alt-he="טבעת SILAVU ICON על היד"` : ""}><figcaption><b${EX(a.name)}>${q(a.name.en)}</b><span${EX(a.role)}>${q(a.role.en)}</span></figcaption></figure>
     <div class="otxt">
       <p class="k"${EX(a.eyebrow)}>${q(a.eyebrow.en)}</p>
       <h1 id="ah"${EX(a.h1)}>Behind <em>SILAVU</em></h1>
@@ -88,9 +82,9 @@ ${PM.html}` : `<header class="bar">
   </section>
 
   ${v14 ? `<section class="facts" aria-label="SILAVU in brief"><ul>
-    <li><b data-en="Ariel Silas" data-he="אריאל סיילס">Ariel Silas</b><span data-en="Founder and designer" data-he="מייסד ומעצב">Founder and designer</span></li>
-    <li><b data-en="3D" data-he="3D">3D</b><span data-en="A background in 3D and visual design" data-he="רקע בתלת־ממד ובעיצוב חזותי">A background in 3D and visual design</span></li>
-    <li><b data-en="Jacob &amp; Co." data-he="Jacob &amp; Co.">Jacob &amp; Co.</b><span data-en="Creative collaborations" data-he="שיתופי פעולה יצירתיים">Creative collaborations</span></li>
+    <li><b>MOMENT</b><span data-en="Everyday icons" data-he="ליום־יום">Everyday icons</span></li>
+    <li><b>ICON</b><span data-en="Signature pieces" data-he="תכשיטי חתימה">Signature pieces</span></li>
+    <li><b>SOUL</b><span data-en="Personal expressions" data-he="ביטוי אישי">Personal expressions</span></li>
     <li><b data-en="Dubai" data-he="דובאי">Dubai</b><span data-en="Made by hand by skilled craftsmen" data-he="בעבודת יד, בידי בעלי מלאכה מיומנים">Made by hand by skilled craftsmen</span></li>
     <li><b data-en="By appointment" data-he="בתיאום מראש">By appointment</b><span data-en="Seen in private in Dubai and Tel Aviv" data-he="בפגישה פרטית, בדובאי ובתל אביב">Seen in private in Dubai and Tel Aviv</span></li>
   </ul></section>` : ""}
