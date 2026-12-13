@@ -928,6 +928,8 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
             const hs = h.indexOf('<section id="collection"'); if (hs > 0) h = h.slice(0, hs) + h.slice(hs).replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy"'); return h; });
       }
     } }
+  const { preview30 } = await import("./src/t30/page30.mjs");
+  preview30(outDir);
   /* /test22/ (the house, 1 Dec 2026: "something that has never been"): test15 with the box first, then "Design yours" as
      the house's own photographs of the tennis bracelet (public/line, every shape in every metal; src/t22). The old
      builder stays in the page, hidden and inert, as on /test21/. */
