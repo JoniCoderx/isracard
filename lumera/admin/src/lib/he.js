@@ -214,7 +214,7 @@ export const HE = {
   "The name is needed in both languages.": "השם נדרש בשתי השפות.", "The owner has not imported the site's content yet.": "הבעלים עדיין לא ייבאו את תוכן האתר.",
   "The owner requires an authenticator app for your account. Set it up in Account, then sign in again.": "הבעלים דורשים אימות דו־שלבי לחשבון שלכם. הגדירו אותו בחשבון ואז היכנסו שוב.",
   "The photograph never leaves the visitor's device.": "התמונה לעולם אינה יוצאת מהמכשיר של המבקר.",
-  "The portrait is a file in the site's code (public/ariel-silas-*.jpg); replacing it is a code change.": "הדיוקן הוא קובץ בקוד האתר (public/ariel-silas-*.jpg); החלפתו היא שינוי בקוד.",
+  "The public About page uses the house copy and ring photograph in the site code. Changes to this draft stay in the editor.": "עמוד האודות הציבורי משתמש בטקסט על המותג ובתצלום הטבעת מקוד האתר. שינויים בטיוטה הזו יישארו בעורך.",
   "The privacy page changes its wording to match when you publish.": "דף הפרטיות משנה את הנוסח בהתאם כשתפרסמו.", "The same again": "שוב אותה סיסמה", "The site": "האתר", "The site will say:": "באתר ייכתב:",
   'The site\'s content is not in the admin yet. Open Publishing and choose "Import the current site".': "תוכן האתר עדיין לא בניהול. פתחו את פרסום ובחרו \"ייבוא האתר הנוכחי\".",
   "The sitemap, the language links between pages and the structured data for each piece are made by the site itself when it publishes.": "מפת האתר, הקישורים בין השפות והנתונים המובנים של כל תכשיט נוצרים על ידי האתר עצמו בכל פרסום.",
