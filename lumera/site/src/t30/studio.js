@@ -89,8 +89,9 @@ function build() {
 function detail() {
   const list = studio.built.stones.list;
   const f = list[Math.floor(list.length/2)].f;
-  const pos = f.p.clone().addScaledVector(f.U,3.4).add(new studio.THREE.Vector3(0,1.4,0));
-  studio.flyTo(pos,f.p.clone(),motion.matches ? .001 : .65);
+  // Low and close along the front row, so the stones fill the frame and the far side falls away behind them.
+  const pos = f.p.clone().addScaledVector(f.U,2.3).addScaledVector(f.T,.9).add(new studio.THREE.Vector3(0,.62,0));
+  studio.flyTo(pos,f.p.clone().add(new studio.THREE.Vector3(0,-.05,0)),motion.matches ? .001 : .65);
 }
 async function wear() {
   const request = ++version;

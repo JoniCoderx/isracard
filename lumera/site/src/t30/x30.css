@@ -31,3 +31,5 @@ html[dir="rtl"] body #anatomy .an21go { align-self: flex-end; }
 @media (max-width: 760px) { html[dir="rtl"] body #anatomy .an21go { align-self: stretch; } }
 /* enquiry on a phone: the hand-drawn signature smaller, so the heading leads */
 @media (max-width: 760px) { html body #enquire.enq :is(svg.sig, .sig, .enqsig) { max-height: 90px; } }
+/* the wrist photograph is shot on black: give it a deliberate frame inside the white studio */
+.scene30.wear .stage30 { border-radius: 6px; box-shadow: 0 30px 60px -40px rgba(0,0,0,.45); }
