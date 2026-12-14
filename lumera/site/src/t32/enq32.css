@@ -1,0 +1,66 @@
+/* /test32/ enquiry (the house, 14 Dec 2026): the same section, refined. Fine lines under the fields, a champagne line
+   drawn while typing, a wider button filled in ivory on hover, a calmer footer and clearer greys. */
+/* the fields: no boxes, one fine line each */
+html body #enquire #cform .fields { gap: 10px 40px !important; }
+html body #enquire #cform .field { border: 0 !important; border-bottom: 1px solid rgba(243,236,224,.26) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+  padding: 0 0 0 34px !important; min-height: 64px; transition: border-color .2s ease !important; }
+html[dir="rtl"] body #enquire #cform .field { padding: 0 34px 0 0 !important; }
+html body #enquire #cform .field::before { left: 0 !important; background: rgba(243,236,224,.6) !important; transition: background-color .25s ease; }
+html[dir="rtl"] body #enquire #cform .field::before { left: auto !important; right: 0 !important; }
+html body #enquire #cform .field:focus-within::before, html body #enquire #cform .field.filled::before { background: #d9bd8f !important; }
+html[dir] body #enquire #cform .field label, html body #enquire #cform .field label { left: 34px !important; right: auto !important; inset-inline-start: 34px !important; color: rgba(243,236,224,.78) !important; }
+html[dir="rtl"] body #enquire #cform .field label { right: 34px !important; left: auto !important; inset-inline-start: 34px !important; }
+html body #enquire #cform .field:focus-within label, html body #enquire #cform .field.filled label { color: #d9bd8f !important; }
+html body #enquire #cform .field:focus-within { border-bottom-color: rgba(243,236,224,.38) !important; }
+/* the champagne line: drawn from the start when the field is chosen, a soft sheen passing while typing */
+html body #enquire #cform .field::after { content: "" !important; display: block !important; position: absolute !important; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, #b8935f, #f3e2c0 50%, #b8935f) 0 0 / 200% 100%; transform: scaleX(0); transform-origin: left center; opacity: 0;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .2s ease; }
+html[dir="rtl"] body #enquire #cform .field::after { transform-origin: right center; }
+html body #enquire #cform .field:focus-within::after { transform: none; opacity: 1; }
+html body #enquire #cform .field.typing32::after { animation: sheen32 1.1s ease-out; box-shadow: 0 0 10px rgba(226,196,146,.35); }
+@keyframes sheen32 { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+html body #enquire #cform .field.err { border-bottom-color: rgba(231,176,165,.7) !important; }
+html body #enquire #cform .field.fmsg { min-height: 120px; }
+html body #enquire #cform .field .ferr { left: 0 !important; }
+/* the button: wider, an ivory fill passing left to right on hover */
+html body #enquire #cform #csend { position: relative; overflow: hidden; isolation: isolate; min-width: 300px !important; min-height: 58px; padding: 16px 40px !important; justify-content: center;
+  background: transparent !important; border: 1px solid rgba(239,232,219,.6) !important; color: #f6f1e6 !important; font-size: .62rem !important; letter-spacing: .3em !important; transition: color .35s ease, border-color .35s ease, transform .12s ease !important; }
+html body #enquire #cform #csend::before { content: "" !important; display: block !important; position: absolute !important; inset: 0 !important; z-index: -1; border-radius: inherit; background: #efe8db !important;
+  transform: scaleX(0); transform-origin: left center; transition: transform .45s cubic-bezier(.2,.8,.2,1) !important; opacity: 1 !important; width: auto !important; height: auto !important; }
+html[dir="rtl"] body #enquire #cform #csend::before { transform-origin: right center; }
+@media (hover: hover) { html body #enquire #cform #csend:hover { color: #14110d !important; border-color: #efe8db !important; } html body #enquire #cform #csend:hover::before { transform: none; } }
+html body #enquire #cform #csend:active { transform: scale(.98); }
+html body #enquire #cform #csend:focus-visible { outline: 1px solid #d9bd8f; outline-offset: 4px; }
+html[data-ns] body #enquire #cform #csend { letter-spacing: .04em !important; font-size: .9rem !important; }
+@media (max-width: 760px) { html body #enquire #cform #csend { width: 100%; min-width: 0 !important; } }
+/* the greys, a step clearer */
+html body #enquire .fine, html body #enquire .cnote { color: rgba(243,236,224,.8) !important; }
+html body #enquire .sg14tag { color: rgba(243,236,224,.9) !important; }
+html body #end .f13col a, html body #end .f13city, html body #end .f13line { color: rgba(243,236,224,.8) !important; }
+html body #end .f13col a:hover { color: #f6f1e6 !important; }
+html body #end .k24 { color: #f6f1e6 !important; }
+html body #end [class*="copy"], html body #end .f13bot, html body #end .f13bot * { color: rgba(243,236,224,.66) !important; }
+/* the footer: Client care's heading over both of its columns, so no link reads as a heading */
+html body #end .f13col[aria-label="Client care"] { display: grid !important; grid-template-columns: repeat(2, minmax(0, max-content)) !important; column-gap: clamp(32px, 4vw, 64px) !important; grid-auto-flow: row !important; align-content: start; }
+html body #end .f13col[aria-label="Client care"] > .k24 { grid-column: 1 / -1 !important; }
+/* the signature, written once like a pen: no point of light */
+html body #enquire .sg14tip { display: none !important; }
+html body #enquire .sg14glowp { opacity: .45; }
+/* the piece the enquiry is about, in the signature's place */
+html body #enquire .sg14 .ctx32 { display: none; }
+html body #enquire .sg14.ctx > :not(.ctx32) { display: none !important; }
+html body #enquire .sg14.ctx .ctx32 { display: grid; justify-items: center; text-align: center; width: 100%; animation: ctx32in .5s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes ctx32in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+html body #enquire .ctx32fig { position: relative; margin: 0; width: min(100%, 520px); aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: radial-gradient(70% 60% at 50% 45%, #15120f 0%, #070606 75%); }
+html body #enquire .ctx32fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+html body #enquire .ctx32.prod .ctx32fig { background: #f4f1ec; }
+html body #enquire .ctx32k { margin: 26px 0 0; font-size: .64rem; letter-spacing: .34em; text-transform: uppercase; color: #d9bd8f; }
+html[data-ns] body #enquire .ctx32k { letter-spacing: .04em; font-size: .85rem; }
+html body #enquire .ctx32t { margin: 12px 0 0; font-weight: 300; font-size: clamp(1.05rem, 1.5vw, 1.3rem); letter-spacing: .02em; color: #f6f1e6; }
+html body #enquire .ctx32e { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; padding: 0 6px; border: 0; background: none; font: inherit; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(243,236,224,.82); text-decoration: underline; text-decoration-color: rgba(217,189,143,.5); text-underline-offset: 6px; cursor: pointer; transition: color .15s ease; }
+html body #enquire .ctx32e:hover { color: #f6f1e6; }
+html[data-ns] body #enquire .ctx32e { letter-spacing: 0; font-size: .9rem; }
+@media (max-width: 760px) { html body #enquire .ctx32fig { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { html body #enquire #cform .field::after, html body #enquire #cform #csend::before { transition: none !important; animation: none !important; } html body #enquire .sg14.ctx .ctx32 { animation: none; } }
