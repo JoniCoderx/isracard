@@ -1,4 +1,4 @@
-/* /test32/: the house's film (14 Dec 2026, third take), wide, 9.6 seconds: the chameleon walks in from the side of
+/* /test32/: the house's film (14 Dec 2026, fourth take), wide, 9.6 seconds: the chameleon walks in from the side of
    the screen, climbs onto the ring, grips the knot and turns to the camera. 134 frames (14 a second) arrive as compressed bytes; only a window around
    the current one is decoded, off the main thread, into ImageBitmaps; the drawing eases toward the scroll. The film is
    16:9: drawn across the white, its four edges dissolving into it. */
