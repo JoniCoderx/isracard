@@ -1,0 +1,37 @@
+/* Option B · "The Invitation": a card of black paper, the knot and the words in gold foil. It rises into place as it
+   comes on screen and tilts under the pointer or finger, the light running over the foil. Then the enquiry. */
+#invite33.i33 { background: #000; color: #f3ede2; padding: clamp(96px, 12vh, 140px) 20px clamp(80px, 10vh, 120px); font-family: "Jost", "Heebo", system-ui, sans-serif; overflow: hidden; }
+html[lang="he"] #invite33.i33 { font-family: "Heebo", "Jost", system-ui, sans-serif; }
+.i33stage { display: grid; justify-items: center; gap: clamp(32px, 5vh, 48px); perspective: 1400px; }
+.i33card { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 30%; --in: 0; position: relative; width: min(600px, 88vw); aspect-ratio: 1.45; border-radius: 6px; display: grid; place-content: center; justify-items: center; text-align: center; gap: 0;
+  transform: translateY(calc((1 - var(--in)) * 60px)) rotateX(calc(var(--rx) + (1 - var(--in)) * 22deg)) rotateY(var(--ry)); transform-style: preserve-3d;
+  box-shadow: 0 50px 90px -40px rgba(0,0,0,.95), 0 0 0 1px rgba(233,201,160,.08); opacity: calc(.2 + var(--in) * .8); outline: none; will-change: transform; }
+.i33paper { position: absolute; inset: 0; border-radius: inherit; background:
+  radial-gradient(120% 90% at var(--mx) var(--my), rgba(255,255,255,.07), rgba(255,255,255,0) 55%),
+  repeating-radial-gradient(circle at 30% 20%, rgba(255,255,255,.012) 0 1px, rgba(0,0,0,0) 1px 3px),
+  linear-gradient(160deg, #141210, #0a0908 55%, #050404); }
+.i33rule { position: absolute; inset: 14px; border-radius: 3px; border: 1px solid transparent;
+  background: linear-gradient(120deg, #6d5433, #e9c9a0 40%, #fff3dc 50%, #c9a678 60%, #6d5433) border-box; -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: .8; }
+.i33knot { position: relative; width: clamp(44px, 7vw, 64px); height: auto; margin-bottom: clamp(14px, 2.4vw, 22px); filter: drop-shadow(0 1px 0 rgba(0,0,0,.6)); }
+.i33k, .i33t, .i33s { position: relative; margin: 0; background: linear-gradient(110deg, #8a6c44 0%, #e9c9a0 35%, #fff3dc calc(var(--mx)), #d7b88a 65%, #7a5f3a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.i33k { font-size: .62rem; letter-spacing: .42em; text-transform: uppercase; }
+html[lang="he"] .i33k { letter-spacing: .05em; font-size: .85rem; }
+.i33t { margin-top: 10px; font-family: "Cormorant Garamond", "Frank Ruhl Libre", Georgia, serif; font-weight: 400; font-style: italic; font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.05; }
+html[lang="he"] .i33t { font-family: "Frank Ruhl Libre", "Heebo", serif; font-style: normal; font-weight: 300; }
+.i33s { margin-top: 14px; font-size: .74rem; letter-spacing: .2em; }
+html[lang="he"] .i33s { letter-spacing: .02em; font-size: .9rem; }
+.i33sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(115deg, rgba(255,255,255,0) calc(var(--mx) - 18%), rgba(255,240,215,.10) var(--mx), rgba(255,255,255,0) calc(var(--mx) + 18%)); }
+.i33go { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 30px; border: 1px solid rgba(233,201,160,.5); border-radius: 999px; color: #f3ede2; text-decoration: none;
+  font-size: .66rem; letter-spacing: .28em; text-transform: uppercase; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .12s ease; -webkit-tap-highlight-color: transparent; }
+html[lang="he"] .i33go { letter-spacing: 0; font-size: .95rem; }
+.i33go:hover { background: #e9c9a0; color: #0b0a09; border-color: #e9c9a0; }
+.i33go:active { transform: scale(.97); }
+@media (max-width: 760px) {
+  #invite33.i33 { padding: 72px 16px 64px; }
+  .i33card { width: min(86vw, 380px); aspect-ratio: .72; }
+  .i33knot { width: 58px; margin-bottom: 22px; }
+  .i33t { font-size: 2.4rem; }
+  .i33s { font-size: .7rem; letter-spacing: .14em; }
+}
+@media (prefers-reduced-motion: reduce) { .i33card { --in: 1 !important; transition: none; } }

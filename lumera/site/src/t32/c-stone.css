@@ -1,0 +1,27 @@
+/* Option C · "The Stone": one diamond, floating in the black, in real 3D; it turns by itself and under the hand, and
+   takes any of the eight cuts. */
+#stone34.s34 { position: relative; background: #000; color: #f3ede2; height: min(100svh, 920px); min-height: 620px; display: grid; grid-template-rows: minmax(0, 1fr) auto; font-family: "Jost", "Heebo", system-ui, sans-serif; overflow: hidden; }
+html[lang="he"] #stone34.s34 { font-family: "Heebo", "Jost", system-ui, sans-serif; }
+.s34stage { position: relative; min-height: 0; }
+#s34c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+#s34c:active { cursor: grabbing; }
+.s34ph { position: absolute; left: 50%; top: 50%; width: min(52vh, 70vw); transform: translate(-50%, -50%); }
+.s34txt { position: relative; z-index: 1; text-align: center; padding: 0 20px clamp(48px, 8vh, 84px); }
+.s34txt small { display: block; font-size: .6rem; letter-spacing: .34em; text-transform: uppercase; color: rgba(243,237,226,.55); }
+html[lang="he"] .s34txt small { letter-spacing: 0; font-size: .8rem; }
+.s34txt h2 { margin: 12px 0 26px; font-weight: 300; font-size: clamp(1.7rem, 3vw, 2.8rem); line-height: 1.12; letter-spacing: .01em; text-wrap: balance; }
+.s34cuts { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; max-width: 760px; margin: 0 auto; }
+.s34cuts button { min-height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: 999px; background: none; color: rgba(243,237,226,.55); font: inherit; font-size: .72rem; letter-spacing: .08em; cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, transform .12s ease; -webkit-tap-highlight-color: transparent; }
+html[lang="he"] .s34cuts button { letter-spacing: 0; font-size: .86rem; }
+.s34cuts button:hover { color: #f3ede2; }
+.s34cuts button[aria-pressed="true"] { color: #f3ede2; border-color: rgba(233,201,160,.55); }
+.s34cuts button:active { transform: scale(.96); }
+@media (max-width: 760px) {
+  #stone34.s34 { height: auto; min-height: 0; grid-template-rows: auto auto; }
+  .s34stage { height: 62svh; min-height: 380px; }
+  .s34txt { padding: 0 16px 56px; }
+  .s34txt h2 { font-size: 1.55rem; margin-bottom: 20px; }
+  .s34cuts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .s34cuts button { padding: 0 4px; font-size: .68rem; min-height: 38px; }
+}
