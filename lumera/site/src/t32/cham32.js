@@ -23,7 +23,7 @@
   function size() { var dpr = Math.min(devicePixelRatio || 1, 1.75), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
     if (w !== cw || h !== ch) { cw = cv.width = w; ch = cv.height = h; } kick(); }
   function draw() {
-    var f = Math.min(N - 1, Math.max(0, Math.round(sm(.03, .74, cur) * (N - 1))));
+    var f = Math.min(N - 1, Math.max(0, Math.round(sm(.03, .6, cur) * (N - 1))));
     if (f !== idx) { idx = f; ensure(); }
     var b = bms.get(f) || nearest(f); ctx.fillStyle = BG; ctx.fillRect(0, 0, cw, ch); if (!b) return;
     /* the film has wide white margins of its own: it is drawn larger, the ring and the chameleon fill the stage */
@@ -31,18 +31,20 @@
     var w = phone ? cw * 1.3 : cw, h = w * 9 / 16;
     /* very wide screens (32:9): the film would lose the chameleon's head above the stage; it is held to a height that
        keeps it, and only there its sides melt into the white */
-    var capped = !phone && h > ch * 1.35; if (capped) { h = ch * 1.35; w = h * 16 / 9; }
+    /* desktop (the house, 14 Dec): the film no taller than about four fifths of the screen, so the piece stays fine-scaled */
+    var capped = !phone && h > ch * .78; if (capped) { h = ch * .78; w = h * 16 / 9; }
     var hd = document.getElementById("header"), hb = hd ? hd.offsetHeight * (cw / (cv.clientWidth || cw)) : 0;
     /* the close (the house, 14 Dec): the film slides away to the right, leaving the white page for the line */
-    var out = Math.min(1, Math.max(0, (cur - .74) / .12)); out = out * out * (3 - 2 * out);
+    /* a moment held still, then a long, gentle slide to the right */
+    var out = Math.min(1, Math.max(0, (cur - .66) / .2)); out = out < .5 ? 4 * out * out * out : 1 - Math.pow(-2 * out + 2, 3) / 2;
     var x = (cw - w) / 2 + out * (cw - (cw - w) / 2 + 8), y = phone ? (ch - h) / 2 + h * .02 : Math.min(Math.max(0, ch - h), Math.max((ch - h) / 2, hb * .9));
     ctx.drawImage(b, x, y, w, h);
     /* then the line rises on the white (--dk now only carries the words in; the page stays white) */
-    var dk = Math.min(1, Math.max(0, (cur - .84) / .13)); dk = dk * dk * (3 - 2 * dk);
+    var dk = Math.min(1, Math.max(0, (cur - .86) / .11)); dk = dk * dk * (3 - 2 * dk);
     if (dk !== lastDk) { lastDk = dk; sec.style.setProperty("--dk", dk.toFixed(3)); sec.classList.toggle("lit", dk > .85); }
     /* the film's edges melt into the section's white */
     var fv = h * .08, ed = function (x0, y0, x1, y1, rx, ry, rw, rh) { var g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, BG); g.addColorStop(1, "rgba(253,253,253,0)"); ctx.fillStyle = g; ctx.fillRect(rx, ry, rw, rh); };
-    if (capped) { var fe = w * .05; ed(x, 0, x + fe, 0, x - 1, 0, fe + 1, ch); ed(x + w, 0, x + w - fe, 0, x + w - fe, 0, fe + 1, ch); ctx.fillStyle = BG; ctx.fillRect(0, 0, Math.max(0, x), ch); ctx.fillRect(x + w, 0, Math.max(0, cw - x - w), ch); }
+    if (capped && x < cw) { var fe = Math.min(w * .035, 60); ed(x, 0, x + fe, 0, x - 1, 0, fe + 1, ch); ed(x + w, 0, x + w - fe, 0, x + w - fe, 0, fe + 1, ch); ctx.fillStyle = BG; ctx.fillRect(0, 0, Math.max(0, x), ch); ctx.fillRect(x + w, 0, Math.max(0, cw - x - w), ch); }
     ed(0, y, 0, y + fv, 0, y - 1, cw, fv + 1); ed(0, y + h, 0, y + h - fv, 0, y + h - fv, cw, fv + 1);
   }
   function sm(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x; }
