@@ -1,0 +1,15 @@
+/* /test36/ */
+@media (max-width: 760px) {
+  /* the foot of the stage fades over 14px only, so the front row of diamonds stays whole */
+  html body section#build.d21.acc32s .b32l > .b32stage::after { height: 14px !important; }
+}
+/* 32:9 screens: the chameleon's words sit lower, so the ICON label clears the header */
+@media (min-aspect-ratio: 3/1) and (min-width: 761px) { #cham31.ch31 .ch31txt { padding-bottom: 26svh; } }
+@media (max-width: 760px) {
+  /* 16px of air under the enquiry button on entry (360x780 included): the spacing around the view switch tightens */
+  html body section#build.d21.acc32s nav.views { margin-top: 0 !important; }
+  html body section#build.d21.acc32s .b32r { margin-top: 4px !important; }
+  html body section#build.d21.acc32s .b32r .cta { margin-top: 10px !important; }
+  html body section#build.d21.acc32s .b32hint { margin-top: 2px !important; }
+  html body section#build.d21.acc32s .b32r { margin-top: 0 !important; }
+}
