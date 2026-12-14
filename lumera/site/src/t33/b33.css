@@ -1,0 +1,104 @@
+/* /test33/ builder (the house's brief, 14 Dec 2026) */
+/* the studio melts into the page: no box, no border; its four edges fade into the section's black */
+html body section#build.d21.acc32s .b32l > .b32stage { border-radius: 0 !important; background: transparent !important;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%); }
+html body section#build.d21.acc32s .b32l > .b32stage::before, html body section#build.d21.acc32s .b32l > .b32stage::after { content: ""; position: absolute; left: 0; right: 0; height: 18%; z-index: 2; pointer-events: none; }
+html body section#build.d21.acc32s .b32l > .b32stage::before { top: 0; background: linear-gradient(#0a0908, rgba(10,9,8,0)); }
+html body section#build.d21.acc32s .b32l > .b32stage::after { bottom: 0; background: linear-gradient(rgba(10,9,8,0), #0a0908); }
+html body section#build.d21.acc32s.play33 .b32l > .b32stage::before, html body section#build.d21.acc32s.play33 .b32l > .b32stage::after, html body section#build.d21.acc32s.b33fb .b32l > .b32stage::before, html body section#build.d21.acc32s.b33fb .b32l > .b32stage::after { display: none; }
+@media (max-width: 760px) { html body section#build.d21.acc32s .b32l > .b32stage { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%); } }
+html body section#build.d21.acc32s .b32fs { border: 0 !important; background: transparent !important; }
+/* one clear selection: the champagne line, no tick, no tint */
+html body section#build.d21.acc32s :is(#d21-cuts, #d21-base, #d21-metals) button[aria-pressed="true"]::after { display: none !important; }
+html body section#build.d21.acc32s :is(#d21-cuts, #d21-base, #d21-metals) button[aria-pressed="true"] { background: transparent !important; }
+html body section#build.d21.acc32s #d21-base button { white-space: nowrap !important; }
+/* the hint sits on the stage's foot and leaves after the first drag */
+html body section#build.d21.acc32s .b32l { position: relative; }
+html body section#build.d21.acc32s .b32hint { transition: opacity .3s ease; }
+html body section#build.d21.acc32s.b33used .b32hint { opacity: 0; pointer-events: none; height: 0; margin: 0 !important; overflow: hidden; }
+/* Save design, by the preview */
+.b33save { position: absolute; z-index: 3; top: 16px; inset-inline-start: 16px; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 12px; border: 0; border-radius: 999px;
+  background: transparent; color: rgba(243,237,226,.86); font: 400 .74rem/1 "Jost", "Heebo", sans-serif; letter-spacing: .08em; cursor: pointer; transition: background .2s ease, transform .12s ease; }
+.b33save:hover { color: #f6f1e6; } .b33save:active { transform: scale(.97); } .b33save[aria-busy="true"] { opacity: .55; }
+.b33save svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+html[lang="he"] .b33save { font-size: .86rem; letter-spacing: 0; }
+/* the card's dialog: download and share */
+#d21-shot .s33row { display: flex; gap: 10px; justify-content: center; margin: 14px 0 4px; }
+#d21-shot .s33row a, #d21-shot .s33row button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(243,237,226,.4); background: none; color: #f3ede2; font: 400 .8rem/1 "Jost", "Heebo", sans-serif; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+#d21-shot .s33row a.s33dl { background: #efe8db; color: #14110d; border-color: #efe8db; }
+#d21-shot img { max-height: 62vh; width: auto; max-width: 100%; }
+/* the play mode: the piece alone, on the whole screen */
+.p33bar { display: none; }
+html.play33on, html.play33on body { overflow: hidden !important; }
+html body section#build.d21.acc32s.play33 .b32l > .b32stage { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-height: none !important; margin: 0 !important; z-index: 2147483000 !important;
+  background: #050505 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+html body section#build.d21.acc32s.play33 .b32stage .wearbar, html body section#build.d21.acc32s.play33 .b32stage .b33save { display: none !important; }
+html body section#build.d21.acc32s.play33 .b32fs { top: calc(14px + env(safe-area-inset-top, 0px)); inset-inline-end: 14px; width: 48px; height: 48px; background: rgba(243,237,226,.1) !important; }
+html body section#build.d21.acc32s.play33 .b32fs svg { display: none; }
+html body section#build.d21.acc32s.play33 .b32fs::before, html body section#build.d21.acc32s.play33 .b32fs::after { content: ""; position: absolute; width: 18px; height: 1.5px; background: #f3ede2; transform: rotate(45deg); }
+html body section#build.d21.acc32s.play33 .b32fs::after { transform: rotate(-45deg); }
+html body section#build.d21.acc32s.play33 .p33bar { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "r l" "t t"; align-items: center; gap: 12px 18px; position: absolute; z-index: 3;
+  left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(520px, calc(100% - 32px)); direction: ltr; }
+.p33reset { grid-area: r; min-height: 44px; padding: 0 18px; border: 1px solid rgba(243,237,226,.35); border-radius: 999px; background: none; color: #f3ede2; font: 400 .74rem/1 "Jost", "Heebo", sans-serif; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+html[lang="he"] .p33reset { letter-spacing: 0; font-size: .86rem; }
+.p33light { grid-area: l; position: relative; height: 44px; cursor: ew-resize; touch-action: none; }
+.p33track { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: linear-gradient(90deg, rgba(243,237,226,.1), rgba(243,237,226,.45), rgba(243,237,226,.1)); }
+.p33knob { --a: 0; position: absolute; top: 50%; left: calc(50% + var(--a) * 50%); width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, #e8dcc4 55%, #b49a6e); box-shadow: 0 0 0 6px rgba(243,237,226,.08); }
+.p33light:focus-visible { outline: 1px solid #c9a878; outline-offset: 2px; }
+.p33tip { grid-area: t; text-align: center; font: 300 .78rem/1.3 "Jost", "Heebo", sans-serif; color: rgba(243,237,226,.6); }
+/* no WebGL: the photograph and its three choices; nothing that only works in 3D */
+html body section#build.d21.acc32s.b33fb :is(.b32fs, .b33save, .b32hint, nav.views, .d21fail, #d21-wait) { display: none !important; }
+html body section#build.d21.acc32s.b33fb .b32l > .b32stage { -webkit-mask-image: none !important; mask-image: none !important; }
+/* anchors land below the header */
+#collection, #concierge, #enquire, #build, #inside, #details { scroll-margin-top: calc(var(--hh, 76px) + 8px); }
+
+/* phones: the whole builder on one screen; the piece stays in sight while choosing */
+@media (max-width: 760px) {
+  html body section#build.d21.acc32s { padding-top: calc(var(--hh, 60px) + 4px) !important; padding-bottom: 28px !important; }
+  html body section#build.d21.acc32s > .d21head { padding-bottom: 6px !important; }
+  html body section#build.d21.acc32s .d21head h2 { font-size: 1.85rem !important; margin-top: 8px !important; }
+  html body section#build.d21.acc32s .b32l > .b32stage { height: clamp(200px, 27svh, 232px); width: calc(100% + 32px) !important; max-width: none !important; margin: 0 -16px; }
+  html body section#build.d21.acc32s .b32hint { position: static; margin: -6px 0 2px !important; font-size: .72rem; pointer-events: none; }
+  html body section#build.d21.acc32s .b32fs, html body section#build.d21.acc32s .b33save { top: 8px; }
+  html body section#build.d21.acc32s .b32fs { inset-inline-end: 8px; } html body section#build.d21.acc32s .b33save { inset-inline-start: 8px; }
+  html body section#build.d21.acc32s .b32l nav.views { margin-top: 4px !important; padding: 3px; }
+  html body section#build.d21.acc32s .b32l nav.views button:not(.ic) { min-height: 44px; padding: 0 14px !important; font-size: .82rem !important; }
+  html body section#build.d21.acc32s > .b32r { margin-top: 10px; }
+  html body section#build.d21.acc32s .b32h { min-height: 50px; } html body section#build.d21.acc32s .b32h .t { font-size: 1.04rem; } html body section#build.d21.acc32s .b32h .v { font-size: .9rem; }
+  html body section#build.d21.acc32s :is(#d21-cuts, #d21-base, #d21-metals) button { min-height: 70px !important; padding: 8px 2px !important; gap: 6px !important; font-size: .74rem !important; }
+  html body section#build.d21.acc32s #d21-cuts button::before { width: 30px; height: 30px; }
+  html body section#build.d21.acc32s #d21-metals button i { width: 28px !important; height: 28px !important; }
+  html body section#build.d21.acc32s #d21-base button::before { margin-top: calc(26px - var(--sz)); }
+  html body section#build.d21.acc32s #d21-base button:nth-child(1) { --sz: 16px; } html body section#build.d21.acc32s #d21-base button:nth-child(2) { --sz: 19px; }
+  html body section#build.d21.acc32s #d21-base button:nth-child(3) { --sz: 22px; } html body section#build.d21.acc32s #d21-base button:nth-child(4) { --sz: 26px; }
+  html body section#build.d21.acc32s .b32in > * { margin: 0 0 12px !important; }
+  html body section#build.d21.acc32s .b32r .cta { margin-top: 16px !important; }
+  html body section#build.d21.acc32s #d21-enq { min-height: 52px; }
+}
+/* short phones: the preview shrinks and stays at the top of the builder while choosing, released at its end */
+@media (max-width: 760px) and (max-height: 780px) {
+  html body section#build.d21.acc32s > .b32l { position: sticky !important; top: var(--hh, 60px); z-index: 4; background: #0a0908; padding-bottom: 2px; align-self: start; }
+  html body section#build.d21.acc32s .b32l > .b32stage { height: 170px; }
+}
+@media (prefers-reduced-motion: reduce) { html body section#build.d21.acc32s .b32hint { transition: none; } }
+/* "3.5 mm" on one line: the stone on its own row, the number and its unit together under it */
+html body section#build.d21.acc32s #d21-base button { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; align-content: center !important; column-gap: 0 !important; row-gap: 8px !important; }
+html body section#build.d21.acc32s #d21-base button::before { flex: 0 0 100%; height: var(--sz) !important; width: auto !important; margin: 0 !important; background-size: auto 100% !important; background-position: center bottom !important; }
+html body section#build.d21.acc32s #d21-base button em { margin-inline-start: .25em; }
+@media (max-width: 760px) { html body section#build.d21.acc32s #d21-base button { row-gap: 6px !important; } html body section#build.d21.acc32s #d21-base button::before { margin-top: calc(26px - var(--sz)) !important; } }
+/* one centred row of views, on every screen */
+html body section#build.d21.acc32s .b32l nav.views { align-self: center !important; margin-left: auto !important; margin-right: auto !important; justify-content: center !important; }
+@media (max-width: 760px) { html body section#build.d21.acc32s #d21-enq { white-space: nowrap; padding: 0 52px 0 28px !important; letter-spacing: .2em !important; } .b33save { font-size: .7rem; } }
+@media (max-width: 380px) { html body section#build.d21.acc32s #d21-enq { font-size: .62rem !important; letter-spacing: .14em !important; } }
+/* the play mode lifts its section, and the page's main, above everything (the section isolates its own layers) */
+html.play33on main.sm { z-index: 2147483000 !important; }
+html.play33on body section#build.d21.acc32s.play33 { z-index: 2147483000 !important; }
+/* the card's dialog: centred, one primary action (Download), Share outlined, Close quiet */
+html body section#build.d21.acc32s dialog#d21-shot { position: fixed !important; inset: 0 !important; margin: auto !important; height: fit-content; width: min(92vw, 420px); }
+html body section#build.d21.acc32s dialog#d21-shot h2 { letter-spacing: .02em !important; text-transform: none !important; font-size: 1.3rem !important; text-align: center; }
+html body section#build.d21.acc32s dialog#d21-shot img { margin: 0 auto 12px; }
+html body section#build.d21.acc32s dialog#d21-shot p { text-align: center; color: rgba(243,237,226,.72); }
+html body section#build.d21.acc32s dialog#d21-shot .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+html body section#build.d21.acc32s dialog#d21-shot .row .s33row { margin: 0; flex: 1 1 100%; }
+html body section#build.d21.acc32s dialog#d21-shot #d21-shotClose { min-height: 44px; padding: 0 18px; border: 0 !important; background: none !important; color: rgba(243,237,226,.78) !important; font: 400 .78rem/1 "Jost", "Heebo", sans-serif; letter-spacing: .12em; text-transform: uppercase; box-shadow: none !important; }
+html body section#build.d21.acc32s dialog#d21-shot :focus:not(:focus-visible) { outline: none; box-shadow: none; }
