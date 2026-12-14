@@ -253,7 +253,7 @@ function frameAt(A, B, th) {
 /* ───────── the studio itself ───────── */
 export function createStudio(canvas, opt = {}) {
   const phone = matchMedia("(max-width: 700px)").matches;
-  const qp = new URLSearchParams(location.search).get("q"); const quality = qp !== null ? +qp : (opt.quality ?? 1);
+  const qp = new URLSearchParams(location.search).get("q"); const quality = qp !== null ? +qp : (opt.quality ?? (phone ? 0 : 1)); /* the fire stays off on phones: iPhone draws it as green flares */
   QU.disp.value = quality > 0 ? 1 : 0; QU.bounces.value = quality > 0 ? 4 : 3;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance", preserveDrawingBuffer: false });
   const DPR = Math.min(devicePixelRatio || 1, phone ? 2.5 : 1.75), MIN = phone ? Math.min(DPR, 1.75) : 1;

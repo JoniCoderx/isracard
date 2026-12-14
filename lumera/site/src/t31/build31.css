@@ -2,15 +2,15 @@
    its three views floating on it; Shape / Size / Metal as tabs, only the open one shown; a one-line summary; the
    enquiry at the foot. test21's black, champagne and type. */
 @media (max-width: 760px) {
-  html body section#build.d21 { --hh: 64px; height: calc(100svh - var(--hh)) !important; min-height: 540px !important; max-height: 860px !important;
-    display: grid !important; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "head" "stage" "panel";
-    padding: 0 !important; overflow: hidden !important; background: #060606; scroll-margin-top: var(--hh); }
+  html body section#build.d21 { --hh: 64px; height: auto !important; min-height: 0 !important; max-height: none !important;
+    display: grid !important; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "head" "stage" "panel";
+    padding: 0 0 18px !important; overflow: hidden !important; background: #060606; scroll-margin-top: var(--hh); }
   html body section#build.d21 .d21head { grid-area: head; position: static; text-align: center; padding: 14px 16px 4px !important; max-width: none; }
   html body section#build.d21 .d21head small { font-size: .56rem; letter-spacing: .32em; }
   html[lang="he"] body section#build.d21 .d21head small { font-size: .74rem; letter-spacing: 0; }
   html body section#build.d21 .d21head h2 { font-size: 1.22rem !important; margin-top: 4px; }
   html body section#build.d21 #d21-c, html body section#build.d21 .d21wait, html body section#build.d21 .d21fail, html body section#build.d21 .ph31 {
-    grid-area: stage; position: relative; inset: auto; width: 100%; height: 44svh !important; min-height: 260px !important; max-height: 440px; }
+    grid-area: stage; position: relative; inset: auto; width: 100%; height: 42svh !important; min-height: 260px !important; max-height: 380px; }
   html body section#build.d21.swap #d21-c { opacity: 1 !important; }
   /* the three views, floating low on the piece */
   html body section#build.d21 nav.views { grid-area: stage; align-self: end; justify-self: center; position: relative; top: auto !important; bottom: auto; left: auto; right: auto; transform: none;
@@ -27,7 +27,7 @@
   html body section#build.d21 .tones button { width: 24px; height: 24px; }
   /* the panel: no box, just the tabs, the open choice, the summary and the action */
   html body section#build.d21 aside.panel { grid-area: panel; position: relative; inset: auto !important; display: flex !important; flex-direction: column; gap: 0; min-height: 0;
-    margin: 0 !important; padding: 4px 16px calc(env(safe-area-inset-bottom, 0px) + 14px) !important; border: 0 !important; border-radius: 0; background: none !important; overflow: hidden !important; max-height: none !important; }
+    margin: 0 !important; padding: 4px 16px 0 !important; border: 0 !important; border-radius: 0; background: none !important; overflow: visible !important; max-height: none !important; }
   html body section#build.d21 .tabs31 { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid rgba(243,237,226,.1); flex: none; }
   html body section#build.d21 .tabs31 button { min-height: 40px; border: 0; background: none; color: rgba(243,237,226,.5); font: inherit; font-size: .6rem; letter-spacing: .28em; text-transform: uppercase; cursor: pointer; transition: color .2s ease; -webkit-tap-highlight-color: transparent; }
   html[lang="he"] body section#build.d21 .tabs31 button { font-size: .8rem; letter-spacing: 0; }
@@ -36,7 +36,7 @@
     transition: inset-inline-start .28s cubic-bezier(.2,.8,.2,1); }
   html body section#build.d21 aside.panel > .grp { display: none !important; }
   html body section#build.d21[data-tab31="shape"] aside.panel > .grp:has(#d21-cuts), html body section#build.d21[data-tab31="size"] aside.panel > .grp:has(#d21-base),
-  html body section#build.d21[data-tab31="metal"] aside.panel > .grp:has(#d21-metals) { display: grid !important; align-content: center; flex: 1 1 auto; min-height: 0; padding: 12px 0 4px; animation: op31 .24s cubic-bezier(.2,.8,.2,1); }
+  html body section#build.d21[data-tab31="metal"] aside.panel > .grp:has(#d21-metals) { display: grid !important; align-content: center; flex: none; min-height: 168px; padding: 14px 0 6px; animation: op31 .24s cubic-bezier(.2,.8,.2,1); }
   html body section#build.d21 aside.panel .lbl { display: none !important; }
   @keyframes op31 { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
   /* eight cuts, 4 × 2, as the house's own stone pictures */
