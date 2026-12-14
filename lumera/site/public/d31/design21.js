@@ -139,4 +139,7 @@ window.__d21 = { st, D, rebuild }; $("#wait").remove();
   } catch (e) { console.error(e); const w = document.getElementById("d21-wait"); if (w) { w.className = "d21fail"; w.textContent = T("This needs WebGL, which this browser has turned off.", "כדי לראות את זה צריך WebGL, וכבוי בדפדפן הזה."); } }
 }
 /* wake when near, after the reader pauses */
-if (sec) { let t = 0; const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { clearTimeout(t); t = setTimeout(() => { io.disconnect(); start(); }, 180); } }, { rootMargin: "700px 0px" }); io.observe(sec); }
+/* test31: the studio is built (shaders compiled, the piece laid out) only once the reader is near AND has stopped
+   scrolling for a moment, never in the middle of a scroll, where it froze the page */
+if (sec) { let t = 0, near = false, done = false; const go = () => { clearTimeout(t); if (!near || done) return; t = setTimeout(() => { if (!near || done) return; done = true; removeEventListener("scroll", go); start(); }, 450); };
+  new IntersectionObserver((es) => { near = es.some((e) => e.isIntersecting); go(); }, { rootMargin: "500px 0px" }).observe(sec); addEventListener("scroll", go, { passive: true }); }

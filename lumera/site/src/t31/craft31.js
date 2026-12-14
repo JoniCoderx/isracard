@@ -4,6 +4,9 @@
   if (!matchMedia("(max-width: 760px)").matches) return;
   var sec = document.getElementById("craft14"); if (!sec) return; sec.classList.add("c31");
   var g = sec.querySelector(".sg16glass"); if (g) g.remove();
+  /* the glass word's scroll work (custom properties set on the section and the film on every scroll, restyling the
+     whole block) serves an effect phones do not show: it is quietened here */
+  var fig = sec.querySelector(".sg16reel"), mute = function () {}; sec.style.setProperty = mute; if (fig) fig.style.setProperty = mute;
   var v = sec.querySelector(".sg16reel > video"); if (!v) return;
   if (v.dataset.posterM) v.poster = v.dataset.posterM;
   var io = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; io.disconnect();
