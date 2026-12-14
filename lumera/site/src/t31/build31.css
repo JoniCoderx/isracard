@@ -23,7 +23,7 @@
   html body section#build.d21 .wearbar { grid-area: stage; align-self: start; justify-self: center; position: relative; top: auto !important; left: auto !important; right: auto !important; margin: 10px 12px 0;
     padding: 4px 8px; gap: 6px; border-radius: 999px; background: rgba(12,11,10,.62); border: 1px solid rgba(243,237,226,.12); max-width: calc(100% - 24px); flex-wrap: nowrap; }
   html body section#build.d21 .wearbar .who { min-width: 0; }
-  html body section#build.d21 .wearbar .who button { min-height: 30px; padding: 0 10px; font-size: .68rem; }
+  html body section#build.d21 .wearbar .who button { min-height: 30px; padding: 0 10px; font-size: .68rem; white-space: nowrap; }
   html body section#build.d21 .tones button { width: 24px; height: 24px; }
   /* the panel: no box, just the tabs, the open choice, the summary and the action */
   html body section#build.d21 aside.panel { grid-area: panel; position: relative; inset: auto !important; display: flex !important; flex-direction: column; gap: 0; min-height: 0;
