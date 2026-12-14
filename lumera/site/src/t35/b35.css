@@ -1,0 +1,13 @@
+/* /test35/ phones only (desktop unchanged) */
+@media (max-width: 760px) {
+  /* in-page links already land below the header, so the section's own top air is only a breath: from the menu the
+     builder sits right under the header and its enquiry button is on screen */
+  html body section#build.d21.acc32s { padding-top: 14px !important; }
+  html body section#build.d21.acc32s .d21head h2 { margin-top: 2px !important; }
+}
+/* the chameleon (the house, 14 Dec): no empty white screen on its way out. Its words begin while the ring is still
+   crossing, and the enquiry rises sooner beneath them */
+#cham31.ch31 { margin-bottom: -50svh !important; }
+#cham31.ch31 .ch31txt { padding-bottom: 50svh; }
+@media (max-width: 760px) { #cham31.ch31 { margin-bottom: -42svh !important; } #cham31.ch31 .ch31txt { padding-bottom: 42svh; } }
+@media (prefers-reduced-motion: reduce) { #cham31.ch31 { margin-bottom: 0 !important; } #cham31.ch31 .ch31txt { padding-bottom: 64px; } }
