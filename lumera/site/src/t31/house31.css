@@ -1,0 +1,45 @@
+/* test31 (14 Dec 2026): the house section from /test28/ (the SILAVU film half and half with the house's words), on white */
+:root { --ink28: #221d17; --dim28: #6e6457; --gold28: #9c7f57; }
+html body section#craft14.sg16.m28 { background: #fdfdfd !important; color: var(--ink28); padding: clamp(96px, 12vh, 140px) clamp(24px, 5vw, 90px) !important; }
+html body section#craft14.sg16.m28 .sg16reel::before { display: none !important; }
+html body #craft14.m28 { display: grid !important; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 80px); background: #fff !important; padding: clamp(64px, 9vh, 110px) max(5vw, 20px) !important; height: auto !important; }
+html body #craft14.m28 .sg16reel { height: clamp(360px, 40vw, 620px) !important; border-radius: 2px; box-shadow: 0 40px 70px -40px rgba(60,40,20,.45); }
+html body #craft14.m28 .cr28 { color: var(--ink28); max-width: 520px; }
+html body #craft14.m28 .cr28 h2 { margin: 10px 0 14px; color: var(--ink28); font-family: "Jost", "Futura", sans-serif; font-weight: 300; text-transform: uppercase; letter-spacing: .12em; line-height: 1.12; font-size: clamp(1.7rem, 2.6vw, 2.5rem); }
+html[lang="he"] body #craft14.m28 .cr28 h2 { font-family: "Heebo", sans-serif; letter-spacing: .02em; }
+html body #craft14.m28 .cr28 .k24 { margin: 0; font-size: .64rem; letter-spacing: .34em; text-transform: uppercase; color: var(--gold28); }
+html body #craft14.m28 .cr28 .lead { margin: 12px 0 0; font-size: 1rem; line-height: 1.7; color: #4d4439; max-width: 52ch; }
+html body #craft14.m28 .cr28 blockquote { margin: 26px 0 0; padding-inline-start: 20px; border-inline-start: 1px solid var(--gold28); font-size: 1.3rem; font-weight: 300; line-height: 1.5; color: var(--ink28); }
+html body #craft14.m28 .cr28 .f26 { display: inline-flex; align-items: center; gap: 14px; margin: 26px 0 4px; color: var(--ink28); text-decoration: none; }
+html body #craft14.m28 .cr28 .f26 img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; }
+html body #craft14.m28 .cr28 .f26 span { display: grid; gap: 2px; } html body #craft14.m28 .cr28 .f26 b { font-weight: 400; letter-spacing: .06em; } html body #craft14.m28 .cr28 .f26 small { color: var(--dim28); font-size: .82rem; }
+html body #craft14.m28 .cr28 a.more { display: flex; width: max-content; min-height: 44px; align-items: center; color: var(--ink28); text-decoration: none; font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; background: linear-gradient(currentColor, currentColor) 0 calc(50% + 12px) / 100% 1px no-repeat; }
+html body #craft14.m28 figcaption { display: none; }
+@media (max-width: 900px) { html body #craft14.m28 { grid-template-columns: 1fr; } html body #craft14.m28 .sg16reel { height: min(80vw, 420px) !important; } }
+html body section#craft14.sg16.m28 > figure { grid-column: 1 !important; grid-row: 1 !important; width: 100% !important; margin: 0 !important; }
+html body section#craft14.sg16.m28 > .cr28 { grid-column: 2 !important; grid-row: 1 !important; }
+@media (max-width: 900px) { html body section#craft14.sg16.m28 > .cr28 { grid-column: 1 !important; grid-row: 2 !important; } }
+html body section#craft14.sg16.m28 { grid-template-columns: minmax(0, 56%) minmax(0, 1fr) !important; }
+html body section#craft14.sg16.m28 > .cr28 { min-width: 0; }
+@media (min-width: 901px) {
+  html body section#craft14.sg16.m28 { grid-template-columns: minmax(0, 52%) minmax(0, 1fr) !important; gap: clamp(40px, 5vw, 96px) !important; }
+  html body #craft14.m28 .cr28 { max-width: 640px; }
+  html body #craft14.m28 .cr28 .lead { font-size: 1.08rem; line-height: 1.75; max-width: 58ch; }
+  html body #craft14.m28 .cr28 blockquote { font-size: 1.45rem; }
+}
+html body #craft14.m28 { perspective: 1600px; }
+html body #craft14.m28 .sg16reel { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1)); transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.8,.2,1), box-shadow .7s ease; will-change: transform; border-radius: 4px; }
+html body #craft14.m28 .sg16reel.hov { transition: transform .2s ease-out, box-shadow .7s ease; --sc: 1.02; box-shadow: 0 60px 90px -40px rgba(60,40,20,.55), 0 0 0 1px rgba(201,173,131,.25); }
+html body #craft14.m28 .sg16reel::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .4s ease;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,250,240,.32), rgba(255,250,240,0) 45%), linear-gradient(105deg, transparent 40%, rgba(255,255,255,.14) 50%, transparent 60%); background-size: 100% 100%, 250% 100%; background-position: 0 0, var(--sx, 120%) 0; }
+html body #craft14.m28 .sg16reel.hov::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { html body #craft14.m28 .sg16reel { transform: none !important; } }
+@media (max-width: 760px) {
+  html body section#craft14.sg16.m28 { grid-template-columns: minmax(0, 1fr) !important; padding: 64px 20px 72px !important; gap: 32px !important; }
+  html body section#craft14.sg16.m28 > figure, html body section#craft14.sg16.m28 > .cr28 { grid-column: 1 !important; }
+  html body section#craft14.sg16.m28 > .cr28 { grid-row: 2 !important; max-width: none !important; }
+  html body #craft14.m28 .sg16reel { height: 118vw !important; max-height: 560px; border-radius: 2px; }
+  html body #craft14.m28 .cr28 h2 { font-size: 1.9rem !important; }
+  html body #craft14.m28 .cr28 .lead { font-size: 1rem; }
+  html body #craft14.m28 .cr28 blockquote { font-size: 1.25rem; }
+}
