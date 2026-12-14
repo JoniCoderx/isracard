@@ -10,12 +10,12 @@ export function preview31(outDir) {
   if (b < 0) { console.warn("test31: no anatomy section in test21"); return; }
   /* the house, 14 Dec 2026: the necklace reveal and the three options after it were not wanted; the film leads straight
      into the enquiry */
-  h = h.slice(0, a) + h.slice(b + "</section>".length);
+  h = h.slice(0, a) + read("cham.html") + h.slice(b + "</section>".length);
   { const c = h.indexOf('<section id="craft14"'), e = c < 0 ? -1 : h.indexOf("</section>", c);
     if (e > 0) h = h.slice(0, e + 10) + "<script>" + read("craft31.js") + "</script>" + h.slice(e + 10); }
   h = h.replace('window.__route="test21/"', 'window.__route="test31/"')
-    .replace(/<\/body>(?![\s\S]*<\/body>)/, () => "<script>" + read("build31.js") + "</script></body>")
-    .replace("</head>", () => "<style>\n" + read("build31.css") + "\n</style></head>")
+    .replace(/<\/body>(?![\s\S]*<\/body>)/, () => "<script>" + read("build31.js") + "</script><script>" + read("cham.js") + "</script></body>")
+    .replace("</head>", () => "<style>\n" + read("build31.css") + "\n" + read("cham.css") + "\n</style></head>")
     /* the phone's three views and its action, named as the house asked */
     .replace(/(<button type="button" id="d21-v-all"[^>]*?)data-en="Whole piece" data-he="כל הצמיד">Whole piece/, '$1data-en="3D" data-he="תלת־ממד">3D')
     .replace(/(<button type="button" id="d21-v-close"[^>]*?)data-en="Up close" data-he="מקרוב">Up close/, '$1data-en="Detail" data-he="פרטים">Detail')
