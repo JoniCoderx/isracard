@@ -17,6 +17,8 @@ export function preview33(outDir) {
     .replace("shot(); clearTimeout(window.__shot32); window.__shot32 = setTimeout(shot, 2600);", 'if (ph33) { img.src = ph33.currentSrc || ph33.src; box.querySelector(".ctx32fig").style.aspectRatio = "1 / 1"; } else { shot(); clearTimeout(window.__shot32); window.__shot32 = setTimeout(shot, 2600); }')
     /* a piece chosen after a design: the panel follows the latest choice */
     .replace('function fromSel() { if (mode === "design") return;', 'function fromSel() { if (mode === "design" && !window.__piece33) return; if (window.__piece33 && mode === "design") show(""); window.__piece33 = 0;')
+    /* "Your design" is the whole piece from its own camera (as on the saved card), not whatever the screen shows */
+    .replace("var shot = function () { try { var src = d.st.snapshot(),", "var shot = function () { try { var src = d.art ? d.art() : d.st.snapshot(),")
     .replace(/<\/head>/, () => "<style>\n" + read("b33.css") + "\n</style></head>")
     .replace(/<\/body>(?![\s\S]*<\/body>)/, () => "<script>" + read("b33.js") + "</script></body>");
   const dir = path.join(outDir, "test33"); fs.mkdirSync(dir, { recursive: true });

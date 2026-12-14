@@ -184,7 +184,7 @@ $("#enq").onclick = () => { let ct = 0; for (const s of L.list) ct += Math.pow(s
   toForm([[T("Shape", "צורת האבן"), cutName(D.pattern[0].cut)], [T("Stone size", "גודל האבן"), `${fmt(D.base)} ${T("mm", "מ״מ")}`],
     [T("Metal", "מתכת"), metalName(D.metal)]]); };
 rebuild(true);
-window.__d21 = { st, D, rebuild, play, resetView, saveDesign, makeCard, setLight: (a) => { P.light = a; st.setLight(a); }, get playing() { return P.on; } }; $("#wait").remove();
+window.__d21 = { st, D, rebuild, art: () => (W.on ? st.snapshot() : st.card(1100, 760)), play, resetView, saveDesign, makeCard, setLight: (a) => { P.light = a; st.setLight(a); }, get playing() { return P.on; } }; $("#wait").remove();
 
   } catch (e) { console.error(e); const w = document.getElementById("d21-wait"); if (w) { w.className = "d21fail"; w.textContent = T("This needs WebGL, which this browser has turned off.", "כדי לראות את זה צריך WebGL, וכבוי בדפדפן הזה."); } }
 }

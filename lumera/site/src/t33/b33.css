@@ -58,7 +58,7 @@ html body section#build.d21.acc32s.b33fb .b32l > .b32stage { -webkit-mask-image:
   html body section#build.d21.acc32s > .d21head { padding-bottom: 6px !important; }
   html body section#build.d21.acc32s .d21head h2 { font-size: 1.85rem !important; margin-top: 8px !important; }
   html body section#build.d21.acc32s .b32l > .b32stage { height: clamp(200px, 27svh, 232px); width: calc(100% + 32px) !important; max-width: none !important; margin: 0 -16px; }
-  html body section#build.d21.acc32s .b32hint { position: static; margin: -6px 0 2px !important; font-size: .72rem; pointer-events: none; }
+  html body section#build.d21.acc32s .b32hint { position: static; margin: 6px 0 2px !important; font-size: .72rem; pointer-events: none; }
   html body section#build.d21.acc32s .b32fs, html body section#build.d21.acc32s .b33save { top: 8px; }
   html body section#build.d21.acc32s .b32fs { inset-inline-end: 8px; } html body section#build.d21.acc32s .b33save { inset-inline-start: 8px; }
   html body section#build.d21.acc32s .b32l nav.views { margin-top: 4px !important; padding: 3px; }
