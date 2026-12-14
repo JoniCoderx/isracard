@@ -305,7 +305,7 @@ export function createStudio(canvas, opt = {}) {
   const diaMats = {};
   const diaMat = (cut) => diaMats[cut] || (diaMats[cut] = diamondMaterial(cubeRT.texture, stoneData(cut), quality));
 
-  let tryOn = null, occ = null, placing = false, fitted = false, built = null, born = 0, explode = 0, explodeT = 0, blue = false;
+  let tryOn = null, occ = null, shade = null, placing = false, fitted = false, built = null, born = 0, explode = 0, explodeT = 0, blue = false;
   const M = new THREE.Matrix4(), S = new THREE.Matrix4(), V = new THREE.Vector3();
   const lineMat = new THREE.LineBasicMaterial({ color: 0x9fd0ff, transparent: true, opacity: 0.85 });
   const lineMat2 = new THREE.LineBasicMaterial({ color: 0x5d8fbf, transparent: true, opacity: 0.6 });
@@ -442,7 +442,7 @@ export function createStudio(canvas, opt = {}) {
     const sx = px + P.cx * PW, sy = py + P.cy * PH, rb = P.r * PH * (tryOn.wrist + 1) / tryOn.wrist;
     /* the camera: looking at the ring from just above its plane (the photograph's foreshortening), turned to the wrist's axis */
     camera.clearViewOffset(); camera.fov = 18; camera.aspect = Wc / Hc; camera.updateProjectionMatrix();
-    const A = built.stones.A, d = (A * (Hc / 2)) / (rb * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), e = Math.asin(P.k);
+    const A = built.stones.A, d = (A * (Hc / 2)) / (rb * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), e = Math.asin(P.k) + 0.14;
     camera.position.set(0, Math.sin(e) * d, Math.cos(e) * d); camera.up.set(0, 1, 0); camera.lookAt(0, 0, 0); camera.rotateZ(-Math.atan2(P.u[1], P.u[0]));
     camera.setViewOffset(Wc, Hc, Wc / 2 - sx, Hc / 2 - sy, Wc, Hc); camera.updateProjectionMatrix(); camera.updateMatrixWorld(); needRender = true;
   }
@@ -524,10 +524,14 @@ export function createStudio(canvas, opt = {}) {
       /* the arm, drawn into depth only */
       if (!occ) { occ = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48, 1, true), new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide })); occ.renderOrder = -1; scene.add(occ); }
       const st = built.stones, w = Math.max(...st.list.map((x) => x.w)); occ.scale.set(st.A - w * 0.75, st.A * 8, st.B - w * 0.75); occ.visible = true;
+      /* test34: the piece's shadow on the skin, so it sits on the wrist instead of floating over the photograph */
+      if (!shade) { shade = new THREE.Group(); [[1.0, 0.34], [1.8, 0.2], [2.8, 0.1]].forEach(([k, o]) => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 1, 10, 160), new THREE.MeshBasicMaterial({ color: 0x140904, transparent: true, opacity: o, depthWrite: false })); m.userData.k = k; m.rotation.x = Math.PI / 2; m.renderOrder = 1; shade.add(m); }); root.add(shade); }
+      shade.children.forEach((m) => { const t = w * 0.5 * m.userData.k; m.geometry.dispose(); m.geometry = new THREE.TorusGeometry(1, t / ((st.A + st.B) / 2), 10, 160); m.scale.set(st.A - w * 0.55, st.B - w * 0.55, 1); });
+      shade.position.y = -w * 0.85; shade.visible = true;
       placeTry(); needRender = true;
     },
     unwear() {
-      if (!tryOn) return; const k = tryOn.keep; if (tryOn.tex) tryOn.tex.dispose(); tryOn = null; renderer.toneMappingExposure = 1.08; scene.background = homeBg(); floor.visible = shadow.visible = true; if (occ) occ.visible = false;
+      if (!tryOn) return; const k = tryOn.keep; if (tryOn.tex) tryOn.tex.dispose(); tryOn = null; renderer.toneMappingExposure = 1.08; scene.background = homeBg(); floor.visible = shadow.visible = true; if (occ) occ.visible = false; if (shade) shade.visible = false;
       camera.fov = k.fov; camera.up.set(0, 1, 0); root.rotation.y = k.rot; camera.position.copy(k.pos); controls.target.copy(k.target); camera.lookAt(k.target); applyOffset(); controls.enabled = true; controls.autoRotate = k.auto; needRender = true;
     },
     turnOnWrist(d) { if (tryOn) { root.rotation.y += d; tryOn.spinV = d; needRender = true; } },

@@ -29,3 +29,7 @@ html body #enquire .ctx32e { gap: 10px; }
 html body #enquire .ctx32e .ar34 { width: 11px; height: 11px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s cubic-bezier(.2,.8,.2,1); }
 html[dir="rtl"] body #enquire .ctx32e .ar34 { transform: scaleX(-1); }
 @media (hover: hover) { html body #enquire .ctx32e:hover .ar34 { transform: translate(2px, -2px); } html[dir="rtl"] body #enquire .ctx32e:hover .ar34 { transform: scaleX(-1) translate(2px, -2px); } }
+/* On wrist (phones): a taller stage, so the wrist and the piece on it read at a real size */
+@media (max-width: 760px) {
+  html body section#build.d21.acc32s.wearing .b32l > .b32stage { height: min(96vw, 380px) !important; }
+}
