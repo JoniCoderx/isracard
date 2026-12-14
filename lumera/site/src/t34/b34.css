@@ -36,3 +36,5 @@ html[dir="rtl"] body #enquire .ctx32e .ar34 { transform: scaleX(-1); }
 /* the house (14 Dec): "On wrist" is withdrawn until there is a real photograph of the tennis bracelet worn; the
    builder keeps 3D and Detail */
 html body section#build.d21.acc32s .b32stage .wearbar { display: none !important; }
+/* the house (14 Dec, again): "On wrist" withdrawn — the builder keeps 3D and Detail */
+html body section#build.d21.acc32s .b32l nav.views #d21-v-wrist { display: none !important; }
