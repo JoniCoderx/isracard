@@ -1,12 +1,12 @@
-/* /test32/: the house's new film (14 Dec 2026), wide, its first 6.8 seconds: the chameleon climbs onto the ring and
-   settles there in profile (the turn to the camera after it was cut). 122 frames (18 a second) arrive as compressed bytes; only a window around
+/* /test32/: the house's film (14 Dec 2026, third take), wide, 9.6 seconds: the chameleon walks in from the side of
+   the screen, climbs onto the ring, grips the knot and turns to the camera. 134 frames (14 a second) arrive as compressed bytes; only a window around
    the current one is decoded, off the main thread, into ImageBitmaps; the drawing eases toward the scroll. The film is
    16:9: drawn across the white, its four edges dissolving into it. */
 (function () {
   var sec = document.getElementById("cham31"); if (!sec) return;
   var cv = document.getElementById("ch31c"), ctx = cv.getContext("2d", { alpha: false });
   var phone = matchMedia("(max-width: 760px)").matches, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var N = 122, dir = "cham32/" + (phone ? "960" : "1280") + "/f", BG = "#fdfdfd";
+  var N = 134, dir = "cham32/" + (phone ? "960" : "1280") + "/f", BG = "#fdfdfd";
   var lastDk = -1, blobs = new Array(N), bms = new Map(), pending = new Set(), idx = 0, cur = 0, target = 0, raf = 0, cw = 0, ch = 0;
   var url = function (i) { return dir + ("00" + (i + 1)).slice(-3) + ".webp"; };
   function load() { if (load.on) return; load.on = 1; var order = [], seen = {};
@@ -27,14 +27,20 @@
     if (f !== idx) { idx = f; ensure(); }
     var b = bms.get(f) || nearest(f); ctx.fillStyle = BG; ctx.fillRect(0, 0, cw, ch); if (!b) return;
     /* the film has wide white margins of its own: it is drawn larger, the ring and the chameleon fill the stage */
-    var w = phone ? cw * 1.7 : Math.min(cw * .98, ch * 1.9), h = w * 9 / 16, x = (cw - w) / 2, y = (ch - h) / 2 + h * (phone ? .02 : .04);
+    /* edge to edge: the chameleon walks in from the side of the screen itself, no fade at the sides (the house, 14 Dec) */
+    var w = phone ? cw * 1.3 : cw, h = w * 9 / 16;
+    /* very wide screens (32:9): the film would lose the chameleon's head above the stage; it is held to a height that
+       keeps it, and only there its sides melt into the white */
+    var capped = !phone && h > ch * 1.35; if (capped) { h = ch * 1.35; w = h * 16 / 9; }
+    var hd = document.getElementById("header"), hb = hd ? hd.offsetHeight * (cw / (cv.clientWidth || cw)) : 0;
+    var x = (cw - w) / 2, y = phone ? (ch - h) / 2 + h * .02 : Math.min(Math.max(0, ch - h), Math.max((ch - h) / 2, hb * .9));
     ctx.drawImage(b, x, y, w, h);
     /* the close: the white gives way to black; the section's own ground follows through --dk */
     var dk = Math.min(1, Math.max(0, (cur - .74) / .2)); dk = dk * dk * (3 - 2 * dk);
     if (dk !== lastDk) { lastDk = dk; sec.style.setProperty("--dk", dk.toFixed(3)); sec.classList.toggle("lit", dk > .85); }
     /* the film's edges melt into the section's white */
-    var fe = Math.min(w * .08, cw * .12), fv = h * .1, ed = function (x0, y0, x1, y1, rx, ry, rw, rh) { var g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, BG); g.addColorStop(1, "rgba(253,253,253,0)"); ctx.fillStyle = g; ctx.fillRect(rx, ry, rw, rh); };
-    if (!phone) { ed(x, 0, x + fe, 0, x - 1, y - 1, fe + 1, h + 2); ed(x + w, 0, x + w - fe, 0, x + w - fe, y - 1, fe + 1, h + 2); }
+    var fv = h * .08, ed = function (x0, y0, x1, y1, rx, ry, rw, rh) { var g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, BG); g.addColorStop(1, "rgba(253,253,253,0)"); ctx.fillStyle = g; ctx.fillRect(rx, ry, rw, rh); };
+    if (capped) { var fe = w * .05; ed(x, 0, x + fe, 0, x - 1, 0, fe + 1, ch); ed(x + w, 0, x + w - fe, 0, x + w - fe, 0, fe + 1, ch); ctx.fillStyle = BG; ctx.fillRect(0, 0, Math.max(0, x), ch); ctx.fillRect(x + w, 0, Math.max(0, cw - x - w), ch); }
     ed(0, y, 0, y + fv, 0, y - 1, cw, fv + 1); ed(0, y + h, 0, y + h - fv, 0, y + h - fv, cw, fv + 1);
     if (dk > 0) { ctx.fillStyle = "rgba(0,0,0," + dk.toFixed(3) + ")"; ctx.fillRect(0, 0, cw, ch); }
   }
