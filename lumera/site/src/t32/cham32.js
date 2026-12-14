@@ -23,7 +23,7 @@
   function size() { var dpr = Math.min(devicePixelRatio || 1, 1.75), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
     if (w !== cw || h !== ch) { cw = cv.width = w; ch = cv.height = h; } kick(); }
   function draw() {
-    var f = Math.min(N - 1, Math.max(0, Math.round(sm(0, .58, cur) * (N - 1))));
+    var f = Math.min(N - 1, Math.max(0, Math.round(sm(0, .5, cur) * (N - 1))));
     if (f !== idx) { idx = f; ensure(); }
     var b = bms.get(f) || nearest(f); ctx.fillStyle = BG; ctx.fillRect(0, 0, cw, ch); if (!b) return;
     /* the film has wide white margins of its own: it is drawn larger, the ring and the chameleon fill the stage */
@@ -36,11 +36,11 @@
     var hd = document.getElementById("header"), hb = hd ? hd.offsetHeight * (cw / (cv.clientWidth || cw)) : 0;
     /* the close (the house, 14 Dec): the film slides away to the right, leaving the white page for the line */
     /* a moment held still, then a long, gentle slide to the right */
-    var out = Math.min(1, Math.max(0, (cur - .62) / .2)); out = out < .5 ? 4 * out * out * out : 1 - Math.pow(-2 * out + 2, 3) / 2;
+    var out = Math.min(1, Math.max(0, (cur - .55) / .17)); out = out < .5 ? 4 * out * out * out : 1 - Math.pow(-2 * out + 2, 3) / 2;
     var x = (cw - w) / 2 + out * (cw - (cw - w) / 2 + 8), y = phone ? (ch - h) / 2 + h * .02 : Math.min(Math.max(0, ch - h), Math.max((ch - h) / 2, hb * .9));
     ctx.drawImage(b, x, y, w, h);
     /* then the line rises on the white (--dk now only carries the words in; the page stays white) */
-    var dk = Math.min(1, Math.max(0, (cur - .8) / .13)); dk = dk * dk * (3 - 2 * dk);
+    var dk = Math.min(1, Math.max(0, (cur - .72) / .22)); dk = dk * dk * (3 - 2 * dk);
     if (dk !== lastDk) { lastDk = dk; sec.style.setProperty("--dk", dk.toFixed(3)); sec.classList.toggle("lit", dk > .85); }
     /* the film's edges melt into the section's white */
     var fv = h * .08, ed = function (x0, y0, x1, y1, rx, ry, rw, rh) { var g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, BG); g.addColorStop(1, "rgba(253,253,253,0)"); ctx.fillStyle = g; ctx.fillRect(rx, ry, rw, rh); };
@@ -53,4 +53,16 @@
   function onScroll() { var r = sec.getBoundingClientRect(), span = r.height - innerHeight; target = reduce ? 1 : span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1; if (r.top < innerHeight && r.bottom > 0) kick(); }
   new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) load(); }, { rootMargin: "110% 0px" }).observe(sec);
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", size); size(); onScroll(); cur = target;
+})();
+
+/* the line is written letter by letter as the page is scrolled (each letter rises out of nothing, in order); rebuilt
+   when the language changes */
+(function () {
+  var h = document.querySelector("#cham31 .ch31txt h2"); if (!h) return; var busy = false;
+  function split() { if (busy || h.querySelector(".c32")) return; busy = true; var t = h.textContent, n = t.replace(/\s/g, "").length, i = 0;
+    h.setAttribute("aria-label", t); h.style.setProperty("--n", n);
+    h.innerHTML = t.split(/(\s+)/).map(function (w) { if (/^\s+$/.test(w)) return " ";
+      return '<span class="w32" aria-hidden="true">' + w.split("").map(function (ch) { return '<span class="c32" style="--i:' + (i++) + '">' + ch.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>"; }).join("") + "</span>"; }).join("");
+    busy = false; }
+  split(); new MutationObserver(function () { if (!h.querySelector(".c32")) split(); }).observe(h, { childList: true, characterData: true, subtree: true });
 })();
