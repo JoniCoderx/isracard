@@ -33,3 +33,6 @@ html[dir="rtl"] body #enquire .ctx32e .ar34 { transform: scaleX(-1); }
 @media (max-width: 760px) {
   html body section#build.d21.acc32s.wearing .b32l > .b32stage { height: min(96vw, 380px) !important; }
 }
+/* the house (14 Dec): "On wrist" is withdrawn until there is a real photograph of the tennis bracelet worn; the
+   builder keeps 3D and Detail */
+html body section#build.d21.acc32s .b32l nav.views #d21-v-wrist, html body section#build.d21.acc32s .b32stage .wearbar { display: none !important; }
