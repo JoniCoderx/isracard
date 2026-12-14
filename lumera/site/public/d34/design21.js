@@ -157,12 +157,14 @@ $("#save").onclick = () => saveDesign($("#save"));
 $("#shotClose").onclick = () => $("#shot").close();
 /* on the wrist: the house's own photographs of a bare arm, a woman's and a man's, five skin tones; the wrist's centre,
    half width and axes were measured off each photograph */
+/* test34: the house's own photograph of a bare hand on black velvet (the arm comes in from the left); the wrist measured off it */
+const HAND = { cx: 0.378, cy: 0.448, r: 0.15, u: [-0.1349, 0.9909], k: 0.42, fit: 1.0, whole: true, ox: 0.5, exp: 1.2 };
 const PLATE = { f: { cx: 0.4771, cy: 0.6615, r: 0.1060, u: [0.9589, 0.2836], k: 0.24 }, m: { cx: 0.4866, cy: 0.7040, r: 0.1272, u: [0.9589, 0.2836], k: 0.24 } };
 const TONES = ["#e9c3a6", "#d7a47f", "#b47c56", "#8a5a3c", "#5e3c28"];
 const W = { on: false, kind: "f", tone: 2 };
 const imgCache = {};
-function plateImg(kind, tone) { const src = `img/wrist-${kind}${tone}-${innerWidth < 700 ? 1000 : 1900}.jpg`; if (!imgCache[src]) imgCache[src] = new Promise((res, rej) => { const im = new Image(); im.decoding = "async"; im.onload = () => res(im); im.onerror = rej; im.src = src; }); return imgCache[src]; }
-async function wearNow() { try { const im = await plateImg(W.kind, W.tone); if (!W.on) return; st.wear({ img: im, plate: PLATE[W.kind], wrist: D.wrist }); } catch (e) { setWear(false); } }
+function plateImg(kind, tone) { const src = "img/t34-hand-1376.webp"; if (!imgCache[src]) imgCache[src] = new Promise((res, rej) => { const im = new Image(); im.decoding = "async"; im.onload = () => res(im); im.onerror = rej; im.src = src; }); return imgCache[src]; }
+async function wearNow() { try { const im = await plateImg(W.kind, W.tone); if (!W.on) return; st.wear({ img: im, plate: HAND, wrist: D.wrist }); } catch (e) { setWear(false); } }
 function wearUI() {
   $("#tones").innerHTML = TONES.map((c, i) => `<button type="button" id="d21-tone-${i + 1}" aria-pressed="${i + 1 === W.tone}" aria-label="${T("Skin tone", "גוון עור")} ${i + 1}" style="background:${c}"></button>`).join("");
   $("#tones").querySelectorAll("button").forEach((b, i) => b.onclick = () => { W.tone = i + 1; wearUI(); wearNow(); });

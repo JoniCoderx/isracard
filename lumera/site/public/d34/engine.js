@@ -437,7 +437,7 @@ export function createStudio(canvas, opt = {}) {
     const Wc = canvas.clientWidth || innerWidth, Hc = canvas.clientHeight || innerHeight, im = tryOn.img, pw = im.naturalWidth, ph = im.naturalHeight, P = tryOn.plate;
     const fw = Math.max(120, Wc - free.left - free.right), fh = Math.max(120, Hc - free.top - free.bottom), fcx = free.left + fw / 2, fcy = free.top + fh / 2;
     /* the photograph: tall enough that the wrist reads, the wrist at the middle of the free part of the screen */
-    const sc = Math.max(fh / ph * 1.5, fw / pw), PW = pw * sc, PH = ph * sc, px = fcx - P.cx * PW, py = fcy - (P.cy - 0.04) * PH;
+    const sc = P.fit ? Math.max(fh / ph, fw / pw) * P.fit : Math.max(fh / ph * 1.5, fw / pw), PW = pw * sc, PH = ph * sc, px = P.whole ? fcx - PW * (P.ox ?? 0.5) : fcx - P.cx * PW, py = P.whole ? fcy - PH / 2 : fcy - (P.cy - 0.04) * PH;
     const t = tryOn.tex; t.repeat.set(Wc / PW, Hc / PH); t.offset.set(-px / PW, 1 - (Hc - py) / PH);
     const sx = px + P.cx * PW, sy = py + P.cy * PH, rb = P.r * PH * (tryOn.wrist + 1) / tryOn.wrist;
     /* the camera: looking at the ring from just above its plane (the photograph's foreshortening), turned to the wrist's axis */
@@ -518,14 +518,14 @@ export function createStudio(canvas, opt = {}) {
       const fade = (x0, y0, x1, y1) => { const gr = g.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, "#000"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, iw, ih); };
       fade(0, 0, 0, ih * 0.16); fade(0, ih, 0, ih * 0.84); fade(0, 0, iw * 0.1, 0); fade(iw, 0, iw * 0.9, 0);
       g.fillStyle = "#000"; g.fillRect(0, 0, iw, 2); g.fillRect(0, ih - 2, iw, 2); g.fillRect(0, 0, 2, ih); g.fillRect(iw - 2, 0, 2, ih);
-      renderer.toneMappingExposure = 1.3;
+      renderer.toneMappingExposure = o.plate && o.plate.exp ? o.plate.exp : 1.3;
       const tex = new THREE.Texture(fc); tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true; tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping; tex.matrixAutoUpdate = true;
       if (tryOn.tex) tryOn.tex.dispose(); tryOn.tex = tex; scene.background = tex; floor.visible = shadow.visible = false;
       /* the arm, drawn into depth only */
       if (!occ) { occ = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48, 1, true), new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide })); occ.renderOrder = -1; scene.add(occ); }
       const st = built.stones, w = Math.max(...st.list.map((x) => x.w)); occ.scale.set(st.A - w * 0.75, st.A * 8, st.B - w * 0.75); occ.visible = true;
       /* test34: the piece's shadow on the skin, so it sits on the wrist instead of floating over the photograph */
-      if (!shade) { shade = new THREE.Group(); [[1.0, 0.34], [1.8, 0.2], [2.8, 0.1]].forEach(([k, o]) => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 1, 10, 160), new THREE.MeshBasicMaterial({ color: 0x140904, transparent: true, opacity: o, depthWrite: false })); m.userData.k = k; m.rotation.x = Math.PI / 2; m.renderOrder = 1; shade.add(m); }); root.add(shade); }
+      if (!shade) { shade = new THREE.Group(); [[1.0, 0.5], [1.8, 0.3], [2.8, 0.15]].forEach(([k, o]) => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 1, 10, 160), new THREE.MeshBasicMaterial({ color: 0x140904, transparent: true, opacity: o, depthWrite: false })); m.userData.k = k; m.rotation.x = Math.PI / 2; m.renderOrder = 1; shade.add(m); }); root.add(shade); }
       shade.children.forEach((m) => { const t = w * 0.5 * m.userData.k; m.geometry.dispose(); m.geometry = new THREE.TorusGeometry(1, t / ((st.A + st.B) / 2), 10, 160); m.scale.set(st.A - w * 0.55, st.B - w * 0.55, 1); });
       shade.position.y = -w * 0.85; shade.visible = true;
       placeTry(); needRender = true;
