@@ -12,7 +12,14 @@ export function preview31(outDir) {
   h = h.slice(0, a) + read("reveal.html") + h.slice(b + "</section>".length);
   h = h.replace('window.__route="test21/"', 'window.__route="test31/"')
     .replace("</head>", () => "<style>\n" + read("reveal.css") + "\n</style></head>")
-    .replace(/<\/body>(?![\s\S]*<\/body>)/, () => "<script>" + read("reveal.js") + "</script></body>");
+    .replace(/<\/body>(?![\s\S]*<\/body>)/, () => "<script>" + read("reveal.js") + "</script><script>" + read("build31.js") + "</script></body>")
+    .replace("</head>", () => "<style>\n" + read("build31.css") + "\n</style></head>")
+    /* the phone's three views and its action, named as the house asked */
+    .replace(/(<button type="button" id="d21-v-all"[^>]*?)data-en="Whole piece" data-he="כל הצמיד">Whole piece/, '$1data-en="3D" data-he="תלת־ממד">3D')
+    .replace(/(<button type="button" id="d21-v-close"[^>]*?)data-en="Up close" data-he="מקרוב">Up close/, '$1data-en="Detail" data-he="פרטים">Detail')
+    .replace(/(<button type="button" id="d21-v-wrist"[^>]*?)data-en="On the wrist" data-he="על היד">On the wrist/, '$1data-en="On wrist" data-he="על היד">On wrist')
+    .replace(/(<button type="button" class="go" id="d21-enq"[^>]*?)data-en="Enquire about this design" data-he="פנייה על העיצוב הזה">Enquire about this design/, '$1data-en="Enquire about my design" data-he="פנייה על העיצוב שלי">Enquire about my design')
+    .replace("phone() ? new V(0, 0.8, 0.6) : undefined", "phone() ? new V(0, 0.56, 0.83) : undefined");
   const dir = path.join(outDir, "test31"); fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), h); console.log("preview written: test31");
 }
