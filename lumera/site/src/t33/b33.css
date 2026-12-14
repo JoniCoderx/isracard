@@ -102,3 +102,13 @@ html body section#build.d21.acc32s dialog#d21-shot .row { display: flex; flex-wr
 html body section#build.d21.acc32s dialog#d21-shot .row .s33row { margin: 0; flex: 1 1 100%; }
 html body section#build.d21.acc32s dialog#d21-shot #d21-shotClose { min-height: 44px; padding: 0 18px; border: 0 !important; background: none !important; color: rgba(243,237,226,.78) !important; font: 400 .78rem/1 "Jost", "Heebo", sans-serif; letter-spacing: .12em; text-transform: uppercase; box-shadow: none !important; }
 html body section#build.d21.acc32s dialog#d21-shot :focus:not(:focus-visible) { outline: none; box-shadow: none; }
+/* the house (desktop): the words fill their half, the white beside the film is used, not left over */
+@media (min-width: 901px) {
+  html body section#craft14.sg16.m28 { grid-template-columns: minmax(0, 52%) minmax(0, 1fr) !important; align-items: center !important; column-gap: clamp(48px, 5vw, 120px) !important; }
+  html body #craft14.m28 .cr28 { max-width: none !important; width: 100%; align-self: center; }
+  html body #craft14.m28 .cr28 .k24 { font-size: .7rem; }
+  html body #craft14.m28 .cr28 h2 { text-wrap: balance; font-size: clamp(2rem, 3.1vw, 3.8rem) !important; line-height: 1.06 !important; margin: 16px 0 26px !important; }
+  html body #craft14.m28 .cr28 .lead { font-size: clamp(1.02rem, 1.05vw, 1.24rem) !important; line-height: 1.75 !important; max-width: 46ch !important; }
+  html body #craft14.m28 .cr28 blockquote { font-size: clamp(1.4rem, 1.75vw, 2.1rem) !important; line-height: 1.4 !important; max-width: 24ch; margin-top: clamp(28px, 3vw, 48px) !important; padding-inline-start: 26px !important; }
+  html body #craft14.m28 .cr28 a.more { margin-top: clamp(22px, 2.4vw, 40px); }
+}
