@@ -14,6 +14,10 @@ export function preview32(outDir) {
      at the new places of the choices */
   const b32js = b31js.replace('panel.addEventListener("click"', 'sec.addEventListener("click"')
     .replace("sec.insertBefore(img, wait && wait.nextSibling)", "(wait && wait.parentNode || sec).insertBefore(img, wait && wait.nextSibling)");
+  /* the new chameleon film (cham32.js reads public/cham32) in place of test31's */
+  const c31 = read31("cham.js");
+  if (h.indexOf(c31) < 0) { console.warn("test32: cham.js not found"); return; }
+  h = h.replace(c31, () => read("cham32.js")).replace('aria-label="A chameleon walks onto the ICON ring and takes on the colour of gold." data-aria-he="זיקית עולה על טבעת ICON ומקבלת את צבע הזהב."', 'aria-label="A chameleon climbs onto the ICON ring and settles there." data-aria-he="זיקית מטפסת על טבעת ICON ונחה עליה."');
   if (cut < 0 || h.indexOf(b31.slice(0, cut)) < 0 || h.indexOf(b31js) < 0) { console.warn("test32: test31 parts not found"); return; }
   h = h.replace(b31.slice(0, cut), () => "").replace(b31js, () => b32js)
     .replace('window.__route="test31/"', 'window.__route="test32/"')
