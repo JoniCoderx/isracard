@@ -78,3 +78,13 @@
   html body section#build.d21 .metals button { min-height: 64px; } html body section#build.d21 .seg button { min-height: 50px; }
 }
 @media (prefers-reduced-motion: reduce) { html body section#build.d21 .tabs31 i, html body section#build.d21 aside.panel > .grp { transition: none; animation: none !important; } }
+/* test31, phones: the SOUL film as a calm, shorter frame with air around it */
+@media (max-width: 760px) {
+  html body #craft14.sg16.c31 { padding: 56px 16px 48px !important; background: #000 !important; }
+  html body #craft14.sg16.c31 .sg16reel { height: auto !important; aspect-ratio: 6 / 5 !important; border-radius: 3px; }
+  html body #craft14.sg16.c31 .sg16reel video { object-position: 50% 42% !important; }
+  html body #craft14.sg16.c31 .sg16lens { display: none !important; }
+  html body #craft14.sg16.c31 .sg16reel::before { display: none !important; }
+  html body #craft14.sg16.c31 .sg16reel::after { content: ""; position: absolute; inset: auto 0 0; height: 38%; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.55)); pointer-events: none; z-index: 1; }
+  html body #craft14.sg16.c31 .sg16reel figcaption { left: 16px; bottom: 14px; font-size: .6rem; }
+}

@@ -10,6 +10,8 @@ export function preview31(outDir) {
   const a = h.indexOf('<section id="anatomy"'), b = a < 0 ? -1 : h.indexOf("</section>", a);
   if (b < 0) { console.warn("test31: no anatomy section in test21"); return; }
   h = h.slice(0, a) + read("reveal.html") + h.slice(b + "</section>".length);
+  { const c = h.indexOf('<section id="craft14"'), e = c < 0 ? -1 : h.indexOf("</section>", c);
+    if (e > 0) h = h.slice(0, e + 10) + "<script>" + read("craft31.js") + "</script>" + h.slice(e + 10); }
   h = h.replace('window.__route="test21/"', 'window.__route="test31/"')
     .replace("</head>", () => "<style>\n" + read("reveal.css") + "\n</style></head>")
     .replace(/<\/body>(?![\s\S]*<\/body>)/, () => "<script>" + read("reveal.js") + "</script><script>" + read("build31.js") + "</script></body>")

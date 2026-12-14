@@ -31,7 +31,7 @@
   function size() { var dpr = Math.min(devicePixelRatio || 1, phone ? 2 : 1.75); cw = Math.round(cv.clientWidth * dpr); ch = Math.round(cv.clientHeight * dpr);
     if (cv.width !== cw || cv.height !== ch) { cv.width = off.width = cw; cv.height = off.height = ch; } draw(); }
   function draw() {
-    var p = cur, e = sm(0, .03, p), t = phone ? sm(0, .8, p) : sm(.04, .88, p), f = Math.min(N - 1, Math.max(0, (p - .04) / .86 * (N - 1)));
+    var p = cur, e = phone ? 1 : sm(0, .03, p), t = phone ? sm(0, .8, p) : sm(.04, .88, p), f = Math.min(N - 1, Math.max(0, (p - .04) / .86 * (N - 1)));
     var i0 = Math.round(f); if (i0 !== idx) { idx = i0; ensure(); }
     ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, cw, ch);
     var b0 = bms.get(i0) || nearest(i0);
@@ -55,7 +55,7 @@
       /* and away from it, the studio stays dark */
       /* outside the light the studio is truly black at first; the pool widens as the light travels, and at the end
          the whole piece stands lit */
-      var open = phone ? sm(0, .45, p) : sm(.06, .7, p), dk = 1 - .62 * open - .3 * sm(phone ? .55 : .72, phone ? .85 : .95, p), pr = Math.max(Math.min(cw, ch) * .5, s * .55) * (.55 + 1.1 * open);
+      var open = phone ? .45 + .55 * sm(0, .45, p) : sm(.06, .7, p), dk = 1 - .62 * open - .3 * sm(phone ? .55 : .72, phone ? .85 : .95, p), pr = Math.max(Math.min(cw, ch) * .5, s * .55) * (.55 + 1.1 * open);
       var rg = ctx.createRadialGradient(lx, ly, 0, lx, ly, pr);
       rg.addColorStop(0, "rgba(0,0,0,0)"); rg.addColorStop(.45, "rgba(0,0,0," + (dk * .25).toFixed(3) + ")"); rg.addColorStop(1, "rgba(0,0,0," + dk.toFixed(3) + ")");
       ctx.fillStyle = rg; ctx.fillRect(0, 0, cw, ch);
@@ -66,7 +66,7 @@
   }
   function loop() { raf = 0; var d = target - cur; cur = Math.abs(d) < .0004 ? target : cur + d * .14; draw(); if (cur !== target) raf = requestAnimationFrame(loop); }
   function kick() { if (!raf) raf = requestAnimationFrame(loop); }
-  function onScroll() { var r = sec.getBoundingClientRect(), span = r.height - innerHeight; target = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1; kick(); }
+  function onScroll() { var r = sec.getBoundingClientRect(), span = r.height - innerHeight; target = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1; if (r.top < innerHeight && r.bottom > 0) kick(); }
   new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) load(); }, { rootMargin: "300% 0px" }).observe(sec);
   /* the booking bar steps aside while the piece is on screen */
   new IntersectionObserver(function (es) { es.forEach(function (x) { document.body.toggleAttribute("data-r31", x.isIntersecting); }); }, { threshold: .25 }).observe(sec);
