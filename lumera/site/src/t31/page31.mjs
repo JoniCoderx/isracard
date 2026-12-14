@@ -23,7 +23,7 @@ export function preview31(outDir) {
     .replace(/(<button type="button" id="d21-v-close"[^>]*?)data-en="Up close" data-he="מקרוב">Up close/, '$1data-en="Detail" data-he="פרטים">Detail')
     .replace(/(<button type="button" id="d21-v-wrist"[^>]*?)data-en="On the wrist" data-he="על היד">On the wrist/, '$1data-en="On wrist" data-he="על היד">On wrist')
     .replace(/(<button type="button" class="go" id="d21-enq"[^>]*?)data-en="Enquire about this design" data-he="פנייה על העיצוב הזה">Enquire about this design/, '$1data-en="Enquire about my design" data-he="פנייה על העיצוב שלי">Enquire about my design')
-    .replace("phone() ? new V(0, 0.8, 0.6) : undefined", "phone() ? new V(0, 0.56, 0.83) : undefined")
+    .replace("phone() ? new V(0, 0.8, 0.6) : undefined", "phone() ? new V(0.12, 0.5, 0.86) : undefined")
     /* test31 runs its own copy of the designer (public/d31): sharper on phones, and the piece takes the finger */
     .replace('src="d21/design21.js"', 'src="d31/design21.js"');
   const dir = path.join(outDir, "test31"); fs.mkdirSync(dir, { recursive: true });

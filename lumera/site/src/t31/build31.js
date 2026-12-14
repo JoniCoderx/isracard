@@ -27,7 +27,7 @@ addEventListener("DOMContentLoaded", function () {
   var MET = [["white", "White gold", "זהב לבן", "#d8d7d4"], ["yellow", "Yellow gold", "זהב צהוב", "#dfb055"], ["rose", "Rose gold", "זהב אדום", "#d99d82"], ["platinum", "Platinum", "פלטינה", "#a5aab2"]];
   function fallback() {
     if (sec.classList.contains("ph31on")) return; sec.classList.add("ph31on");
-    var S = { cut: "round", base: 3, metal: "white" }, img = document.createElement("img"); img.className = "ph31"; img.alt = ""; img.decoding = "async";
+    var last = "", S = { cut: "round", base: 3, metal: "white" }, img = document.createElement("img"); img.className = "ph31"; img.alt = ""; img.decoding = "async";
     var wait = document.getElementById("d21-wait"); sec.insertBefore(img, wait && wait.nextSibling);
     var draw = function () {
       document.getElementById("d21-cuts").innerHTML = CUTS.map(function (c) { return '<button type="button" id="d21-cut-' + c[0] + '" aria-pressed="' + (c[0] === S.cut) + '"><span>' + T(c[1], c[2]) + "</span></button>"; }).join("");
@@ -39,7 +39,8 @@ addEventListener("DOMContentLoaded", function () {
     panel.addEventListener("click", function (e) { var b = e.target.closest("#d21-cuts button, #d21-base button, #d21-metals button"); if (!b) return;
       if (b.id.indexOf("d21-cut-") === 0) S.cut = b.id.slice(8); else if (b.id.indexOf("d21-metal-") === 0) S.metal = b.id.slice(10); else S.base = +b.getAttribute("data-v"); tick(); draw(); });
     document.getElementById("d21-enq").onclick = function () { var m = document.getElementById("fMsg");
-      if (m) { m.value = T("I would like to talk about this design:", "אשמח לדבר על העיצוב הזה:") + "\n" + sum.textContent + (m.value ? "\n\n" + m.value : ""); m.dispatchEvent(new Event("input", { bubbles: true })); }
+      if (m) { var own = m.value; if (last && own.indexOf(last) === 0) own = own.slice(last.length).replace(/^\n+/, ""); last = T("I would like to talk about this design:", "אשמח לדבר על העיצוב הזה:") + "\n" + sum.textContent;
+        m.value = last + (own ? "\n\n" + own : ""); m.dispatchEvent(new Event("input", { bubbles: true })); }
       var f = document.getElementById("enquire"); if (f) f.scrollIntoView({ behavior: "smooth" }); };
     new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     draw();

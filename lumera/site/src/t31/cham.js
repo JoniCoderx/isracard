@@ -6,7 +6,7 @@
   var cv = document.getElementById("ch31c"), ctx = cv.getContext("2d", { alpha: false });
   var phone = matchMedia("(max-width: 760px)").matches, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var N = 121, dir = "cham/" + (phone ? "600" : "960") + "/f", BG = "#fdfdfd";
-  var blobs = new Array(N), bms = new Map(), pending = new Set(), idx = 0, cur = 0, target = 0, raf = 0, cw = 0, ch = 0;
+  var lastDk = -1, blobs = new Array(N), bms = new Map(), pending = new Set(), idx = 0, cur = 0, target = 0, raf = 0, cw = 0, ch = 0;
   var url = function (i) { return dir + ("00" + (i + 1)).slice(-3) + ".webp"; };
   function load() { if (load.on) return; load.on = 1; var order = [], seen = {};
     [16, 8, 4, 2, 1].forEach(function (s) { for (var i = 0; i < N; i += s) if (!seen[i]) { seen[i] = 1; order.push(i); } });
@@ -22,20 +22,25 @@
   function size() { var dpr = Math.min(devicePixelRatio || 1, 1.75), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
     if (w !== cw || h !== ch) { cw = cv.width = w; ch = cv.height = h; } kick(); }
   function draw() {
-    var f = Math.min(N - 1, Math.max(0, Math.round(sm(.04, .96, cur) * (N - 1))));
+    var f = Math.min(N - 1, Math.max(0, Math.round(sm(.03, .74, cur) * (N - 1))));
     if (f !== idx) { idx = f; ensure(); }
     var b = bms.get(f) || nearest(f); ctx.fillStyle = BG; ctx.fillRect(0, 0, cw, ch); if (!b) return;
-    var s = phone ? Math.min(cw * 1.15, ch * 1.05) : Math.min(ch * 1.06, cw * .9), x = (cw - s) / 2, y = (ch - s) / 2;
+    /* the film has wide white margins of its own: it is drawn larger, the ring and the chameleon fill the stage */
+    var s = phone ? Math.min(cw * 1.28, ch * 1.4) : Math.min(ch * 1.42, cw * .95), x = (cw - s) / 2, y = (ch - s) / 2 + s * .02;
     ctx.drawImage(b, x, y, s, s);
+    /* the close: the white gives way to black; the section's own ground follows through --dk */
+    var dk = Math.min(1, Math.max(0, (cur - .74) / .2)); dk = dk * dk * (3 - 2 * dk);
+    if (dk !== lastDk) { lastDk = dk; sec.style.setProperty("--dk", dk.toFixed(3)); sec.classList.toggle("lit", dk > .85); }
     /* the film's edges melt into the section's white */
     var fe = s * .14, ed = function (x0, y0, x1, y1, rx, ry, rw, rh) { var g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, BG); g.addColorStop(1, "rgba(253,253,253,0)"); ctx.fillStyle = g; ctx.fillRect(rx, ry, rw, rh); };
     ed(x, 0, x + fe, 0, x - 1, y - 1, fe + 1, s + 2); ed(x + s, 0, x + s - fe, 0, x + s - fe, y - 1, fe + 1, s + 2);
     ed(0, y, 0, y + fe * .6, x - 1, y - 1, s + 2, fe * .6 + 1); ed(0, y + s, 0, y + s - fe * .6, x - 1, y + s - fe * .6, s + 2, fe * .6 + 1);
+    if (dk > 0) { ctx.fillStyle = "rgba(0,0,0," + dk.toFixed(3) + ")"; ctx.fillRect(0, 0, cw, ch); }
   }
   function sm(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x; }
   function loop() { raf = 0; var d = target - cur; cur = Math.abs(d) < .0005 ? target : cur + d * .18; draw(); if (cur !== target) raf = requestAnimationFrame(loop); }
   function kick() { if (!raf) raf = requestAnimationFrame(loop); }
-  function onScroll() { var r = sec.getBoundingClientRect(), span = r.height - innerHeight; target = reduce ? .85 : span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1; if (r.top < innerHeight && r.bottom > 0) kick(); }
+  function onScroll() { var r = sec.getBoundingClientRect(), span = r.height - innerHeight; target = reduce ? 1 : span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1; if (r.top < innerHeight && r.bottom > 0) kick(); }
   new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) load(); }, { rootMargin: "110% 0px" }).observe(sec);
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", size); size(); onScroll(); cur = target;
 })();

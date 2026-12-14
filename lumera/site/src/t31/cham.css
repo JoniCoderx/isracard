@@ -1,19 +1,23 @@
-/* test31 (14 Dec 2026): the house's video of a chameleon on the ICON ring (made by the house in Magnific), played by the
-   scroll as frames on the film's own white (#fdfdfd), full width: its edges fade into the section, so any screen,
-   ultrawide included, sees one white field */
-#cham31.ch31 { position: relative; height: 230svh; background: #fdfdfd; color: #171512; font-family: "Jost", "Heebo", system-ui, sans-serif; }
+/* test31: the house's film of a chameleon on the ICON ring, played by the scroll on its own white; at the end the white
+   gives way to black and the line arrives, so the page runs on into the enquiry without a seam */
+#cham31.ch31 { --dk: 0; position: relative; height: 175svh; background: #000; font-family: "Jost", "Heebo", system-ui, sans-serif; }
 html[lang="he"] #cham31.ch31 { font-family: "Heebo", "Jost", system-ui, sans-serif; }
-.ch31pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.ch31pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  background: rgb(calc(253 - 253 * var(--dk)), calc(253 - 253 * var(--dk)), calc(253 - 253 * var(--dk))); }
 .ch31stage { position: relative; min-height: 0; }
 #ch31c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.ch31txt { text-align: center; padding: 0 20px clamp(36px, 7vh, 72px); }
-.ch31txt small { display: block; font-size: .6rem; letter-spacing: .36em; text-transform: uppercase; color: #8a6d45; }
-html[lang="he"] .ch31txt small { letter-spacing: .04em; font-size: .82rem; }
-.ch31txt h2 { margin: 12px 0 22px; font-weight: 300; font-size: clamp(1.8rem, 3.2vw, 3rem); letter-spacing: .01em; line-height: 1.1; color: #171512; }
-.ch31go { display: inline-flex; align-items: center; min-height: 46px; padding: 0 28px; border: 1px solid rgba(23,21,18,.35); border-radius: 999px; color: #171512; text-decoration: none;
-  font-size: .64rem; letter-spacing: .28em; text-transform: uppercase; transition: background .2s ease, color .2s ease, transform .12s ease; }
+.ch31txt { position: relative; text-align: center; padding: 0 20px clamp(40px, 8vh, 80px); min-height: 150px; }
+.ch31txt small { display: block; font-size: .66rem; letter-spacing: .34em; text-transform: uppercase; color: #8a6d45; opacity: calc(1 - var(--dk)); }
+html[lang="he"] .ch31txt small { letter-spacing: .04em; font-size: .86rem; }
+.ch31txt h2 { margin: -.4em 0 22px; font-weight: 300; font-size: clamp(1.8rem, 3.2vw, 3rem); letter-spacing: .01em; line-height: 1.12; color: #f3ede2; text-wrap: balance;
+  opacity: calc((var(--dk) - .55) * 2.4); transform: translateY(calc((1 - var(--dk)) * 10px)); }
+html[lang="he"] .ch31txt h2 { letter-spacing: 0; }
+.ch31go { display: inline-flex; align-items: center; min-height: 46px; padding: 0 28px; border: 1px solid rgba(233,201,160,.5); border-radius: 999px; color: #f3ede2; text-decoration: none;
+  font-size: .66rem; letter-spacing: .28em; text-transform: uppercase; transition: background .2s ease, color .2s ease, transform .12s ease;
+  opacity: calc((var(--dk) - .7) * 3.4); pointer-events: none; }
+#cham31.ch31.lit .ch31go { pointer-events: auto; }
 html[lang="he"] .ch31go { letter-spacing: 0; font-size: .95rem; }
-.ch31go:hover { background: #171512; color: #fdfdfd; }
+.ch31go:hover { background: #e9c9a0; color: #0b0a09; border-color: #e9c9a0; }
 .ch31go:active { transform: scale(.97); }
-@media (max-width: 760px) { #cham31.ch31 { height: 190svh; } .ch31txt h2 { font-size: 1.6rem; margin-bottom: 18px; } }
-@media (prefers-reduced-motion: reduce) { #cham31.ch31 { height: auto; } .ch31pin { position: relative; } }
+@media (max-width: 760px) { #cham31.ch31 { height: 160svh; } .ch31txt h2 { font-size: 1.65rem; margin-bottom: 18px; } .ch31txt { min-height: 140px; padding-bottom: 56px; } }
+@media (prefers-reduced-motion: reduce) { #cham31.ch31 { height: auto; --dk: 1; } .ch31pin { position: relative; } }

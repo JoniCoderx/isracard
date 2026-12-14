@@ -108,7 +108,7 @@ export function stoneData(cut) {
 const QU = { disp: { value: 1 }, bounces: { value: 4 }, envRot: { value: new THREE.Matrix3() } };
 function diamondMaterial(env, data, quality) {
   return new THREE.ShaderMaterial({
-    uniforms: { uEnv: { value: env }, uPlanes: { value: data.planes }, uN: { value: data.count }, uBright: { value: 1.25 }, uTint: { value: new THREE.Color(1, 1, 1) }, uDisp: QU.disp, uB: QU.bounces, uEnvRot: QU.envRot },
+    uniforms: { uEnv: { value: env }, uPlanes: { value: data.planes }, uN: { value: data.count }, uBright: { value: 1.45 }, uTint: { value: new THREE.Color(1, 1, 1) }, uDisp: QU.disp, uB: QU.bounces, uEnvRot: QU.envRot },
     vertexShader: /* glsl */`
       varying vec3 vPos; varying vec3 vEye; varying mat3 vRot;
       void main(){
@@ -257,7 +257,7 @@ export function createStudio(canvas, opt = {}) {
   QU.disp.value = quality > 0 ? 1 : 0; QU.bounces.value = quality > 0 ? 4 : 3;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance", preserveDrawingBuffer: false });
   const DPR = Math.min(devicePixelRatio || 1, phone ? 2.5 : 1.75), MIN = phone ? Math.min(DPR, 1.75) : 1;
-  renderer.setPixelRatio(DPR); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setPixelRatio(DPR); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
   /* the studio's back wall (opt.backdrop): a soft light from above, warm, falling to dark at the sides, grain against banding */
   const LIGHT = opt.backdrop === "light" || (typeof window !== "undefined" && window.__d21Light);
@@ -391,7 +391,7 @@ export function createStudio(canvas, opt = {}) {
   let free = { left: 0, right: 0, top: 0, bottom: 0 };
   function applyOffset() { if (tryOn) return placeTry(); const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; camera.aspect = w / h;
     const dx = (free.right - free.left) / 2, dy = (free.bottom - free.top) / 2; if (dx || dy) camera.setViewOffset(w, h, dx, dy, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
-  function fitPose(dir = new THREE.Vector3(0, 0.47, 0.88)) {
+  function fitPose(dir = new THREE.Vector3(0.14, 0.4, 0.9)) { /* test31: a little lower and turned, so the front stones face the light */
     const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight, tv = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const fw = Math.max(120, w - free.left - free.right), fh = Math.max(120, h - free.top - free.bottom), A = built ? built.stones.A : 3, B = built ? built.stones.B : 2.5;
     const d1 = (A * 1.14) / (tv * fw / h), d2 = (B * dir.clone().normalize().y * 1.2 + 0.7) / (tv * fh / h);
@@ -511,7 +511,7 @@ export function createStudio(canvas, opt = {}) {
       placeTry(); needRender = true;
     },
     unwear() {
-      if (!tryOn) return; const k = tryOn.keep; if (tryOn.tex) tryOn.tex.dispose(); tryOn = null; renderer.toneMappingExposure = 1.0; scene.background = homeBg(); floor.visible = shadow.visible = true; if (occ) occ.visible = false;
+      if (!tryOn) return; const k = tryOn.keep; if (tryOn.tex) tryOn.tex.dispose(); tryOn = null; renderer.toneMappingExposure = 1.08; scene.background = homeBg(); floor.visible = shadow.visible = true; if (occ) occ.visible = false;
       camera.fov = k.fov; camera.up.set(0, 1, 0); root.rotation.y = k.rot; camera.position.copy(k.pos); controls.target.copy(k.target); camera.lookAt(k.target); applyOffset(); controls.enabled = true; controls.autoRotate = k.auto; needRender = true;
     },
     turnOnWrist(d) { if (tryOn) { root.rotation.y += d; tryOn.spinV = d; needRender = true; } },

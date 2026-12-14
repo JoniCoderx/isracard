@@ -13,9 +13,15 @@ function site(st) {
   if (st.holdShow && !window.__d21NoShow && !matchMedia("(prefers-reduced-motion: reduce)").matches) { st.holdShow();
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.intersectionRatio >= 0.5)) { io.disconnect(); setTimeout(() => st.playShow(), 250); } }, { threshold: [0, 0.5] }); io.observe(st.renderer.domElement); }
 }
+/* test31: the design goes into the message once; a second enquiry replaces the first summary and keeps whatever the
+   customer wrote themselves; the form is set to a bespoke commission */
+let lastSum = "";
 function toForm(rows) {
   const txt = rows.map(([k, v]) => `${k}: ${v}`).join("\n"), m = document.getElementById("fMsg");
-  if (m) { m.value = (T("I would like to talk about this design:", "אשמח לדבר על העיצוב הזה:")) + "\n" + txt + (m.value ? "\n\n" + m.value : ""); m.dispatchEvent(new Event("input", { bubbles: true })); }
+  if (m) { let own = m.value; if (lastSum && own.indexOf(lastSum) === 0) own = own.slice(lastSum.length).replace(/^\n+/, "");
+    const sum = T("I would like to talk about this design:", "אשמח לדבר על העיצוב הזה:") + "\n" + txt; lastSum = sum;
+    m.value = sum + (own ? "\n\n" + own : ""); m.dispatchEvent(new Event("input", { bubbles: true })); }
+  const chip = document.querySelector('#cform .want [data-en="Bespoke commission"]'); if (chip && !chip.classList.contains("on") && chip.getAttribute("aria-checked") !== "true") chip.click();
   /* to the form the way the page's own links go there (the page steers its own scrolling) */
   const link = document.querySelector('a.hbook[href="#concierge"]') || document.querySelector('a[href="#concierge"]'), f = document.getElementById("enquire");
   if (link) link.click(); setTimeout(() => { if (f && Math.abs(f.getBoundingClientRect().top) > innerHeight) f.scrollIntoView(); }, 1400);
@@ -132,7 +138,7 @@ onLang(() => { if (W.on) wearUI(); });
 $("#sheet").onclick = () => { const p = $(".panel"), o = !p.classList.contains("open"); p.classList.toggle("open", o); $("#sheet").setAttribute("aria-expanded", String(o)); };
 $("#enq").onclick = () => { let ct = 0; for (const s of L.list) ct += Math.pow(s.W / CUT_INFO[s.cut].oneCt, 3);
   toForm([[T("Shape", "צורת האבן"), cutName(D.pattern[0].cut)], [T("Stone size", "גודל האבן"), `${fmt(D.base)} ${T("mm", "מ״מ")}`],
-    [T("Metal", "מתכת"), metalName(D.metal)], [T("Wrist", "פרק יד"), `${D.wrist} ${T("cm", "ס״מ")}`], [T("Stones", "אבנים"), `${L.list.length} · ≈${fmt(ct, 2)} ${T("ct", "קראט")}`]]); };
+    [T("Metal", "מתכת"), metalName(D.metal)]]); };
 rebuild(true);
 window.__d21 = { st, D, rebuild }; $("#wait").remove();
 
