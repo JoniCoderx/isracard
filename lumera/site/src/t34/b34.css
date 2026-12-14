@@ -1,0 +1,31 @@
+/* /test34/ refinement pass (the house, 14 Dec 2026) */
+/* the larger piece on phones keeps its tips: the stage's side fade is only a breath */
+@media (max-width: 760px) {
+  html body section#build.d21.acc32s .b32l > .b32stage { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%) !important; mask-image: linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%) !important; }
+}
+/* "Explore in 3D": the expand control says what it opens */
+html body section#build.d21.acc32s .b32fs { width: auto !important; min-width: 44px; padding: 0 12px 0 14px !important; gap: 8px; display: inline-flex !important; align-items: center; border-radius: 999px !important; color: rgba(243,237,226,.86) !important; font: 400 .74rem/1 "Jost", "Heebo", sans-serif; letter-spacing: .08em; }
+html body section#build.d21.acc32s .b32fs .x34 { white-space: nowrap; }
+html[lang="he"] body section#build.d21.acc32s .b32fs { letter-spacing: 0; font-size: .84rem; }
+html body section#build.d21.acc32s .b32fs svg { width: 15px !important; height: 15px !important; }
+html body section#build.d21.acc32s.play33 .b32fs { width: 48px !important; padding: 0 !important; justify-content: center; }
+html body section#build.d21.acc32s.play33 .b32fs .x34 { display: none; }
+@media (max-width: 760px) { html body section#build.d21.acc32s .b32fs { font-size: .7rem; } }
+/* On wrist: the skin tones and wrists sit at the foot of the stage, clear of Save design (both directions) */
+html body section#build.d21.acc32s.wearing .b32stage .wearbar, html[dir="rtl"] body section#build.d21.acc32s.wearing .b32stage .wearbar {
+  top: auto !important; bottom: 10px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; max-width: calc(100% - 24px) !important; }
+html body section#build.d21.acc32s.wearing .b32l > .b32stage::after { display: none; }
+/* less air above the builder */
+@media (max-width: 760px) {
+  html body section#build.d21.acc32s { padding-top: var(--hh, 60px) !important; }
+  html body section#build.d21.acc32s .d21head h2 { margin-top: 6px !important; font-size: 1.75rem !important; }
+  html body section#build.d21.acc32s > .d21head { padding-bottom: 2px !important; }
+}
+@media (min-width: 761px) { html body section#build.d21.acc32s { padding-top: calc(var(--hh, 76px) + 8px) !important; } }
+/* the floating booking bar steps aside over the builder and over the enquiry form */
+body[data-b31] #fab, body[data-b34e] #fab { opacity: 0 !important; transform: translateY(110%) !important; pointer-events: none !important; transition: opacity .2s ease, transform .25s ease !important; }
+/* Edit design: the drawn arrow */
+html body #enquire .ctx32e { gap: 10px; }
+html body #enquire .ctx32e .ar34 { width: 11px; height: 11px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+html[dir="rtl"] body #enquire .ctx32e .ar34 { transform: scaleX(-1); }
+@media (hover: hover) { html body #enquire .ctx32e:hover .ar34 { transform: translate(2px, -2px); } html[dir="rtl"] body #enquire .ctx32e:hover .ar34 { transform: scaleX(-1) translate(2px, -2px); } }
