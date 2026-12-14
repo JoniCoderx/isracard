@@ -11,11 +11,13 @@ html[lang="he"] .rv31line { font-family: "Heebo", "Jost", system-ui, sans-serif;
 /* the hand-over: the pinned black runs straight into the enquiry, with no seam */
 #reveal.rv31 + #enquire { margin-top: 0 !important; }
 @media (max-width: 760px) {
-  #reveal.rv31 { height: 340vh; height: 340svh; }
-  .rv31line { font-size: 1.5rem; bottom: max(12vh, 72px); max-width: 20ch; }
+  #reveal.rv31 { height: 260vh; height: 260svh; }
+  .rv31line { font-size: 1.55rem; bottom: max(15vh, 96px); max-width: 22ch; }
 }
 @media (prefers-reduced-motion: reduce) {
   #reveal.rv31 { height: auto; }
   .rv31pin { position: relative; height: 100svh; }
   .rv31line { opacity: 1; transform: none; }
 }
+
+body[data-r31] #fab { opacity: 0 !important; transform: translateY(110%) !important; pointer-events: none !important; transition: opacity .2s ease, transform .25s ease !important; }
