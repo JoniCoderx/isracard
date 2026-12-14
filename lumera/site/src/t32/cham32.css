@@ -1,0 +1,13 @@
+/* /test32/ chameleon (the house, 14 Dec 2026): no black at the end; the film slides out to the right and the line
+   rises on the white page */
+#cham31.ch31 { background: #fdfdfd !important; height: 190svh; }
+#cham31.ch31 .ch31pin { background: #fdfdfd !important; }
+#cham31.ch31 .ch31txt { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; padding: 0 24px; min-height: 0; pointer-events: none; }
+#cham31.ch31 .ch31txt small { color: #8a6d45; opacity: var(--dk); transform: translateY(calc((1 - var(--dk)) * 14px)); }
+#cham31.ch31 .ch31txt h2 { margin: 18px 0 30px; color: #1c1712; font-size: clamp(2rem, 4vw, 4.2rem); max-width: 18ch;
+  opacity: calc((var(--dk) - .15) * 1.4); transform: translateY(calc((1 - var(--dk)) * 22px)); }
+#cham31.ch31 .ch31go { color: #1c1712; border-color: rgba(28,23,18,.35); opacity: calc((var(--dk) - .5) * 2.2); pointer-events: none; }
+#cham31.ch31.lit .ch31go { pointer-events: auto; }
+#cham31.ch31 .ch31go:hover { background: #1c1712; color: #fdfdfd; border-color: #1c1712; }
+@media (max-width: 760px) { #cham31.ch31 { height: 175svh; } #cham31.ch31 .ch31txt h2 { font-size: 2rem; } }
+@media (prefers-reduced-motion: reduce) { #cham31.ch31 { height: auto; --dk: 1; } #cham31.ch31 .ch31txt { position: relative; inset: auto; padding: 40px 24px 64px; } }

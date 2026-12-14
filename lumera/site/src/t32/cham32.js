@@ -33,16 +33,17 @@
        keeps it, and only there its sides melt into the white */
     var capped = !phone && h > ch * 1.35; if (capped) { h = ch * 1.35; w = h * 16 / 9; }
     var hd = document.getElementById("header"), hb = hd ? hd.offsetHeight * (cw / (cv.clientWidth || cw)) : 0;
-    var x = (cw - w) / 2, y = phone ? (ch - h) / 2 + h * .02 : Math.min(Math.max(0, ch - h), Math.max((ch - h) / 2, hb * .9));
+    /* the close (the house, 14 Dec): the film slides away to the right, leaving the white page for the line */
+    var out = Math.min(1, Math.max(0, (cur - .74) / .12)); out = out * out * (3 - 2 * out);
+    var x = (cw - w) / 2 + out * (cw - (cw - w) / 2 + 8), y = phone ? (ch - h) / 2 + h * .02 : Math.min(Math.max(0, ch - h), Math.max((ch - h) / 2, hb * .9));
     ctx.drawImage(b, x, y, w, h);
-    /* the close: the white gives way to black; the section's own ground follows through --dk */
-    var dk = Math.min(1, Math.max(0, (cur - .74) / .2)); dk = dk * dk * (3 - 2 * dk);
+    /* then the line rises on the white (--dk now only carries the words in; the page stays white) */
+    var dk = Math.min(1, Math.max(0, (cur - .84) / .13)); dk = dk * dk * (3 - 2 * dk);
     if (dk !== lastDk) { lastDk = dk; sec.style.setProperty("--dk", dk.toFixed(3)); sec.classList.toggle("lit", dk > .85); }
     /* the film's edges melt into the section's white */
     var fv = h * .08, ed = function (x0, y0, x1, y1, rx, ry, rw, rh) { var g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, BG); g.addColorStop(1, "rgba(253,253,253,0)"); ctx.fillStyle = g; ctx.fillRect(rx, ry, rw, rh); };
     if (capped) { var fe = w * .05; ed(x, 0, x + fe, 0, x - 1, 0, fe + 1, ch); ed(x + w, 0, x + w - fe, 0, x + w - fe, 0, fe + 1, ch); ctx.fillStyle = BG; ctx.fillRect(0, 0, Math.max(0, x), ch); ctx.fillRect(x + w, 0, Math.max(0, cw - x - w), ch); }
     ed(0, y, 0, y + fv, 0, y - 1, cw, fv + 1); ed(0, y + h, 0, y + h - fv, 0, y + h - fv, cw, fv + 1);
-    if (dk > 0) { ctx.fillStyle = "rgba(0,0,0," + dk.toFixed(3) + ")"; ctx.fillRect(0, 0, cw, ch); }
   }
   function sm(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x; }
   function loop() { raf = 0; var d = target - cur; cur = Math.abs(d) < .0005 ? target : cur + d * .18; draw(); if (cur !== target) raf = requestAnimationFrame(loop); }

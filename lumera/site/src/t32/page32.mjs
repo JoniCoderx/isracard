@@ -24,7 +24,7 @@ export function preview32(outDir) {
     .replace('<h2 data-en="Your tennis bracelet" data-he="צמיד הטניס שלכם">Your tennis bracelet</h2>', '<h2 data-en="Tennis bracelet" data-he="צמיד טניס">Tennis bracelet</h2>')
     /* the signature: written once, a touch slower, like a pen */
     .replace("var t0 = performance.now(), D = 2800;", "var t0 = performance.now(), D = 3400;")
-    .replace(/<\/head>/, () => "<style>\n" + read("acc32.css") + "\n" + read("hdr32.css") + "\n" + read("enq32.css") + "\n</style></head>")
+    .replace(/<\/head>/, () => "<style>\n" + read("acc32.css") + "\n" + read("hdr32.css") + "\n" + read("enq32.css") + "\n" + read("cham32.css") + "\n</style></head>")
     .replace(/<\/body>(?![\s\S]*<\/body>)/, () => "<script>" + read("acc32.js") + "</script><script>" + read("hdr32.js") + "</script><script>" + read("enq32.js") + "</script></body>");
   const dir = path.join(outDir, "test32"); fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), h); console.log("preview written: test32");
