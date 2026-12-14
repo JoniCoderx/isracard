@@ -31,29 +31,33 @@
   function size() { var dpr = Math.min(devicePixelRatio || 1, phone ? 2 : 1.75); cw = Math.round(cv.clientWidth * dpr); ch = Math.round(cv.clientHeight * dpr);
     if (cv.width !== cw || cv.height !== ch) { cv.width = off.width = cw; cv.height = off.height = ch; } draw(); }
   function draw() {
-    var p = cur, e = sm(0, .22, p), t = sm(.1, .88, p), f = Math.min(N - 1, Math.max(0, (p - .04) / .86 * (N - 1)));
+    var p = cur, e = sm(0, .05, p), t = sm(.04, .88, p), f = Math.min(N - 1, Math.max(0, (p - .04) / .86 * (N - 1)));
     var i0 = Math.round(f); if (i0 !== idx) { idx = i0; ensure(); }
     ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, cw, ch);
     var b0 = bms.get(i0) || nearest(i0);
     if (b0) {
       /* the piece: centred below the header, easing a little up and back as the line arrives, so the two never touch */
       var lo0 = sm(.74, .86, p), hd = (document.getElementById("header") || {}).offsetHeight || 0; hd *= cw / (cv.clientWidth || cw);
-      var s = (phone ? Math.min(cw * 1.12, ch * .7) : Math.min(ch * .8, cw * .7)) * (1 - .16 * lo0), x = (cw - s) / 2, y = hd + (ch - hd - s) / 2 - ch * (phone ? .05 : .02) - ch * .07 * lo0;
+      var k = cw / (cv.clientWidth || cw), s = (phone ? Math.min(cw * 1.12, ch * .7) : Math.min(ch * .8, cw * .7, 720 * k)) * (1 - .16 * lo0), x = (cw - s) / 2, y = hd + (ch - hd - s) / 2 - ch * (phone ? .05 : .02) - ch * .07 * lo0;
       ctx.drawImage(b0, x, y, s, s);
       /* the frame's own square never shows: its edges dissolve into the black */
       var fe = s * .16, ed = function (x0, y0, x1, y1, rx, ry, rw, rh) { var lg = ctx.createLinearGradient(x0, y0, x1, y1); lg.addColorStop(0, "#000"); lg.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = lg; ctx.fillRect(rx, ry, rw, rh); };
       ed(x, 0, x + fe, 0, x - 1, y - 1, fe + 1, s + 2); ed(x + s, 0, x + s - fe, 0, x + s - fe, y - 1, fe + 1, s + 2);
       ed(0, y, 0, y + fe, x - 1, y - 1, s + 2, fe + 1); ed(0, y + s, 0, y + s - fe, x - 1, y + s - fe, s + 2, fe + 1);
       /* the light: where the band crosses the piece, the piece itself is brighter */
-      var lx = cw * (-.15 + 1.3 * t), ly = ch * (.18 + .55 * t), R = Math.max(cw, ch) * .42;
+      var lx = cw * (.22 + .56 * t), ly = ch * (.22 + .5 * t), R = Math.max(cw, ch) * .42;
       octx.globalCompositeOperation = "source-over"; octx.clearRect(0, 0, cw, ch); octx.drawImage(b0, x, y, s, s);
       octx.globalCompositeOperation = "destination-in"; var g = octx.createLinearGradient(lx - R, ly - R * .6, lx + R, ly + R * .6);
       g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(.44, "rgba(255,255,255,0)"); g.addColorStop(.5, "rgba(255,255,255,1)"); g.addColorStop(.56, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(255,255,255,0)");
       octx.fillStyle = g; octx.fillRect(0, 0, cw, ch);
       ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = .38 * e * (1 - sm(.9, 1, p)); ctx.drawImage(off, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
       /* and away from it, the studio stays dark */
-      var dk = .62 * (1 - .75 * sm(.72, .95, p)), rg = ctx.createRadialGradient(lx, ly, 0, lx, ly, Math.max(cw, ch) * .8);
-      rg.addColorStop(0, "rgba(0,0,0,0)"); rg.addColorStop(1, "rgba(0,0,0," + dk + ")"); ctx.fillStyle = rg; ctx.fillRect(0, 0, cw, ch);
+      /* outside the light the studio is truly black at first; the pool widens as the light travels, and at the end
+         the whole piece stands lit */
+      var open = sm(.06, .7, p), dk = 1 - .62 * open - .26 * sm(.72, .95, p), pr = Math.max(Math.min(cw, ch) * .5, s * .55) * (.55 + 1.1 * open);
+      var rg = ctx.createRadialGradient(lx, ly, 0, lx, ly, pr);
+      rg.addColorStop(0, "rgba(0,0,0,0)"); rg.addColorStop(.45, "rgba(0,0,0," + (dk * .25).toFixed(3) + ")"); rg.addColorStop(1, "rgba(0,0,0," + dk.toFixed(3) + ")");
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, cw, ch);
     }
     if (e < 1) { ctx.fillStyle = "rgba(0,0,0," + (1 - e) + ")"; ctx.fillRect(0, 0, cw, ch); }
     cv.style.transform = "scale(" + (1.07 - .07 * e) + ") rotateX(" + ((1 - e) * 7).toFixed(2) + "deg) rotateY(" + ((t - .5) * -3).toFixed(2) + "deg)";
