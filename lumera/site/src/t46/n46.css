@@ -1,0 +1,15 @@
+/* /test46/ SILAVU NOIR, alive: each frame breathes, a very slow push in and drift (a different direction for each),
+   and a soft band of light passes across it now and then, as on a film set. Composited only (transform, opacity);
+   paused off screen and for reduced motion */
+@keyframes n46a { from { transform: translate3d(calc(var(--d) * -3.5%), 0, 0) scale(1.02); } to { transform: translate3d(calc(var(--d) * -3.5% + 1.6%), -1.2%, 0) scale(1.09); } }
+@keyframes n46b { from { transform: translate3d(calc(var(--d) * -3.5%), 0, 0) scale(1.08); } to { transform: translate3d(calc(var(--d) * -3.5% - 1.4%), 1%, 0) scale(1.02); } }
+@keyframes n46s { 0%, 62% { transform: translateX(-130%) skewX(-14deg); opacity: 0; } 70% { opacity: 1; } 92% { opacity: .8; } 100% { transform: translateX(170%) skewX(-14deg); opacity: 0; } }
+#noir42 .n42c img { animation: n46a 16s cubic-bezier(.45,0,.55,1) infinite alternate; animation-play-state: paused; }
+#noir42 .n42c:nth-child(even) img { animation-name: n46b; animation-duration: 19s; }
+#noir42 .n42c:nth-child(3n) img { animation-duration: 22s; }
+#noir42 .n42c::before { content: ""; position: absolute; top: -10%; bottom: -10%; left: 0; width: 55%; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,244,222,0), rgba(255,244,222,.13) 50%, rgba(255,244,222,0)); mix-blend-mode: screen;
+  animation: n46s 11s ease-in-out infinite; animation-delay: calc(var(--i) * -1.9s); animation-play-state: paused; }
+#noir42.live .n42c img, #noir42.live .n42c::before { animation-play-state: running; }
+.n42fs figure img { animation: n46a 18s cubic-bezier(.45,0,.55,1) infinite alternate; --d: 0; }
+@media (prefers-reduced-motion: reduce) { #noir42 .n42c img, #noir42 .n42c::before, .n42fs figure img { animation: none !important; } }
