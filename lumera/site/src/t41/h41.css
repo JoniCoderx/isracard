@@ -1,0 +1,18 @@
+/* /test41/ the opening as a campaign of two films: the desert, then LUMIÈRE (SOUL, ICON, MOMENT on her), crossfading
+   over 1.2s as each ends. Two hairlines near the foot tell where the reel is; a sideways swipe on a phone moves it on */
+#hero video.hv2 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; opacity: 0; transition: opacity 1.2s cubic-bezier(.45,0,.55,1); pointer-events: none; z-index: 0; }
+#hero.h41b video.hv2 { opacity: 1; }
+#hero .hcap { transition: opacity .7s ease; }
+#hero.h41b .hcap { opacity: 0 !important; pointer-events: none; }
+#hero .h41p { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 10px; z-index: 6; pointer-events: none; }
+#hero .h41p i { display: block; width: 40px; height: 1px; background: rgba(246,241,230,.24); overflow: hidden; }
+#hero .h41p i b { display: block; height: 100%; width: 100%; background: rgba(246,241,230,.85); transform-origin: 0 50%; transform: scaleX(0); }
+html[dir="rtl"] #hero .h41p { flex-direction: row-reverse; }
+@media (max-width: 760px) { #hero .h41p { bottom: 12px; } #hero video.hv2 { object-position: 50% 50%; } }
+@media (prefers-reduced-motion: reduce) { #hero .h41p { display: none; } }
+/* the builder hands over to the chameleon's white with no hard edge and no empty band: the builder's foot is shorter,
+   and the dark runs on, softening, into the top of the white */
+html body section#build.d21.acc32s { padding-bottom: 40px !important; }
+#cham31.ch31::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 30svh; z-index: 4; pointer-events: none;
+  background: linear-gradient(to bottom, #0a0908 0%, rgba(10,9,8,.82) 16%, rgba(10,9,8,.48) 38%, rgba(10,9,8,.2) 62%, rgba(10,9,8,.05) 84%, rgba(10,9,8,0) 100%); }
+@media (max-width: 760px) { #cham31.ch31::before { height: 22svh; } html body section#build.d21.acc32s { padding-bottom: 28px !important; } }
