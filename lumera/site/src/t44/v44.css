@@ -1,0 +1,122 @@
+/* /test44/ builder lab (desktop): the same live builder in three layouts, switched with ?v=a|b|c or the small switch */
+@media (min-width: 900px) {
+.v44sw { position: fixed; right: 18px; bottom: 18px; z-index: 50; display: flex; gap: 4px; padding: 4px; border-radius: 99px; background: rgba(20,17,13,.86); border: 1px solid rgba(243,237,226,.16); font: 400 11px/1 Jost, sans-serif; letter-spacing: .2em; }
+.v44sw button { border: 0; background: none; color: rgba(243,237,226,.6); padding: 9px 14px; border-radius: 99px; cursor: pointer; font: inherit; letter-spacing: inherit; }
+.v44sw button[aria-pressed="true"] { background: #efe7d8; color: #14110d; }
+
+/* ── A · the showroom: the piece across the whole screen, the choices in one hairline bar at the foot ── */
+html body section#build.d21.acc32s.v44a { display: block !important; position: relative; padding: 0 !important; min-height: 100svh; background: radial-gradient(60% 55% at 50% 46%, #16130f 0%, #070605 55%, #000 100%) !important; }
+html body section#build.d21.acc32s.v44a > .d21head { position: absolute; left: 48px; top: calc(var(--hh, 76px) + 36px); z-index: 4; width: auto !important; margin: 0 !important; padding: 0 !important; text-align: left; }
+html body section#build.d21.acc32s.v44a > .d21head h2 { font-size: 44px !important; }
+html body section#build.d21.acc32s.v44a .b32l { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+html body section#build.d21.acc32s.v44a .b32l > .b32stage { width: 100% !important; height: 100svh !important; border-radius: 0 !important; margin: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; background: transparent !important; }
+html body section#build.d21.acc32s.v44a .b32l > .b32stage::before, html body section#build.d21.acc32s.v44a .b32l > .b32stage::after { display: none !important; }
+html body section#build.d21.acc32s.v44a .b32stage .b33save { left: auto !important; right: 196px !important; top: calc(var(--hh, 76px) + 30px) !important; }
+html body section#build.d21.acc32s.v44a .b32stage .b32fs { right: 40px !important; top: calc(var(--hh, 76px) + 30px) !important; }
+html body section#build.d21.acc32s.v44a .b32hint { position: absolute; left: 50%; bottom: 210px; transform: translateX(-50%); margin: 0 !important; z-index: 3; }
+html body section#build.d21.acc32s.v44a nav.views { position: absolute; right: 48px; bottom: 112px; margin: 0 !important; z-index: 3; }
+html body section#build.d21.acc32s.v44a .b32r { position: absolute !important; left: 48px; right: 48px; bottom: 34px; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; display: flex !important; align-items: center; gap: 28px; z-index: 4; border-top: 1px solid rgba(243,237,226,.14); }
+html body section#build.d21.acc32s.v44a .b32acc { flex: 1; display: flex !important; position: relative; border: 0 !important; }
+html body section#build.d21.acc32s.v44a .b32i { flex: 1; border: 0 !important; position: static !important; }
+html body section#build.d21.acc32s.v44a .b32i + .b32i .b32h { border-left: 1px solid rgba(243,237,226,.14) !important; padding-left: 26px !important; }
+html body section#build.d21.acc32s.v44a .b32h { height: 62px !important; padding: 0 22px 0 0 !important; border: 0 !important; }
+html body section#build.d21.acc32s.v44a .b32h .t { font-size: 11px !important; letter-spacing: .28em !important; text-transform: uppercase; color: rgba(243,237,226,.5) !important; }
+html body section#build.d21.acc32s.v44a .b32i.open .b32h .t { color: #b8935f !important; }
+html body section#build.d21.acc32s.v44a .b32h .v { font-size: 17px !important; color: #f3ede2 !important; }
+html body section#build.d21.acc32s.v44a .b32h .pm { display: none !important; }
+html body section#build.d21.acc32s.v44a .b32b { position: absolute !important; left: 0; right: 0; bottom: calc(100% + 18px); display: flex !important; justify-content: center; }
+html body section#build.d21.acc32s.v44a .b32i:not(.open) .b32b { visibility: hidden; }
+html body section#build.d21.acc32s.v44a .b32b .b32in { overflow: visible !important; }
+html body section#build.d21.acc32s.v44a .b32b .cuts { display: flex !important; gap: 10px !important; }
+html body section#build.d21.acc32s.v44a .b32b .cuts button { width: 92px !important; border-color: transparent !important; background: none !important; }
+html body section#build.d21.acc32s.v44a .b32b .cuts button[aria-pressed="true"] { border-bottom: 1px solid #b8935f !important; border-radius: 0 !important; }
+html body section#build.d21.acc32s.v44a .b32b .seg, html body section#build.d21.acc32s.v44a .b32b .metals { display: flex !important; gap: 14px !important; }
+html body section#build.d21.acc32s.v44a .b32r .cta { flex: none; margin: 0 !important; }
+html body section#build.d21.acc32s.v44a .b32r .cta .go { width: auto !important; height: 50px !important; padding: 0 30px !important; }
+
+/* ── B · the certificate: the piece large on the left, the choices on an ivory card like a jeweller's certificate ── */
+html body section#build.d21.acc32s.v44b { display: grid !important; grid-template-columns: 58fr 42fr; grid-template-rows: auto 1fr; padding: var(--hh, 76px) 0 0 !important; min-height: 100svh; align-items: stretch; }
+html body section#build.d21.acc32s.v44b .b32l { grid-column: 1; grid-row: 1 / 3; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; position: relative; }
+html body section#build.d21.acc32s.v44b .b32l > .b32stage { width: 100% !important; height: calc(100svh - var(--hh, 76px)) !important; border-radius: 0 !important; margin: 0 !important; }
+html body section#build.d21.acc32s.v44b .b32hint { position: absolute; left: 48px; bottom: 96px; margin: 0 !important; z-index: 3; }
+html body section#build.d21.acc32s.v44b nav.views { position: absolute; left: 44px; bottom: 30px; margin: 0 !important; z-index: 3; }
+html body section#build.d21.acc32s.v44b > .d21head, html body section#build.d21.acc32s.v44b .b32r { grid-column: 2; width: auto !important; max-width: none !important; margin: 0 44px 0 12px !important; background: #f1ebe0; color: #1a1611; }
+html body section#build.d21.acc32s.v44b > .d21head { grid-row: 1; margin-top: 28px !important; padding: 40px 44px 6px !important; border-radius: 6px 6px 0 0; text-align: left; }
+html body section#build.d21.acc32s.v44b > .d21head small { color: #8a6d45 !important; }
+html body section#build.d21.acc32s.v44b > .d21head small::before, html body section#build.d21.acc32s.v44b > .d21head small::after { background: #b8935f !important; }
+html body section#build.d21.acc32s.v44b > .d21head h2 { color: #1a1611 !important; font-size: 40px !important; }
+html body section#build.d21.acc32s.v44b .b32r { grid-row: 2; padding: 10px 44px 40px !important; margin-bottom: 36px !important; border-radius: 0 0 6px 6px; display: flex !important; flex-direction: column; }
+html body section#build.d21.acc32s.v44b .b32acc, html body section#build.d21.acc32s.v44b .b32i, html body section#build.d21.acc32s.v44b .b32h { border-color: rgba(26,22,17,.12) !important; }
+html body section#build.d21.acc32s.v44b .b32h .t, html body section#build.d21.acc32s.v44b .b32h .pm { color: #1a1611 !important; }
+html body section#build.d21.acc32s.v44b .b32h .v { color: #8a6d45 !important; }
+html body section#build.d21.acc32s.v44b .b32h .pm::before, html body section#build.d21.acc32s.v44b .b32h .pm::after { background: #1a1611 !important; }
+html body section#build.d21.acc32s.v44b .b32b button, html body section#build.d21.acc32s.v44b .b32b button span { color: rgba(26,22,17,.62) !important; }
+html body section#build.d21.acc32s.v44b .b32b button[aria-pressed="true"], html body section#build.d21.acc32s.v44b .b32b button[aria-pressed="true"] span { color: #1a1611 !important; border-color: #8a6d45 !important; }
+html body section#build.d21.acc32s.v44b .b32b .cuts button { background: #e8e0d2 !important; border-color: transparent !important; }
+html body section#build.d21.acc32s.v44b .b32b .cuts button[aria-pressed="true"] { background: #f7f2e9 !important; border-color: #8a6d45 !important; }
+html body section#build.d21.acc32s.v44b .b32b .seg button, html body section#build.d21.acc32s.v44b .b32b .metals button { border-color: rgba(26,22,17,.18) !important; background: transparent !important; }
+html body section#build.d21.acc32s.v44b .b32r .cta { margin-top: auto !important; padding-top: 20px; }
+html body section#build.d21.acc32s.v44b .b32r .cta .go { background: #14110d !important; color: #f1ebe0 !important; }
+
+/* ── C · the jeweller's table: the piece in a wide band, all three choices open beneath, side by side ── */
+html body section#build.d21.acc32s.v44c { display: block !important; position: relative; padding: var(--hh, 76px) 0 40px !important; }
+html body section#build.d21.acc32s.v44c .b32l { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; position: relative; }
+html body section#build.d21.acc32s.v44c .b32l > .b32stage { width: 100% !important; height: 58svh !important; border-radius: 0 !important; margin: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+html body section#build.d21.acc32s.v44c .b32hint { position: absolute; left: 50%; transform: translateX(-50%); top: calc(58svh - 40px); margin: 0 !important; z-index: 3; }
+html body section#build.d21.acc32s.v44c nav.views { position: absolute; right: 48px; top: calc(58svh - 66px); margin: 0 !important; z-index: 3; }
+html body section#build.d21.acc32s.v44c > .d21head { position: absolute; left: 48px; top: calc(var(--hh, 76px) + 58svh - 104px); z-index: 4; width: auto !important; margin: 0 !important; padding: 0 !important; text-align: left; }
+html body section#build.d21.acc32s.v44c .b32r { width: auto !important; max-width: none !important; margin: 26px 48px 0 !important; padding: 0 !important; display: grid !important; grid-template-columns: 1fr auto; align-items: start; gap: 30px; }
+html body section#build.d21.acc32s.v44c .b32acc { display: grid !important; grid-template-columns: 1.7fr 1fr 1.2fr; border: 0 !important; }
+html body section#build.d21.acc32s.v44c .b32i { border: 0 !important; padding: 0 28px; }
+html body section#build.d21.acc32s.v44c .b32i:first-child { padding-left: 0; }
+html body section#build.d21.acc32s.v44c .b32i + .b32i { border-left: 1px solid rgba(243,237,226,.12) !important; }
+html body section#build.d21.acc32s.v44c .b32h { height: 44px !important; padding: 0 !important; border: 0 !important; pointer-events: none; }
+html body section#build.d21.acc32s.v44c .b32h .t { font-size: 11px !important; letter-spacing: .28em !important; text-transform: uppercase; color: rgba(243,237,226,.5) !important; }
+html body section#build.d21.acc32s.v44c .b32h .v { color: #d6b57f !important; font-size: 15px !important; }
+html body section#build.d21.acc32s.v44c .b32h .pm { display: none !important; }
+html body section#build.d21.acc32s.v44c .b32b { grid-template-rows: 1fr !important; height: auto !important; visibility: visible !important; opacity: 1 !important; }
+html body section#build.d21.acc32s.v44c .b32b .b32in { overflow: visible !important; }
+html body section#build.d21.acc32s.v44c .b32b .cuts { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; }
+html body section#build.d21.acc32s.v44c .b32b .seg { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+html body section#build.d21.acc32s.v44c .b32b .metals { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+html body section#build.d21.acc32s.v44c .b32r .cta { margin: 44px 0 0 !important; }
+html body section#build.d21.acc32s.v44c .b32r .cta .go { width: auto !important; padding: 0 30px !important; }
+}
+@media (min-width: 900px) {
+/* fixes after the first look */
+.v44sw { right: auto; left: 18px; }
+html body section#build.d21.acc32s.v44a > .d21head, html body section#build.d21.acc32s.v44c > .d21head { inset: auto !important; left: 48px !important; max-width: none !important; }
+html body section#build.d21.acc32s.v44a > .d21head { top: calc(var(--hh, 76px) + 36px) !important; }
+html body section#build.d21.acc32s.v44a .b32hint { bottom: auto !important; top: calc(var(--hh, 76px) + 120px); }
+html body section#build.d21.acc32s.v44a .b32h .v { white-space: nowrap; }
+html body section#build.d21.acc32s.v44a .b32b .cuts { flex-wrap: nowrap !important; grid-template-columns: none !important; }
+html body section#build.d21.acc32s.v44a .b32b .cuts button { width: 84px !important; height: auto !important; padding: 10px 0 !important; }
+html body section#build.d21.acc32s.v44a .b32b { padding: 14px 0 6px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.72) 40%); }
+html body section#build.d21.acc32s.v44c .b32l > .b32stage { height: 50svh !important; }
+html body section#build.d21.acc32s.v44c .b32hint { top: calc(50svh - 40px); }
+html body section#build.d21.acc32s.v44c nav.views { top: calc(50svh - 66px); }
+html body section#build.d21.acc32s.v44c > .d21head { top: calc(var(--hh, 76px) + 22px) !important; }
+}
+@media (min-width: 900px) {
+html body section#build.d21.acc32s.v44a > .d21head, html body section#build.d21.acc32s.v44c > .d21head { position: absolute !important; }
+html body section#build.d21.acc32s.v44a #b32-shape-b #d21-cuts { display: flex !important; flex-wrap: nowrap !important; grid-template-columns: none !important; gap: 8px !important; }
+html body section#build.d21.acc32s.v44a #b32-shape-b #d21-cuts > button { width: 84px !important; flex: none !important; }
+html body section#build.d21.acc32s.v44c #b32-shape-b #d21-cuts { grid-template-columns: repeat(4, 1fr) !important; }
+}
+@media (min-width: 900px) {
+html body section#build.d21.acc32s.v44a .b32r { flex-wrap: nowrap !important; }
+html body section#build.d21.acc32s.v44a .b32r > .cta { width: auto !important; flex: none !important; order: 2; }
+html body section#build.d21.acc32s.v44a .b32r > .cta .go { min-width: 0 !important; }
+html body section#build.d21.acc32s.v44c .b32in > *, html body section#build.d21.acc32s.v44c .b32i .b32b .b32in { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+html body section#build.d21.acc32s.v44c .b32l > .b32stage { height: 46svh !important; }
+html body section#build.d21.acc32s.v44c .b32hint { top: calc(46svh - 40px); }
+html body section#build.d21.acc32s.v44c nav.views { top: calc(46svh - 66px); }
+html body section#build.d21.acc32s.v44c .b32stage .b33save { left: auto !important; right: 172px !important; }
+html body section#build.d21.acc32s.v44c #b32-shape-b #d21-cuts { grid-template-columns: repeat(8, 1fr) !important; gap: 4px !important; }
+html body section#build.d21.acc32s.v44c #b32-shape-b #d21-cuts > button { padding: 8px 0 !important; height: auto !important; }
+html body section#build.d21.acc32s.v44c #b32-shape-b #d21-cuts > button span { font-size: 11px !important; }
+}
+@media (min-width: 900px) {
+html body section#build.d21.acc32s.v44a .b32r { flex-direction: row !important; grid-template-columns: none !important; }
+html body section#build.d21.acc32s.v44a .b32acc { justify-content: flex-start !important; width: auto !important; }
+}
