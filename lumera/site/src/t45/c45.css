@@ -1,0 +1,14 @@
+/* /test45/ (the house chose C, 15 Dec): the jeweller's table, its choices centred under the piece */
+@media (min-width: 900px) {
+html body section#build.d21.acc32s.v44c .b32r { display: flex !important; flex-direction: column; align-items: center; margin: 30px auto 0 !important; max-width: 1180px; gap: 34px; }
+html body section#build.d21.acc32s.v44c .b32acc { width: 100%; grid-template-columns: 1.55fr 1fr 1.25fr; }
+html body section#build.d21.acc32s.v44c .b32i { padding: 0 30px !important; display: flex; flex-direction: column; align-items: center; }
+html body section#build.d21.acc32s.v44c .b32h { justify-content: center !important; gap: 14px; width: 100%; }
+html body section#build.d21.acc32s.v44c .b32h .t { flex: none !important; }
+html body section#build.d21.acc32s.v44c .b32b, html body section#build.d21.acc32s.v44c .b32b .b32in { width: 100%; }
+html body section#build.d21.acc32s.v44c .b32b .seg, html body section#build.d21.acc32s.v44c .b32b .metals { justify-content: center !important; display: flex !important; flex-wrap: nowrap; }
+html body section#build.d21.acc32s.v44c #b32-shape-b #d21-cuts { justify-content: center; }
+html body section#build.d21.acc32s.v44c .b32r .cta { margin: 0 !important; }
+html body section#build.d21.acc32s.v44c .b32r .cta .go { padding: 0 76px 0 40px !important; position: relative; }
+html body section#build.d21.acc32s.v44c .b32r .cta .go > * { flex: none; }
+}
