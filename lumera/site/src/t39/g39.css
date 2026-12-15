@@ -1,0 +1,30 @@
+/* /test39/ (the house's review, 15 Dec) */
+/* the collection: fewer stars behind the three cards */
+html body #collection.c14col > .c14sky { opacity: .38 !important; }
+/* the header: the small words a touch larger */
+@media (min-width: 761px) {
+  html body div#silavu header#header nav#topnav > a { font-size: 11.5px !important; }
+  html body div#silavu header#header div.hr > a.btn.hbook, html body div#silavu header#header div.hr > button#langBtn.lang { font-size: 10.5px !important; }
+}
+/* the five pieces, as an exhibition: one row on one white, larger, each piece's name only; a second angle on hover */
+#gal38 { --g38w: clamp(280px, 27vw, 460px); padding-bottom: clamp(64px, 7vw, 104px); }
+#gal38 .g38rows { display: block; }
+#gal38 .g38row { gap: clamp(20px, 2.4vw, 40px); padding: 0 clamp(24px, 4vw, 64px); }
+#gal38 .g38t .g38i { aspect-ratio: 1; background: #fdfdfd; position: relative; }
+#gal38 .g38t img { mix-blend-mode: multiply; position: absolute; inset: 0; transition: opacity .5s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+#gal38 .g38t img.lift { filter: brightness(1.1) contrast(1.03); }
+#gal38 .g38t img + img { opacity: 0; }
+@media (hover: hover) { #gal38 .g38t:hover img { transform: none; } #gal38 .g38t:hover img:first-child { opacity: 0; } #gal38 .g38t:hover img + img { opacity: 1; } }
+#gal38 .g38t span { justify-content: center; padding-top: 18px; font-size: .8rem; letter-spacing: .32em; }
+#gal38 .g38t span i { display: none; }
+/* phones: the row is swiped, one piece at a time, the next one showing at the edge */
+@media (max-width: 760px) {
+  #gal38 { --g38w: 72vw; }
+  #gal38 .g38rows { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  #gal38 .g38rows::-webkit-scrollbar { display: none; }
+  #gal38 .g38row { transform: none !important; padding: 0 14vw; gap: 16px; }
+  #gal38 .g38t { scroll-snap-align: center; }
+}
+/* less white between the chameleon's line and the collection */
+#gal38 { margin-top: -32svh !important; }
+@media (max-width: 760px) { #gal38 { margin-top: -26svh !important; } }
