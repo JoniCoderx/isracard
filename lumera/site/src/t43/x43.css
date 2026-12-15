@@ -1,0 +1,8 @@
+/* /test43/ (the house, 15 Dec): on very wide screens (21:9 and wider, the 49" 32:9 included) the box no longer spreads
+   across the whole width. It is held to a frame about twice as wide as it is tall, in the middle, and its two sides
+   melt into the black on either side instead of ending in a cut */
+@media (min-aspect-ratio: 21/9) and (min-width: 761px) {
+  html body #stonepin #boxcv { left: 50%; right: auto; width: min(100%, calc(100svh * 2.2)); translate: -50% 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.35) 5%, #000 16%, #000 84%, rgba(0,0,0,.35) 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.35) 5%, #000 16%, #000 84%, rgba(0,0,0,.35) 95%, transparent 100%); }
+}
