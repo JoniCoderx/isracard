@@ -1,0 +1,18 @@
+/* /test47/ (the house, 15 Dec) */
+/* the chameleon on black marble: the section, its words and its button on black; no dusk band from the builder */
+#cham31.ch31 { background: #000 !important; }
+#cham31.ch31::before { display: none !important; }
+#cham31.ch31 .ch31txt small { color: #b8935f !important; }
+#cham31.ch31 .ch31txt h2, #cham31.ch31 .ch31txt h2 .c32 { color: #f3ede2 !important; }
+#cham31.ch31 .ch31go { color: #f3ede2 !important; border-color: rgba(243,237,226,.38) !important; }
+@media (hover: hover) { #cham31.ch31 .ch31go:hover { background: #f3ede2 !important; color: #0a0908 !important; } }
+/* SILAVU NOIR: the house's own films in the frames (the code's breathing and light band step aside once a film plays) */
+#noir42 .n42c video, .n42fs figure video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+#noir42 .n42c video { left: -6%; width: 112%; max-width: none; transform: translate3d(calc(var(--d) * -3.5%), 0, 0); }
+#noir42 .n42c.n47on video, .n42fs figure.n47on video { opacity: 1; }
+#noir42 .n42c.n47on img { animation: none !important; }
+#noir42 .n42c.n47on::before { display: none; }
+.n42fs figure { position: relative; }
+.n42fs figure video { position: static; opacity: 0; width: auto; height: auto; max-width: min(92vw, 1120px); max-height: 88svh; border-radius: 10px; display: none; }
+.n42fs figure.n47on video { display: block; opacity: 1; }
+.n42fs figure.n47on img { display: none; }
