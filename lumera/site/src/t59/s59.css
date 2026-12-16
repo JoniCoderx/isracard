@@ -1,0 +1,66 @@
+/* /test59/ the panther's words, set as an editorial close: THE SIGNATURE above, between two gold hairlines; the line in
+   two parts (ivory, then champagne), about a third larger; the way to the concierge in a thin outline with an arrow.
+   They arrive once the panther has settled on the left (.q59in, held with a margin so the threshold cannot flicker):
+   hairlines open from the centre, the signature appears, each line rises 14px out of its own mask (180ms apart), one
+   pass of reflected light crosses the words, then the button. About 1.4s. On the way back they leave together, quickly. */
+#pan54 .q54t.q59 { opacity: 1 !important; transform: none !important; gap: 0; pointer-events: none; }
+#pan54.lit .q54t.q59 { pointer-events: none; }
+#pan54 .q54t.q59.q59in { pointer-events: auto; }
+
+#pan54 .q59sig { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.4vw, 22px); margin: 0 0 clamp(18px, 2vw, 28px); direction: ltr;
+  font: 400 clamp(.66rem, .78vw, .8rem)/1 "Jost", sans-serif; letter-spacing: .58em; text-transform: uppercase; color: #cdb187; white-space: nowrap; }
+#pan54 .q59sig span { padding-left: .58em; opacity: 0; }
+#pan54 .q59sig i { display: block; width: clamp(34px, 4.2vw, 72px); height: 1px; transform: scaleX(0); }
+#pan54 .q59sig i:first-child { background: linear-gradient(90deg, rgba(205,177,135,0), rgba(205,177,135,.7)); transform-origin: 100% 50%; }
+#pan54 .q59sig i:last-child { background: linear-gradient(90deg, rgba(205,177,135,.7), rgba(205,177,135,0)); transform-origin: 0 50%; }
+
+#pan54 .q54t.q59 h2 { margin: 0; max-width: none !important; font-family: "Jost", "Heebo", sans-serif; font-weight: 300; text-transform: none; letter-spacing: .004em; line-height: 1.1;
+  font-size: clamp(1.95rem, 7.9vw, 2.6rem) !important; text-wrap: nowrap; text-shadow: none; }
+html[data-ns] #pan54 .q54t.q59 h2 { font-family: "Heebo", "Jost", sans-serif; letter-spacing: 0; }
+#pan54 .q59m { display: block; overflow: hidden; padding: .06em .12em .12em; margin: -.06em -.12em -.12em; }
+#pan54 .q59m > span { display: inline-block; opacity: 0; transform: translate3d(0, 14px, 0);
+  -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 300% 100%; background-repeat: no-repeat; background-position: 100% 0; }
+#pan54 .q59a { background-image: linear-gradient(105deg, #f3ede2 0 40%, #fffaf0 47%, #ffffff 50%, #fffaf0 53%, #f3ede2 60% 100%); }
+#pan54 .q59b { background-image: linear-gradient(105deg, #d6c19b 0 40%, #f1e2c2 47%, #fff6e2 50%, #f1e2c2 53%, #d6c19b 60% 100%); }
+
+#pan54 .q54go.q59go { margin-top: clamp(26px, 2.6vw, 38px); gap: 14px; min-height: 46px; padding: 0 26px 0 30px; border: 1px solid rgba(205,177,135,.5); background: transparent;
+  color: #f3ede2; font-size: .72rem; letter-spacing: .26em; opacity: 0; transform: translate3d(0, 8px, 0);
+  transition: background .2s ease, color .2s ease, border-color .2s ease; }
+html[data-ns] #pan54 .q54go.q59go { letter-spacing: 0; font-size: .92rem; }
+#pan54 .q59go svg { width: 22px; height: 10px; flex: none; fill: none; stroke: currentColor; stroke-width: 1; transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+html[dir="rtl"] #pan54 .q59go svg { scale: -1 1; }
+#pan54 .q54go.q59go:hover { background: rgba(205,177,135,.12); border-color: #cdb187; color: #fff; }
+#pan54 .q59go:hover svg { transform: translateX(4px); }
+html[dir="rtl"] #pan54 .q59go:hover svg { transform: translateX(-4px); }
+
+/* leaving: everything goes together in a quarter of a second; the positions reset only once it is invisible */
+#pan54 .q59sig i, #pan54 .q59sig span, #pan54 .q59m > span, #pan54 .q54go.q59go {
+  transition: opacity .24s ease, transform 0s linear .26s, background-position 0s linear .26s, background-color .2s ease, color .2s ease, border-color .2s ease; }
+#pan54 .q59sig i { transition: opacity .24s ease, transform .24s ease; }
+/* arriving */
+#pan54 .q59in .q59sig i { transform: scaleX(1); transition: transform .62s cubic-bezier(.22,1,.36,1) 0s; }
+#pan54 .q59in .q59sig span { opacity: 1; transition: opacity .55s cubic-bezier(.33,1,.68,1) .16s; }
+#pan54 .q59in .q59m > span { opacity: 1; transform: none; background-position: 0 0;
+  transition: opacity .5s cubic-bezier(.33,1,.68,1) .32s, transform .72s cubic-bezier(.22,1,.36,1) .32s, background-position .78s cubic-bezier(.45,.05,.35,1) .66s; }
+#pan54 .q59in .q59m + .q59m > span { transition-delay: .5s, .5s, .74s; }
+#pan54 .q59in .q54go.q59go { opacity: 1; transform: none;
+  transition: opacity .45s cubic-bezier(.33,1,.68,1) .95s, transform .5s cubic-bezier(.22,1,.36,1) .95s, background .2s ease, color .2s ease, border-color .2s ease; }
+
+/* desktop: the composition stands centred in the space the panther leaves on the right */
+@media (min-width: 900px) {
+  #pan54 .q54t.q59 h2 { font-size: clamp(2.3rem, 3.5vw, 3.65rem) !important; }
+}
+/* phones: beneath the jewellery, a little higher than before so the block breathes above the screen's lower edge */
+@media (max-width: 760px) {
+  #pan54 .q54t.q59 { bottom: max(64px, 10svh); padding: 0 20px; }
+  #pan54 .q59sig { letter-spacing: .5em; }
+  #pan54 .q59sig span { padding-left: .5em; }
+  #pan54 .q54go.q59go { margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pan54 .q59sig i, #pan54 .q59sig span, #pan54 .q59m > span, #pan54 .q54go.q59go { opacity: 1 !important; transform: none !important; background-position: 100% 0 !important; transition: none !important; }
+  #pan54 .q54t.q59 { pointer-events: auto; }
+}
+/* THE SIGNATURE stays in English and keeps its spacing on the Hebrew page */
+html[data-ns] #pan54 .q59sig { letter-spacing: .58em !important; font-family: "Jost", sans-serif !important; }
+@media (max-width: 760px) { html[data-ns] #pan54 .q59sig { letter-spacing: .5em !important; } }
