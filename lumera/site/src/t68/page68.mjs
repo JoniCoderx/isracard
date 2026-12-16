@@ -24,6 +24,9 @@ export function preview68(outDir) {
     if (h.indexOf(x) < 0) { console.warn("test68: not found " + x); return; } h = h.split(x).join(y); }
   if (h.split("</head>").length !== 2) { console.warn("test68: head"); return; }
   h = h.replace("</head>", "<style>" + fs.readFileSync(new URL("./v68.css", import.meta.url), "utf8") + "</style></head>");
+  /* the social icons' one light, when the footer first comes into view */
+  if (h.split("</body>").length !== 2) { console.warn("test68: body"); return; }
+  h = h.replace("</body>", '<script>(function(){if(!("IntersectionObserver" in window))return;var l=[].slice.call(document.querySelectorAll("#end .f13soc"));var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("s68in");io.unobserve(e.target);}});},{threshold:.6});l.forEach(function(u){io.observe(u);});})();</script></body>');
   h = h.replace(/data-film-m="noir47\/([0-9a-z-]+)-640\.mp4"/g, 'data-film-m="noir47/$1-856.mp4"').replace(/v\/(moment|icon|soul)-film-720\.mp4/g, "v/$1-film.mp4");
   if (/-640\.mp4|-film-720\.mp4/.test(h)) console.warn("test68: a small phone film is still referenced");
   const dir = path.join(outDir, "test68"); fs.mkdirSync(dir, { recursive: true });
