@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Collection · SILAVU</title>
+<meta name="description" content="SILAVU fine jewellery: seven pieces around one signature, in 18k gold. Made to order, seen in private, by appointment.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/jost-normal-latin-b58a58.woff2">
+<style>
+@font-face{font-family:'Jost';font-style:normal;font-weight:300 600;font-display:swap;src:url(../fonts/jost-normal-latin-ext-1bb29f.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Jost';font-style:normal;font-weight:300 600;font-display:swap;src:url(../fonts/jost-normal-latin-b58a58.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/heebo-normal-hebrew-f1f7cf.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Silavu Name';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/urbanist-normal-all-e470a5.woff2) format('woff2');unicode-range:U+41,U+49,U+4c,U+53,U+55-56,U+61,U+69,U+6c,U+73,U+75-76}
+
+:root{
+  --bg:#000;--p1:#0b0b0b;--p2:#111;--ink:#f3ede2;--mut:rgba(243,236,224,.62);--dim:rgba(243,236,224,.42);
+  --gold:#d9bd8f;--gold2:#b8935f;--hair:rgba(222,200,156,.3);--hair2:rgba(222,200,156,.16);
+  --plate:#f3f3f1;--ease:cubic-bezier(.2,.8,.2,1);--g:16px;--gap:12px;--max:1360px;
+  color-scheme:dark;
+}
+@media (min-width:700px){:root{--g:32px;--gap:20px}}
+@media (min-width:1000px){:root{--g:48px;--gap:28px}}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);overflow-x:clip;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+html[lang=he] body{font-family:Heebo,Jost,system-ui,sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block;max-width:100%}
+bdi{unicode-bidi:isolate}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.lbl{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:400}
+html[dir=rtl] .lbl{letter-spacing:.04em;font-size:12.5px;font-weight:400}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 26px;border:1px solid var(--hair);border-radius:999px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--ink);font-weight:400;white-space:nowrap;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .12s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.fill{background:var(--gold);border-color:var(--gold);color:#0a0806}
+@media (hover:hover){.btn:hover{border-color:var(--gold);color:var(--gold)}.btn.fill:hover{background:#e6cfa6;color:#0a0806}}
+html[dir=rtl] .btn{letter-spacing:.02em;font-size:14px}
+
+/* top bar */
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;padding:0 var(--g);padding-top:env(safe-area-inset-top)}
+.home{display:inline-flex;direction:ltr;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.home svg{height:26px;width:auto;fill:currentColor}
+.wm{font-family:'Silavu Name',Urbanist,Jost,sans-serif;font-weight:500;font-size:13px;letter-spacing:.42em;padding-inline-start:.42em;direction:ltr}
+.back{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--mut);transition:color .2s ease}
+.back i{width:18px;height:1px;background:currentColor;position:relative}
+.back i::before{content:"";position:absolute;inset-inline-start:0;top:-3px;width:7px;height:7px;border-inline-start:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);transform-origin:center}
+html[dir=rtl] .back i::before{transform:rotate(-45deg)}
+@media (hover:hover){.back:hover{color:var(--ink)}}
+.back span{display:none}
+.tr{justify-self:end;display:flex;align-items:center;gap:14px}
+.tr .btn{display:none;min-height:40px;padding:0 20px;font-size:10.5px}
+.lng{min-width:44px;min-height:44px;font-size:12px;letter-spacing:.16em;color:var(--mut);border-radius:999px;transition:color .2s ease}
+html[lang=he] .lng{font-family:Jost,sans-serif}
+@media (hover:hover){.lng:hover{color:var(--ink)}}
+@media (min-width:1000px){.top{height:84px}.back span{display:inline}.tr .btn{display:inline-flex}.home svg{height:30px}.wm{font-size:14px}}
+
+/* intro */
+.intro{text-align:center;padding:30px var(--g) 30px;max-width:1100px;margin:0 auto}
+.intro .lbl{color:var(--gold);margin:0 0 18px}
+.intro h1{margin:0;font-weight:300;font-size:clamp(30px,8.4vw,64px);line-height:1.08;letter-spacing:.2em;text-transform:uppercase;padding-inline-start:.2em}
+html[dir=rtl] .intro h1{letter-spacing:0;padding:0;font-weight:300;font-size:clamp(36px,10vw,68px)}
+.intro p.lede{text-wrap:balance;margin:16px auto 0;max-width:34ch;color:var(--mut);font-size:16px;line-height:1.7}
+@media (min-width:1000px){.intro{padding:34px var(--g) 40px}.intro .lbl{margin-bottom:20px}.intro h1{font-size:54px;white-space:nowrap}.intro p.lede{font-size:17px;margin-top:20px;max-width:44ch}}
+
+/* sticky tabs */
+.sent{height:1px}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.94);border-block:1px solid var(--hair2);transition:border-color .25s ease}
+.tabs.stuck{border-top-color:transparent}
+.tin{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr;align-items:center;height:52px;padding:0 6px}
+.tin>.tmk,.tin>.tend{display:none}
+.tmk{display:flex;align-items:center;justify-content:flex-start;height:44px;color:var(--ink);opacity:0;transform:translateY(4px);transition:opacity .25s var(--ease),transform .25s var(--ease);pointer-events:none}
+.tmk svg{height:22px;width:auto;fill:currentColor}
+.stuck .tmk{opacity:1;transform:none;pointer-events:auto}
+.tl{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent)}
+.tl::-webkit-scrollbar{display:none}
+.tab:first-child{margin-inline-start:auto}.tab:last-child{margin-inline-end:auto}
+.tab{position:relative;flex:none;min-height:44px;padding:0 8px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:400;color:var(--dim);transition:color .2s ease}
+.tab::after{content:"";position:absolute;left:8px;right:8px;bottom:6px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .25s var(--ease)}
+.tab[aria-selected=true]{color:var(--ink)}
+.tab[aria-selected=true]::after{transform:none}
+.tab sup{display:none;font-size:8.5px;letter-spacing:.06em;color:var(--gold);margin-inline-start:4px;vertical-align:5px;font-weight:400}
+html[dir=rtl] .tab{letter-spacing:0;font-size:14px;padding:0 10px}
+@media (hover:hover){.tab:hover{color:var(--ink)}}
+.tend{display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.tend .cnt,.tend .btn{display:none}
+@media (min-width:1000px){
+  .tin{grid-template-columns:220px 1fr 220px;height:60px;padding:0 var(--g)}
+  .tin>.tmk{display:flex}.tin>.tend{display:flex}
+  .tab{padding:0 16px;font-size:11px;letter-spacing:.26em}.tab::after{left:16px;right:16px}
+  .tab sup{display:inline}
+  .tend .cnt{display:block;color:var(--dim);white-space:nowrap}
+  .tend .btn{display:inline-flex;min-height:38px;padding:0 18px;font-size:10px;opacity:0;transform:translateY(4px);transition:opacity .25s var(--ease),transform .25s var(--ease),background-color .2s ease,border-color .2s ease,color .2s ease;pointer-events:none}
+  .stuck .tend .btn{opacity:1;transform:none;pointer-events:auto}
+  .stuck .tend .cnt{display:none}
+}
+
+/* the vitrine */
+.vit{max-width:var(--max);margin:0 auto;padding:28px var(--g) 0;display:flex;flex-wrap:wrap;gap:40px var(--gap);justify-content:center;transition:opacity .18s ease}
+.vit.fade{opacity:0}
+.case{position:relative;flex:0 0 calc((100% - var(--gap))/2);min-width:0}
+.case:first-child{flex-basis:100%}
+.vit.f .case{flex-basis:calc((100% - var(--gap))/2)}
+.vit.f.solo .case,.vit.f.odd .case.lead{flex-basis:100%}
+.case[hidden]{display:none}
+@media (min-width:1000px){
+  .vit{padding-top:48px;row-gap:64px}
+  .case,.case:first-child{flex-basis:calc((100% - 3*var(--gap))/4)}
+  .case.big,.case.big:first-child{flex-basis:calc((100% - 2*var(--gap))/3)}
+  .vit.f .case{flex-basis:calc((100% - 2*var(--gap))/3)}
+  .vit.f.odd .case.lead{flex-basis:calc((100% - 2*var(--gap))/3)}
+  .vit.f.solo .case{flex-basis:min(520px,100%)}
+}
+.lnk{display:block;text-decoration:none;color:inherit;outline-offset:6px}
+.glass{position:relative;display:block;padding:6px;border:1px solid rgba(222,200,156,.12);background:linear-gradient(180deg,#0f0e0c,#050505 60%);transition:border-color .3s ease}
+.glass::before{content:"";position:absolute;left:12%;right:12%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(232,212,176,.55),transparent);pointer-events:none}
+@media (min-width:1000px){.glass{padding:12px}}
+.plate{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--plate);touch-action:pan-y;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plate .ib{opacity:0;transition:opacity .3s ease}
+.plate::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 0 80px rgba(28,22,14,.13);background:linear-gradient(180deg,rgba(0,0,0,.07),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 78%,rgba(0,0,0,.12))}
+.spot{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(circle at var(--mx,50%) var(--my,44%),rgba(255,248,236,.08) 0,rgba(0,0,0,0) 26%,rgba(8,6,4,.34) 78%)}
+.case.alt .ib{opacity:1}
+@media (hover:hover){
+  .lnk:hover .ib{opacity:1}
+  .lnk:hover .spot{opacity:1}
+  .lnk:hover .glass{border-color:rgba(222,200,156,.34)}
+  .lnk:hover .nm{color:#fff}
+}
+.flip{position:absolute;top:10px;inset-inline-end:10px;display:flex;gap:4px;z-index:2}
+.flip i{display:block;width:14px;height:2px;background:rgba(20,16,10,.22);transition:background-color .25s ease}
+.flip i.on{background:rgba(20,16,10,.7)}
+.case.alt .flip i{background:rgba(255,255,255,.4)}.case.alt .flip i:not(.on){background:rgba(255,255,255,.95)}
+@media (min-width:1000px){.flip{top:18px;inset-inline-end:18px}}
+@media (hover:hover) and (pointer:fine){.flip{display:none}}
+.cap{display:block;padding:16px 2px 0}
+.cap .k{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.cap .ref{color:var(--dim);letter-spacing:.14em;font-size:9.5px;font-variant-numeric:tabular-nums;display:none}
+.case:first-child .ref{display:inline}
+.cap .nm{display:block;margin-top:8px;font-size:17px;letter-spacing:.26em;line-height:1.2;color:var(--ink);transition:color .2s ease}
+.case:first-child .nm{font-size:24px;letter-spacing:.3em}
+.cap .mt{display:block;margin-top:6px;color:var(--mut);font-size:13.5px;line-height:1.4}
+.cap .pr{display:block;margin-top:10px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(243,236,224,.78)}
+html[dir=rtl] .cap .k{letter-spacing:0;font-size:13px}
+html[dir=rtl] .cap .pr{letter-spacing:0;font-size:13px}
+html[dir=rtl] .cap .mt{font-size:14.5px}
+@media (min-width:1000px){
+  .cap{padding-top:22px}
+  .cap .ref{display:inline}
+  .cap .nm,.case:first-child .nm{font-size:21px;letter-spacing:.3em;margin-top:10px}
+  .case.big .nm{font-size:26px}
+  .cap .mt{font-size:14.5px}
+}
+
+/* campaign moment */
+.moment{flex:0 0 100vw;margin:16px calc(50% - 50vw) 8px;position:relative;background:#000}
+.mv{position:relative;aspect-ratio:4/5;overflow:hidden;background:#0b0b0b}
+.mv img,.mv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mv video{opacity:0;transition:opacity .6s ease}
+.mv video.on{opacity:1}
+.mv::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,rgba(0,0,0,0),#000);pointer-events:none}
+.mc{position:relative;margin-top:-56px;padding:0 var(--g) 20px;text-align:center}
+.mc .lbl{color:var(--gold);margin:0}
+.mc .q{margin:14px auto 0;font-size:25px;line-height:1.3;letter-spacing:.02em;max-width:17ch;font-weight:300}
+.mc .s{margin:12px auto 22px;color:var(--mut);font-size:15px;max-width:32ch}
+html[dir=rtl] .mc .q{font-size:27px;letter-spacing:0}
+@media (min-width:1000px){
+  .moment{margin:24px calc(50% - 50vw) 16px;border-block:1px solid var(--hair2)}
+  .mi{max-width:var(--max);margin:0 auto;padding:0 var(--g);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--gap)}
+  .mv{height:min(80vh,720px);aspect-ratio:4/5;justify-self:start}
+  .mv::after{display:none}
+  .mi{grid-template-columns:auto 1fr;gap:0 clamp(48px,9vw,140px)}
+  .moment{padding:56px 0}
+  .mc{position:static;margin:0;background:none;padding:0;text-align:start;max-width:480px}
+  .mc .q{font-size:38px;max-width:16ch;margin:22px 0 0;line-height:1.22}
+  html[dir=rtl] .mc .q{font-size:40px}
+  .mc .s{margin:20px 0 34px;font-size:16px}
+}
+
+/* close */
+.end{text-align:center;padding:96px var(--g) 64px}
+.end svg{height:34px;width:auto;fill:var(--gold);margin:0 auto 26px}
+.end h2{margin:0;font-weight:300;font-size:24px;letter-spacing:.24em;text-transform:uppercase;padding-inline-start:.24em}
+html[dir=rtl] .end h2{letter-spacing:0;padding:0;font-size:28px}
+.end p{color:var(--mut);margin:14px auto 30px;max-width:36ch}
+footer{border-top:1px solid var(--hair2);padding:26px var(--g) calc(26px + env(safe-area-inset-bottom));text-align:center;color:var(--dim);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+html[dir=rtl] footer{letter-spacing:0;font-size:13px}
+@media (min-width:1000px){.end{padding:150px var(--g) 110px}.end h2{font-size:30px}}
+
+/* piece view */
+.pv{position:fixed;inset:0;z-index:60;background:#000;overflow-y:auto;overscroll-behavior:contain;opacity:0;transition:opacity .24s var(--ease);-webkit-overflow-scrolling:touch}
+.pv.on{opacity:1}
+.pv[hidden]{display:none}
+.pvIn{position:relative;min-height:100%;background:#000}
+.pvX{position:fixed;z-index:4;top:calc(10px + env(safe-area-inset-top));inset-inline-end:10px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.74);border:1px solid rgba(222,200,156,.28);transition:border-color .2s ease,transform .12s var(--ease)}
+.pvX:active{transform:scale(.97)}
+.pvX::before,.pvX::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1px;background:var(--ink);transform:translate(-50%,-50%) rotate(45deg)}
+.pvX::after{transform:translate(-50%,-50%) rotate(-45deg)}
+@media (hover:hover){.pvX:hover{border-color:var(--gold)}}
+.pvG{position:relative}
+.trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.trk::-webkit-scrollbar{display:none}
+.sl{position:relative;flex:0 0 100%;aspect-ratio:1;scroll-snap-align:center;scroll-snap-stop:always;background:var(--plate);overflow:hidden;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.sl.mac{cursor:none}
+@media (hover:none){.sl.mac{cursor:auto}}
+.tag{position:absolute;z-index:2;bottom:12px;inset-inline-start:12px;display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:999px;background:rgba(8,7,6,.62);color:var(--ink);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;pointer-events:none;direction:inherit}
+.tag b{font-weight:400;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.tag em{font-style:normal;color:var(--mut)}
+.tag em:empty{display:none}
+html[dir=rtl] .tag{letter-spacing:0;font-size:12px}
+.nav{position:absolute;z-index:2;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:rgba(8,7,6,.5);border:1px solid rgba(222,200,156,.22);display:none;transition:border-color .2s ease,opacity .2s ease,transform .12s var(--ease)}
+.nav:active{transform:scale(.97)}
+.nav::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-top:1px solid var(--ink);border-right:1px solid var(--ink);transform:translate(-65%,-50%) rotate(45deg)}
+.nav.pv0{left:16px}.nav.pv0::before{transform:translate(-35%,-50%) rotate(-135deg)}
+.nav.pv1{right:16px}
+.nav:disabled{opacity:0;pointer-events:none}
+@media (hover:hover){.nav:hover{border-color:var(--gold)}}
+.segs{display:flex;gap:4px;padding:14px var(--g) 0}
+.segs i{flex:1;height:1px;background:rgba(243,236,224,.18);transition:background-color .25s ease}
+.segs i.on{background:var(--gold)}
+.thumbs{display:none}
+.loupe{position:fixed;z-index:5;left:0;top:0;width:150px;height:150px;border-radius:50%;pointer-events:none;background-color:var(--plate);background-repeat:no-repeat;border:1px solid var(--gold);box-shadow:0 0 0 4px rgba(10,8,6,.55),0 0 0 5px rgba(217,189,143,.5),0 24px 50px rgba(0,0,0,.5);opacity:0;transition:opacity .15s ease}
+.loupe.on{opacity:1}
+@media (min-width:1000px){.loupe{width:220px;height:220px}}
+.pvT{padding:26px var(--g) calc(120px + env(safe-area-inset-bottom));max-width:620px}
+.pvT .lbl{color:var(--gold);margin:0}
+.pvT h2{margin:12px 0 0;font-weight:300;line-height:1.1}
+.pvT h2 small{display:block;font-size:11px;letter-spacing:.42em;color:var(--mut);margin-bottom:8px;font-family:'Silavu Name',Urbanist,Jost,sans-serif;font-weight:500}
+.pvT h2 bdi{font-size:34px;letter-spacing:.3em}
+.pvT .sh{margin:18px 0 0;font-size:18px;line-height:1.55;color:var(--ink)}
+.pvT .lg{margin:16px 0 0;color:var(--mut);font-size:15.5px;line-height:1.75;max-width:60ch}
+html[dir=rtl] .pvT .sh{font-size:19px}
+html[dir=rtl] .pvT .lg{font-size:16.5px}
+.det{margin:28px 0 0;border-top:1px solid var(--hair2)}
+.det div{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--hair2)}
+.det dt{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);padding-top:4px;font-weight:400}
+.det dd{margin:0;font-size:15px;line-height:1.5}
+.det dd.num{font-variant-numeric:tabular-nums;letter-spacing:.08em}
+html[dir=rtl] .det dt{letter-spacing:0;font-size:13px;padding-top:1px}
+.por{margin:22px 0 0;color:var(--mut);font-size:13px;line-height:1.7}
+.ctas{display:flex;gap:10px;margin-top:26px}
+.ctas .btn{flex:1;padding:0 14px}
+.pvCta{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:22px var(--g) calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.92) 34%)}
+.pvCta .btn{min-height:50px}
+.ctas .btn.d{display:none}
+.discm{display:flex;width:100%;margin-top:22px}
+@media (min-width:1000px){.ctas{flex-direction:column}.ctas .btn{flex:none;min-height:50px}.ctas .btn.d{display:inline-flex}.discm{display:none}}
+.pvNx{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:18px;border-top:1px solid var(--hair2)}
+.pvNx button{min-height:44px;text-align:start;color:var(--mut);font-size:10px;letter-spacing:.24em;text-transform:uppercase;transition:color .2s ease}
+.pvNx button+button{text-align:end}
+.pvNx bdi{display:block;font-size:15px;letter-spacing:.26em;color:var(--ink);margin-top:4px}
+html[dir=rtl] .pvNx button{letter-spacing:0;font-size:12.5px}
+@media (hover:hover){.pvNx button:hover{color:var(--gold)}}
+@media (min-width:1000px){
+  .pv{overflow:hidden}
+  .pvIn{height:100%;display:grid;grid-template-columns:76px auto minmax(320px,400px);justify-content:center;align-items:center;gap:0 32px;padding:40px 56px}
+  .pvG{width:var(--sq);height:var(--sq);--sq:min(calc(100vh - 80px),calc(100vw - 76px - 400px - 112px - 64px))}
+  .trk{height:100%}
+  .nav{display:block}
+  .segs{display:none}
+  .thumbs{display:flex;flex-direction:column;gap:10px;max-height:var(--sq);overflow-y:auto;scrollbar-width:none}
+  .thumbs button{position:relative;width:76px;height:76px;flex:none;background:var(--plate);opacity:.45;transition:opacity .2s ease}
+  .thumbs button::after{content:"";position:absolute;inset:0;border:1px solid transparent;transition:border-color .2s ease}
+  .thumbs button[aria-current=true]{opacity:1}
+  .thumbs button[aria-current=true]::after{border-color:var(--gold)}
+  .thumbs img{width:100%;height:100%;object-fit:cover}
+  @media (hover:hover){.thumbs button:hover{opacity:.85}}
+  .pvT{padding:8px 8px 8px 0;max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(222,200,156,.25) transparent;align-self:center}
+  html[dir=rtl] .pvT{padding:8px 0 8px 8px}
+  .pvT h2 bdi{font-size:40px}
+  .pvCta{position:static;padding:0;background:none}
+  .pvX{top:22px;inset-inline-end:24px}
+  .tag{bottom:16px;inset-inline-start:16px}
+}
+@media (min-width:1000px) and (max-height:700px){.pvT .lg{font-size:14.5px}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="symb" viewBox="0 0 875 1000"><path d="M 433.0 0.2 C 432.2 0.3, 428.3 0.6, 424.3 0.9 C 414.0 1.6, 401.5 3.2, 393.8 4.9 C 371.7 9.7, 351.2 17.4, 330.1 28.8 C 325.5 31.3, 315.4 37.3, 312.4 39.3 C 298.7 48.5, 288.3 57.2, 277.3 68.4 C 269.5 76.2, 267.4 78.6, 261.0 86.8 C 253.9 95.7, 246.2 107.9, 241.2 117.8 C 233.9 132.4, 228.4 148.5, 226.3 161.7 C 225.9 164.1, 225.3 167.3, 225.1 168.8 C 223.8 176.0, 223.6 193.2, 224.6 202.6 C 225.9 214.8, 230.1 232.3, 234.1 242.0 C 244.0 265.9, 257.2 285.1, 279.8 308.6 C 292.7 322.0, 309.6 337.5, 324.1 349.3 C 325.9 350.8, 328.3 352.7, 329.4 353.7 C 331.2 355.1, 336.9 359.7, 349.9 370.1 C 355.3 374.3, 373.9 388.4, 395.6 404.5 C 403.7 410.5, 413.3 417.7, 417.1 420.4 C 420.8 423.2, 424.9 426.2, 426.2 427.1 C 427.4 428.1, 433.5 432.5, 439.6 437.0 C 445.7 441.6, 454.9 448.3, 459.9 452.0 C 497.9 479.9, 506.0 485.9, 528.8 503.7 C 545.7 516.9, 570.1 536.8, 578.0 543.7 C 579.8 545.3, 582.9 548.1, 585.0 549.8 C 596.0 559.4, 606.1 571.5, 610.0 579.9 C 611.4 582.8, 614.9 593.3, 615.6 596.7 C 617.9 606.9, 618.4 622.2, 616.8 634.2 C 615.8 641.8, 615.3 644.5, 613.3 652.3 C 611.7 658.1, 611.7 658.6, 613.0 659.4 C 613.9 660.0, 615.3 659.1, 620.7 654.6 C 634.3 643.2, 643.1 632.1, 649.1 619.1 C 650.8 615.4, 653.7 606.6, 654.5 602.8 C 656.8 592.6, 657.3 576.6, 655.8 565.9 C 653.8 551.8, 649.9 539.0, 644.8 529.4 C 641.9 524.1, 637.6 517.1, 635.2 513.8 C 628.4 504.8, 616.0 492.3, 603.8 482.4 C 600.4 479.7, 596.4 476.4, 594.7 475.0 C 593.0 473.6, 589.1 470.5, 586.1 468.1 C 583.1 465.7, 578.1 461.9, 575.2 459.5 C 572.2 457.2, 568.8 454.6, 567.6 453.7 C 566.4 452.8, 563.6 450.6, 561.4 448.8 C 559.2 447.0, 555.8 444.4, 553.9 442.9 C 552.0 441.5, 547.3 437.9, 543.6 434.9 C 539.9 431.9, 534.4 427.5, 531.2 425.2 C 528.1 422.8, 522.8 418.7, 519.5 416.1 C 516.1 413.5, 509.3 408.2, 504.4 404.5 C 499.4 400.7, 493.3 396.1, 490.9 394.2 C 488.5 392.4, 483.8 388.9, 480.5 386.4 C 463.1 373.4, 452.1 365.1, 447.0 361.2 C 443.8 358.8, 438.0 354.5, 434.0 351.6 C 430.1 348.6, 425.3 345.1, 423.5 343.6 C 421.6 342.2, 416.2 338.2, 411.4 334.6 C 361.6 297.4, 348.2 286.9, 331.0 271.5 C 324.1 265.4, 311.7 252.8, 307.3 247.6 C 294.2 231.8, 285.5 213.4, 283.0 195.9 C 281.6 186.0, 281.6 170.0, 283.0 158.9 C 285.2 141.6, 291.5 122.1, 300.6 104.4 C 306.1 93.7, 315.2 80.3, 323.7 70.7 C 327.6 66.2, 337.3 56.5, 341.7 52.6 C 364.9 31.9, 394.3 17.0, 421.5 11.9 C 433.9 9.6, 441.8 9.5, 454.9 11.6 C 476.0 14.9, 495.2 22.5, 514.8 35.0 C 520.1 38.5, 521.6 39.6, 528.2 44.9 C 537.8 52.8, 544.4 59.2, 553.4 69.8 C 561.1 78.9, 569.1 90.7, 575.1 102.0 C 576.8 105.2, 577.8 107.4, 582.5 118.0 C 583.2 119.6, 584.9 124.2, 586.2 128.2 C 590.9 141.8, 593.8 155.3, 594.9 167.7 C 595.4 173.8, 595.4 189.6, 594.9 195.4 C 593.7 208.0, 590.9 219.7, 586.2 231.8 C 576.4 256.8, 560.3 277.7, 522.3 315.0 C 511.4 325.7, 501.6 334.9, 487.6 347.5 C 476.7 357.2, 476.0 358.1, 476.5 360.0 C 476.7 360.9, 477.6 361.6, 490.4 371.1 C 492.9 372.9, 497.3 376.2, 500.2 378.3 C 506.6 383.2, 507.4 383.7, 508.9 383.7 C 510.4 383.7, 511.8 382.7, 515.9 378.9 C 519.1 375.9, 526.9 368.8, 534.2 362.0 C 540.2 356.6, 549.5 348.0, 553.0 344.7 C 554.5 343.4, 558.1 340.1, 560.9 337.5 C 563.8 334.9, 567.3 331.7, 568.8 330.3 C 570.3 328.9, 572.9 326.5, 574.7 324.9 C 590.1 311.2, 606.9 294.6, 615.8 284.2 C 619.6 279.7, 626.8 270.0, 630.0 265.0 C 638.8 251.2, 646.5 231.1, 649.2 215.0 C 650.8 205.2, 651.3 198.6, 651.3 188.7 C 651.3 182.0, 651.2 177.7, 650.8 174.6 C 650.5 172.1, 650.2 169.0, 650.0 167.8 C 649.5 162.6, 648.2 156.4, 645.2 145.2 C 643.1 137.3, 641.9 133.8, 637.6 123.5 C 631.0 107.9, 620.5 91.1, 608.0 76.2 C 603.4 70.8, 589.1 56.4, 583.9 52.2 C 566.0 37.3, 550.4 27.6, 529.0 18.2 C 520.7 14.5, 510.9 11.2, 499.4 8.1 C 489.2 5.3, 483.2 4.0, 475.8 3.0 C 472.9 2.6, 468.9 2.1, 466.9 1.8 C 460.9 1.0, 437.3 -0.1, 433.0 0.2 M 672.0 285.9 C 671.0 286.0, 668.8 286.2, 667.0 286.3 C 665.2 286.5, 662.0 286.8, 659.9 287.0 C 655.6 287.3, 653.9 287.6, 642.7 289.9 C 633.3 291.8, 631.6 292.3, 630.0 293.2 C 629.1 293.6, 627.3 295.5, 625.0 298.4 C 623.1 300.9, 620.6 304.0, 619.5 305.3 C 616.3 309.4, 617.2 310.7, 622.2 309.1 C 629.0 306.9, 641.7 304.0, 650.2 302.8 C 660.3 301.4, 677.1 301.3, 687.8 302.6 C 696.0 303.7, 709.0 306.6, 716.3 309.1 C 733.1 314.8, 747.0 322.5, 761.5 333.9 C 765.8 337.4, 777.7 349.0, 781.8 354.0 C 787.2 360.4, 794.9 371.3, 799.0 378.1 C 804.7 387.9, 809.1 396.6, 813.0 406.3 C 819.1 421.0, 823.5 436.8, 826.3 453.5 C 827.7 462.2, 828.2 468.1, 828.4 479.9 C 828.5 489.5, 828.4 492.0, 827.8 499.2 C 826.7 511.8, 823.9 525.2, 819.5 538.5 C 816.2 548.7, 811.5 559.4, 806.9 567.0 C 801.2 576.5, 799.9 578.5, 795.8 583.8 C 782.9 600.4, 769.0 612.3, 750.7 622.4 C 735.8 630.7, 717.0 636.3, 699.1 637.8 C 689.6 638.6, 672.8 638.1, 664.8 636.8 C 659.8 636.0, 658.0 635.9, 656.9 636.7 C 656.0 637.4, 655.9 637.5, 653.4 640.8 C 652.4 642.2, 651.0 644.0, 650.4 644.8 C 648.7 646.8, 648.9 648.1, 650.9 649.2 C 652.0 649.8, 663.2 651.9, 669.7 652.7 C 685.3 654.7, 709.9 654.8, 724.3 652.9 C 729.3 652.2, 740.7 650.0, 745.9 648.6 C 752.2 647.0, 764.4 642.9, 769.7 640.6 C 799.6 627.9, 821.8 610.9, 840.8 586.3 C 852.1 571.6, 861.6 552.7, 867.4 533.5 C 870.7 522.7, 871.7 517.7, 873.5 503.9 C 874.2 498.6, 874.3 496.5, 874.3 483.7 C 874.3 470.9, 874.2 468.8, 873.5 463.1 C 872.1 451.2, 870.8 444.2, 868.4 435.2 C 866.5 427.8, 866.2 426.9, 863.1 417.9 C 853.2 389.2, 835.8 361.5, 814.7 340.8 C 811.2 337.3, 803.5 330.4, 798.9 326.6 C 795.4 323.6, 782.9 315.3, 776.9 311.8 C 761.7 303.1, 743.8 296.0, 725.7 291.5 C 723.3 290.9, 717.6 289.7, 713.1 288.9 C 705.8 287.5, 702.3 287.1, 690.7 286.0 C 687.6 285.7, 676.4 285.7, 672.0 285.9 M 192.8 286.8 C 188.4 287.1, 183.1 287.5, 181.1 287.8 C 179.1 288.1, 176.6 288.4, 175.6 288.5 C 172.3 288.9, 161.2 291.0, 156.3 292.2 C 140.6 296.0, 122.5 302.8, 108.4 310.1 C 99.7 314.6, 87.3 322.4, 80.5 327.5 C 56.8 345.4, 39.7 364.5, 25.7 389.0 C 22.8 394.1, 15.6 409.0, 13.7 413.9 C 11.3 420.0, 7.3 431.8, 6.2 436.1 C 4.5 442.7, 1.9 457.5, 1.1 464.1 C -0.3 477.6, -0.2 484.1, 1.5 502.5 C 1.8 505.6, 4.1 517.5, 5.7 524.2 C 9.0 538.1, 16.6 556.7, 24.1 569.7 C 27.5 575.6, 34.0 584.9, 38.6 590.6 C 49.7 604.6, 66.2 619.0, 82.0 628.7 C 87.3 631.9, 97.8 637.3, 104.2 640.1 C 109.8 642.5, 123.5 647.2, 129.4 648.7 C 134.3 650.0, 143.7 651.8, 150.2 652.8 C 157.7 653.9, 172.7 654.4, 182.4 653.9 C 198.1 653.1, 213.4 650.2, 228.1 645.2 C 242.5 640.3, 243.6 639.6, 248.2 633.2 C 249.3 631.6, 251.4 628.8, 253.0 627.0 C 255.8 623.6, 256.4 622.5, 256.0 621.5 C 255.6 620.5, 254.8 620.8, 246.4 624.4 C 241.8 626.4, 229.5 630.8, 224.9 632.1 C 218.6 633.9, 209.1 636.0, 203.9 636.8 C 201.5 637.1, 196.0 637.6, 191.7 637.8 C 170.5 638.9, 152.1 635.5, 132.9 627.1 C 125.4 623.8, 113.2 616.3, 106.6 611.0 C 101.5 607.0, 93.6 599.5, 89.1 594.6 C 85.6 590.8, 79.4 582.8, 76.3 578.2 C 70.3 569.3, 63.2 556.0, 59.7 547.0 C 56.4 538.6, 52.7 526.5, 50.9 518.0 C 48.7 507.8, 48.0 500.1, 47.8 485.1 C 47.5 466.3, 48.8 455.0, 53.6 435.5 C 54.9 429.8, 60.4 413.2, 61.8 410.6 C 62.1 409.9, 63.3 407.2, 64.4 404.5 C 70.3 390.6, 80.4 374.0, 90.5 361.6 C 97.7 352.7, 111.6 339.5, 120.3 333.1 C 129.4 326.6, 135.2 323.0, 142.8 319.2 C 148.4 316.4, 151.8 314.9, 160.3 311.6 C 167.7 308.7, 177.5 306.0, 185.4 304.5 C 191.8 303.2, 201.8 302.1, 208.6 301.8 C 213.8 301.6, 215.6 301.4, 216.3 301.0 C 216.9 300.7, 218.6 299.3, 220.2 297.9 C 221.8 296.4, 224.2 294.4, 225.5 293.3 C 227.8 291.5, 228.6 290.5, 228.6 289.7 C 228.6 288.4, 223.5 287.5, 212.0 286.8 C 202.5 286.3, 203.6 286.3, 192.8 286.8 M 245.7 292.9 C 234.1 299.4, 222.8 309.8, 214.8 321.4 C 212.5 324.7, 208.3 332.4, 206.5 336.6 C 204.6 340.8, 202.3 348.3, 201.3 353.2 C 200.7 355.6, 200.2 360.1, 199.8 364.3 C 199.3 370.9, 199.3 371.8, 199.8 377.8 C 200.5 385.5, 201.2 388.9, 203.5 396.6 C 205.6 403.6, 206.4 405.7, 209.9 413.0 C 215.5 424.6, 220.3 431.8, 231.2 445.1 C 240.3 456.3, 256.9 472.0, 276.4 488.0 C 278.1 489.4, 281.1 491.9, 283.0 493.5 C 286.3 496.2, 291.9 500.8, 302.6 509.4 C 307.5 513.3, 319.8 523.0, 325.8 527.5 C 327.9 529.2, 330.9 531.5, 332.4 532.7 C 335.4 535.0, 343.8 541.4, 352.9 548.3 C 356.1 550.8, 360.6 554.2, 363.0 556.1 C 371.2 562.4, 389.5 576.0, 400.2 583.8 C 406.4 588.3, 413.5 593.4, 419.3 597.7 C 421.6 599.4, 425.6 602.3, 428.3 604.2 C 431.0 606.2, 435.0 609.1, 437.2 610.8 C 439.4 612.4, 444.4 616.0, 448.3 618.8 C 463.5 629.8, 492.5 651.3, 500.8 657.9 C 535.9 685.5, 557.9 706.8, 571.1 725.8 C 575.5 732.1, 580.6 742.1, 582.7 748.6 C 584.7 754.7, 586.4 764.8, 586.4 770.6 C 586.4 774.7, 585.6 783.3, 584.9 787.0 C 582.4 799.6, 575.2 814.1, 564.7 828.1 C 559.1 835.5, 555.6 839.5, 548.0 847.3 C 534.1 861.4, 522.8 870.0, 493.9 888.9 C 479.3 898.3, 466.6 908.6, 459.3 916.8 C 451.7 925.2, 445.2 935.5, 440.4 946.9 C 438.1 952.4, 436.8 952.6, 434.7 947.8 C 434.1 946.3, 432.2 942.3, 430.5 938.9 C 424.9 927.9, 415.7 916.4, 405.2 907.2 C 397.6 900.6, 391.2 895.8, 380.3 888.7 C 360.2 875.4, 352.5 869.8, 341.1 860.2 C 333.4 853.8, 330.6 851.1, 324.0 844.3 C 312.1 831.7, 304.4 820.9, 296.7 806.0 C 290.6 794.3, 285.1 778.4, 283.0 766.4 C 281.2 755.9, 280.9 752.1, 280.8 739.2 C 280.8 727.4, 280.9 726.7, 281.7 721.4 C 284.1 707.2, 288.4 695.2, 295.8 682.3 C 304.0 668.1, 312.0 658.1, 328.4 641.6 C 341.6 628.5, 354.2 617.4, 370.4 604.4 C 380.0 596.8, 380.0 596.8, 380.0 595.6 C 380.0 595.0, 379.7 594.2, 379.3 593.8 C 379.0 593.3, 375.4 590.5, 371.4 587.4 C 360.2 579.1, 357.6 577.1, 354.1 574.4 C 349.6 570.8, 348.2 570.0, 346.7 570.0 C 345.2 570.0, 344.0 570.8, 337.6 576.3 C 334.8 578.7, 331.0 581.8, 329.3 583.3 C 327.5 584.7, 323.6 588.0, 320.7 590.6 C 317.8 593.2, 312.6 597.7, 309.2 600.6 C 305.8 603.5, 301.4 607.5, 299.3 609.4 C 297.2 611.3, 292.8 615.2, 289.5 618.2 C 278.9 627.6, 264.5 641.6, 258.1 648.9 C 251.8 655.9, 250.5 657.7, 242.5 669.2 C 239.4 673.7, 233.3 685.5, 231.0 691.6 C 228.6 697.7, 227.0 703.0, 225.4 710.3 C 223.3 720.2, 223.1 722.3, 223.1 735.8 C 223.1 746.8, 223.1 748.6, 223.8 753.8 C 226.0 769.1, 230.6 785.6, 236.6 799.4 C 247.6 824.5, 262.3 843.6, 285.0 862.4 C 297.9 873.1, 317.9 885.4, 337.5 894.6 C 370.6 910.3, 377.9 914.5, 390.7 925.0 C 399.4 932.1, 405.9 938.9, 412.7 948.0 C 417.6 954.5, 419.5 957.4, 423.2 964.6 C 428.2 974.0, 431.8 983.0, 434.6 993.0 C 436.0 998.0, 436.3 998.8, 437.1 999.5 C 437.6 1000.0, 437.7 1000.0, 438.3 999.2 C 438.7 998.7, 439.2 997.1, 439.5 995.5 C 440.7 989.5, 443.9 980.3, 448.0 971.0 C 457.3 950.0, 470.7 932.9, 488.2 919.6 C 497.5 912.4, 506.9 907.0, 526.7 897.4 C 557.3 882.5, 567.5 876.6, 583.2 864.8 C 595.4 855.6, 604.5 847.0, 614.3 835.5 C 624.1 824.0, 632.0 810.3, 637.4 795.6 C 640.1 788.1, 642.9 775.1, 643.7 766.2 C 644.3 759.1, 644.3 755.3, 643.7 748.3 C 641.9 728.9, 635.0 708.6, 624.2 691.0 C 620.0 684.2, 613.3 674.9, 608.8 669.9 C 603.3 663.6, 593.2 653.0, 589.0 649.2 C 586.6 647.0, 582.8 643.5, 580.6 641.5 C 576.8 638.0, 569.8 631.9, 564.2 627.3 C 562.8 626.2, 560.6 624.3, 559.1 623.1 C 557.6 621.9, 554.3 619.1, 551.7 616.9 C 549.1 614.8, 544.3 611.0, 541.1 608.5 C 537.9 606.1, 533.1 602.3, 530.4 600.2 C 518.2 590.5, 487.8 567.8, 473.6 557.7 C 469.4 554.7, 459.6 547.7, 453.7 543.4 C 442.8 535.5, 434.2 529.3, 428.4 525.1 C 417.1 517.0, 412.9 513.9, 405.5 508.5 C 401.5 505.5, 396.2 501.5, 393.6 499.6 C 385.7 493.7, 373.6 484.7, 370.9 482.6 C 369.5 481.6, 365.8 478.8, 362.7 476.4 C 359.6 474.1, 354.9 470.5, 352.3 468.4 C 349.7 466.4, 345.8 463.4, 343.6 461.7 C 341.4 460.1, 337.0 456.7, 333.8 454.2 C 330.7 451.7, 325.6 447.6, 322.4 445.0 C 316.7 440.5, 315.5 439.5, 308.7 433.9 C 296.0 423.5, 281.1 409.9, 275.1 403.3 C 265.2 392.4, 258.9 383.6, 253.5 372.9 C 250.8 367.6, 249.7 365.1, 247.8 359.1 C 243.8 347.0, 242.5 338.5, 242.8 327.5 C 243.2 315.1, 244.0 310.8, 247.8 300.8 C 249.3 296.7, 250.4 293.3, 250.4 292.8 C 250.2 291.3, 248.4 291.4, 245.7 292.9 M 598.6 331.6 C 593.8 336.1, 586.4 343.3, 581.9 347.6 C 577.5 351.8, 572.7 356.4, 571.3 357.7 C 568.5 360.2, 549.5 378.5, 538.4 389.3 C 529.6 397.8, 529.7 396.9, 537.6 403.2 C 540.0 405.1, 543.9 408.2, 546.3 410.2 C 548.7 412.1, 551.9 414.6, 553.4 415.7 C 554.9 416.8, 557.8 419.2, 559.9 420.9 C 562.0 422.7, 565.9 425.8, 568.7 428.0 C 574.2 432.3, 592.8 447.2, 598.7 451.9 C 602.8 455.3, 607.1 458.5, 607.8 458.7 C 608.3 458.8, 608.8 458.7, 609.5 458.1 L 610.4 457.3 610.4 391.0 C 610.4 326.2, 610.4 324.7, 609.8 324.0 C 608.3 322.3, 607.9 322.7, 598.6 331.6 M 264.5 507.4 C 264.1 507.9, 264.0 516.3, 264.0 559.1 C 264.0 607.4, 264.0 610.2, 264.6 611.0 C 265.3 612.1, 266.3 612.2, 267.6 611.3 C 268.4 610.8, 275.7 604.2, 281.6 598.7 C 283.0 597.4, 285.7 595.0, 287.5 593.3 C 289.4 591.7, 291.9 589.3, 293.2 588.1 C 294.5 586.9, 297.8 584.0, 300.4 581.6 C 303.1 579.2, 307.4 575.2, 310.0 572.8 C 312.6 570.4, 316.8 566.7, 319.2 564.5 C 326.6 557.9, 327.6 556.8, 327.6 555.7 C 327.6 554.2, 326.8 553.3, 321.3 549.1 C 311.2 541.4, 285.9 521.6, 277.9 515.3 C 273.4 511.7, 269.1 508.3, 268.4 507.8 C 266.9 506.8, 265.2 506.6, 264.5 507.4" pathLength="1"/></symbol></svg>
+
+<header class="top">
+  <a class="back" href="../test55/" data-aen="Back to the house" data-ahe="חזרה לבית" aria-label="Back to the house"><i aria-hidden="true"></i><span data-en="The house" data-he="הבית">The house</span></a>
+  <a class="home" href="../test55/" aria-label="SILAVU"><svg viewBox="0 0 875 1000" aria-hidden="true"><use href="#symb"/></svg><span class="wm">SILAVU</span></a>
+  <div class="tr">
+    <a class="btn" href="../test55/#concierge" data-en="Book a private viewing" data-he="לתיאום פגישה פרטית">Book a private viewing</a>
+    <button class="lng" type="button" id="lng" aria-label="עברית">עב</button>
+  </div>
+</header>
+
+<section class="intro" aria-labelledby="ttl">
+  <p class="lbl" data-en="Fine jewellery · 18k gold" data-he="תכשיטי יוקרה · זהב 18K">Fine jewellery · 18k gold</p>
+  <h1 id="ttl" data-en="The Collection" data-he="הקולקציה">The Collection</h1>
+  <p class="lede" data-en="Seven pieces around one signature. Each one made to order, and seen in private, by appointment." data-he="שבעה תכשיטים סביב חתימה אחת. כל אחד מיוצר לפי הזמנה, ומוצג בפגישה פרטית, בתיאום מראש.">Seven pieces around one signature. Each one made to order, and seen in private, by appointment.</p>
+</section>
+
+<div class="sent" id="sent"></div>
+<nav class="tabs" id="tabs" aria-label="Categories" data-aen="Categories" data-ahe="קטגוריות">
+  <div class="tin">
+    <a class="tmk" href="#top" id="toTop" aria-label="Back to top" data-aen="Back to top" data-ahe="חזרה למעלה" tabindex="-1"><svg viewBox="0 0 875 1000" aria-hidden="true"><use href="#symb"/></svg></a>
+    <div class="tl" role="tablist" aria-label="Categories">
+      <button class="tab" role="tab" aria-selected="true" data-c="all"><span data-en="All" data-he="הכול">All</span><sup>7</sup></button>
+      <button class="tab" role="tab" aria-selected="false" data-c="bracelets"><span data-en="Bracelets" data-he="צמידים">Bracelets</span><sup>2</sup></button>
+      <button class="tab" role="tab" aria-selected="false" data-c="rings"><span data-en="Rings" data-he="טבעות">Rings</span><sup>3</sup></button>
+      <button class="tab" role="tab" aria-selected="false" data-c="necklaces"><span data-en="Necklaces" data-he="שרשראות">Necklaces</span><sup>1</sup></button>
+      <button class="tab" role="tab" aria-selected="false" data-c="earrings"><span data-en="Earrings" data-he="עגילים">Earrings</span><sup>1</sup></button>
+    </div>
+    <div class="tend"><span class="cnt lbl" id="cnt">7 pieces</span><a class="btn" href="../test55/#concierge" data-en="Book a viewing" data-he="לתיאום פגישה">Book a viewing</a></div>
+  </div>
+</nav>
+
+<main class="vit" id="vit" aria-live="polite">
+
+<article class="case big" data-id="moment" data-cat="bracelets">
+  <a class="lnk" href="../pieces14/knot/" data-open="moment" aria-label="SILAVU MOMENT, bracelet" data-aen="SILAVU MOMENT, bracelet" data-ahe="SILAVU MOMENT, צמיד">
+    <span class="glass"><span class="plate">
+      <img class="ia" src="../img/knot-flat-900.jpg" srcset="../img/knot-flat-640.jpg 640w, ../img/knot-flat-900.jpg 900w, ../img/knot-flat-1254.jpg 1254w" sizes="(min-width:1000px) 31vw, 100vw" alt="" width="1254" height="1254" loading="eager" fetchpriority="high" decoding="async" draggable="false">
+      <img class="ib" src="../img/knot-worn-900.jpg" srcset="../img/knot-worn-640.jpg 640w, ../img/knot-worn-900.jpg 900w, ../img/knot-worn-1254.jpg 1254w" sizes="(min-width:1000px) 31vw, 100vw" alt="" width="1254" height="1254" loading="lazy" decoding="async" draggable="false">
+      <span class="spot" aria-hidden="true"></span>
+    </span></span>
+    <span class="cap">
+      <span class="k"><span data-en="Bracelet" data-he="צמיד">Bracelet</span><bdi class="ref">SLV·B·001</bdi></span>
+      <span class="nm"><bdi>MOMENT</bdi></span>
+      <span class="mt" data-en="18K white gold" data-he="זהב לבן 18K">18K white gold</span>
+      <span class="pr" data-en="Price on request" data-he="מחיר לפי בקשה">Price on request</span>
+    </span>
+  </a>
+  <span class="flip" aria-hidden="true"><i class="on"></i><i></i></span>
+</article>
+
+<article class="case big" data-id="icon" data-cat="rings">
+  <a class="lnk" href="../pieces14/ring/" data-open="icon" aria-label="SILAVU ICON, ring" data-aen="SILAVU ICON, ring" data-ahe="SILAVU ICON, טבעת">
+    <span class="glass"><span class="plate">
+      <img class="ia" src="../img/ring-front-900.jpg" srcset="../img/ring-front-640.jpg 640w, ../img/ring-front-900.jpg 900w, ../img/ring-front-1254.jpg 1254w" sizes="(min-width:1000px) 31vw, 50vw" alt="" width="1254" height="1254" loading="eager" fetchpriority="high" decoding="async" draggable="false">
+      <img class="ib" src="../img/ring-worn-900.jpg" srcset="../img/ring-worn-640.jpg 640w, ../img/ring-worn-900.jpg 900w, ../img/ring-worn-1254.jpg 1254w" sizes="(min-width:1000px) 31vw, 50vw" alt="" width="1254" height="1254" loading="lazy" decoding="async" draggable="false">
+      <span class="spot" aria-hidden="true"></span>
+    </span></span>
+    <span class="cap">
+      <span class="k"><span data-en="Ring" data-he="טבעת">Ring</span><bdi class="ref">SLV·R·001</bdi></span>
+      <span class="nm"><bdi>ICON</bdi></span>
+      <span class="mt" data-en="18K white gold" data-he="זהב לבן 18K">18K white gold</span>
+      <span class="pr" data-en="Price on request" data-he="מחיר לפי בקשה">Price on request</span>
+    </span>
+  </a>
+  <span class="flip" aria-hidden="true"><i class="on"></i><i></i></span>
+</article>
+
+<article class="case big" data-id="soul" data-cat="necklaces">
+  <a class="lnk" href="../pieces14/pave/" data-open="soul" aria-label="SILAVU SOUL, necklace" data-aen="SILAVU SOUL, necklace" data-ahe="SILAVU SOUL, שרשרת">
+    <span class="glass"><span class="plate">
+      <img class="ia" src="../img/necklace-front-900.jpg" srcset="../img/necklace-front-640.jpg 640w, ../img/necklace-front-900.jpg 900w, ../img/necklace-front-1254.jpg 1254w" sizes="(min-width:1000px) 31vw, 50vw" alt="" width="1254" height="1254" loading="eager" fetchpriority="high" decoding="async" draggable="false">
+      <img class="ib" src="../img/necklace-worn-900.jpg" srcset="../img/necklace-worn-640.jpg 640w, ../img/necklace-worn-900.jpg 900w, ../img/necklace-worn-1254.jpg 1254w" sizes="(min-width:1000px) 31vw, 50vw" alt="" width="1254" height="1254" loading="lazy" decoding="async" draggable="false">
+      <span class="spot" aria-hidden="true"></span>
+    </span></span>
+    <span class="cap">
+      <span class="k"><span data-en="Necklace" data-he="שרשרת">Necklace</span><bdi class="ref">SLV·N·003</bdi></span>
+      <span class="nm"><bdi>SOUL</bdi></span>
+      <span class="mt" data-en="18K white gold" data-he="זהב לבן 18K">18K white gold</span>
+      <span class="pr" data-en="Price on request" data-he="מחיר לפי בקשה">Price on request</span>
+    </span>
+  </a>
+  <span class="flip" aria-hidden="true"><i class="on"></i><i></i></span>
+</article>
+
+<figure class="moment" id="moment" aria-label="Paris">
+  <div class="mi">
+    <div class="mv">
+      <img src="../noir42/07-paris-640.webp" srcset="../noir42/07-paris-640.webp 640w, ../noir42/07-paris-1120.webp 1120w" sizes="(min-width:1000px) 40vw, 100vw" alt="A SILAVU necklace in its open box on a café table in Paris" data-aen="A SILAVU necklace in its open box on a café table in Paris" data-ahe="שרשרת SILAVU בקופסה פתוחה על שולחן בבית קפה בפריז" width="640" height="800" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" aria-hidden="true" data-s="../noir47/07-paris-640.mp4" data-l="../noir47/07-paris-856.mp4"></video>
+    </div>
+    <figcaption class="mc">
+      <p class="lbl" data-en="Paris" data-he="פריז">Paris</p>
+      <p class="q" data-en="Chosen up close, in good light, without hurry." data-he="תכשיט בוחרים מקרוב, באור טוב, בלי למהר.">Chosen up close, in good light, without hurry.</p>
+      <p class="s" data-en="Every piece is made to order and seen in private, by appointment." data-he="כל תכשיט מיוצר לפי הזמנה ומוצג בפגישה פרטית, בתיאום מראש.">Every piece is made to order and seen in private, by appointment.</p>
+      <a class="btn" href="../test55/#concierge" data-en="Book a private viewing" data-he="לתיאום פגישה פרטית">Book a private viewing</a>
+    </figcaption>
+  </div>
+</figure>
+
+
+<article class="case" data-id="aura" data-cat="earrings">
+  <a class="lnk" href="../pieces14/aura/" data-open="aura" aria-label="SILAVU AURA, earrings" data-aen="SILAVU AURA, earrings" data-ahe="SILAVU AURA, עגילים">
+    <span class="glass"><span class="plate">
+      <img class="ia" src="../img/aura-pair-900.jpg" srcset="../img/aura-pair-640.jpg 640w, ../img/aura-pair-900.jpg 900w, ../img/aura-pair-1254.jpg 1254w" sizes="(min-width:1000px) 23vw, 50vw" alt="" width="1254" height="1254" loading="lazy" decoding="async" draggable="false">
+      <img class="ib" src="../img/aura-worn-900.jpg" srcset="../img/aura-worn-640.jpg 640w, ../img/aura-worn-900.jpg 900w, ../img/aura-worn-1254.jpg 1254w" sizes="(min-width:1000px) 23vw, 50vw" alt="" width="1254" height="1254" loading="lazy" decoding="async" draggable="false">
+      <span class="spot" aria-hidden="true"></span>
+    </span></span>
+    <span class="cap">
+      <span class="k"><span data-en="Earrings" data-he="עגילים">Earrings</span><bdi class="ref">SLV·E·001</bdi></span>
+      <span class="nm"><bdi>AURA</bdi></span>
+      <span class="mt" data-en="18K white gold" data-he="זהב לבן 18K">18K white gold</span>
+      <span class="pr" data-en="Price on request" data-he="מחיר לפי בקשה">Price on request</span>
+    </span>
+  </a>
+  <span class="flip" aria-hidden="true"><i class="on"></i><i></i></span>
+</article>
+
+<article class="case" data-id="promise" data-cat="rings">
+  <a class="lnk" href="../pieces14/promise/" data-open="promise" aria-label="SILAVU PROMISE, engagement ring" data-aen="SILAVU PROMISE, engagement ring" data-ahe="SILAVU PROMISE, טבעת אירוסין">
+    <span class="glass"><span class="plate">
+      <img class="ia" src="../img/promise-front-900.jpg" srcset="../img/promise-front-640.jpg 640w, ../img/promise-front-900.jpg 900w, ../img/promise-front-1254.jpg 1254w" sizes="(min-width:1000px) 23vw, 50vw" alt="" width="1254" height="1254" loading="lazy" decoding="async" draggable="false">
+      <img class="ib" src="../img/promise-macro-900.jpg" srcset="../img/promise-macro-640.jpg 640w, ../img/promise-macro-900.jpg 900w, ../img/promise-macro-1254.jpg 1254w" sizes="(min-width:1000px) 23vw, 50vw" alt="" width="1254" height="1254" loading="lazy" decoding="async" draggable="false">
+      <span class="spot" aria-hidden="true"></span>
+    </span></span>
+    <span class="cap">
+      <span class="k"><span data-en="Engagement ring" data-he="טבעת אירוסין">Engagement ring</span><bdi class="ref">SLV·R·002</bdi></span>
+      <span class="nm"><bdi>PROMISE</bdi></span>
+      <span class="mt" data-en="18K yellow gold" data-he="זהב צהוב 18K">18K yellow gold</span>
+      <span class="pr" data-en="Price on request" data-he="מחיר לפי בקשה">Price on request</span>
+    </span>
+  </a>
+  <span class="flip" aria-hidden="true"><i class="on"></i><i></i></span>
+</article>
+
+<article class="case" data-id="blush" data-cat="rings">
+  <a class="lnk" href="../pieces14/blush/" data-open="blush" aria-label="SILAVU BLUSH, eternity ring" data-aen="SILAVU BLUSH, eternity ring" data-ahe="SILAVU BLUSH, טבעת נצח">
+    <span class="glass"><span class="plate">
+      <img class="ia" src="../img/blush-front-900.jpg" srcset="../img/blush-front-640.jpg 640w, ../img/blush-front-900.jpg 900w, ../img/blush-front-1254.jpg 1254w" sizes="(min-width:1000px) 23vw, 50vw" alt="" width="1254" height="1254" loading="lazy" decoding="async" draggable="false">
+      <img class="ib" src="../img/blush-worn-900.jpg" srcset="../img/blush-worn-640.jpg 640w, ../img/blush-worn-900.jpg 900w, ../img/blush-worn-1254.jpg 1254w" sizes="(min-width:1000px) 23vw, 50vw" alt="" width="1254" height="1254" loading="lazy" decoding="async" draggable="false">
+      <span class="spot" aria-hidden="true"></span>
+    </span></span>
+    <span class="cap">
+      <span class="k"><span data-en="Eternity ring" data-he="טבעת נצח">Eternity ring</span><bdi class="ref">SLV·R·003</bdi></span>
+      <span class="nm"><bdi>BLUSH</bdi></span>
+      <span class="mt" data-en="18K rose gold" data-he="זהב ורוד 18K">18K rose gold</span>
+      <span class="pr" data-en="Price on request" data-he="מחיר לפי בקשה">Price on request</span>
+    </span>
+  </a>
+  <span class="flip" aria-hidden="true"><i class="on"></i><i></i></span>
+</article>
+
+<article class="case" data-id="cadence" data-cat="bracelets">
+  <a class="lnk" href="../pieces14/cadence/" data-open="cadence" aria-label="SILAVU CADENCE, bracelet" data-aen="SILAVU CADENCE, bracelet" data-ahe="SILAVU CADENCE, צמיד">
+    <span class="glass"><span class="plate">
+      <img class="ia" src="../img/cadence-front-900.jpg" srcset="../img/cadence-front-640.jpg 640w, ../img/cadence-front-900.jpg 900w, ../img/cadence-front-1254.jpg 1254w" sizes="(min-width:1000px) 23vw, 50vw" alt="" width="1254" height="1254" loading="lazy" decoding="async" draggable="false">
+      <img class="ib" src="../img/cadence-worn-900.jpg" srcset="../img/cadence-worn-640.jpg 640w, ../img/cadence-worn-900.jpg 900w, ../img/cadence-worn-1254.jpg 1254w" sizes="(min-width:1000px) 23vw, 50vw" alt="" width="1254" height="1254" loading="lazy" decoding="async" draggable="false">
+      <span class="spot" aria-hidden="true"></span>
+    </span></span>
+    <span class="cap">
+      <span class="k"><span data-en="Bracelet" data-he="צמיד">Bracelet</span><bdi class="ref">SLV·B·002</bdi></span>
+      <span class="nm"><bdi>CADENCE</bdi></span>
+      <span class="mt" data-en="18K white gold" data-he="זהב לבן 18K">18K white gold</span>
+      <span class="pr" data-en="Price on request" data-he="מחיר לפי בקשה">Price on request</span>
+    </span>
+  </a>
+  <span class="flip" aria-hidden="true"><i class="on"></i><i></i></span>
+</article>
+</main>
+
+
+
+<section class="end" aria-labelledby="endh">
+  <svg viewBox="0 0 875 1000" aria-hidden="true"><use href="#symb"/></svg>
+  <h2 id="endh" data-en="Seen in private" data-he="בפגישה פרטית">Seen in private</h2>
+  <p data-en="Every piece is shown in person, in Dubai or Tel Aviv, by appointment." data-he="כל תכשיט מוצג באופן אישי, בדובאי או בתל אביב, בתיאום מראש.">Every piece is shown in person, in Dubai or Tel Aviv, by appointment.</p>
+  <a class="btn fill" href="../test55/#concierge" data-en="Book a private viewing" data-he="לתיאום פגישה פרטית">Book a private viewing</a>
+</section>
+<footer><span data-en="© SILAVU 2026 · Dubai · Tel Aviv · By appointment" data-he="© SILAVU 2026 · דובאי · תל אביב · בתיאום מראש">© SILAVU 2026 · Dubai · Tel Aviv · By appointment</span></footer>
+
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvName" hidden>
+  <div class="pvIn" id="pvIn">
+    <button class="pvX" id="pvX" type="button" aria-label="Close"></button>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="pvG" id="pvG">
+      <div class="trk" id="trk" dir="ltr" aria-roledescription="gallery"></div>
+      <button class="nav pv0" id="prev" type="button" aria-label="Previous image"></button>
+      <button class="nav pv1" id="next" type="button" aria-label="Next image"></button>
+      <span class="tag" id="tag"><b id="tagN" dir="ltr"></b><span id="tagL"></span><em id="tagH"></em></span>
+    </div>
+    <div class="segs" id="segs" aria-hidden="true"></div>
+    <div class="pvT" id="pvT"></div>
+  </div>
+  <div class="loupe" id="loupe" aria-hidden="true"></div>
+</div>
+
+<script>
+(()=>{
+const P=[{"id": "moment", "slug": "knot", "name": "MOMENT", "cat": "bracelets", "kind": {"en": "Bracelet", "he": "צמיד"}, "metal": {"en": "18K white gold", "he": "זהב לבן 18K"}, "ref": "SLV·B·001", "gal": ["knot-flat", "knot-macro", "knot-full", "knot-clasp", "knot-worn", "m:bracelet"], "short": {"en": "A delicate 18k white-gold chain, finished with the SILAVU signature in a polished sculptural form.", "he": "שרשרת עדינה מזהב לבן 18K, עם חתימת SILAVU בצורה פיסולית ומלוטשת."}, "long": {"en": "Designed as an everyday signature, MOMENT places the SILAVU mark on a fine white-gold chain. Its polished form catches the light with every movement: delicate when worn alone, and beautiful layered with other pieces. A quiet detail that becomes part of your everyday look.", "he": "‏MOMENT נוצר כחתימה יומיומית: סמל SILAVU על שרשרת עדינה מזהב לבן. הצורה המלוטשת שלו תופסת את האור בכל תנועה. הוא עדין כשהוא ענוד לבד, ויפה בשכבות עם תכשיטים אחרים. פרט שקט שהופך לחלק מהמראה היומיומי שלכם."}, "det": [{"l": {"en": "Reference", "he": "מספר דגם"}, "v": {"en": "SLV·B·001", "he": "SLV·B·001"}}, {"l": {"en": "Metal", "he": "מתכת"}, "v": {"en": "18K white gold", "he": "זהב לבן 18K"}}, {"l": {"en": "Finish", "he": "גימור"}, "v": {"en": "Polished", "he": "מלוטש"}}, {"l": {"en": "Diamonds", "he": "יהלומים"}, "v": {"en": "None. The signature is polished metal", "he": "ללא. החתימה עשויה מתכת מלוטשת"}}, {"l": {"en": "Length", "he": "אורך"}, "v": {"en": "16–19 cm", "he": "16–19 ס״מ"}}, {"l": {"en": "Availability", "he": "זמינות"}, "v": {"en": "Made to order", "he": "מיוצר לפי הזמנה"}}], "a": "knot-flat", "b": "knot-worn"}, {"id": "icon", "slug": "ring", "name": "ICON", "cat": "rings", "kind": {"en": "Ring", "he": "טבעת"}, "metal": {"en": "18K white gold", "he": "זהב לבן 18K"}, "ref": "SLV·R·001", "gal": ["ring-front", "ring-macro", "ring-side", "ring-signed", "ring-worn", "m:ring"], "short": {"en": "A sculptural 18k white-gold ring with the SILAVU signature set in pavé diamonds.", "he": "טבעת פיסולית מזהב לבן 18K, עם חתימת SILAVU משובצת ביהלומי פאווה."}, "long": {"en": "ICON turns the SILAVU mark into a sculptural ring, traced with pavé diamonds across its flowing form and band. The design balances a bold silhouette with fine detail, letting the diamonds catch the light from every angle.", "he": "‏ICON הופכת את סמל SILAVU לטבעת פיסולית, עם יהלומי פאווה לאורך הצורה הזורמת שלה ולאורך הטבעת עצמה. העיצוב מאזן בין צללית נועזת לפרטים עדינים, ומאפשר ליהלומים לתפוס את האור מכל זווית."}, "det": [{"l": {"en": "Reference", "he": "מספר דגם"}, "v": {"en": "SLV·R·001", "he": "SLV·R·001"}}, {"l": {"en": "Metal", "he": "מתכת"}, "v": {"en": "18K white gold", "he": "זהב לבן 18K"}}, {"l": {"en": "Setting", "he": "שיבוץ"}, "v": {"en": "Pavé", "he": "פאווה"}}, {"l": {"en": "Diamonds", "he": "יהלומים"}, "v": {"en": "Pavé, across the signature and the band", "he": "פאווה, לאורך החתימה והטבעת"}}, {"l": {"en": "Size", "he": "מידה"}, "v": {"en": "EU 47–58", "he": "מידות אירופיות 47–58"}}, {"l": {"en": "Availability", "he": "זמינות"}, "v": {"en": "Made to order", "he": "מיוצר לפי הזמנה"}}], "a": "ring-front", "b": "ring-worn"}, {"id": "soul", "slug": "pave", "name": "SOUL", "cat": "necklaces", "kind": {"en": "Necklace", "he": "שרשרת"}, "metal": {"en": "18K white gold", "he": "זהב לבן 18K"}, "ref": "SLV·N·003", "gal": ["necklace-front", "necklace-macro", "necklace-detail", "necklace-worn", "m:necklace"], "short": {"en": "A fine 18k white-gold chain with a pavé SILAVU signature pendant at its center.", "he": "שרשרת עדינה מזהב לבן 18K, ובמרכזה תליון חתימת SILAVU בשיבוץ פאווה."}, "long": {"en": "SOUL brings the SILAVU mark close, set in pavé diamonds at the center of a fine white-gold chain. Delicate diamond accents add points of light along the necklace, creating a piece that feels personal on its own and layers naturally with others.", "he": "‏SOUL מקרבת אליכם את סמל SILAVU, משובץ ביהלומי פאווה במרכזה של שרשרת עדינה מזהב לבן. נגיעות יהלומים עדינות מוסיפות נקודות אור לאורך השרשרת. זהו תכשיט שמרגיש אישי כשהוא נענד לבד, ומשתלב בטבעיות עם תכשיטים אחרים."}, "det": [{"l": {"en": "Reference", "he": "מספר דגם"}, "v": {"en": "SLV·N·003", "he": "SLV·N·003"}}, {"l": {"en": "Metal", "he": "מתכת"}, "v": {"en": "18K white gold", "he": "זהב לבן 18K"}}, {"l": {"en": "Setting", "he": "שיבוץ"}, "v": {"en": "Pavé", "he": "פאווה"}}, {"l": {"en": "Diamonds", "he": "יהלומים"}, "v": {"en": "Pavé signature, diamond accents along the chain", "he": "חתימה בשיבוץ פאווה, נגיעות יהלומים לאורך השרשרת"}}, {"l": {"en": "Length", "he": "אורך"}, "v": {"en": "42 cm", "he": "42 ס״מ"}}, {"l": {"en": "Availability", "he": "זמינות"}, "v": {"en": "Made to order", "he": "מיוצר לפי הזמנה"}}], "a": "necklace-front", "b": "necklace-worn"}, {"id": "aura", "slug": "aura", "name": "AURA", "cat": "earrings", "kind": {"en": "Earrings", "he": "עגילים"}, "metal": {"en": "18K white gold", "he": "זהב לבן 18K"}, "ref": "SLV·E·001", "gal": ["aura-pair", "aura-macro", "aura-side", "aura-signed", "aura-worn"], "short": {"en": "The SILAVU signature as a pair of 18k white-gold studs, traced in pavé diamonds.", "he": "חתימת SILAVU כזוג עגילים צמודים מזהב לבן 18K, משובצת ביהלומי פאווה."}, "long": {"en": "AURA brings the SILAVU mark to the ear, close to the face: pavé diamonds along its loop, its band and its teardrop, with polished open loops either side. SILAVU is engraved on the back of each one.", "he": "‏AURA מביאה את סמל SILAVU אל האוזן, קרוב לפנים: יהלומי פאווה לאורך הלולאה, הפס והטיפה, ולולאות פתוחות מלוטשות משני הצדדים. SILAVU חרוט בגב כל אחד מהם."}, "det": [{"l": {"en": "Reference", "he": "מספר דגם"}, "v": {"en": "SLV·E·001", "he": "SLV·E·001"}}, {"l": {"en": "Metal", "he": "מתכת"}, "v": {"en": "18K white gold", "he": "זהב לבן 18K"}}, {"l": {"en": "Setting", "he": "שיבוץ"}, "v": {"en": "Pavé", "he": "פאווה"}}, {"l": {"en": "Diamonds", "he": "יהלומים"}, "v": {"en": "Pavé, along the signature", "he": "פאווה, לאורך החתימה"}}, {"l": {"en": "Fastening", "he": "סגירה"}, "v": {"en": "Stud with butterfly back", "he": "עגיל צמוד עם סגר פרפר"}}, {"l": {"en": "Availability", "he": "זמינות"}, "v": {"en": "Made to order", "he": "מיוצר לפי הזמנה"}}], "a": "aura-pair", "b": "aura-worn"}, {"id": "promise", "slug": "promise", "name": "PROMISE", "cat": "rings", "kind": {"en": "Engagement ring", "he": "טבעת אירוסין"}, "metal": {"en": "18K yellow gold", "he": "זהב צהוב 18K"}, "ref": "SLV·R·002", "gal": ["promise-front", "promise-macro", "promise-signed"], "short": {"en": "A sculpted 18k yellow-gold band that folds open along its crown to hold a single baguette diamond.", "he": "טבעת פיסולית מזהב צהוב 18K, שנפתחת לאורך הכתר שלה ומחזיקה יהלום בגט יחיד."}, "long": {"en": "PROMISE is a band that opens. Its polished 18k yellow gold folds back along the crown, and in the opening sits a single baguette diamond, held by the metal itself. SILAVU is engraved inside the band.", "he": "‏PROMISE היא טבעת שנפתחת. הזהב הצהוב 18K המלוטש מתקפל לאורך הכתר, ובפתח יושב יהלום בגט יחיד, מוחזק בידי המתכת עצמה. SILAVU חרוט בתוך הטבעת."}, "det": [{"l": {"en": "Reference", "he": "מספר דגם"}, "v": {"en": "SLV·R·002", "he": "SLV·R·002"}}, {"l": {"en": "Metal", "he": "מתכת"}, "v": {"en": "18K yellow gold", "he": "זהב צהוב 18K"}}, {"l": {"en": "Stone", "he": "אבן"}, "v": {"en": "One baguette-cut diamond", "he": "יהלום אחד בחיתוך בגט"}}, {"l": {"en": "Finish", "he": "גימור"}, "v": {"en": "Polished", "he": "מלוטש"}}, {"l": {"en": "Size", "he": "מידה"}, "v": {"en": "EU 47–58", "he": "מידות אירופיות 47–58"}}, {"l": {"en": "Availability", "he": "זמינות"}, "v": {"en": "Made to order", "he": "מיוצר לפי הזמנה"}}], "a": "promise-front", "b": "promise-macro"}, {"id": "blush", "slug": "blush", "name": "BLUSH", "cat": "rings", "kind": {"en": "Eternity ring", "he": "טבעת נצח"}, "metal": {"en": "18K rose gold", "he": "זהב ורוד 18K"}, "ref": "SLV·R·003", "gal": ["blush-front", "blush-macro", "blush-side", "blush-profile", "blush-worn"], "short": {"en": "An 18k rose-gold eternity band of radiant-cut pink sapphires, edged on both sides in diamond pavé.", "he": "טבעת נצח מזהב ורוד 18K של ספירים ורודים בחיתוך רדיאנט, ומשני צדיה שיבוץ יהלומי פאווה."}, "long": {"en": "BLUSH is colour all the way round: radiant-cut pink sapphires held on four claws each, without a break, and a fine line of white diamond pavé along both edges, all in 18k rose gold.", "he": "‏BLUSH היא צבע לכל אורך הטבעת: ספירים ורודים בחיתוך רדיאנט, כל אחד על ארבע שיניים, בלי הפסקה, וקו עדין של יהלומי פאווה לבנים לאורך שני הצדדים, הכול בזהב ורוד 18K."}, "det": [{"l": {"en": "Reference", "he": "מספר דגם"}, "v": {"en": "SLV·R·003", "he": "SLV·R·003"}}, {"l": {"en": "Metal", "he": "מתכת"}, "v": {"en": "18K rose gold", "he": "זהב ורוד 18K"}}, {"l": {"en": "Stones", "he": "אבנים"}, "v": {"en": "Radiant-cut pink sapphires all the way round, diamond pavé on both edges", "he": "ספירים ורודים בחיתוך רדיאנט לכל אורך הטבעת, יהלומי פאווה משני הצדדים"}}, {"l": {"en": "Size", "he": "מידה"}, "v": {"en": "EU 47–58", "he": "מידות אירופיות 47–58"}}, {"l": {"en": "Availability", "he": "זמינות"}, "v": {"en": "Made to order", "he": "מיוצר לפי הזמנה"}}], "a": "blush-front", "b": "blush-worn"}, {"id": "cadence", "slug": "cadence", "name": "CADENCE", "cat": "bracelets", "kind": {"en": "Bracelet", "he": "צמיד"}, "metal": {"en": "18K white gold", "he": "זהב לבן 18K"}, "ref": "SLV·B·002", "gal": ["cadence-front", "cadence-macro", "cadence-side", "cadence-worn"], "short": {"en": "A fine 18k white-gold line of baguette diamonds, with three round diamonds between each.", "he": "שורה עדינה מזהב לבן 18K של יהלומי בגט, ושלושה יהלומים עגולים בין כל אחד."}, "long": {"en": "CADENCE keeps a rhythm around the wrist: a baguette diamond, then three small round diamonds, then a baguette again, each held on fine claws in 18k white gold and closed with a box clasp.", "he": "‏CADENCE שומר על קצב סביב פרק היד: יהלום בגט, אחריו שלושה יהלומים עגולים קטנים, ושוב בגט, כל אחד על שיניים עדינות בזהב לבן 18K, עם סגר קופסה."}, "det": [{"l": {"en": "Reference", "he": "מספר דגם"}, "v": {"en": "SLV·B·002", "he": "SLV·B·002"}}, {"l": {"en": "Metal", "he": "מתכת"}, "v": {"en": "18K white gold", "he": "זהב לבן 18K"}}, {"l": {"en": "Diamonds", "he": "יהלומים"}, "v": {"en": "Baguette diamonds, three round brilliants between each", "he": "יהלומי בגט, שלושה יהלומי בריליאנט עגולים בין כל אחד"}}, {"l": {"en": "Length", "he": "אורך"}, "v": {"en": "16–19 cm", "he": "16–19 ס״מ"}}, {"l": {"en": "Availability", "he": "זמינות"}, "v": {"en": "Made to order", "he": "מיוצר לפי הזמנה"}}], "a": "cadence-front", "b": "cadence-worn"}];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const HOVER={m:matchMedia('(hover:hover) and (pointer:fine)').matches,get matches(){return this.m}};
+addEventListener('touchstart',()=>{HOVER.m=false},{passive:true,capture:true});
+const EASE='cubic-bezier(.2,.8,.2,1)';
+let L='en';
+const T={
+ en:{pieces:n=>n+(n==1?' piece':' pieces'),close:'Close',prev:'Previous image',next:'Next image',price:'Price on request · Made to order · Seen in private, by appointment',
+   book:'Book a private viewing',disc:'Discover the piece',prevP:'Previous piece',nextP:'Next piece',
+   hover:'Hover to magnify',hold:'Press and hold to magnify',of:'of',
+   kinds:{front:'The piece',macro:'Up close',angle:'Another angle',sig:'The signature',worn:'Worn'}},
+ he:{pieces:n=>n+' תכשיטים',close:'סגירה',prev:'התמונה הקודמת',next:'התמונה הבאה',price:'מחיר לפי בקשה · מיוצר לפי הזמנה · בפגישה פרטית, בתיאום מראש',
+   book:'לתיאום פגישה פרטית',disc:'לגלות את התכשיט',prevP:'התכשיט הקודם',nextP:'התכשיט הבא',
+   hover:'רחפו כדי להגדיל',hold:'לחצו לחיצה ארוכה כדי להגדיל',of:'מתוך',
+   kinds:{front:'התכשיט',macro:'מקרוב',angle:'מזווית אחרת',sig:'החתימה',worn:'ענוד'}}
+};
+const shotKind=n=>{if(n.startsWith('m:')||n.endsWith('-worn'))return'worn';if(n.endsWith('-macro'))return'macro';if(/-(signed|clasp)$/.test(n))return'sig';if(/-(front|flat|pair)$/.test(n))return'front';return'angle'};
+const shot=n=>n.startsWith('m:')?{src:`../models/${n.slice(2)}-900.jpg`,set:[900,1400,2000].map(w=>`../models/${n.slice(2)}-${w}.jpg ${w}w`).join(', '),big:`../models/${n.slice(2)}-2000.jpg`,thumb:`../models/${n.slice(2)}-900.jpg`}
+  :{src:`../img/${n}-900.jpg`,set:[640,900,1254].map(w=>`../img/${n}-${w}.jpg ${w}w`).join(', '),big:`../img/${n}-1254.jpg`,thumb:`../img/${n}-640.jpg`};
+
+/* language */
+function setLang(l,save){
+  L=l;const he=l==='he';
+  document.documentElement.lang=l;document.documentElement.dir=he?'rtl':'ltr';
+  $$('[data-he]').forEach(e=>{if(e.dataset.en==null)e.dataset.en=e.innerHTML;e.innerHTML=he?e.dataset.he:e.dataset.en});
+  $$('[data-ahe]').forEach(e=>e.setAttribute(e.tagName==='IMG'?'alt':'aria-label',he?e.dataset.ahe:e.dataset.aen));
+  const b=$('#lng');b.textContent=he?'EN':'עב';b.setAttribute('aria-label',he?'English':'עברית');b.lang=he?'en':'he';
+  document.title=he?'הקולקציה · SILAVU':'The Collection · SILAVU';
+  updCount();
+  if(cur)renderInfo(),setSlide(idx,false,true);
+  if(save)try{localStorage.setItem('slv-lang',l)}catch(e){}
+}
+$('#lng').addEventListener('click',()=>setLang(L==='he'?'en':'he',true));
+
+/* sticky tabs */
+const tabs=$('#tabs');
+new IntersectionObserver(([e])=>{tabs.classList.toggle('stuck',!e.isIntersecting&&e.boundingClientRect.top<0);$('#toTop').tabIndex=tabs.classList.contains('stuck')?0:-1},{threshold:0}).observe($('#sent'));
+$('#toTop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:RM.matches?'auto':'smooth'})});
+
+/* filter */
+const vit=$('#vit'),cases=$$('.case'),mom=$('#moment');let cat='all';
+function updCount(){const n=cases.filter(c=>!c.hidden).length;$('#cnt').textContent=T[L].pieces(n)}
+function filter(c){
+  if(c===cat)return;cat=c;
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.c===c));
+  const apply=()=>{
+    cases.forEach(x=>x.hidden=!(c==='all'||x.dataset.cat===c));
+    mom.hidden=c!=='all';
+    const n=cases.filter(x=>!x.hidden).length;
+    vit.classList.toggle('f',c!=='all');vit.classList.toggle('solo',n===1);vit.classList.toggle('odd',n>1&&n%2===1);
+    const vis=cases.filter(x=>!x.hidden);cases.forEach(x=>x.classList.toggle('lead',x===vis[0]));
+    updCount();
+    const top=vit.getBoundingClientRect().top+scrollY-tabs.offsetHeight-8;
+    if(scrollY>top)scrollTo({top,behavior:'auto'});
+  };
+  if(RM.matches){apply();return}
+  vit.classList.add('fade');
+  setTimeout(()=>{apply();requestAnimationFrame(()=>vit.classList.remove('fade'))},170);
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{filter(t.dataset.c);t.scrollIntoView({block:'nearest',inline:'nearest'})}));
+
+/* spotlight that follows the pointer */
+$$('.plate').forEach(p=>{
+  let raf=0,x=0,y=0;
+  p.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=p.getBoundingClientRect();x=(e.clientX-r.left)/r.width*100;y=(e.clientY-r.top)/r.height*100;
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;p.style.setProperty('--mx',x+'%');p.style.setProperty('--my',y+'%')})});
+});
+
+/* touch: swipe a case to see it worn */
+cases.forEach(c=>{
+  const plate=c.querySelector('.plate');let x0=0,y0=0,t0=0;
+  const flip=()=>{c.classList.toggle('alt');const d=c.querySelectorAll('.flip i');d[0].classList.toggle('on',!c.classList.contains('alt'));d[1].classList.toggle('on',c.classList.contains('alt'))};
+  plate.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+  plate.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+    if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy)*1.3){c.dataset.swiped=Date.now();flip()}},{passive:true});
+});
+
+/* piece view */
+const pv=$('#pv'),pvIn=$('#pvIn'),trk=$('#trk'),thumbs=$('#thumbs'),segs=$('#segs'),pvT=$('#pvT'),loupe=$('#loupe');
+let cur=null,idx=0,opener=null,pushed=false;
+const byId=id=>P.find(p=>p.id===id);
+function renderInfo(){
+  const p=cur,t=T[L],i=P.indexOf(p),pp=P[(i+P.length-1)%P.length],np=P[(i+1)%P.length];
+  pvT.innerHTML=`<p class="lbl">${p.kind[L]}</p>
+  <h2 id="pvName"><small>SILAVU</small><bdi>${p.name}</bdi></h2>
+  <p class="sh">${p.short[L]}</p>
+  <p class="lg">${p.long[L]}</p>
+  <dl class="det">${p.det.map(r=>`<div><dt>${r.l[L]}</dt><dd${/^SLV/.test(r.v.en)?' class="num"':''}>${/^SLV/.test(r.v.en)?`<bdi>${r.v[L]}</bdi>`:r.v[L]}</dd></div>`).join('')}</dl>
+  <p class="por">${t.price}</p>
+  <div class="pvCta"><div class="ctas"><a class="btn fill" href="../test55/#concierge">${t.book}</a><a class="btn d" href="../pieces14/${p.slug}/">${t.disc}</a></div></div>
+  <a class="btn discm" href="../pieces14/${p.slug}/">${t.disc}</a>
+  <div class="pvNx"><button type="button" data-go="${pp.id}">${t.prevP}<bdi>${pp.name}</bdi></button><button type="button" data-go="${np.id}">${t.nextP}<bdi>${np.name}</bdi></button></div>`;
+  pvT.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>switchTo(b.dataset.go)));
+  $('#pvX').setAttribute('aria-label',t.close);$('#prev').setAttribute('aria-label',t.prev);$('#next').setAttribute('aria-label',t.next);
+}
+function renderGallery(){
+  const g=cur.gal;
+  trk.innerHTML=g.map((n,i)=>{const s=shot(n),k=shotKind(n);return `<div class="sl${k==='macro'?' mac':''}" data-big="${s.big}" role="group" aria-roledescription="slide" aria-label="${i+1} / ${g.length}"><img src="${s.src}" srcset="${s.set}" sizes="(min-width:1000px) 60vw, 100vw" alt="SILAVU ${cur.name}, ${T.en.kinds[k].toLowerCase()}" width="1254" height="1254" ${i<2?'':'loading="lazy"'} decoding="async" draggable="false"></div>`}).join('');
+  thumbs.innerHTML=g.map((n,i)=>`<button type="button" data-i="${i}" aria-label="${i+1}"><img src="${shot(n).thumb}" alt="" loading="lazy" decoding="async"></button>`).join('');
+  thumbs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setSlide(+b.dataset.i,true)));
+  segs.innerHTML=g.map(()=>'<i></i>').join('');
+  trk.querySelectorAll('img').forEach(i=>i.addEventListener('contextmenu',e=>e.preventDefault()));
+}
+function setSlide(i,scroll,force){
+  const n=cur.gal.length;i=Math.max(0,Math.min(n-1,i));
+  if(i===idx&&!force&&!scroll)return;idx=i;
+  if(scroll){const w=trk.clientWidth;trk.scrollTo({left:i*w,behavior:RM.matches||scroll==='instant'?'auto':'smooth'})}
+  const k=shotKind(cur.gal[i]),t=T[L];
+  $('#tagN').textContent=`${i+1} / ${n}`;$('#tagL').textContent=t.kinds[k];
+  $('#tagH').textContent=k==='macro'?(HOVER.matches?t.hover:t.hold):'';
+  thumbs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i));
+  segs.querySelectorAll('i').forEach((s,j)=>s.classList.toggle('on',j===i));
+  $('#prev').disabled=i===0;$('#next').disabled=i===n-1;
+  const a=thumbs.children[i];if(a&&thumbs.offsetParent)a.scrollIntoView({block:'nearest'});
+}
+let sraf=0;
+trk.addEventListener('scroll',()=>{if(sraf)return;sraf=requestAnimationFrame(()=>{sraf=0;const w=trk.clientWidth;if(w)setSlide(Math.round(trk.scrollLeft/w),false)})},{passive:true});
+$('#prev').addEventListener('click',()=>setSlide(idx-1,true));
+$('#next').addEventListener('click',()=>setSlide(idx+1,true));
+
+function open(id,{push=true,from=null,start=0}={}){
+  const p=byId(id);if(!p)return;
+  const was=!!cur;cur=p;idx=-1;
+  renderGallery();renderInfo();
+  if(!was){
+    opener=from?from.closest('.case').querySelector('.lnk'):null;
+    pv.hidden=false;document.documentElement.style.overflow='hidden';
+    pv.scrollTop=0;pvIn.style.transform='';
+  }
+  setSlide(start,'instant',true);
+  if(push){history.pushState({pv:id},'', '#'+id);pushed=true}
+  if(!was){
+    const img=from&&from.querySelector(from.closest('.case').classList.contains('alt')?'.ib':'.ia');
+    requestAnimationFrame(()=>{
+      pv.classList.add('on');
+      if(img&&!RM.matches)flipFrom(img);
+      $('#pvX').focus({preventScroll:true});
+    });
+  }else{pvT.scrollTop=0;if(innerWidth<1000)pv.scrollTo({top:0,behavior:'auto'})}
+}
+function switchTo(id){
+  const p=byId(id);if(!p)return;
+  history.replaceState({pv:id},'','#'+id);
+  pvIn.animate?pvIn.animate([{opacity:.0},{opacity:1}],{duration:RM.matches?0:220,easing:'ease-out'}):0;
+  open(id,{push:false});
+}
+function flipFrom(img){
+  const sl=trk.children[idx];if(!sl)return;
+  const a=img.getBoundingClientRect(),b=sl.getBoundingClientRect();
+  if(!a.width||a.bottom<0||a.top>innerHeight)return;
+  const ghost=img.cloneNode();ghost.removeAttribute('class');ghost.removeAttribute('loading');
+  Object.assign(ghost.style,{position:'fixed',left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px',objectFit:'cover',zIndex:70,margin:0,pointerEvents:'none',transformOrigin:'0 0'});
+  document.body.appendChild(ghost);
+  sl.style.opacity=0;
+  const s=a.width/b.width;
+  const an=ghost.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${s})`},{transform:'none'}],{duration:380,easing:EASE});
+  pvT.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:340,delay:90,easing:EASE,fill:'backwards'});
+  an.onfinish=an.oncancel=()=>{sl.style.opacity='';ghost.remove()};
+}
+function hide(){
+  if(!cur)return;
+  loupeOff();
+  pv.classList.remove('on');
+  const done=()=>{pv.hidden=true;pvIn.style.transform='';pv.style.background='';document.documentElement.style.overflow='';trk.innerHTML='';cur=null;if(opener)opener.focus({preventScroll:true});};
+  RM.matches?done():setTimeout(done,200);
+}
+function close(){
+  if(pushed&&history.state&&history.state.pv){pushed=false;history.back()}
+  else{history.replaceState(null,'',location.pathname+location.search);hide()}
+}
+addEventListener('popstate',()=>{const id=location.hash.slice(1);if(byId(id)){if(!cur)open(id,{push:false});else if(cur.id!==id)open(id,{push:false})}else hide()});
+$('#pvX').addEventListener('click',close);
+$$('[data-open]').forEach(a=>a.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+  e.preventDefault();
+  const c=a.closest('.case');if(c.dataset.swiped&&Date.now()-c.dataset.swiped<500)return;
+  const p=byId(a.dataset.open);
+  open(p.id,{from:a,start:c.classList.contains('alt')?Math.max(0,p.gal.indexOf(p.b)):0});
+}));
+addEventListener('keydown',e=>{
+  if(!cur)return;
+  if(e.key==='Escape'){e.preventDefault();close()}
+  else if(e.key==='ArrowRight'){e.preventDefault();setSlide(idx+1,true)}
+  else if(e.key==='ArrowLeft'){e.preventDefault();setSlide(idx-1,true)}
+  else if(e.key==='Tab'){
+    const f=[...pv.querySelectorAll('button:not([disabled]),a[href]')].filter(x=>x.offsetParent!==null||getComputedStyle(x).position==='fixed');
+    if(!f.length)return;const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
+
+/* loupe */
+const Z=2.6;let lp=null;
+function loupeAt(sl,x,y,touch){
+  const r=sl.getBoundingClientRect();
+  const px=Math.max(0,Math.min(1,(x-r.left)/r.width)),py=Math.max(0,Math.min(1,(y-r.top)/r.height));
+  const S=loupe.offsetWidth;
+  if(loupe.dataset.src!==sl.dataset.big){loupe.dataset.src=sl.dataset.big;loupe.style.backgroundImage=`url("${sl.dataset.big}")`}
+  loupe.style.backgroundSize=`${r.width*Z}px ${r.height*Z}px`;
+  loupe.style.backgroundPosition=`${-(px*r.width*Z-S/2)}px ${-(py*r.height*Z-S/2)}px`;
+  const ly=touch?y-S-36:y-S/2;
+  loupe.style.transform=`translate(${x-S/2}px,${Math.max(4,ly)}px)`;
+  loupe.classList.add('on');
+}
+function loupeOff(){loupe.classList.remove('on');lp=null}
+trk.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const sl=e.target.closest('.sl.mac');if(sl)loupeAt(sl,e.clientX,e.clientY,false);else loupe.classList.remove('on')});
+trk.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')loupe.classList.remove('on')});
+trk.addEventListener('scroll',()=>{if(!lp)loupe.classList.remove('on')},{passive:true});
+
+/* touch on the piece view: press-and-hold loupe, swipe down to close */
+let ts=null,holdT=0;
+pv.addEventListener('touchstart',e=>{
+  if(e.touches.length>1){ts=null;return}
+  const t=e.touches[0];ts={x:t.clientX,y:t.clientY,top:pv.scrollTop,drag:false,inG:!!e.target.closest('.pvG')};
+  const sl=e.target.closest('.sl.mac');
+  clearTimeout(holdT);
+  if(sl)holdT=setTimeout(()=>{lp=sl;loupeAt(sl,ts.x,ts.y,true)},260);
+},{passive:true});
+pv.addEventListener('touchmove',e=>{
+  if(!ts)return;const t=e.touches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;
+  if(lp){e.preventDefault();loupeAt(lp,t.clientX,t.clientY,true);return}
+  if(Math.hypot(dx,dy)>8)clearTimeout(holdT);
+  if(innerWidth>=1000)return;
+  if(!ts.drag&&ts.top<=0&&pv.scrollTop<=0&&dy>10&&dy>Math.abs(dx)*1.4)ts.drag=true;
+  if(ts.drag){e.preventDefault();const d=Math.max(0,dy);pvIn.style.transform=`translateY(${d*.85}px)`;pv.style.background=`rgba(0,0,0,${Math.max(.35,1-d/600)})`}
+},{passive:false});
+pv.addEventListener('touchend',e=>{
+  clearTimeout(holdT);
+  if(lp){loupeOff();ts=null;return}
+  if(ts&&ts.drag){
+    const dy=e.changedTouches[0].clientY-ts.y;
+    if(dy>110){pvIn.animate([{transform:pvIn.style.transform},{transform:`translateY(${innerHeight}px)`}],{duration:200,easing:'ease-out',fill:'forwards'});close()}
+    else{pvIn.animate([{transform:pvIn.style.transform},{transform:'none'}],{duration:220,easing:EASE});pvIn.style.transform='';pv.style.background=''}
+  }
+  ts=null;
+});
+pv.addEventListener('touchcancel',()=>{clearTimeout(holdT);loupeOff();ts=null;pvIn.style.transform='';pv.style.background=''});
+
+/* campaign loop: plays only while on screen */
+const vid=mom.querySelector('video');
+if(vid&&!RM.matches){
+  new IntersectionObserver(([e])=>{
+    if(e.isIntersecting){
+      if(!vid.src){vid.src=innerWidth>=700?vid.dataset.l:vid.dataset.s;vid.addEventListener('playing',()=>vid.classList.add('on'),{once:true})}
+      const p=vid.play();p&&p.catch(()=>{});
+    }else vid.pause();
+  },{threshold:.25}).observe(vid);
+}
+
+/* boot */
+let saved=null;try{saved=localStorage.getItem('slv-lang')}catch(e){}
+const q=new URLSearchParams(location.search).get('lang');
+setLang(q==='he'||q==='en'?q:(saved||'en'));
+const h=location.hash.slice(1);
+if(byId(h)){history.replaceState({pv:h},'',location.href);pushed=false;open(h,{push:false})}
+})();
+</script>
+</body>
+</html>
