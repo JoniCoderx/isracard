@@ -1,0 +1,78 @@
+/* ───────── /test55/ (the house, 16 Dec 2026, the night list) ───────── */
+
+/* hero: the caption stays on the second film too (it now carries that film's own lines), crossfading with the reel */
+#hero.h41b .hcap { opacity: 1 !important; pointer-events: auto; }
+html body #hero #hcap.hcap.h55sw { opacity: 0 !important; transition: opacity .5s ease !important; }
+html body #hero #hcap.hcap { transition: opacity .7s ease !important; }
+
+/* the box: no button after it opens (the builder is right below it) */
+#inside .beat .acts { display: none !important; }
+
+/* the builder's title: set in capitals, with air; on a phone it stands clear of the stage */
+html body section#build.d21.acc32s .d21head h2, html body section#build.d21.acc32s > .d21head h2 { text-transform: uppercase !important; letter-spacing: .16em !important; font-weight: 300 !important; font-size: clamp(1.7rem, 2.6vw, 2.6rem) !important; line-height: 1.1 !important; }
+html[data-ns] body section#build.d21.acc32s .d21head h2 { letter-spacing: 0 !important; text-transform: none !important; }
+@media (max-width: 760px) {
+  html body section#build.d21.acc32s .d21head { padding-top: 30px !important; margin-bottom: 30px !important; }
+  html body section#build.d21.acc32s .d21head h2 { font-size: 1.62rem !important; letter-spacing: .14em !important; margin-top: 12px !important; }
+}
+
+/* the collection's closing words on a phone: the mark smaller, one line set as the lead, the rest quieter */
+@media (max-width: 760px) {
+  html body #collection .c14sym { transform: scale(.62); transform-origin: 50% 50%; margin: -18px auto -24px !important; }
+  html body #collection .c14lead { font-size: .95rem !important; line-height: 1.75 !important; color: rgba(243,236,224,.72) !important; max-width: 30ch; margin-inline: auto !important; }
+  html body #collection .c14lead::first-line { font-size: 1.28rem; color: #f3ede2; letter-spacing: .01em; line-height: 2.1; }
+  html body #collection .c15all { margin-top: 26px !important; }
+}
+#collection .c14lead bdi { unicode-bidi: isolate; }
+
+/* the form: a phone never zooms into a field (16px), and a field's name does not jump into capitals as it is touched */
+html body #enquire #cform .field:focus-within label, html body #enquire #cform .field.filled label { text-transform: none !important; letter-spacing: .02em !important; font-size: .72rem !important; }
+@media (max-width: 760px) {
+  html body #enquire .field input, html body #enquire .field textarea, html body #enquire textarea, html body #enquire input, html body #enquire select { font-size: 16px !important; }
+}
+
+/* the booking button on a phone: a floating pill of glass with a gold hairline, not a bar across the screen */
+@media (max-width: 760px) {
+  html body #fab { left: 50% !important; right: auto !important; bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important; width: auto !important; max-width: calc(100vw - 32px) !important;
+    min-height: 50px; padding: 0 26px 0 20px !important; gap: 12px; border: 1px solid rgba(222,200,156,.42) !important; border-radius: 999px !important;
+    background: rgba(14,13,11,.66) !important; -webkit-backdrop-filter: blur(16px) saturate(1.25) !important; backdrop-filter: blur(16px) saturate(1.25) !important;
+    box-shadow: 0 14px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,246,223,.08) !important; color: #f3ede2 !important;
+    font-size: .64rem !important; letter-spacing: .26em !important; white-space: nowrap; transform: translate(-50%, 160%) !important; opacity: 0 !important;
+    transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .35s ease !important; }
+  html body #fab::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #d9bd8f; box-shadow: 0 0 0 0 rgba(217,189,143,.55); animation: f55pulse 2.6s ease-out infinite; flex: none; }
+  html body #fab.show { transform: translate(-50%, 0) !important; opacity: 1 !important; }
+  html body #fab:active { transform: translate(-50%, 0) scale(.97) !important; }
+  html[data-ns] body #fab { letter-spacing: .02em !important; font-size: .86rem !important; }
+  html body[data-b31] #fab, html body[data-b34e] #fab, html body.cbar-on #fab, html body.typing #fab { transform: translate(-50%, 160%) !important; opacity: 0 !important; pointer-events: none !important; }
+}
+@keyframes f55pulse { 0% { box-shadow: 0 0 0 0 rgba(217,189,143,.5); } 70%, 100% { box-shadow: 0 0 0 9px rgba(217,189,143,0); } }
+@media (prefers-reduced-motion: reduce) { html body #fab::before { animation: none; } }
+
+/* the footer's channels: real links, quiet until each opens */
+html body #end .f13soc { display: flex !important; gap: 10px !important; list-style: none; margin: 0; padding: 0; }
+html body #end .f13soc li { display: block !important; }
+html body #end .f13soc a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(222,200,156,.3); border-radius: 50%; color: #e9dcc0 !important; transition: border-color .2s ease, color .2s ease, background .2s ease; }
+html body #end .f13soc a svg { width: 16px; height: 16px; fill: currentColor; }
+html body #end .f13soc a:hover { border-color: #d9bd8f; background: rgba(217,189,143,.08); color: #fff !important; }
+html body #end .f13soc a.soon { opacity: .5; cursor: default; }
+html body #end .f13soc a.soon:hover { background: none; border-color: rgba(222,200,156,.3); }
+@media (min-width: 761px) { html body #end .f13fk { display: block !important; margin: 22px 0 12px !important; } html body #end .f13soc { margin-top: 0 !important; padding-top: 0 !important; } }
+html body #end .f55k { width: 13px; height: 15px; fill: currentColor; vertical-align: -2px; margin-inline-end: 10px; opacity: .9; }
+
+/* the footer on a phone: one calm column, no drawers, the mark small beside the year */
+.f55m { display: none; }
+@media (max-width: 760px) {
+  html body #end .f13top, html body #end .f13word { display: none !important; }
+  html body #end .f55m { display: grid; justify-items: center; text-align: center; gap: 0; padding: 40px 0 6px; position: relative; }
+  html body #end .f55m::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(222,200,156,0), rgba(222,200,156,.5) 50%, rgba(222,200,156,0)); }
+  .f55m .f55mail { color: #f3ede2 !important; font-size: .92rem; letter-spacing: .04em; text-decoration: none; }
+  .f55m .f55city { margin: 8px 0 0; color: rgba(243,236,224,.6); font-size: .66rem; letter-spacing: .28em; text-transform: uppercase; }
+  html[data-ns] .f55m .f55city { letter-spacing: 0; font-size: .84rem; text-transform: none; }
+  .f55m .f13soc { justify-content: center; margin: 28px 0 0 !important; }
+  .f55m .f55links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 30px 0 0; max-width: 320px; }
+  .f55m .f55links a { color: rgba(243,236,224,.62) !important; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; line-height: 2.2; }
+  html[data-ns] .f55m .f55links a { letter-spacing: 0; font-size: .82rem; text-transform: none; }
+  html body #end .f13bot { padding: 30px 0 calc(92px + env(safe-area-inset-bottom, 0px)) !important; gap: 14px !important; border-top: 0 !important; }
+}
+/* the panther's own booking link is on screen: the floating one steps aside */
+@media (max-width: 760px) { html body:has(#pan54.lit) #fab { transform: translate(-50%, 160%) !important; opacity: 0 !important; pointer-events: none !important; } }
