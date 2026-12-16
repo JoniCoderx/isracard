@@ -353,7 +353,7 @@ html[dir="rtl"] .dt-q.in-f { animation-name: dt-qb; } html[dir="rtl"] .dt-q.in-b
 .dt-qnav .g-btn.solid:disabled { background: transparent; color: var(--ink2); border-color: var(--line); opacity: .5; }
 .dt-quiz:not(.js) .dt-q[hidden] { display: block; margin-bottom: 40px; }
 .dt-quiz:not(.js) .dt-qnav { display: none; }
-@media (max-width: 759px) { .dt-qnav { margin-top: 14px; } .dt-qnav .g-btn { flex: 1 1 0; justify-content: center; } }
+@media (max-width: 759px) { .dt-qnav { margin-top: 14px; } .dt-qnav .g-btn { flex: 1 1 0; justify-content: center; white-space: nowrap; padding: 0 12px; gap: 8px; letter-spacing: .12em; } }
 @media (max-width: 759px) and (max-height: 780px) {
   .dt-prog { margin-bottom: 16px; } .dt-q legend { gap: 8px; margin-bottom: 12px; } .dt-qt { font-size: 1.45rem; }
   .dt-ch { padding-bottom: 8px; } .dt-ch-a { height: 11svh; } .dt-ch-t { margin-top: 6px; padding-bottom: 5px; } .dt-ch-s { margin-top: 2px; font-size: 12px; }

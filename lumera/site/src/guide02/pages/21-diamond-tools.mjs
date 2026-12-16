@@ -746,7 +746,7 @@ const ART = {
     cir(56, 46, 1, "d") + cir(66.5, 59, .8, "d") + cir(47, 61, .9, "d"),
   character: cir(20, 58, 9, "l") + cir(43, 58, 9, "l") + cir(66, 58, 9, "l") + pth("M98 40L111 70H85Z") + pth("M98 40L98 60L111 70M98 60L85 70", "l")
 };
-const ZOOM = { forgiving: 1.25, size: 1.15, brilliance: 1.05, active: 1.1, mixed: 1.05, earrings: 1.05 };
+const ZOOM = { solitaire: 1.25, everyday: 1.3, earrings: 1.3, pendant: 1.1, bracelet: 1.2, active: 1.12, mixed: 1.12, gentle: 1.1, brilliance: 1.32, size: 1.4, forgiving: 1.45, character: 1.12 };
 const STILL = { sparkle: "round", lines: "emerald", romance: "pear", bold: "trillion", vintage: "cushion" };
 // [value, label, second line] in English and in Hebrew
 const QUIZ = [

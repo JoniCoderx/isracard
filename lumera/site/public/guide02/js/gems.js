@@ -111,18 +111,20 @@ vec3 lcol(){ return mix(vec3(1.0,0.995,1.01), vec3(1.0,0.83,0.62), uLight); }
 float box(vec3 d, vec3 c, vec2 hs){
   c = normalize(c); float z = dot(d, c); if (z <= 0.05) return 0.0;
   vec3 t1 = normalize(cross(vec3(0.0,1.0,0.0), c)), t2 = cross(c, t1);
-  vec2 q = abs(vec2(dot(d, t1), dot(d, t2)) / z);
-  return smoothstep(hs.x, hs.x * 0.78, q.x) * smoothstep(hs.y, hs.y * 0.78, q.y);
+  vec2 q = abs(vec2(dot(d, t1), dot(d, t2)) / z), u = q / hs;
+  // a softbox: soft-edged, brightest at its centre
+  return smoothstep(1.0, 0.72, u.x) * smoothstep(1.0, 0.72, u.y) * (1.0 - 0.6 * dot(u, u) * 0.5);
 }
 vec3 env(vec3 d, float sp){
-  // a dark studio: large softboxes and strips, a faint dome, black everywhere else (the camera side stays dark,
-  // which is what gives a gem its contrast), and a few small hard lights for the sparkle
-  float v = 0.01 + 0.05 * smoothstep(-0.1, 0.9, d.y);
-  v += 2.7 * box(d, vec3(-0.62, 0.62, 0.48), vec2(0.4, 0.62));      // key softbox, high left
-  v += 1.5 * box(d, vec3(0.8, 0.3, 0.52), vec2(0.2, 0.62));         // fill strip, right
-  v += 2.1 * box(d, vec3(0.0, 0.97, 0.22), vec2(0.8, 0.15));        // overhead strip
-  v += 1.0 * box(d, vec3(-0.58, 0.22, -0.78), vec2(0.07, 0.7));     // rim strips behind
-  v += 1.0 * box(d, vec3(0.62, 0.2, -0.76), vec2(0.07, 0.7));
+  // a dark studio: softboxes and strips, a faint dome, black everywhere else (the camera side stays dark, which is
+  // what gives a gem its contrast), and a few small hard lights for the sparkle
+  float v = 0.018 + 0.11 * smoothstep(-0.05, 0.95, d.y) * smoothstep(0.75, -0.2, d.z);
+  v += 2.6 * box(d, vec3(-0.62, 0.64, 0.44), vec2(0.24, 0.5));      // key softbox, high left
+  v += 1.5 * box(d, vec3(0.82, 0.32, 0.46), vec2(0.12, 0.6));       // fill strip, right
+  v += 2.2 * box(d, vec3(0.0, 0.97, 0.2), vec2(0.7, 0.12));         // overhead strip
+  v += 1.1 * box(d, vec3(-0.58, 0.22, -0.78), vec2(0.06, 0.7));     // rim strips behind
+  v += 1.1 * box(d, vec3(0.62, 0.2, -0.76), vec2(0.06, 0.7));
+  v += 0.5 * box(d, vec3(0.0, 0.42, -0.9), vec2(0.5, 0.3));         // a low back panel, for the body colour
   if (sp > 0.5) for (int i = 0; i < 9; i++) v += 18.0 * pow(max(dot(d, normalize(SP[i])), 0.0), 3200.0);
   return v * lcol();
 }
@@ -251,7 +253,7 @@ void main(){
   vec3 rd = normalize(fw + vec3(uv.x, 0.0, 0.0) + up * uv.y);
   float px = TH / uR * D;
   float sd = length(uv) / TH;
-  vec3 bg = uGlow * uGlowK * 0.35 * exp(-sd * sd * 0.16);          // the faintest spill of the stone's colour
+  vec3 bg = uGlow * uGlowK * 0.22 * exp(-sd * sd * 0.3);          // the faintest spill of the stone's colour
   vec4 st = vec4(0.0); vec3 rf = vec3(0.0);
   for (int pass = 0; pass < uPass; pass++){
     vec3 o = cam, d = rd; float pp = px, fade = 1.0; int nb = uB, ch = uCh, no = 2;
@@ -260,8 +262,8 @@ void main(){
       if (rd.y > -1e-4 || st.a > 0.995) break;
       float t = (-FL - cam.y) / rd.y; o = cam + rd * t; d = vec3(rd.x, -rd.y, rd.z);
       float r2 = dot(o.xz, o.xz);
-      bg += uGlow * uGlowK * exp(-r2 * 0.6);
-      fade = uRefl * exp(-1.15 * sqrt(r2)); if (fade < 0.004) break;
+      bg += uGlow * uGlowK * exp(-r2 * 0.9);
+      fade = uRefl * exp(-1.5 * sqrt(r2)); if (fade < 0.004) break;
       pp = px * 1.5; nb = uRB; ch = 1; no = 1;
     }
     vec4 s = stone(o, d, pp, nb, ch, no);
@@ -380,7 +382,7 @@ void main(){
     gl.uniform1i(U.uB, Q.bounces); gl.uniform1i(U.uRB, Q.rbounces); gl.uniform1i(U.uPass, 2);
     gl.uniform1i(U.uCh, P[1] > Q.fireMin ? 3 : 1);
     gl.uniform1f(U.uIor, P[0]); gl.uniform1f(U.uDisp, P[1]); gl.uniform1f(U.uExp, P[2]);
-    gl.uniform1f(U.uLight, S.light); gl.uniform1f(U.uRefl, 0.3); gl.uniform1f(U.uGlowK, 0.075); gl.uniform1f(U.uEdge, 0.28);
+    gl.uniform1f(U.uLight, S.light); gl.uniform1f(U.uRefl, 0.2); gl.uniform1f(U.uGlowK, 0.022); gl.uniform1f(U.uEdge, 0.28);
     gl.uniform3f(U.uS0, P[3], P[4], P[5]); gl.uniform3f(U.uS1, P[6], P[7], P[8]); gl.uniform3f(U.uS2, P[9], P[10], P[11]);
     gl.uniform3f(U.uBody, P[12], P[13], P[14]); gl.uniform3f(U.uOver, P[15], P[16], P[17]);
     gl.uniform4f(U.uOp, P[18], P[19], P[20], P[21]); gl.uniform2f(U.uHue, P[22], P[23]);
