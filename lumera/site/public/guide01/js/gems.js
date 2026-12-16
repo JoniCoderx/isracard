@@ -519,7 +519,20 @@ function createRibbon(wrap, stops, onTravel, onSelect, lang) {
   };
   wrap.addEventListener("pointerdown", pd); wrap.addEventListener("pointermove", pm); wrap.addEventListener("pointerup", pu);
   wrap.addEventListener("pointercancel", pu); wrap.addEventListener("pointerleave", pl); wrap.addEventListener("keydown", kd);
-  const ro = new ResizeObserver(() => { paint(); show(pos, sel || nearest(pos)); }); ro.observe(cv);
+  // stone names above the ribbon: each on the lowest row where it does not touch its neighbour
+  const labels = wrap.querySelector(".gm-labels");
+  function layoutLabels() {
+    if (!labels || getComputedStyle(labels).display === "none") { wrap.style.paddingTop = ""; return; }
+    const W = labels.clientWidth, ends = [-1e9, -1e9, -1e9]; let used = 0;
+    const items = [...labels.children].map((el) => ({ el, x: (parseFloat(el.style.getPropertyValue("--x")) / 100) * W, w: el.offsetWidth })).sort((a, b) => a.x - b.x);
+    for (const it of items) {
+      const left = it.x - it.w / 2; let r = ends.findIndex((e) => e + 12 < left); if (r < 0) r = ends.indexOf(Math.min(...ends));
+      it.el.style.bottom = 6 + r * 15 + "px"; ends[r] = it.x + it.w / 2; used = Math.max(used, r);
+    }
+    labels.style.height = 26 + used * 15 + "px"; wrap.style.paddingTop = 32 + used * 15 + "px";
+  }
+  document.fonts && document.fonts.ready.then(() => { if (wrap.isConnected) layoutLabels(); });
+  const ro = new ResizeObserver(() => { layoutLabels(); paint(); show(pos, sel || nearest(pos)); }); ro.observe(cv);
   return {
     select(s, quiet) { snap(s, quiet); },
     find: (slug, vk) => sorted.find((s) => s.slug === slug && (!vk || s.vk === vk)) || sorted.find((s) => s.slug === slug),

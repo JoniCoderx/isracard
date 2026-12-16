@@ -111,7 +111,7 @@ const STONES = [
     care: { us: "no", st: "no" }, ring: "occ", birth: { en: "October", he: "אוקטובר" },
     v: [
       { k: "white", n: { en: "White opal", he: "אופל לבן" }, body: "#cfd2d8", op: [5.2, 0.85, 0, 0], hue: [0.18, 0.78] },
-      { k: "black", n: { en: "Black opal", he: "אופל שחור" }, body: "#090b10", op: [4.6, 1.35, 0, 0], hue: [0.0, 0.8] },
+      { k: "black", n: { en: "Black opal", he: "אופל שחור" }, body: "#090b10", op: [6.0, 1.25, 0, 0], hue: [0.0, 0.8] },
       { k: "crystal", n: { en: "Crystal opal", he: "אופל קריסטל" }, body: "#3b3f47", op: [6.2, 1.05, 0, 0], hue: [0.25, 0.85] },
       { k: "fire", n: { en: "Fire opal", he: "אופל אש" }, cut: "oval", c: "#e2651c", h: 0.165, ior: 1.44, disp: 0.01 }
     ] },
@@ -433,6 +433,770 @@ C.sapphire = {
 };
 SRC.sapphire = [G("sapphire", "Sapphire"), GC("sapphire", "Sapphire"), S_TRT, S_US, S_DISP];
 
+C.aquamarine = {
+  en: {
+    title: "Aquamarine: Colour, Heat Treatment and Care | SILAVU",
+    desc: "Aquamarine is blue beryl, 7.5–8 Mohs and usually eye-clean. Why most stones are heated, how to judge its blue, which jewellery suits it and how to clean it.",
+    lede: "Aquamarine is the blue to greenish blue variety of beryl, the same mineral as emerald, coloured by iron. Unlike emerald it usually grows clean and in large crystals, so even big stones are often free of eye-visible inclusions. It is 7.5–8 on the Mohs scale and stable to light, and most aquamarine has been gently heated to turn greenish tones bluer.",
+    id: [
+      "Its name is Latin for seawater. The colour comes from iron in two forms: one gives blue, the other yellow; together they make the greenish blue of many rough crystals. The deeper the blue, the rarer and more valuable the stone.",
+      "Aquamarine belongs to GIA’s first clarity type: stones that are usually eye-clean. Inclusions such as long, fine tubes or liquid-filled “rain” do occur, and a well-cut aquamarine of fine colour is expected to look clean face-up."
+    ],
+    origins: "Brazil (Minas Gerais), Nigeria, Madagascar, Mozambique, Zambia and Pakistan. “Santa Maria” is a trade name for a deep, saturated blue first associated with a Brazilian mine and now applied to similar stones from Africa.",
+    colour: ["Aquamarine is lighter than most coloured stones; the most valued is a clear, moderately strong blue to slightly greenish blue. Because the colour is pale, it intensifies with size: a large stone shows a deeper blue than a small one cut from the same crystal. Pale stones look brighter but also show dirt and grease quickly."],
+    colours: [["Blue", "Pure sky to sea blue; the most sought-after.", "#7fb6d8"], ["Greenish blue", "The colour of most untreated rough; softer and cooler.", "#86c3c2"], ["Deep blue (“Santa Maria”)", "Unusually saturated; rare in any size.", "#3f86c0"]],
+    optics: ["Like all beryl, aquamarine has a low refractive index (1.577–1.583) and dispersion (0.014): it relies on clarity and the cut for brightness rather than on fire. It is dichroic, blue in one direction and nearly colourless to greenish blue in the other, so cutters orient the table to show the deeper blue."],
+    dur: ["At 7.5–8 on the Mohs scale aquamarine resists scratches well. It is tougher than emerald because it is usually far less fractured, but it is not as tough as ruby or sapphire: protect it from hard knocks, and keep it away from heat. Its colour is stable in light."],
+    trtIntro: ["Most aquamarine is heat-treated, and the treatment is stable and usually undetectable."],
+    trt: [["Heat", "c", "Removes the yellow component, turning greenish blue into a purer blue. Permanent; usually cannot be proved or disproved by a laboratory."],
+      ["Fracture filling", "r", "Uncommon. Filled stones should be cleaned only with warm soapy water."],
+      ["Irradiation", "r", "Can deepen colour in some beryl; GIA notes such colours can fade in bright light."]],
+    syn: "Synthetic aquamarine (hydrothermal beryl) exists but is rarely met in jewellery: natural aquamarine is plentiful enough that synthesis seldom pays.",
+    sim: "Blue topaz is the most common look-alike, usually irradiated, cheaper and with a slightly different blue. Synthetic spinel and glass have also imitated aquamarine. Blue zircon and euclase are natural stones that can look similar.",
+    tell: "Aquamarine and blue topaz are separated easily with a refractometer (1.58 against 1.62) or by specific gravity. For a significant stone, a laboratory report confirms identity; it will usually say that heating is normal and cannot be determined.",
+    wear: ["Aquamarine suits every type of jewellery and is a classic for large cocktail rings, pendants and earrings. Worn in a ring every day it holds up well with a reasonably protective setting. Its light colour shows lotion and skin oil quickly, so it rewards frequent cleaning."],
+    care: ["GIA: warm soapy water is always safe. Ultrasonic and steam cleaners are generally acceptable, unless the stone has liquid inclusions or fractures, or has been fracture-filled. Avoid heat."],
+    anniv: "19th",
+    lore: ["Aquamarine is the birthstone for March and the gem of the 19th wedding anniversary. Its seawater name gave it a place in sailors’ lore as a charm for calm seas and safe passage."],
+    faq: [["Are most aquamarines heat-treated?", "Yes. Heating removes the greenish component and the result is permanent. Because it usually cannot be detected, untreated and heated aquamarine are generally priced alike."],
+      ["Why does my aquamarine look cloudy?", "Usually grease and dust: a pale stone shows them more than a dark one. Clean it with warm soapy water and a soft brush and the brightness returns."],
+      ["Is aquamarine good for an engagement ring?", "Yes, with a protective setting. It is hard and usually clean, so it wears well, but it is less tough than sapphire and should be protected from hard knocks."],
+      ["How do I tell aquamarine from blue topaz?", "By eye it is difficult. A gemmologist separates them in seconds with a refractometer; topaz is also noticeably heavier."]],
+    cta: "Aquamarine shows its blue best in larger sizes and good daylight. A specialist can show the differences between a light and a saturated stone side by side."
+  },
+  he: {
+    title: "אקוומרין: צבע, טיפול בחום ותחזוקה | SILAVU",
+    desc: "אקוומרין הוא בריל כחול בקשיות 7.5–8, לרוב נקי לעין. למה רוב האבנים מחוממות, איך לשפוט את הכחול, לאיזה תכשיט הוא מתאים ואיך מנקים אותו.",
+    lede: "אקוומרין הוא הזן הכחול עד הכחול־ירקרק של הבריל, אותו מינרל כמו האמרלד, וצבעו בא מברזל. בניגוד לאמרלד, הוא גדל בדרך כלל נקי ובגבישים גדולים, ולכן גם אבנים גדולות נקיות לעיתים קרובות מתכלילים הנראים לעין. הוא 7.5–8 בסולם מוס ויציב לאור, ורוב האקוומרין עבר חימום עדין שהופך גוונים ירקרקים לכחולים יותר.",
+    id: [
+      "שמו בלטינית פירושו מי ים. הצבע בא מברזל בשתי צורות: האחת נותנת כחול, השנייה צהוב, ויחד הן יוצרות את הכחול־ירקרק של גבישים גולמיים רבים. ככל שהכחול עמוק יותר, האבן נדירה ויקרה יותר.",
+      "אקוומרין שייך לסוג הניקיון הראשון של <bdi>GIA</bdi>: אבנים שבדרך כלל נקיות לעין. תכלילים כמו צינוריות ארוכות ודקות או ״גשם״ של נוזלים אכן מופיעים, ומאקוומרין מלוטש היטב בצבע משובח מצופה להיראות נקי מלמעלה."
+    ],
+    origins: "ברזיל (מינאס ז'ראיס), ניגריה, מדגסקר, מוזמביק, זמביה ופקיסטן. ״סנטה מריה״ הוא שם מסחרי לכחול עמוק ורווי, שנקשר תחילה במכרה ברזילאי וכיום משמש גם לאבנים דומות מאפריקה.",
+    colour: ["אקוומרין בהיר יותר מרוב האבנים הצבעוניות; המוערך ביותר הוא כחול צלול בעוצמה בינונית עד חזקה, עד כחול מעט ירקרק. מאחר שהצבע בהיר, הוא מעמיק עם הגודל: אבן גדולה מראה כחול עמוק יותר מאבן קטנה מאותו גביש. אבנים בהירות נראות זוהרות יותר, אבל גם מראות לכלוך ושומן מהר."],
+    colours: [["כחול", "כחול שמיים עד ים טהור; המבוקש ביותר.", "#7fb6d8"], ["כחול־ירקרק", "הצבע של רוב החומר הגולמי ללא טיפול; רך וקריר יותר.", "#86c3c2"], ["כחול עמוק (״סנטה מריה״)", "רווי באופן חריג; נדיר בכל גודל.", "#3f86c0"]],
+    optics: ["כמו כל בריל, לאקוומרין מקדם שבירה נמוך (<bdi>1.577–1.583</bdi>) ונפיצה נמוכה (<bdi>0.014</bdi>): הוא נשען על הניקיון ועל החיתוך כדי לזהור, לא על אש. הוא דיכרואי, כחול בכיוון אחד וכמעט חסר צבע עד כחול־ירקרק בכיוון השני, ולכן המלטשים מכוונים את השולחן כך שיראה את הכחול העמוק."],
+    dur: ["בקשיות 7.5–8 אקוומרין עומד היטב בשריטות. הוא עמיד יותר מאמרלד, כי בדרך כלל יש בו הרבה פחות סדקים, אבל אינו עמיד כמו רובי או ספיר: כדאי להגן עליו ממכות חזקות ולהרחיק אותו מחום. צבעו יציב באור."],
+    trtIntro: ["רוב האקוומרין עובר חימום, והטיפול יציב ובדרך כלל אינו ניתן לזיהוי."],
+    trt: [["חימום", "c", "מסיר את הרכיב הצהוב והופך כחול־ירקרק לכחול טהור יותר. קבוע; בדרך כלל מעבדה אינה יכולה להוכיח או לשלול אותו."],
+      ["מילוי סדקים", "r", "לא נפוץ. אבנים ממולאות יש לנקות במים פושרים וסבון בלבד."],
+      ["הקרנה", "r", "עשויה להעמיק צבע בבריל מסוים; <bdi>GIA</bdi> מציין שצבעים כאלה עלולים לדהות באור חזק."]],
+    syn: "אקוומרין סינתטי (בריל הידרותרמי) קיים, אך כמעט אינו נפגש בתכשיטים: אקוומרין טבעי מצוי מספיק כדי שסינתזה כמעט לא משתלמת.",
+    sim: "טופז כחול הוא האבן הדומה הנפוצה ביותר, לרוב מוקרן, זול יותר ובגוון כחול מעט שונה. גם ספינל סינתטי וזכוכית חיקו אקוומרין. זירקון כחול ואאוקלז הן אבנים טבעיות שעשויות להיראות דומות.",
+    tell: "קל להבחין בין אקוומרין לטופז כחול ברפרקטומטר (<bdi>1.58</bdi> מול <bdi>1.62</bdi>) או לפי משקל סגולי. לאבן משמעותית, תעודת מעבדה מאשרת את הזהות; לרוב יצוין בה שחימום הוא דבר רגיל ואינו ניתן לקביעה.",
+    wear: ["אקוומרין מתאים לכל סוג של תכשיט, והוא קלאסי לטבעות קוקטייל גדולות, לתליונים ולעגילים. בטבעת יומיומית הוא מחזיק היטב בשיבוץ מגן סביר. צבעו הבהיר מראה קרם ושומני עור מהר, ולכן כדאי לנקות אותו לעיתים קרובות."],
+    care: ["לפי <bdi>GIA</bdi>: מים פושרים וסבון תמיד בטוחים. מנקים אולטרסוניים וקיטור מקובלים בדרך כלל, אלא אם יש באבן תכלילים נוזליים או סדקים, או שעברה מילוי סדקים. הימנעו מחום."],
+    anniv: "19",
+    lore: ["אקוומרין הוא אבן החודש של מרץ ואבן יום הנישואים ה־19. שמו, מי ים, העניק לו מקום בפולקלור של יורדי הים כקמע לים שקט ולמסע בטוח."],
+    faq: [["רוב האקוומרינים מחוממים?", "כן. החימום מסיר את הרכיב הירקרק והתוצאה קבועה. מאחר שבדרך כלל אי אפשר לזהות אותו, אקוומרין ללא טיפול ואקוומרין מחומם מתומחרים בדרך כלל באופן דומה."],
+      ["למה האקוומרין שלי נראה עכור?", "בדרך כלל זה שומן ואבק: אבן בהירה מראה אותם יותר מאבן כהה. נקו במים פושרים, בסבון ובמברשת רכה, והזוהר יחזור."],
+      ["אקוומרין מתאים לטבעת אירוסין?", "כן, בשיבוץ מגן. הוא קשה ובדרך כלל נקי, ולכן מחזיק היטב, אבל פחות עמיד לשבר מספיר וכדאי להגן עליו ממכות חזקות."],
+      ["איך מבדילים בין אקוומרין לטופז כחול?", "בעין זה קשה. גמולוג מפריד ביניהם בשניות ברפרקטומטר; טופז גם כבד יותר באופן ניכר."]],
+    cta: "אקוומרין מראה את הכחול שלו במיטבו בגדלים גדולים ובאור יום טוב. מומחה יכול להראות את ההבדל בין אבן בהירה לאבן רוויה זו לצד זו."
+  }
+};
+SRC.aquamarine = [G("aquamarine", "Aquamarine"), GC("aquamarine", "Aquamarine"), S_TRT, S_DISP];
+
+C.morganite = {
+  en: {
+    title: "Morganite: Pink Beryl, Treatments and Care | SILAVU",
+    desc: "Morganite is pink to peach beryl, 7.5–8 Mohs, usually clean and often heated. Its colours, optics, look-alikes, ring suitability and safe cleaning.",
+    lede: "Morganite is the pink to orangy pink variety of beryl, coloured by manganese. Like aquamarine it is usually clean, is 7.5–8 on the Mohs scale and comes in generous sizes. Its colour is delicate: most stones are light, and many are heated to remove a yellowish component and leave a purer pink.",
+    id: [
+      "The stone was named in 1911 by the gemmologist George F. Kunz of Tiffany & Co. after the banker J. P. Morgan, a major collector of gems. It is the same species as emerald and aquamarine; only the trace element differs.",
+      "Morganite crystals often grow large and clean, so eye-clean stones are the norm and larger sizes are affordable compared with most pink gems."
+    ],
+    origins: "Brazil, Madagascar, Afghanistan, Mozambique, Namibia and the United States (California).",
+    colour: ["Morganite ranges from pale pink to salmon and peach. Saturation is usually low, so colour strengthens with size; a stone under about a carat can look nearly colourless. Taste decides between pure pink and the warmer peach tones that have become fashionable; neither is a defect."],
+    colours: [["Pink", "Pure, cool pink; usually the result of heating.", "#e0a2bc"], ["Peach", "Warm pink with orange; often untreated.", "#e8aa98"], ["Salmon", "Deeper orangy pink, more saturated and less common.", "#e08a76"]],
+    optics: ["Morganite has a slightly higher refractive index (1.583–1.590) than emerald and aquamarine and the same low dispersion (0.014). It is weakly to moderately dichroic, pale pink and bluish pink, so orientation affects the depth of colour face-up."],
+    dur: ["At 7.5–8 morganite resists scratching well and its colour is stable in light. Like all beryl it should be protected from hard blows and from heat."],
+    trtIntro: ["Heating is the usual treatment; it is stable and generally not detectable."],
+    trt: [["Heat", "c", "Removes yellow or orange, turning peach into pink. Permanent."],
+      ["Irradiation", "o", "Can deepen pink in some material; may be followed by heating."],
+      ["Fracture filling", "r", "GIA notes it rarely occurs; such stones need only warm soapy water."]],
+    syn: "Synthetic pink beryl has been grown hydrothermally but is uncommon in jewellery.",
+    sim: "Pink glass, synthetic corundum and synthetic spinel, and cubic zirconia in pink or peach are sold as substitutes. Kunzite, pink topaz and pink sapphire are natural stones of similar colour, each with different properties.",
+    tell: "A refractometer separates morganite (about 1.58–1.59) from pink sapphire (1.76), topaz (1.62) and kunzite (about 1.66). Ask for disclosure of the species in writing; for a significant stone, a laboratory report.",
+    wear: ["Morganite is popular for engagement rings, and it can be worn daily with a protective setting and some care. Because it is light in colour, grease dulls it quickly: regular cleaning keeps it bright. Rose gold flatters peach tones; white metals cool them."],
+    care: ["GIA: warm soapy water is always safe. Ultrasonic and steam cleaners are usually safe, unless the stone has liquid inclusions, fractures or fracture filling. Avoid heat."],
+    anniv: null,
+    lore: ["Morganite is not on the traditional or modern birthstone lists and has no traditional anniversary. Its tradition is recent: its name, given in 1911, honours a collector rather than a legend."],
+    faq: [["Why is my morganite more peach than pink?", "Unheated morganite often contains a yellowish component. Heating removes it; many buyers now prefer the warmer peach tones, and the choice is one of taste."],
+      ["Is morganite durable enough for an engagement ring?", "It is hard (7.5–8) and usually clean, so it can be worn daily with a protective setting. It is less tough than sapphire; avoid hard knocks."],
+      ["Does morganite fade?", "No. GIA notes its colour is stable in light. Avoid heat, which can affect colour."],
+      ["Why does my morganite look dull?", "Light stones show skin oil and lotion quickly. Warm soapy water and a soft brush restore it."]],
+    cta: "Pink and peach morganite look very different on the hand and in different metals. A specialist can show both."
+  },
+  he: {
+    title: "מורגנייט: בריל ורוד, טיפולים ותחזוקה | SILAVU",
+    desc: "מורגנייט הוא בריל ורוד עד אפרסקי בקשיות 7.5–8, לרוב נקי ולעיתים מחומם. צבעים, אופטיקה, אבנים דומות, התאמה לטבעת וניקוי בטוח.",
+    lede: "מורגנייט הוא הזן הוורוד עד הוורוד־כתמתם של הבריל, וצבעו בא ממנגן. כמו האקוומרין, הוא בדרך כלל נקי, בקשיות 7.5–8 בסולם מוס, ומופיע בגדלים נדיבים. הצבע שלו עדין: רוב האבנים בהירות, ורבות מהן מחוממות כדי להסיר רכיב צהבהב ולהשאיר ורוד טהור יותר.",
+    id: [
+      "את שמה קיבלה האבן ב־1911 מהגמולוג ג'ורג' פ. קונץ מטיפאני, על שם הבנקאי ג'. פ. מורגן, אספן גדול של אבני חן. זהו אותו מין כמו אמרלד ואקוומרין; רק יסוד הקורט שונה.",
+      "גבישי מורגנייט גדלים לעיתים קרובות גדולים ונקיים, ולכן אבנים נקיות לעין הן הנורמה, וגדלים גדולים נגישים במחירם יחסית לרוב האבנים הוורודות."
+    ],
+    origins: "ברזיל, מדגסקר, אפגניסטן, מוזמביק, נמיביה וארצות הברית (קליפורניה).",
+    colour: ["המורגנייט נע מוורוד חיוור ועד סלמון ואפרסק. הרוויה בדרך כלל נמוכה, ולכן הצבע מתחזק עם הגודל; אבן של פחות מקראט עשויה להיראות כמעט חסרת צבע. הטעם מכריע בין ורוד טהור לבין גווני האפרסק החמים שהפכו לאופנתיים; אף אחד מהם אינו פגם."],
+    colours: [["ורוד", "ורוד טהור וקריר; לרוב תוצאה של חימום.", "#e0a2bc"], ["אפרסק", "ורוד חם עם כתום; לעיתים קרובות ללא טיפול.", "#e8aa98"], ["סלמון", "ורוד־כתמתם עמוק יותר, רווי יותר ופחות נפוץ.", "#e08a76"]],
+    optics: ["למורגנייט מקדם שבירה מעט גבוה יותר (<bdi>1.583–1.590</bdi>) מלאמרלד ולאקוומרין, ואותה נפיצה נמוכה (<bdi>0.014</bdi>). הוא דיכרואי חלש עד בינוני, ורוד חיוור וורוד־כחלחל, ולכן הכיוון משפיע על עומק הצבע מלמעלה."],
+    dur: ["בקשיות 7.5–8 מורגנייט עומד היטב בשריטות, וצבעו יציב באור. כמו כל בריל, יש להגן עליו ממכות חזקות ומחום."],
+    trtIntro: ["חימום הוא הטיפול הרגיל; הוא יציב ובדרך כלל אינו ניתן לזיהוי."],
+    trt: [["חימום", "c", "מסיר צהוב או כתום והופך אפרסק לוורוד. קבוע."],
+      ["הקרנה", "o", "עשויה להעמיק ורוד בחומר מסוים; לעיתים מלווה בחימום."],
+      ["מילוי סדקים", "r", "לפי <bdi>GIA</bdi> הדבר נדיר; אבנים כאלה צריכות רק מים פושרים וסבון."]],
+    syn: "בריל ורוד סינתטי גודל בשיטה הידרותרמית, אך הוא נדיר בתכשיטים.",
+    sim: "זכוכית ורודה, קורונדום וספינל סינתטיים וזירקוניה מעוקבת בוורוד או באפרסק נמכרים כתחליפים. קונזייט, טופז ורוד וספיר ורוד הן אבנים טבעיות בצבע דומה, וכל אחת בעלת תכונות שונות.",
+    tell: "רפרקטומטר מפריד מורגנייט (כ־<bdi>1.58–1.59</bdi>) מספיר ורוד (<bdi>1.76</bdi>), מטופז (<bdi>1.62</bdi>) ומקונזייט (כ־<bdi>1.66</bdi>). בקשו גילוי בכתב של סוג האבן; לאבן משמעותית, תעודת מעבדה.",
+    wear: ["מורגנייט פופולרי בטבעות אירוסין, ואפשר לענוד אותו מדי יום בשיבוץ מגן ובזהירות. מאחר שצבעו בהיר, שומן מעמעם אותו מהר: ניקוי קבוע שומר על זוהרו. זהב אדום מחמיא לגווני האפרסק; מתכות לבנות מקררות אותם."],
+    care: ["לפי <bdi>GIA</bdi>: מים פושרים וסבון תמיד בטוחים. מנקים אולטרסוניים וקיטור בטוחים לרוב, אלא אם יש באבן תכלילים נוזליים, סדקים או מילוי סדקים. הימנעו מחום."],
+    anniv: null,
+    lore: ["מורגנייט אינו מופיע ברשימות אבני החודש המסורתיות או המודרניות, ואין לו יום נישואים מסורתי. המסורת שלו חדשה: שמו, שניתן ב־1911, מכבד אספן ולא אגדה."],
+    faq: [["למה המורגנייט שלי אפרסקי יותר מוורוד?", "מורגנייט ללא חימום מכיל לעיתים קרובות רכיב צהבהב. החימום מסיר אותו; קונים רבים מעדיפים כיום את גווני האפרסק החמים, והבחירה היא עניין של טעם."],
+      ["מורגנייט עמיד מספיק לטבעת אירוסין?", "הוא קשה (7.5–8) ובדרך כלל נקי, ולכן אפשר לענוד אותו מדי יום בשיבוץ מגן. הוא פחות עמיד לשבר מספיר; הימנעו ממכות חזקות."],
+      ["מורגנייט דוהה?", "לא. לפי <bdi>GIA</bdi> צבעו יציב באור. הימנעו מחום, שעלול להשפיע על הצבע."],
+      ["למה המורגנייט שלי נראה עמום?", "אבנים בהירות מראות שומני עור וקרם מהר. מים פושרים, סבון ומברשת רכה מחזירים את הזוהר."]],
+    cta: "מורגנייט ורוד ומורגנייט אפרסקי נראים שונים מאוד על היד ובמתכות שונות. מומחה יכול להראות את שניהם."
+  }
+};
+SRC.morganite = [G("morganite", "Morganite"), GC("morganite", "Morganite"), S_TRT, S_DISP];
+
+C.spinel = {
+  en: {
+    title: "Spinel: The Stone Mistaken for Ruby, Explained | SILAVU",
+    desc: "Spinel is 8 on the Mohs scale, singly refractive and usually untreated, in red, pink, blue and grey. History, optics, synthetics, jewellery and cleaning.",
+    lede: "Spinel is a magnesium aluminium oxide that occurs in red, pink, orange, purple, blue and grey. At 8 on the Mohs scale with good toughness it wears very well, and fine spinel is usually untreated, which is unusual among coloured stones. For centuries red spinel was mistaken for ruby; several of history’s famous “rubies” are spinel.",
+    id: [
+      "Chromium gives red and pink spinel; iron gives blue, violet and grey; cobalt produces a rare, vivid blue. Spinel crystallises in the cubic system, so it is singly refractive: it has no pleochroism and shows the same colour in every direction.",
+      "Spinel and ruby often form in the same deposits, which is how the confusion began. The Black Prince’s Ruby in the British Imperial State Crown and the Timur Ruby are both red spinels."
+    ],
+    origins: "Myanmar (Mogok), Sri Lanka, Tanzania (Mahenge, known for vivid pink to red), Vietnam (Luc Yen), Tajikistan (the historic Badakhshan source) and Madagascar.",
+    colour: ["The most valued spinels are a pure, vivid red and the intense hot pink found at Mahenge; cobalt blue is rarer still. Softer lavender, grey and purple spinels are increasingly appreciated and remain comparatively affordable."],
+    colours: [["Red", "Chromium red, from pure red to slightly orange.", "#b81434"], ["Hot pink", "Vivid, almost fluorescent pink.", "#df2c6c"], ["Cobalt blue", "A rare, saturated blue coloured by cobalt.", "#2c52cc"], ["Lavender grey", "Soft, cool and understated.", "#9a92b8"]],
+    optics: ["Spinel’s refractive index is about 1.718 (it varies slightly with composition), giving good brilliance, and its dispersion (0.020) is a little higher than corundum’s, adding a lively scintillation. Being singly refractive, it shows no doubling and no pleochroism."],
+    dur: ["At 8 on the Mohs scale, with good toughness and no significant cleavage, spinel is among the most practical coloured stones for daily wear. It is stable to light and chemicals; GIA notes that high heat can fade some colours."],
+    trtIntro: ["Most spinel is untreated, and fine stones are expected to be so. Heat treatment does occur and can usually be detected by a laboratory."],
+    trt: [["Heat", "o", "Used to alter colour; stable in normal wear. A laboratory can usually detect it, and it lowers value."],
+      ["Fracture filling", "r", "Rare. GIA notes the filler can alter over time."]],
+    syn: "Synthetic spinel is grown by flame fusion and by flux methods. Flame-fusion spinel is cheap and was long used to imitate other gems, notably aquamarine and blue zircon; flux-grown red and pink spinel imitates fine natural spinel.",
+    sim: "Glass imitates spinel. Ruby, pink sapphire, garnet and tanzanite are natural stones that can look similar; separating them is a job for instruments.",
+    tell: "A refractometer and a polariscope separate spinel (singly refractive, about 1.718) from ruby and sapphire (doubly refractive, 1.76–1.77). Natural and synthetic spinel are separated by inclusions and laboratory testing.",
+    wear: ["Spinel suits every form of jewellery, including engagement and eternity rings worn every day."],
+    care: ["GIA: warm soapy water is always safe. Ultrasonic and steam cleaners are usually acceptable, but fractures make them risky. Fracture-filled stones should be cleaned only with warm soapy water or a damp cloth."],
+    anniv: "22nd",
+    lore: ["Spinel was added as a birthstone for August in 2016, alongside peridot and sardonyx, and is traditionally given for the 22nd wedding anniversary. Its long career as a royal “ruby” is part of its charm."],
+    faq: [["Is spinel a cheap substitute for ruby?", "No. Spinel is a separate, natural gem with its own value; fine red spinel can be expensive. Synthetic spinel, on the other hand, is inexpensive and has been used to imitate many gems."],
+      ["Is spinel usually treated?", "Fine spinel is usually untreated. Heating occurs and is normally detectable; it should be disclosed."],
+      ["Is spinel durable enough for an engagement ring?", "Yes. At 8 on the Mohs scale with good toughness, it is one of the best coloured stones for daily wear."],
+      ["Why are some famous rubies actually spinels?", "Spinel and ruby occur together and look alike. Before modern gemmology, any red stone of quality was called ruby."]],
+    cta: "Spinel’s red, pink and cobalt blue are among the most vivid colours in gemstones. A specialist can show fine examples alongside ruby and sapphire."
+  },
+  he: {
+    title: "ספינל: האבן שנחשבה לרובי, מוסברת | SILAVU",
+    desc: "ספינל בקשיות 8, בעל שבירה יחידה ולרוב ללא טיפול, באדום, בוורוד, בכחול ובאפור. היסטוריה, אופטיקה, סינתטיים, תכשיטים וניקוי.",
+    lede: "ספינל הוא תחמוצת מגנזיום ואלומיניום, המופיעה באדום, בוורוד, בכתום, בסגול, בכחול ובאפור. בקשיות 8 בסולם מוס ובעמידות טובה לשבר הוא מחזיק מעמד היטב, וספינל משובח בדרך כלל אינו מטופל, דבר נדיר בין האבנים הצבעוניות. במשך מאות שנים ספינל אדום נחשב לרובי; כמה מה״רובי״ המפורסמים בהיסטוריה הם ספינל.",
+    id: [
+      "כרום נותן לספינל אדום וורוד; ברזל נותן כחול, סגול ואפור; קובלט יוצר כחול עז ונדיר. הספינל מתגבש במערכת הקובית, ולכן יש לו שבירה יחידה: אין לו פלאוכרואיזם, והוא מראה את אותו הצבע בכל כיוון.",
+      "ספינל ורובי נוצרים לעיתים קרובות באותם מרבצים, ומשם החל הבלבול. ״הרובי של הנסיך השחור״ שבכתר המדינה הבריטי ו״רובי טימור״ הם שניהם ספינלים אדומים."
+    ],
+    origins: "מיאנמר (מוגוק), סרי לנקה, טנזניה (מהנגה, הידועה בוורוד עז עד אדום), וייטנאם (לוק יין), טג'יקיסטן (מקור בדח'שאן ההיסטורי) ומדגסקר.",
+    colour: ["הספינלים המוערכים ביותר הם אדום טהור ועז והוורוד הלוהט של מהנגה; כחול קובלט נדיר עוד יותר. ספינלים רכים יותר, לבנדר, אפור וסגול, זוכים להערכה גוברת ועדיין נגישים במחירם יחסית."],
+    colours: [["אדום", "אדום כרום, מאדום טהור ועד מעט כתום.", "#b81434"], ["ורוד עז", "ורוד חי, כמעט פלואורסצנטי.", "#df2c6c"], ["כחול קובלט", "כחול רווי ונדיר שצבעו מקובלט.", "#2c52cc"], ["אפור־לבנדר", "רך, קריר ומאופק.", "#9a92b8"]],
+    optics: ["מקדם השבירה של הספינל הוא כ־<bdi>1.718</bdi> (משתנה מעט לפי ההרכב), ומעניק ברק טוב, והנפיצה שלו (<bdi>0.020</bdi>) מעט גבוהה מזו של הקורונדום ומוסיפה נצנוץ חי. מאחר שיש לו שבירה יחידה, אין בו הכפלה ואין פלאוכרואיזם."],
+    dur: ["בקשיות 8, בעמידות טובה וללא ביקוע משמעותי, ספינל הוא מהאבנים הצבעוניות המעשיות ביותר לשימוש יומיומי. הוא יציב לאור ולכימיקלים; <bdi>GIA</bdi> מציין שחום גבוה עלול להדהות צבעים מסוימים."],
+    trtIntro: ["רוב הספינל אינו מטופל, ומאבנים משובחות מצופה שלא יהיו מטופלות. טיפול בחום קיים, ומעבדה יכולה בדרך כלל לזהות אותו."],
+    trt: [["חימום", "o", "משמש לשינוי הצבע; יציב בשימוש רגיל. מעבדה יכולה בדרך כלל לזהות אותו, והוא מוריד מהערך."],
+      ["מילוי סדקים", "r", "נדיר. <bdi>GIA</bdi> מציין שחומר המילוי עלול להשתנות עם הזמן."]],
+    syn: "ספינל סינתטי מגודל בהתכה בלהבה ובשיטות פלוקס. ספינל מהתכה בלהבה זול, ושימש זמן רב לחיקוי אבנים אחרות, בעיקר אקוומרין וזירקון כחול; ספינל אדום וורוד מגידול פלוקס מחקה ספינל טבעי משובח.",
+    sim: "זכוכית מחקה ספינל. רובי, ספיר ורוד, גרנט וטנזנייט הן אבנים טבעיות שעשויות להיראות דומות; ההפרדה ביניהן היא עבודה למכשירים.",
+    tell: "רפרקטומטר ופולריסקופ מפרידים ספינל (שבירה יחידה, כ־<bdi>1.718</bdi>) מרובי ומספיר (שבירה כפולה, <bdi>1.76–1.77</bdi>). ספינל טבעי וסינתטי מופרדים לפי תכלילים ובדיקות מעבדה.",
+    wear: ["ספינל מתאים לכל צורה של תכשיט, כולל טבעות אירוסין וטבעות איטרניטי שנענדות כל יום."],
+    care: ["לפי <bdi>GIA</bdi>: מים פושרים וסבון תמיד בטוחים. מנקים אולטרסוניים וקיטור מקובלים בדרך כלל, אבל סדקים הופכים אותם למסוכנים. אבנים ממולאות סדקים יש לנקות במים פושרים וסבון או במטלית לחה בלבד."],
+    anniv: "22",
+    lore: ["ספינל נוסף כאבן חודש לאוגוסט ב־2016, לצד הפרידוט והסרדוניקס, והוא ניתן באופן מסורתי ביום הנישואים ה־22. הקריירה הארוכה שלו כ״רובי״ מלכותי היא חלק מקסמו."],
+    faq: [["ספינל הוא תחליף זול לרובי?", "לא. ספינל הוא אבן חן טבעית נפרדת בעלת ערך משלה; ספינל אדום משובח עשוי להיות יקר. ספינל סינתטי, לעומת זאת, זול ושימש לחיקוי אבנים רבות."],
+      ["ספינל בדרך כלל מטופל?", "ספינל משובח בדרך כלל אינו מטופל. חימום קיים ובדרך כלל ניתן לזיהוי; יש לגלות אותו."],
+      ["ספינל עמיד מספיק לטבעת אירוסין?", "כן. בקשיות 8 ובעמידות טובה, זו אחת האבנים הצבעוניות הטובות ביותר לשימוש יומיומי."],
+      ["למה כמה רובי מפורסמים הם בעצם ספינלים?", "ספינל ורובי מופיעים יחד ונראים דומים. לפני הגמולוגיה המודרנית, כל אבן אדומה איכותית נקראה רובי."]],
+    cta: "האדום, הוורוד והכחול קובלט של הספינל הם מהצבעים החיים ביותר באבני חן. מומחה יכול להראות דוגמאות משובחות לצד רובי וספיר."
+  }
+};
+SRC.spinel = [G("spinel", "Spinel"), GC("spinel", "Spinel"), "GIA, “August Birthstones” (gia.edu/birthstones/august-birthstones)", S_DISP];
+
+C.alexandrite = {
+  en: {
+    title: "Alexandrite: The Colour-Change Gem, Explained | SILAVU",
+    desc: "Alexandrite is colour-change chrysoberyl: bluish green in daylight, purplish red in incandescent light. Hardness 8.5, synthetics, look-alikes and care.",
+    lede: "Alexandrite is the colour-change variety of chrysoberyl: bluish green to green in daylight and purplish red to red under incandescent light. At 8.5 on the Mohs scale with excellent toughness, it is one of the most durable gems, and it is usually untreated. Fine natural alexandrite with a strong change is rare; much of what is sold under the name is synthetic or imitation.",
+    id: [
+      "Chrysoberyl is a beryllium aluminium oxide. In alexandrite, a little chromium creates an absorption band in the yellow part of the spectrum, leaving two windows: one in the blue-green, one in the red. Daylight, rich in blue, tips the balance to green; incandescent light and candlelight, rich in red, tip it to red. Use the light switch on the viewer to see the principle.",
+      "Its quality is judged mostly by the strength of the change, often estimated as a percentage, and by how attractive the two colours are. A change from bluish green to purplish red is classic; a weak change to brownish tones is less valued."
+    ],
+    origins: "Russia (the Ural Mountains, discovered in the 1830s), Sri Lanka, Brazil (Minas Gerais), East Africa (Tanzania), India and Madagascar.",
+    colour: ["The ideal is a vivid bluish green in daylight and a pure purplish red in incandescent light, with little brown or grey in either. Stones from different deposits differ: Russian and Brazilian material is often admired for its distinct change."],
+    colours: [["Daylight: bluish green", "The colour in daylight or under daylight-balanced LEDs.", "#2e7a62"], ["Incandescent: purplish red", "The colour by lamplight or candlelight.", "#8a2a62"], ["Cat’s-eye alexandrite", "A chatoyant cabochon combining colour change with a sharp line of light.", "#5a6a4a"]],
+    optics: ["Alexandrite’s refractive index (1.746–1.755) gives it good brilliance; its dispersion (0.015) is low. It is strongly trichroic, showing green, orange and purplish red in different crystal directions, so cutting has to balance the face-up colour with the change."],
+    dur: ["Alexandrite is 8.5 on the Mohs scale, with excellent toughness and no cleavage, and is stable under normal wearing conditions. It is one of the best choices for a coloured stone worn every day."],
+    trtIntro: ["GIA notes that alexandrite is usually not treated, although stones may have fractures."],
+    trt: [["Fracture filling", "o", "Occasionally used to improve the look of fractured stones. Such stones should be cleaned only with warm soapy water."],
+      ["Heat or other colour treatments", "r", "Not normally applied; the colour change is natural."]],
+    syn: "Synthetic alexandrite has been grown since the 1970s by flux, Czochralski pulling and floating-zone methods. It is true chrysoberyl and shows a genuine colour change, often stronger than in natural stones.",
+    sim: "Synthetic colour-change corundum (sapphire) and synthetic colour-change spinel have been sold as alexandrite for decades, especially in older jewellery; colour-change glass also exists. Their change is usually from greyish blue or violet to purple rather than from green to red.",
+    tell: "Natural and synthetic alexandrite are separated by inclusions and laboratory testing; imitations by their refractive index and other properties. Because so many “alexandrites” are synthetic or imitation, a laboratory report is essential for any important stone.",
+    wear: ["Alexandrite suits every kind of jewellery, including rings worn every day. Choose a setting that lets light reach the stone from above and the side so both colours can be seen."],
+    care: ["GIA: warm soapy water is always safe. Ultrasonic and steam cleaners are usually safe. Fracture-filled stones should only be cleaned with warm soapy water."],
+    anniv: "55th",
+    lore: ["Alexandrite is a birthstone for June, with pearl and moonstone, and the gem of the 55th wedding anniversary. It is said to have been named after the future Tsar Alexander II of Russia; the details of the story vary between accounts."],
+    faq: [["Why does alexandrite change colour?", "Chromium absorbs yellow light and leaves two windows of transmission, in the blue-green and in the red. Light rich in blue (daylight) makes it look green; light rich in red (incandescent) makes it look red."],
+      ["Is my vintage alexandrite real?", "Possibly not. Synthetic colour-change sapphire and spinel were widely sold as alexandrite. A gemmologist can identify it quickly."],
+      ["Does alexandrite change colour under LED light?", "It depends on the LED. Warm-white LEDs push it towards red, cool daylight LEDs towards green; many LEDs give an intermediate colour."],
+      ["Is alexandrite good for an engagement ring?", "Yes. It is 8.5 on the Mohs scale with excellent toughness and wears very well every day."]],
+    cta: "Alexandrite has to be seen in two lights to be understood. A private viewing can show a stone in daylight and by lamplight."
+  },
+  he: {
+    title: "אלכסנדרייט: אבן מחליפת הצבע, מוסברת | SILAVU",
+    desc: "אלכסנדרייט הוא כריזובריל מחליף צבע: ירוק־כחלחל באור יום, אדום־סגלגל באור נורת להט. קשיות 8.5, אבנים סינתטיות, חיקויים ותחזוקה.",
+    lede: "אלכסנדרייט הוא הזן מחליף הצבע של הכריזובריל: ירוק־כחלחל עד ירוק באור יום, ואדום־סגלגל עד אדום באור נורת להט. בקשיות 8.5 בסולם מוס ובעמידות מצוינת לשבר, הוא מהאבנים העמידות ביותר, ובדרך כלל אינו מטופל. אלכסנדרייט טבעי משובח עם החלפה חזקה נדיר; חלק גדול ממה שנמכר בשם הזה סינתטי או חיקוי.",
+    id: [
+      "כריזובריל הוא תחמוצת בריליום ואלומיניום. באלכסנדרייט, מעט כרום יוצר פס בליעה בחלק הצהוב של הספקטרום ומשאיר שני חלונות: אחד בכחול־ירוק ואחד באדום. אור יום, עשיר בכחול, מטה את הכף לירוק; אור נורת להט ואור נר, עשירים באדום, מטים אותה לאדום. נסו את מתג התאורה בהדמיה כדי לראות את העיקרון.",
+      "האיכות נשפטת בעיקר לפי עוצמת ההחלפה, שלעיתים מוערכת באחוזים, ולפי היופי של שני הצבעים. מעבר מירוק־כחלחל לאדום־סגלגל הוא הקלאסי; מעבר חלש לגוונים חומים מוערך פחות."
+    ],
+    origins: "רוסיה (הרי אורל, התגלה בשנות ה־30 של המאה ה־19), סרי לנקה, ברזיל (מינאס ז'ראיס), מזרח אפריקה (טנזניה), הודו ומדגסקר.",
+    colour: ["האידיאל הוא ירוק־כחלחל חי באור יום ואדום־סגלגל טהור באור נורת להט, עם מעט חום או אפור בכל אחד מהם. אבנים ממרבצים שונים נבדלות: חומר מרוסיה ומברזיל זוכה להערכה בזכות ההחלפה הברורה."],
+    colours: [["אור יום: ירוק־כחלחל", "הצבע באור יום או בתאורת לד מאוזנת לאור יום.", "#2e7a62"], ["נורת להט: אדום־סגלגל", "הצבע באור מנורה או נר.", "#8a2a62"], ["אלכסנדרייט עין חתול", "קבושון בעל אפקט עין חתול, המשלב החלפת צבע עם קו אור חד.", "#5a6a4a"]],
+    optics: ["מקדם השבירה של האלכסנדרייט (<bdi>1.746–1.755</bdi>) מעניק לו ברק טוב; הנפיצה שלו (<bdi>0.015</bdi>) נמוכה. הוא טריכרואי חזק, ומראה ירוק, כתום ואדום־סגלגל בכיווני גביש שונים, ולכן החיתוך צריך לאזן בין הצבע מלמעלה לבין ההחלפה."],
+    dur: ["אלכסנדרייט הוא 8.5 בסולם מוס, בעל עמידות מצוינת לשבר וללא ביקוע, ויציב בתנאי ענידה רגילים. זו מהבחירות הטובות ביותר לאבן צבעונית שנענדת כל יום."],
+    trtIntro: ["<bdi>GIA</bdi> מציין שאלכסנדרייט בדרך כלל אינו מטופל, אף שייתכנו בו סדקים."],
+    trt: [["מילוי סדקים", "o", "משמש לעיתים לשיפור המראה של אבנים סדוקות. אבנים כאלה יש לנקות במים פושרים וסבון בלבד."],
+      ["חימום או טיפולי צבע אחרים", "r", "אינם מקובלים; החלפת הצבע טבעית."]],
+    syn: "אלכסנדרייט סינתטי מגודל מאז שנות ה־70 בשיטות פלוקס, משיכת צ'וכרלסקי ואזור צף. זהו כריזובריל אמיתי, והוא מראה החלפת צבע אמיתית, לעיתים חזקה יותר מאשר באבנים טבעיות.",
+    sim: "קורונדום (ספיר) סינתטי מחליף צבע וספינל סינתטי מחליף צבע נמכרו כאלכסנדרייט במשך עשרות שנים, בעיקר בתכשיטים ישנים; קיימת גם זכוכית מחליפת צבע. ההחלפה שלהם היא בדרך כלל מכחול־אפרפר או סגול לסגול, ולא מירוק לאדום.",
+    tell: "אלכסנדרייט טבעי וסינתטי מופרדים לפי תכלילים ובדיקות מעבדה; חיקויים לפי מקדם השבירה ותכונות אחרות. מאחר שכל כך הרבה ״אלכסנדרייטים״ סינתטיים או חיקויים, תעודת מעבדה חיונית לכל אבן חשובה.",
+    wear: ["אלכסנדרייט מתאים לכל סוג של תכשיט, כולל טבעות שנענדות כל יום. בחרו שיבוץ שמאפשר לאור להגיע לאבן מלמעלה ומהצד, כדי ששני הצבעים ייראו."],
+    care: ["לפי <bdi>GIA</bdi>: מים פושרים וסבון תמיד בטוחים. מנקים אולטרסוניים וקיטור בטוחים לרוב. אבנים ממולאות סדקים יש לנקות במים פושרים וסבון בלבד."],
+    anniv: "55",
+    lore: ["אלכסנדרייט הוא אבן חודש ליוני, לצד הפנינה ואבן הירח, ואבן יום הנישואים ה־55. מסופר שנקרא על שם הצאר העתידי אלכסנדר השני מרוסיה; פרטי הסיפור משתנים בין המקורות."],
+    faq: [["למה אלכסנדרייט מחליף צבע?", "הכרום בולע אור צהוב ומשאיר שני חלונות העברה, בכחול־ירוק ובאדום. אור עשיר בכחול (אור יום) גורם לו להיראות ירוק; אור עשיר באדום (נורת להט) גורם לו להיראות אדום."],
+      ["האלכסנדרייט הווינטג' שלי אמיתי?", "ייתכן שלא. ספיר וספינל סינתטיים מחליפי צבע נמכרו בהיקף רחב כאלכסנדרייט. גמולוג יכול לזהות זאת במהירות."],
+      ["אלכסנדרייט מחליף צבע באור לד?", "זה תלוי בלד. לד לבן חם מטה אותו לאדום, לד קר בגוון אור יום לירוק; לדים רבים נותנים צבע ביניים."],
+      ["אלכסנדרייט מתאים לטבעת אירוסין?", "כן. הוא 8.5 בסולם מוס, בעל עמידות מצוינת לשבר, ומחזיק היטב בשימוש יומיומי."]],
+    cta: "את האלכסנדרייט צריך לראות בשני סוגי אור כדי להבין אותו. צפייה פרטית יכולה להראות אבן באור יום ובאור מנורה."
+  }
+};
+SRC.alexandrite = [G("alexandrite", "Alexandrite"), GC("alexandrite", "Alexandrite"), S_TRT, S_DISP];
+
+C.tanzanite = {
+  en: {
+    title: "Tanzanite: Trichroism, Durability and Care | SILAVU",
+    desc: "Tanzanite is blue-violet zoisite from one small area of Tanzania. Strongly trichroic, 6–7 Mohs, routinely heated: how to wear it and why never ultrasonic.",
+    lede: "Tanzanite is the blue to violet variety of the mineral zoisite, found in commercial quantities only in the Merelani Hills of northern Tanzania. It is strongly trichroic, showing blue, violet and a third colour as it turns, and almost all of it is heated. At 6–7 on the Mohs scale, with fair to poor toughness and one direction of cleavage, it needs more care than most gems.",
+    id: [
+      "Zoisite is a calcium aluminium silicate; traces of vanadium give tanzanite its colour. Gem-quality blue zoisite was identified in 1967 near Arusha and introduced to the jewellery market under the name tanzanite.",
+      "Because it comes from one small mining area, supply depends on a few square kilometres of ground. Larger stones of deep, saturated colour are the most valued."
+    ],
+    origins: "Merelani Hills, Manyara region, northern Tanzania: the only commercial source.",
+    colour: ["Tanzanite ranges from a violetish blue to a bluish violet. The most valued stones are deeply saturated; lighter, lavender stones are more affordable. Its colour shifts with light: bluer under daylight-balanced light, more violet under incandescent light."],
+    colours: [["Violetish blue", "The most sought-after: deep blue with a hint of violet.", "#4640b4"], ["Bluish violet", "Warmer and more purple; often the face-up colour of stones cut for weight.", "#5b3cb2"], ["Lavender", "Lighter, softer, more affordable.", "#9c8fd0"]],
+    optics: ["Tanzanite’s refractive index is 1.691–1.700. Published dispersion values vary between references, from about 0.019 to 0.030; either way, fire is modest. Its defining optical trait is strong trichroism: three colours along three crystal directions. Heated stones show blue, violet and a purplish red; unheated ones often show a brownish yellow instead. Turn the stone in the viewer to see the colour move."],
+    dur: ["GIA gives tanzanite a hardness of 6 to 7 and fair to poor toughness, with one direction of perfect cleavage: a sharp knock can split it. It is stable under normal wear, but very high temperatures and sudden temperature changes should be avoided, and some acids attack it."],
+    trtIntro: ["Heat treatment is routine and stable. GIA notes it is used to modify colour, typically removing brownish tones to leave the blue and violet."],
+    trt: [["Heat", "u", "Applied to almost all tanzanite. Permanent and generally accepted; it usually cannot be detected."],
+      ["Coating", "r", "Thin coatings have been used to intensify colour. They are not permanent and can be scratched in normal wear."],
+      ["Fracture filling", "r", "Uncommon; fillers can change in appearance over time."]],
+    syn: "Synthetic tanzanite is not a significant factor in the market. The concern is imitation, not synthesis.",
+    sim: "Synthetic forsterite, glass, synthetic corundum and YAG have been used to imitate tanzanite. Blue sapphire and iolite are natural stones that can look similar.",
+    tell: "Tanzanite’s refractive index, strong trichroism and specific gravity separate it from imitations; synthetic forsterite, for example, shows strong doubling under magnification. Buy with written disclosure, and a laboratory report for important stones.",
+    wear: ["Tanzanite is best in earrings, pendants and brooches, which are protected from knocks. A tanzanite ring is possible with a protective setting, such as a bezel or a design that sits low, and with the understanding that it is for careful or occasional wear rather than daily wear with the hands at work."],
+    care: ["GIA: warm soapy water is always safe. Ultrasonic and steam cleaners are never recommended for tanzanite. Avoid sudden temperature changes, such as moving from a hot room into cold water."],
+    anniv: "24th",
+    lore: ["Tanzanite was added to the list of December birthstones in 2002, alongside zircon, turquoise and blue topaz, and is the gem of the 24th wedding anniversary. Its tradition is one of the youngest of any gem."],
+    faq: [["Why does my tanzanite look more blue sometimes and more violet at other times?", "Partly trichroism, which shows different colours in different directions, and partly the light: daylight brings out the blue, incandescent light the violet."],
+      ["Is tanzanite suitable for an engagement ring?", "With caution. It is softer than most ring stones and can split from a knock. A protective setting and careful wear are essential; many prefer it in earrings or a pendant."],
+      ["Is all tanzanite heated?", "Almost all. Heating removes brownish tones; it is permanent and accepted, and usually cannot be detected."],
+      ["Can I clean tanzanite in an ultrasonic?", "No. GIA says ultrasonic and steam cleaners are never recommended. Use warm soapy water and a soft brush."]],
+    cta: "Tanzanite’s colour changes as it turns in the hand, more than almost any other gem. It is worth seeing in motion before choosing."
+  },
+  he: {
+    title: "טנזנייט: טריכרואיזם, עמידות ותחזוקה | SILAVU",
+    desc: "טנזנייט הוא זואיסיט כחול־סגול מאזור קטן אחד בטנזניה. טריכרואי חזק, קשיות 6–7, מחומם כשגרה: איך לענוד אותו ולמה לעולם לא אולטרסוני.",
+    lede: "טנזנייט הוא הזן הכחול עד הסגול של המינרל זואיסיט, ונמצא בכמויות מסחריות רק בגבעות מרלני שבצפון טנזניה. הוא טריכרואי חזק, ומראה כחול, סגול וצבע שלישי כשמסובבים אותו, וכמעט כולו מחומם. בקשיות 6–7 בסולם מוס, בעמידות בינונית עד חלשה לשבר ובכיוון ביקוע אחד, הוא דורש יותר זהירות מרוב האבנים.",
+    id: [
+      "זואיסיט הוא סיליקט של סידן ואלומיניום; עקבות של ונדיום מעניקים לטנזנייט את צבעו. זואיסיט כחול באיכות אבן חן זוהה ב־1967 ליד ארושה, והוצג לשוק התכשיטים בשם טנזנייט.",
+      "מאחר שהוא מגיע מאזור כרייה קטן אחד, ההיצע תלוי בכמה קילומטרים רבועים של קרקע. אבנים גדולות בצבע עמוק ורווי הן המוערכות ביותר."
+    ],
+    origins: "גבעות מרלני, אזור מניארה, צפון טנזניה: המקור המסחרי היחיד.",
+    colour: ["הטנזנייט נע מכחול־סגלגל ועד סגול־כחלחל. האבנים המוערכות ביותר רוויות מאוד; אבנים בהירות יותר, בגוון לבנדר, נגישות יותר במחירן. הצבע משתנה עם האור: כחול יותר באור מאוזן לאור יום, סגול יותר באור נורת להט."],
+    colours: [["כחול־סגלגל", "המבוקש ביותר: כחול עמוק עם נגיעה של סגול.", "#4640b4"], ["סגול־כחלחל", "חם וסגול יותר; לעיתים קרובות הצבע מלמעלה של אבנים שנחתכו לשמירת משקל.", "#5b3cb2"], ["לבנדר", "בהיר ורך יותר, נגיש יותר במחירו.", "#9c8fd0"]],
+    optics: ["מקדם השבירה של הטנזנייט הוא <bdi>1.691–1.700</bdi>. ערכי הנפיצה שפורסמו שונים בין המקורות, מכ־<bdi>0.019</bdi> ועד <bdi>0.030</bdi>; בכל מקרה, האש צנועה. התכונה האופטית המגדירה אותו היא טריכרואיזם חזק: שלושה צבעים לאורך שלושה כיווני גביש. אבנים מחוממות מראות כחול, סגול ואדום־סגלגל; אבנים ללא חימום מראות לעיתים קרובות צהוב־חום במקום. סובבו את האבן בהדמיה כדי לראות את הצבע זז."],
+    dur: ["<bdi>GIA</bdi> מעניק לטנזנייט קשיות של 6 עד 7 ועמידות בינונית עד חלשה לשבר, עם כיוון ביקוע מושלם אחד: מכה חדה עלולה לפצל אותו. הוא יציב בענידה רגילה, אבל יש להימנע מטמפרטורות גבוהות מאוד ומשינויי טמפרטורה פתאומיים, וחומצות מסוימות פוגעות בו."],
+    trtIntro: ["טיפול בחום הוא שגרה, והוא יציב. <bdi>GIA</bdi> מציין שהוא משמש לשינוי הצבע, ובדרך כלל מסיר גוונים חומים ומשאיר את הכחול והסגול."],
+    trt: [["חימום", "u", "כמעט כל הטנזנייט עובר אותו. קבוע ומקובל; בדרך כלל אינו ניתן לזיהוי."],
+      ["ציפוי", "r", "ציפויים דקים שימשו להעמקת הצבע. הם אינם קבועים ועלולים להישרט בענידה רגילה."],
+      ["מילוי סדקים", "r", "לא נפוץ; חומרי מילוי עלולים להשתנות במראם עם הזמן."]],
+    syn: "טנזנייט סינתטי אינו גורם משמעותי בשוק. החשש הוא מחיקוי, לא מסינתזה.",
+    sim: "פורסטריט סינתטי, זכוכית, קורונדום סינתטי ו־<bdi>YAG</bdi> שימשו לחיקוי טנזנייט. ספיר כחול ואיוליט הן אבנים טבעיות שעשויות להיראות דומות.",
+    tell: "מקדם השבירה, הטריכרואיזם החזק והמשקל הסגולי מפרידים טנזנייט מחיקויים; פורסטריט סינתטי, למשל, מראה הכפלה חזקה בהגדלה. קנו עם גילוי בכתב, ולאבנים חשובות עם תעודת מעבדה.",
+    wear: ["טנזנייט מתאים ביותר לעגילים, לתליונים ולסיכות, שמוגנים ממכות. טבעת טנזנייט אפשרית בשיבוץ מגן, כמו מסגרת סגורה או עיצוב נמוך, ובהבנה שהיא לענידה זהירה או לאירועים, לא לשימוש יומיומי עם ידיים עובדות."],
+    care: ["לפי <bdi>GIA</bdi>: מים פושרים וסבון תמיד בטוחים. מנקים אולטרסוניים וקיטור לעולם אינם מומלצים לטנזנייט. הימנעו משינויי טמפרטורה פתאומיים, כמו מעבר מחדר חם למים קרים."],
+    anniv: "24",
+    lore: ["טנזנייט נוסף לרשימת אבני החודש של דצמבר ב־2002, לצד זירקון, טורקיז וטופז כחול, והוא אבן יום הנישואים ה־24. המסורת שלו היא מהצעירות מבין כל אבני החן."],
+    faq: [["למה הטנזנייט שלי נראה לפעמים כחול יותר ולפעמים סגול יותר?", "בחלקו בגלל הטריכרואיזם, שמראה צבעים שונים בכיוונים שונים, ובחלקו בגלל האור: אור יום מבליט את הכחול, אור נורת להט את הסגול."],
+      ["טנזנייט מתאים לטבעת אירוסין?", "בזהירות. הוא רך מרוב אבני הטבעות ועלול להתפצל ממכה. שיבוץ מגן וענידה זהירה הם הכרח; רבים מעדיפים אותו בעגילים או בתליון."],
+      ["כל הטנזנייט מחומם?", "כמעט כולו. החימום מסיר גוונים חומים; הוא קבוע ומקובל, ובדרך כלל אינו ניתן לזיהוי."],
+      ["אפשר לנקות טנזנייט במכשיר אולטרסוני?", "לא. לפי <bdi>GIA</bdi> מנקים אולטרסוניים וקיטור לעולם אינם מומלצים. השתמשו במים פושרים, בסבון ובמברשת רכה."]],
+    cta: "צבעו של הטנזנייט משתנה כשהוא מסתובב ביד, יותר כמעט מכל אבן אחרת. כדאי לראות אותו בתנועה לפני שבוחרים."
+  }
+};
+SRC.tanzanite = [G("tanzanite", "Tanzanite"), GC("tanzanite", "Tanzanite"), S_TRT, S_US, "Tanzanite dispersion: published values differ (about 0.019 to 0.030), as summarised in mineralogical references; GIA’s pages give none", "GIA, “December Birthstones” (gia.edu/birthstones/december-birthstones)"];
+
+C.tourmaline = {
+  en: {
+    title: "Tourmaline: Colours, Paraíba and Care Guide | SILAVU",
+    desc: "Tourmaline comes in more colours than any other gem: rubellite, Paraíba, indicolite, green. Hardness 7–7.5, strong pleochroism, treatments and care.",
+    lede: "Tourmaline is a group of complex boron silicates that occurs in more colours than any other gem family: pink and red (rubellite), blue (indicolite), green, the neon blue-green of copper-bearing Paraíba, and stones with two or three colours in one crystal. It is 7–7.5 on the Mohs scale with fair toughness, and it should never go in an ultrasonic or steam cleaner.",
+    id: [
+      "Most gem tourmaline is the species elbaite; others include liddicoatite, dravite and uvite. Small changes in chemistry produce the enormous range of colour, often zoned within one crystal: watermelon tourmaline is pink at the core and green at the rim.",
+      "Paraíba tourmaline is copper-bearing elbaite, first found in the Brazilian state of Paraíba in the late 1980s, with an electric, almost glowing blue to green. Similar copper-bearing tourmaline has since been found in Nigeria and Mozambique; the trade generally accepts the name for copper-bearing material from any source, with the origin stated."
+    ],
+    origins: "Brazil, Nigeria, Mozambique, Afghanistan, Madagascar, Namibia, Sri Lanka and the United States (California and Maine).",
+    colour: ["Value depends heavily on the variety: Paraíba is among the most expensive coloured stones per carat; fine rubellite and indicolite command strong prices; green tourmaline is more accessible. In every colour, saturation and the absence of a dark, closed look matter most."],
+    colours: [["Rubellite", "Pink to red, often with inclusions.", "#c0285c"], ["Paraíba", "Copper-bearing neon blue to green.", "#16b8bc"], ["Indicolite", "Blue to greenish blue, often dark.", "#1f6488"], ["Green", "Forest to mint green; the most widely available.", "#2f7d3f"]],
+    optics: ["Tourmaline’s refractive index is 1.624–1.644, with high birefringence (0.018–0.040), so facet edges can look doubled under a loupe. Dispersion is low (0.017). Pleochroism is strong: looking down the length of the crystal the colour is much darker, sometimes nearly black. Cutters therefore usually lay the table along the crystal’s length. Turn the stone in the viewer to see the darker direction."],
+    dur: ["Tourmaline is 7–7.5 on the Mohs scale, with toughness that GIA rates as fair. It is generally stable to light and chemicals, but heat can damage it: it can change colour, and rapid temperature changes can crack it."],
+    trtIntro: ["GIA names heating and irradiation as the two most important tourmaline treatments."],
+    trt: [["Heat", "c", "Lightens dark green and blue stones and can improve Paraíba colour. Permanent and difficult to detect."],
+      ["Irradiation", "c", "Intensifies pink and red. The colour can fade with heat or strong light."],
+      ["Fracture filling", "o", "Used on included stones, especially rubellite. Must be disclosed."]],
+    syn: "Synthetic tourmaline has been produced experimentally but is not commercially significant.",
+    sim: "Glass imitates tourmaline, and some other natural stones resemble certain colours: apatite and copper-bearing glass can look like Paraíba, for example.",
+    tell: "Tourmaline’s refractive index and high birefringence identify it. Copper content in Paraíba tourmaline, and its origin, need laboratory analysis; for any Paraíba of importance, a report is essential.",
+    wear: ["Tourmaline suits pendants, earrings and rings; for daily rings choose a protective setting and avoid hard knocks. Long, elegant step-cut stones are typical because of the crystal’s shape."],
+    care: ["GIA: warm soapy water is the best method. Ultrasonic and steam cleaners are not recommended. Avoid heat and sudden temperature changes."],
+    anniv: "8th",
+    lore: ["Tourmaline is a birthstone for October, with opal, and the gem of the 8th wedding anniversary. When warmed it becomes electrically charged and attracts dust and ash; Dutch traders are said to have used it to clean their pipes."],
+    faq: [["What makes Paraíba tourmaline special?", "Copper, which produces an intense neon blue to green no other tourmaline shows. It is rare, especially in larger sizes, and among the most expensive coloured stones."],
+      ["Why does my tourmaline look dark from one side?", "Strong pleochroism: along the crystal’s length the colour is much darker. A good cutter orients the stone so the face-up colour is open and lively."],
+      ["Can tourmaline go in an ultrasonic?", "No. GIA recommends warm soapy water; ultrasonic and steam cleaners are not recommended."],
+      ["Is tourmaline durable enough for a ring?", "Yes, with some care. It is reasonably hard but only fairly tough, so a protective setting is wise for daily wear."]],
+    cta: "Tourmaline’s range is best appreciated in person, where pink, blue, green and Paraíba can be compared in the same light."
+  },
+  he: {
+    title: "טורמלין: צבעים, פראיבה ומדריך תחזוקה | SILAVU",
+    desc: "טורמלין מופיע ביותר צבעים מכל אבן אחרת: רובלייט, פראיבה, אינדיקולייט, ירוק. קשיות 7–7.5, פלאוכרואיזם חזק, טיפולים ותחזוקה.",
+    lede: "טורמלין הוא קבוצה של סיליקטים מורכבים של בור, המופיעה ביותר צבעים מכל משפחת אבני חן אחרת: ורוד ואדום (רובלייט), כחול (אינדיקולייט), ירוק, הכחול־ירוק הניאוני של הפראיבה שמכיל נחושת, ואבנים בעלות שניים או שלושה צבעים בגביש אחד. הוא 7–7.5 בסולם מוס, בעמידות בינונית לשבר, ולעולם אין להכניס אותו למנקה אולטרסוני או לקיטור.",
+    id: [
+      "רוב הטורמלין באיכות אבן חן הוא מהמין אלבאיט; אחרים כוללים לידיקואטיט, דרוויט ואוביט. שינויים קטנים בהרכב הכימי יוצרים את טווח הצבעים העצום, ולעיתים קרובות בשכבות בתוך גביש אחד: טורמלין אבטיח ורוד בליבה וירוק בשוליים.",
+      "טורמלין פראיבה הוא אלבאיט המכיל נחושת, שנמצא לראשונה במדינת פראיבה בברזיל בסוף שנות ה־80, בכחול עד ירוק חשמלי, כמעט זוהר. מאז נמצא טורמלין דומה המכיל נחושת גם בניגריה ובמוזמביק; הענף מקבל בדרך כלל את השם לחומר המכיל נחושת מכל מקור, בציון המקור."
+    ],
+    origins: "ברזיל, ניגריה, מוזמביק, אפגניסטן, מדגסקר, נמיביה, סרי לנקה וארצות הברית (קליפורניה ומיין).",
+    colour: ["הערך תלוי מאוד בזן: פראיבה הוא מהאבנים הצבעוניות היקרות ביותר לקראט; רובלייט ואינדיקולייט משובחים זוכים למחירים גבוהים; טורמלין ירוק נגיש יותר. בכל צבע, הרוויה והיעדר מראה כהה וסגור הם החשובים ביותר."],
+    colours: [["רובלייט", "ורוד עד אדום, לעיתים קרובות עם תכלילים.", "#c0285c"], ["פראיבה", "כחול עד ירוק ניאוני המכיל נחושת.", "#16b8bc"], ["אינדיקולייט", "כחול עד כחול־ירקרק, לעיתים כהה.", "#1f6488"], ["ירוק", "מירוק יער ועד ירוק מנטה; הנפוץ ביותר.", "#2f7d3f"]],
+    optics: ["מקדם השבירה של הטורמלין הוא <bdi>1.624–1.644</bdi>, עם שבירה כפולה גבוהה (<bdi>0.018–0.040</bdi>), ולכן קצוות הפאות עשויים להיראות כפולים בזכוכית מגדלת. הנפיצה נמוכה (<bdi>0.017</bdi>). הפלאוכרואיזם חזק: במבט לאורך הגביש הצבע כהה בהרבה, לעיתים כמעט שחור. לכן המלטשים מניחים בדרך כלל את השולחן לאורך הגביש. סובבו את האבן בהדמיה כדי לראות את הכיוון הכהה."],
+    dur: ["טורמלין הוא 7–7.5 בסולם מוס, בעמידות לשבר ש־<bdi>GIA</bdi> מדרג כבינונית. הוא יציב בדרך כלל לאור ולכימיקלים, אבל חום עלול לפגוע בו: לשנות את צבעו, ושינויי טמפרטורה מהירים עלולים לסדוק אותו."],
+    trtIntro: ["<bdi>GIA</bdi> מציין את החימום ואת ההקרנה כשני הטיפולים החשובים ביותר בטורמלין."],
+    trt: [["חימום", "c", "מבהיר אבנים ירוקות וכחולות כהות ויכול לשפר את צבע הפראיבה. קבוע וקשה לזיהוי."],
+      ["הקרנה", "c", "מעמיקה ורוד ואדום. הצבע עלול לדהות בחום או באור חזק."],
+      ["מילוי סדקים", "o", "משמש באבנים עם תכלילים, בעיקר ברובלייט. חובה לגלות אותו."]],
+    syn: "טורמלין סינתטי יוצר בניסויים, אך אינו משמעותי מסחרית.",
+    sim: "זכוכית מחקה טורמלין, ואבנים טבעיות אחרות דומות לצבעים מסוימים: אפטיט וזכוכית המכילה נחושת עשויים להיראות כמו פראיבה, למשל.",
+    tell: "מקדם השבירה והשבירה הכפולה הגבוהה מזהים את הטורמלין. תכולת הנחושת בפראיבה, ומקורו, דורשים ניתוח מעבדה; לכל פראיבה בעל חשיבות, תעודה היא הכרח.",
+    wear: ["טורמלין מתאים לתליונים, לעגילים ולטבעות; לטבעת יומיומית בחרו שיבוץ מגן והימנעו ממכות חזקות. אבנים ארוכות ואלגנטיות בחיתוך מדרגות נפוצות בגלל צורת הגביש."],
+    care: ["לפי <bdi>GIA</bdi>: מים פושרים וסבון הם השיטה הטובה ביותר. מנקים אולטרסוניים וקיטור אינם מומלצים. הימנעו מחום ומשינויי טמפרטורה פתאומיים."],
+    anniv: "8",
+    lore: ["טורמלין הוא אבן חודש לאוקטובר, לצד האופל, ואבן יום הנישואים ה־8. כשהוא מתחמם הוא נטען חשמלית ומושך אבק ואפר; מסופר שסוחרים הולנדים השתמשו בו לניקוי מקטרות."],
+    faq: [["מה מייחד את טורמלין הפראיבה?", "הנחושת, שיוצרת כחול עד ירוק ניאוני עז שאף טורמלין אחר אינו מראה. הוא נדיר, בעיקר בגדלים גדולים, ומהאבנים הצבעוניות היקרות ביותר."],
+      ["למה הטורמלין שלי נראה כהה מצד אחד?", "פלאוכרואיזם חזק: לאורך הגביש הצבע כהה בהרבה. מלטש טוב מכוון את האבן כך שהצבע מלמעלה יהיה פתוח וחי."],
+      ["אפשר לנקות טורמלין במכשיר אולטרסוני?", "לא. <bdi>GIA</bdi> ממליץ על מים פושרים וסבון; מנקים אולטרסוניים וקיטור אינם מומלצים."],
+      ["טורמלין עמיד מספיק לטבעת?", "כן, בזהירות מסוימת. הוא קשה למדי אך עמידותו לשבר בינונית בלבד, ולכן שיבוץ מגן הוא בחירה נבונה לשימוש יומיומי."]],
+    cta: "את טווח הצבעים של הטורמלין מעריכים הכי טוב בעין, כשוורוד, כחול, ירוק ופראיבה מושווים באותו אור."
+  }
+};
+SRC.tourmaline = [G("tourmaline", "Tourmaline"), GC("tourmaline", "Tourmaline"), S_TRT, S_DISP];
+
+C.garnet = {
+  en: {
+    title: "Garnet: Species, Colours, Fire and Care | SILAVU",
+    desc: "Garnet is a family: almandine, pyrope, rhodolite, spessartine, tsavorite, demantoid. Hardness, optics, demantoid’s fire, treatments and safe cleaning.",
+    lede: "Garnet is not one stone but a group of closely related silicate minerals, occurring in almost every colour. Red almandine and pyrope are the best known; rhodolite is raspberry red, spessartine a vivid orange, tsavorite an intense green, and demantoid a green with more fire than diamond. Garnets are 6.5–7.5 on the Mohs scale, singly refractive and usually untreated.",
+    id: [
+      "The garnet species share a crystal structure and form solid solutions: many gems are mixtures, such as rhodolite (pyrope with almandine). Grossular includes green tsavorite and orange hessonite; andradite includes demantoid; rare colour-change garnets shift from blue-green to purple.",
+      "Garnets crystallise in the cubic system, so they are singly refractive and show no pleochroism. Some contain characteristic inclusions: the fine fibrous “horsetails” in demantoid are one of the few inclusions that can add value."
+    ],
+    origins: "Worldwide. Tsavorite: Kenya and Tanzania. Demantoid: Russia (the Urals), Namibia and Madagascar. Spessartine: Namibia and Nigeria. Rhodolite: East Africa, Sri Lanka and India. Pyrope: the Czech Republic (Bohemian garnet) and the United States.",
+    colour: ["Red garnets are plentiful and affordable; the rarer colours are not. Fine tsavorite rivals emerald in colour, vivid “mandarin” spessartine is highly prized, and demantoid of good size and colour is among the most valuable coloured stones."],
+    colours: [["Almandine and pyrope", "Deep red, often dark.", "#7c1222"], ["Rhodolite", "Purplish to raspberry red.", "#9c2452"], ["Spessartine", "Vivid orange.", "#d3561a"], ["Tsavorite", "Intense green grossular.", "#1c8a3e"], ["Demantoid", "Yellowish to emerald green andradite, with strong fire.", "#62a024"]],
+    optics: ["The garnet group’s refractive index spans 1.714 to 1.888: pyrope sits near the bottom, demantoid near the top. Dispersion ranges from about 0.022 in pyrope to 0.057 in demantoid, higher than diamond’s 0.044. In the viewer, choose demantoid and compare its fire with tsavorite. There is no birefringence and no pleochroism."],
+    dur: ["GIA gives garnet a hardness of 6.5 to 7.5 depending on species, with fair to good toughness: demantoid is the softest, while almandine, pyrope, spessartine and tsavorite are harder. Garnets are stable to light and chemicals, though hydrofluoric acid attacks them."],
+    trtIntro: ["Garnets are generally untreated. GIA notes they might rarely be fracture-filled."],
+    trt: [["Fracture filling", "r", "Rare; filled stones need gentler cleaning."],
+      ["Heat", "r", "Occasionally applied to some demantoid to lighten brownish tones; uncommon in the garnet group as a whole."]],
+    syn: "Synthetic equivalents of natural garnet species are not common in jewellery. Synthetic garnet-structured materials such as YAG and GGG are man-made crystals with no natural counterpart, used mainly as diamond simulants.",
+    sim: "Glass imitates garnet, and garnet-topped doublets (a thin garnet layer fused to coloured glass) were once widely used to imitate other gems. Ruby, spinel and tourmaline can resemble red garnet; emerald and chrome tourmaline resemble tsavorite.",
+    tell: "Garnet’s single refraction and refractive index separate it from ruby and tourmaline; species are identified by refractive index, specific gravity and spectrum. Demantoid and tsavorite of importance merit a laboratory report.",
+    wear: ["Harder garnets suit rings with some care; demantoid, softer and often small, is lovely in earrings, pendants and rings with protective settings. Red garnet is a classic in antique-style jewellery."],
+    care: ["GIA: warm soapy water is always safe. An ultrasonic cleaner is usually safe, except for stones with fractures. Steam cleaning is not recommended."],
+    anniv: "2nd",
+    lore: ["Garnet is the birthstone for January and the gem of the second wedding anniversary. Its name is usually traced to the Latin <em>granatum</em>, pomegranate, for the seed-like red crystals."],
+    faq: [["Are all garnets red?", "No. Garnet occurs in almost every colour: green tsavorite and demantoid, orange spessartine, purple rhodolite and even rare colour-change garnets."],
+      ["Does demantoid really have more fire than diamond?", "Its dispersion (0.057) is higher than diamond’s (0.044). Because demantoid is usually green and often small, its fire shows best in lighter stones."],
+      ["Are garnets treated?", "Rarely. Most garnets are untreated, which makes them an honest, natural choice."],
+      ["Is garnet good for everyday rings?", "Harder garnets (almandine, pyrope, spessartine, tsavorite) can be worn daily with some care. Demantoid is softer and better protected."]],
+    cta: "From deep red to the green of tsavorite and demantoid’s fire, garnet is a family best explored stone by stone. A specialist can show the range."
+  },
+  he: {
+    title: "גרנט: מינים, צבעים, אש, עמידות ותחזוקה | SILAVU",
+    desc: "גרנט אינו אבן אחת אלא משפחה: אלמנדין, פירופ, רודולייט, ספסרטין, צבורייט ודמנטואיד. קשיות, אופטיקה, האש של הדמנטואיד, טיפולים וניקוי בטוח.",
+    lede: "גרנט אינו אבן אחת אלא קבוצה של מינרלים סיליקטיים קרובים, המופיעה כמעט בכל צבע. אלמנדין ופירופ האדומים הם המוכרים ביותר; רודולייט הוא אדום פטל, ספסרטין כתום עז, צבורייט ירוק עמוק, ודמנטואיד ירוק עם יותר אש מיהלום. הגרנטים הם 6.5–7.5 בסולם מוס, בעלי שבירה יחידה, ובדרך כלל אינם מטופלים.",
+    id: [
+      "מיני הגרנט חולקים מבנה גבישי ויוצרים תמיסות מוצקות: אבנים רבות הן תערובות, כמו רודולייט (פירופ עם אלמנדין). גרוסולר כולל את הצבורייט הירוק ואת ההסוניט הכתום; אנדרדיט כולל את הדמנטואיד; גרנטים נדירים מחליפי צבע עוברים מכחול־ירוק לסגול.",
+      "הגרנטים מתגבשים במערכת הקובית, ולכן יש להם שבירה יחידה ואין להם פלאוכרואיזם. בחלקם יש תכלילים אופייניים: ״זנבות הסוס״ הסיביים הדקים בדמנטואיד הם מהתכלילים הבודדים שעשויים להוסיף ערך."
+    ],
+    origins: "בכל העולם. צבורייט: קניה וטנזניה. דמנטואיד: רוסיה (אורל), נמיביה ומדגסקר. ספסרטין: נמיביה וניגריה. רודולייט: מזרח אפריקה, סרי לנקה והודו. פירופ: צ'כיה (גרנט בוהמי) וארצות הברית.",
+    colour: ["גרנטים אדומים מצויים ונגישים; הצבעים הנדירים לא. צבורייט משובח מתחרה באמרלד בצבעו, ספסרטין ״מנדרינה״ עז מוערך מאוד, ודמנטואיד בגודל ובצבע טובים הוא מהאבנים הצבעוניות היקרות ביותר."],
+    colours: [["אלמנדין ופירופ", "אדום עמוק, לעיתים כהה.", "#7c1222"], ["רודולייט", "אדום סגלגל עד פטל.", "#9c2452"], ["ספסרטין", "כתום עז.", "#d3561a"], ["צבורייט", "גרוסולר ירוק עמוק.", "#1c8a3e"], ["דמנטואיד", "אנדרדיט ירוק־צהבהב עד ירוק אמרלד, עם אש חזקה.", "#62a024"]],
+    optics: ["מקדם השבירה של קבוצת הגרנט נע בין <bdi>1.714</bdi> ל־<bdi>1.888</bdi>: הפירופ בתחתית, הדמנטואיד קרוב לפסגה. הנפיצה נעה מכ־<bdi>0.022</bdi> בפירופ ועד <bdi>0.057</bdi> בדמנטואיד, יותר מ־<bdi>0.044</bdi> של היהלום. בהדמיה, בחרו דמנטואיד והשוו את האש שלו לצבורייט. אין שבירה כפולה ואין פלאוכרואיזם."],
+    dur: ["<bdi>GIA</bdi> מעניק לגרנט קשיות של 6.5 עד 7.5 לפי המין, ועמידות בינונית עד טובה לשבר: הדמנטואיד הרך ביותר, ואילו אלמנדין, פירופ, ספסרטין וצבורייט קשים יותר. הגרנטים יציבים לאור ולכימיקלים, אף שחומצה הידרופלואורית פוגעת בהם."],
+    trtIntro: ["גרנטים בדרך כלל אינם מטופלים. <bdi>GIA</bdi> מציין שבמקרים נדירים הם עשויים לעבור מילוי סדקים."],
+    trt: [["מילוי סדקים", "r", "נדיר; אבנים ממולאות צריכות ניקוי עדין יותר."],
+      ["חימום", "r", "מיושם לעיתים בדמנטואיד מסוים להבהרת גוונים חומים; לא נפוץ בקבוצת הגרנט בכללה."]],
+    syn: "מקבילות סינתטיות למיני הגרנט הטבעיים אינן נפוצות בתכשיטים. חומרים סינתטיים במבנה גרנט, כמו <bdi>YAG</bdi> ו־<bdi>GGG</bdi>, הם גבישים מעשה ידי אדם ללא מקבילה טבעית, ומשמשים בעיקר כתחליפי יהלום.",
+    sim: "זכוכית מחקה גרנט, ואבנים מורכבות עם שכבת גרנט (שכבה דקה של גרנט שהותכה לזכוכית צבעונית) שימשו בעבר בהיקף רחב לחיקוי אבנים אחרות. רובי, ספינל וטורמלין עשויים להיראות כמו גרנט אדום; אמרלד וטורמלין כרום דומים לצבורייט.",
+    tell: "השבירה היחידה ומקדם השבירה מפרידים גרנט מרובי ומטורמלין; המינים מזוהים לפי מקדם שבירה, משקל סגולי וספקטרום. דמנטואיד וצבורייט בעלי חשיבות מצדיקים תעודת מעבדה.",
+    wear: ["גרנטים קשים מתאימים לטבעות בזהירות מסוימת; דמנטואיד, רך יותר ולעיתים קרובות קטן, יפה בעגילים, בתליונים ובטבעות בשיבוץ מגן. גרנט אדום הוא קלאסיקה בתכשיטים בסגנון עתיק."],
+    care: ["לפי <bdi>GIA</bdi>: מים פושרים וסבון תמיד בטוחים. מנקה אולטרסוני בטוח לרוב, מלבד לאבנים עם סדקים. ניקוי בקיטור אינו מומלץ."],
+    anniv: "2",
+    lore: ["גרנט הוא אבן החודש של ינואר ואבן יום הנישואים השני. שמו מיוחס בדרך כלל למילה הלטינית <bdi lang=\"la\">granatum</bdi>, רימון, בשל הגבישים האדומים הדומים לגרגרים."],
+    faq: [["כל הגרנטים אדומים?", "לא. גרנט מופיע כמעט בכל צבע: צבורייט ודמנטואיד ירוקים, ספסרטין כתום, רודולייט סגלגל ואפילו גרנטים נדירים מחליפי צבע."],
+      ["לדמנטואיד באמת יש יותר אש מליהלום?", "הנפיצה שלו (<bdi>0.057</bdi>) גבוהה מזו של היהלום (<bdi>0.044</bdi>). מאחר שהדמנטואיד בדרך כלל ירוק ולעיתים קרובות קטן, האש שלו נראית הכי טוב באבנים בהירות יותר."],
+      ["גרנטים מטופלים?", "לעיתים נדירות. רוב הגרנטים אינם מטופלים, וזה הופך אותם לבחירה טבעית וישרה."],
+      ["גרנט מתאים לטבעות יומיומיות?", "גרנטים קשים (אלמנדין, פירופ, ספסרטין, צבורייט) אפשר לענוד מדי יום בזהירות מסוימת. דמנטואיד רך יותר, ועדיף להגן עליו."]],
+    cta: "מהאדום העמוק ועד הירוק של הצבורייט והאש של הדמנטואיד, הגרנט הוא משפחה שכדאי להכיר אבן אחר אבן. מומחה יכול להראות את הטווח."
+  }
+};
+SRC.garnet = [G("garnet", "Garnet"), GC("garnet", "Garnet"), S_TRT, S_DISP];
+
+C.peridot = {
+  en: {
+    title: "Peridot: The Olive-Green Gem, Facts and Care | SILAVU",
+    desc: "Peridot is gem olivine, coloured green by iron, 6.5–7 Mohs with strong doubling. Origins including meteorites, look-alikes, jewellery and safe cleaning.",
+    lede: "Peridot is the gem variety of olivine (forsterite), one of the few gems that occurs in only one colour family: yellowish green to green, produced by the iron in its own chemistry. It is 6.5–7 on the Mohs scale with fair to good toughness, is usually untreated, and should not go in an ultrasonic or steam cleaner.",
+    id: [
+      "Olivine forms deep in the Earth’s upper mantle and reaches the surface in volcanic rock; it has also arrived on Earth inside pallasite meteorites, a few of which contain gem-quality crystals. Because its colour comes from iron that is part of the mineral itself, the hue varies only within a narrow range.",
+      "Peridot often contains small, flat, disc-shaped inclusions surrounded by stress fractures, known as lily pads. Its strong birefringence makes the back facets look doubled through the table of larger stones."
+    ],
+    origins: "The United States (the San Carlos Apache Reservation, Arizona), Pakistan, Myanmar, China and Vietnam; historically the Egyptian island of Zabargad in the Red Sea, the oldest recorded source.",
+    colour: ["The most valued colour is a pure green with only a slight yellow tint, without brownish overtones. Larger stones of fine colour, often from Pakistan and Myanmar, command the highest prices; smaller Arizona stones are more affordable."],
+    colours: [["Yellowish green", "The most common: bright, with a lime tint.", "#8db42a"], ["Green", "Purer and more valued, with little yellow.", "#6ea42c"], ["Brownish green", "Iron-rich; less valued.", "#7a8a2a"]],
+    optics: ["Peridot’s refractive index (1.65–1.69) and dispersion (0.020) give a soft, oily brilliance. Its birefringence (0.035–0.038) is high, so facet edges seen through the table look doubled under magnification, a useful identifying feature. Pleochroism is weak."],
+    dur: ["GIA gives peridot a hardness of 6.5 to 7 and fair to good toughness. It is stable to light, but rapid or uneven heat can fracture it, and acids, especially sulfuric acid, attack it."],
+    trtIntro: ["Peridot is generally untreated."],
+    trt: [["Fracture filling", "r", "Has been reported in a few stones; uncommon."], ["Heat or colour treatment", "r", "Not normally applied: the colour is intrinsic."]],
+    syn: "Synthetic forsterite exists, but it is mostly produced in blue to imitate tanzanite rather than as synthetic peridot.",
+    sim: "Glass, synthetic spinel and synthetic corundum have imitated peridot. Green tourmaline, chrysoberyl, sinhalite and demantoid garnet are natural stones that can look similar.",
+    tell: "The doubling of back facets, refractive index and a characteristic absorption spectrum identify peridot. A gemmologist can confirm it quickly.",
+    wear: ["Peridot is ideal for earrings and pendants and suits rings worn with care; at 6.5–7, it will gradually show wear on its facet edges if worn daily with hard use. Its bright green pairs well with yellow gold."],
+    care: ["GIA: warm soapy water is the best method. Ultrasonic and steam cleaners are not recommended. Avoid rapid temperature changes and acids."],
+    anniv: "15th or 16th, depending on the list",
+    lore: ["Peridot is a birthstone for August, with spinel and sardonyx. GIA’s pages give it as the gem of the 15th or of the 16th anniversary; lists differ. Mined on Zabargad from antiquity, it was prized in ancient Egypt, and some medieval treasures long thought to hold emeralds were later found to hold peridot."],
+    faq: [["Is peridot only green?", "Yes. Its colour comes from iron in its own structure, so it occurs only in yellowish green to green, sometimes with a brownish tone."],
+      ["Does peridot come from space?", "Some does: olivine occurs in pallasite meteorites, and a few contain gem-quality crystals. Almost all jewellery peridot is mined on Earth."],
+      ["Is peridot good for a daily ring?", "With care. It is softer than quartz-hard gems and can show wear; a protective setting helps."],
+      ["Can I clean peridot ultrasonically?", "No. GIA recommends warm soapy water; ultrasonic and steam cleaners are not recommended."]],
+    cta: "Peridot’s green changes character with size and setting. A specialist can show stones in yellow and in white gold."
+  },
+  he: {
+    title: "פרידוט: אבן הירוק־זית, עובדות ותחזוקה | SILAVU",
+    desc: "פרידוט הוא אוליבין באיכות אבן חן, ירוק מברזל, בקשיות 6.5–7 ובהכפלה חזקה. מקורות כולל מטאוריטים, אבנים דומות, תכשיטים וניקוי בטוח.",
+    lede: "פרידוט הוא זן אבן החן של האוליבין (פורסטריט), אחת האבנים המעטות המופיעות במשפחת צבע אחת בלבד: ירוק־צהבהב עד ירוק, שנוצר מהברזל שבהרכב הכימי שלו עצמו. הוא 6.5–7 בסולם מוס, בעמידות בינונית עד טובה לשבר, בדרך כלל אינו מטופל, ואין להכניס אותו למנקה אולטרסוני או לקיטור.",
+    id: [
+      "אוליבין נוצר עמוק במעטפת העליונה של כדור הארץ ומגיע לפני השטח בסלע געשי; הוא הגיע לכדור הארץ גם בתוך מטאוריטים מסוג פלסיט, שבמעטים מהם יש גבישים באיכות אבן חן. מאחר שצבעו בא מברזל שהוא חלק מהמינרל עצמו, הגוון משתנה רק בטווח צר.",
+      "בפרידוט יש לעיתים קרובות תכלילים קטנים, שטוחים ודמויי דיסקה, המוקפים בסדקי מאמץ, הקרויים עלי שושן מים. השבירה הכפולה החזקה שלו גורמת לפאות האחוריות להיראות כפולות מבעד לשולחן באבנים גדולות."
+    ],
+    origins: "ארצות הברית (שמורת סן קרלוס של האפאצ'י, אריזונה), פקיסטן, מיאנמר, סין ווייטנאם; ובהיסטוריה, האי המצרי זברגד שבים סוף, המקור המתועד העתיק ביותר.",
+    colour: ["הצבע המוערך ביותר הוא ירוק טהור עם נגיעה קלה בלבד של צהוב, ללא גוונים חומים. אבנים גדולות בצבע משובח, לעיתים קרובות מפקיסטן וממיאנמר, מגיעות למחירים הגבוהים ביותר; אבנים קטנות יותר מאריזונה נגישות יותר."],
+    colours: [["ירוק־צהבהב", "הנפוץ ביותר: בהיר, עם נגיעת ליים.", "#8db42a"], ["ירוק", "טהור ומוערך יותר, עם מעט צהוב.", "#6ea42c"], ["ירוק־חום", "עשיר בברזל; מוערך פחות.", "#7a8a2a"]],
+    optics: ["מקדם השבירה של הפרידוט (<bdi>1.65–1.69</bdi>) והנפיצה שלו (<bdi>0.020</bdi>) נותנים ברק רך ושמנוני. השבירה הכפולה שלו (<bdi>0.035–0.038</bdi>) גבוהה, ולכן קצוות הפאות הנראים דרך השולחן נראים כפולים בהגדלה, סימן זיהוי שימושי. הפלאוכרואיזם חלש."],
+    dur: ["<bdi>GIA</bdi> מעניק לפרידוט קשיות של 6.5 עד 7 ועמידות בינונית עד טובה לשבר. הוא יציב לאור, אבל חום מהיר או לא אחיד עלול לסדוק אותו, וחומצות, בעיקר חומצה גופריתית, פוגעות בו."],
+    trtIntro: ["פרידוט בדרך כלל אינו מטופל."],
+    trt: [["מילוי סדקים", "r", "דווח במעט אבנים; לא נפוץ."], ["חימום או טיפול צבע", "r", "אינו מקובל: הצבע טבוע במינרל."]],
+    syn: "פורסטריט סינתטי קיים, אבל הוא מיוצר בעיקר בכחול לחיקוי טנזנייט, ולא כפרידוט סינתטי.",
+    sim: "זכוכית, ספינל סינתטי וקורונדום סינתטי חיקו פרידוט. טורמלין ירוק, כריזובריל, סינהליט וגרנט דמנטואיד הן אבנים טבעיות שעשויות להיראות דומות.",
+    tell: "ההכפלה של הפאות האחוריות, מקדם השבירה וספקטרום בליעה אופייני מזהים את הפרידוט. גמולוג יכול לאשר זאת במהירות.",
+    wear: ["פרידוט מושלם לעגילים ולתליונים ומתאים לטבעות שנענדות בזהירות; בקשיות 6.5–7 הוא יראה בהדרגה שחיקה בקצוות הפאות אם ייענד מדי יום בעבודה קשה. הירוק הבהיר שלו משתלב היטב בזהב צהוב."],
+    care: ["לפי <bdi>GIA</bdi>: מים פושרים וסבון הם השיטה הטובה ביותר. מנקים אולטרסוניים וקיטור אינם מומלצים. הימנעו משינויי טמפרטורה מהירים ומחומצות."],
+    anniv: "15 או 16, לפי הרשימה",
+    lore: ["פרידוט הוא אבן חודש לאוגוסט, לצד הספינל והסרדוניקס. בדפי <bdi>GIA</bdi> הוא מופיע כאבן יום הנישואים ה־15 או ה־16; הרשימות שונות. הוא נכרה בזברגד מימי קדם והוערך במצרים העתיקה, וכמה אוצרות מימי הביניים, שנחשבו זמן רב לשבוצים באמרלדים, התבררו מאוחר יותר כשבוצים בפרידוט."],
+    faq: [["פרידוט הוא רק ירוק?", "כן. צבעו בא מברזל שבמבנה שלו עצמו, ולכן הוא מופיע רק בירוק־צהבהב עד ירוק, לעיתים עם גוון חום."],
+      ["פרידוט מגיע מהחלל?", "חלקו כן: אוליבין מופיע במטאוריטים מסוג פלסיט, ובמעטים מהם יש גבישים באיכות אבן חן. כמעט כל הפרידוט בתכשיטים נכרה בכדור הארץ."],
+      ["פרידוט מתאים לטבעת יומיומית?", "בזהירות. הוא רך מאבנים בקשיות הקוורץ ועלול להראות שחיקה; שיבוץ מגן עוזר."],
+      ["אפשר לנקות פרידוט במכשיר אולטרסוני?", "לא. <bdi>GIA</bdi> ממליץ על מים פושרים וסבון; מנקים אולטרסוניים וקיטור אינם מומלצים."]],
+    cta: "הירוק של הפרידוט משנה את אופיו עם הגודל והשיבוץ. מומחה יכול להראות אבנים בזהב צהוב ובזהב לבן."
+  }
+};
+SRC.peridot = [G("peridot", "Peridot"), GC("peridot", "Peridot"), "GIA, “August Birthstones” (gia.edu/birthstones/august-birthstones)", S_DISP];
+
+C.topaz = {
+  en: {
+    title: "Topaz: Imperial, Blue and Pink Topaz Explained | SILAVU",
+    desc: "Topaz is 8 on the Mohs scale yet cleaves easily. Imperial, pink and blue topaz, how blue topaz is made, coatings, jewellery choices and safe cleaning.",
+    lede: "Topaz is a hard aluminium silicate (8 on the Mohs scale) found colourless and in shades of yellow, orange, pink, red, brown and pale blue. The most valued natural colour is imperial topaz, a rich orange to pinkish orange; most of the blue topaz in jewellery is colourless topaz turned blue by irradiation and heat. Despite its hardness, topaz has one direction of perfect cleavage, so a sharp knock can split it.",
+    id: [
+      "Topaz contains fluorine and hydroxyl, and its exact composition affects its refractive index slightly. It often grows as large, clean crystals, so eye-clean stones are normal and very large gems exist.",
+      "In the past “topaz” was used loosely for almost any yellow stone, including citrine; names such as “smoky topaz” for quartz are misleading and should not be used."
+    ],
+    origins: "Brazil (Ouro Preto, Minas Gerais, the classic imperial topaz source), Sri Lanka, Nigeria, Pakistan (pink topaz), Russia, Mexico and the United States.",
+    colour: ["Imperial topaz in saturated orange, pinkish orange and red is the most valuable; natural pink and red topaz are rare. Blue topaz is widely available in three commercial shades, from pale “sky” to deep “London” blue; its price reflects how easily it is produced."],
+    colours: [["Imperial", "Golden orange to pinkish orange; the classic of Ouro Preto.", "#d97a36"], ["Pink", "Natural or produced by heating suitable yellowish stones.", "#e39ab6"], ["Blue", "Almost always irradiated and heated colourless topaz.", "#5fa8d8"]],
+    optics: ["Topaz has a refractive index of 1.619–1.627 and low dispersion (0.014), giving a bright, crisp look rather than fire. Pleochroism is weak to distinct, stronger in pink and imperial stones."],
+    dur: ["Topaz is 8 on the Mohs scale, but GIA rates its toughness poor because of its perfect cleavage. High heat or sudden temperature changes can cause breaks. In wear, protect it from hard knocks: the risk is splitting, not scratching."],
+    trtIntro: ["Several treatments are routine; some are permanent, one is not."],
+    trt: [["Irradiation followed by heat", "u", "Turns colourless topaz blue. GIA describes electron irradiation producing sky blue. The colour is stable; regulatory controls apply to residual radioactivity."],
+      ["Heat", "c", "Turns some yellowish to orange topaz pink. Permanent."],
+      ["Coating", "o", "Thin metal-oxide films create iridescent (“mystic”) and other colours. Not durable: abrasives and buffing can remove them."],
+      ["Diffusion", "r", "Surface diffusion has been used to produce colour on colourless topaz; colour is shallow."]],
+    syn: "Synthetic topaz has been grown experimentally but is not commercially significant; natural topaz is abundant.",
+    sim: "Citrine (quartz) is the classic substitute for yellow and orange topaz; glass imitates all colours. Blue topaz itself is often a substitute for aquamarine.",
+    tell: "Topaz is identified by refractive index (higher than quartz and beryl) and specific gravity. Whether blue topaz is irradiated is assumed; whether imperial topaz is natural is worth a laboratory report for a valuable stone.",
+    wear: ["Topaz shines in pendants, earrings and cocktail rings. For a ring worn daily, choose a setting that protects the stone’s edges and avoid hard knocks; for coated topaz, avoid abrasion entirely."],
+    care: ["GIA: warm soapy water works best. Avoid steam and ultrasonic cleaners. Avoid high heat and sudden temperature changes. Clean coated topaz gently, without abrasives."],
+    anniv: "4th (blue topaz) and 23rd (imperial topaz)",
+    lore: ["Precious topaz is a birthstone for November, with citrine, and blue topaz is a birthstone for December. Blue topaz is the gem of the 4th wedding anniversary and imperial topaz of the 23rd. The name imperial topaz is often linked to the Russian imperial court of the 19th century."],
+    faq: [["Is blue topaz natural?", "The topaz is natural; its blue colour almost always is not. Colourless topaz is irradiated and heated to produce it. Natural blue topaz exists but is usually pale."],
+      ["Why is topaz fragile if it is 8 on the Mohs scale?", "Hardness is resistance to scratching. Topaz has perfect cleavage, so a sharp knock in the right direction can split it."],
+      ["What is mystic topaz?", "Colourless topaz with a thin coating that produces a rainbow effect. The coating can wear off; avoid abrasives and ultrasonic cleaning."],
+      ["Is imperial topaz expensive?", "Fine imperial topaz is considerably more valuable than blue topaz, especially in saturated orange to pinkish orange and larger sizes."]],
+    cta: "Imperial topaz is best seen in warm light, where its orange and pink come alive. A specialist can show natural colours beside treated ones."
+  },
+  he: {
+    title: "טופז: אימפריאלי, כחול וורוד, מוסבר | SILAVU",
+    desc: "טופז קשה, 8 בסולם מוס, ובכל זאת מתבקע בקלות. טופז אימפריאלי, ורוד וכחול, איך נוצר טופז כחול, ציפויים, בחירת תכשיט מתאים וניקוי בטוח.",
+    lede: "טופז הוא סיליקט אלומיניום קשה (8 בסולם מוס), המופיע חסר צבע ובגוונים של צהוב, כתום, ורוד, אדום, חום וכחול חיוור. הצבע הטבעי המוערך ביותר הוא טופז אימפריאלי, כתום עשיר עד כתום־ורדרד; רוב הטופז הכחול בתכשיטים הוא טופז חסר צבע שהפך לכחול בהקרנה ובחימום. למרות קשיותו, לטופז כיוון ביקוע מושלם אחד, ולכן מכה חדה עלולה לפצל אותו.",
+    id: [
+      "הטופז מכיל פלואור והידרוקסיל, וההרכב המדויק משפיע מעט על מקדם השבירה. הוא גדל לעיתים קרובות בגבישים גדולים ונקיים, ולכן אבנים נקיות לעין הן דבר רגיל, וקיימות אבנים גדולות מאוד.",
+      "בעבר השם ״טופז״ שימש באופן רופף לכמעט כל אבן צהובה, כולל ציטרין; שמות כמו ״טופז מעושן״ לקוורץ מטעים ואין להשתמש בהם."
+    ],
+    origins: "ברזיל (אורו פרטו, מינאס ז'ראיס, המקור הקלאסי של הטופז האימפריאלי), סרי לנקה, ניגריה, פקיסטן (טופז ורוד), רוסיה, מקסיקו וארצות הברית.",
+    colour: ["טופז אימפריאלי בכתום רווי, בכתום־ורדרד ובאדום הוא היקר ביותר; טופז ורוד ואדום טבעי נדיר. טופז כחול מצוי בשלושה גוונים מסחריים, מכחול שמיים בהיר ועד כחול ״לונדון״ עמוק; מחירו משקף את הקלות שבה הוא מיוצר."],
+    colours: [["אימפריאלי", "כתום זהוב עד כתום־ורדרד; הקלאסיקה של אורו פרטו.", "#d97a36"], ["ורוד", "טבעי, או נוצר בחימום של אבנים צהבהבות מתאימות.", "#e39ab6"], ["כחול", "כמעט תמיד טופז חסר צבע שהוקרן וחומם.", "#5fa8d8"]],
+    optics: ["לטופז מקדם שבירה של <bdi>1.619–1.627</bdi> ונפיצה נמוכה (<bdi>0.014</bdi>), שנותנים מראה בהיר וחד ולא אש. הפלאוכרואיזם חלש עד ברור, וחזק יותר באבנים ורודות ואימפריאליות."],
+    dur: ["טופז הוא 8 בסולם מוס, אבל <bdi>GIA</bdi> מדרג את עמידותו לשבר כחלשה בגלל הביקוע המושלם. חום גבוה או שינויי טמפרטורה פתאומיים עלולים לגרום לשברים. בענידה, הגנו עליו ממכות חזקות: הסיכון הוא התפצלות, לא שריטה."],
+    trtIntro: ["כמה טיפולים הם שגרה; חלקם קבועים, אחד לא."],
+    trt: [["הקרנה ואחריה חימום", "u", "הופכים טופז חסר צבע לכחול. <bdi>GIA</bdi> מתאר הקרנת אלקטרונים שמפיקה כחול שמיים. הצבע יציב; יש פיקוח רגולטורי על קרינה שיורית."],
+      ["חימום", "c", "הופך טופז צהבהב עד כתום מסוים לוורוד. קבוע."],
+      ["ציפוי", "o", "שכבות דקות של תחמוצות מתכת יוצרות צבעים קשתיים (״מיסטיק״) ואחרים. אינו עמיד: חומרים שוחקים וליטוש עלולים להסיר אותו."],
+      ["דיפוזיה", "r", "דיפוזיה שטחית שימשה ליצירת צבע בטופז חסר צבע; הצבע רדוד."]],
+    syn: "טופז סינתטי גודל בניסויים, אך אינו משמעותי מסחרית; טופז טבעי מצוי בשפע.",
+    sim: "ציטרין (קוורץ) הוא התחליף הקלאסי לטופז צהוב וכתום; זכוכית מחקה את כל הצבעים. טופז כחול עצמו משמש לעיתים קרובות תחליף לאקוומרין.",
+    tell: "טופז מזוהה לפי מקדם השבירה (גבוה מזה של קוורץ ובריל) ולפי המשקל הסגולי. ההנחה היא שטופז כחול הוקרן; אם טופז אימפריאלי טבעי, שווה לבדוק בתעודת מעבדה לאבן יקרה.",
+    wear: ["טופז זורח בתליונים, בעגילים ובטבעות קוקטייל. לטבעת יומיומית בחרו שיבוץ שמגן על קצוות האבן והימנעו ממכות חזקות; בטופז מצופה, הימנעו לחלוטין משחיקה."],
+    care: ["לפי <bdi>GIA</bdi>: מים פושרים וסבון עובדים הכי טוב. הימנעו מקיטור וממנקים אולטרסוניים. הימנעו מחום גבוה ומשינויי טמפרטורה פתאומיים. נקו טופז מצופה בעדינות, בלי חומרים שוחקים."],
+    anniv: "4 (טופז כחול) ו־23 (טופז אימפריאלי)",
+    lore: ["טופז יקר הוא אבן חודש לנובמבר, לצד הציטרין, וטופז כחול הוא אבן חודש לדצמבר. טופז כחול הוא אבן יום הנישואים ה־4, וטופז אימפריאלי של ה־23. השם טופז אימפריאלי נקשר לעיתים קרובות לחצר הקיסרית הרוסית במאה ה־19."],
+    faq: [["טופז כחול הוא טבעי?", "הטופז טבעי; הצבע הכחול שלו כמעט תמיד לא. טופז חסר צבע עובר הקרנה וחימום כדי להפיק אותו. טופז כחול טבעי קיים, אך לרוב הוא חיוור."],
+      ["למה טופז שביר אם הוא 8 בסולם מוס?", "קשיות היא עמידות לשריטה. לטופז ביקוע מושלם, ולכן מכה חדה בכיוון הנכון עלולה לפצל אותו."],
+      ["מהו טופז מיסטיק?", "טופז חסר צבע עם ציפוי דק שיוצר אפקט קשת. הציפוי עלול להישחק; הימנעו מחומרים שוחקים ומניקוי אולטרסוני."],
+      ["טופז אימפריאלי יקר?", "טופז אימפריאלי משובח יקר בהרבה מטופז כחול, בעיקר בכתום רווי עד כתום־ורדרד ובגדלים גדולים."]],
+    cta: "טופז אימפריאלי נראה במיטבו באור חם, שבו הכתום והוורוד מתעוררים. מומחה יכול להראות צבעים טבעיים לצד מטופלים."
+  }
+};
+SRC.topaz = [G("topaz", "Topaz"), GC("topaz", "Topaz"), S_TRT, S_US, S_DISP];
+
+C.amethyst = {
+  en: {
+    title: "Amethyst: Purple Quartz, Colour and Care Guide | SILAVU",
+    desc: "Amethyst is purple quartz, 7 on the Mohs scale with good toughness. Its colour, heating and citrine, synthetic amethyst, jewellery choices and cleaning.",
+    lede: "Amethyst is the purple variety of quartz, coloured by iron and natural irradiation in the rock. At 7 on the Mohs scale with good toughness it is suitable for all jewellery, and it is plentiful enough that large, clean stones remain affordable. Its colour can fade in prolonged strong light, and steam cleaning is not recommended.",
+    id: [
+      "Quartz is silicon dioxide, one of the most common minerals on Earth. In amethyst, traces of iron combined with natural radiation create the purple colour centres; heating changes those centres, which is why heated amethyst can turn yellow to orange and become citrine.",
+      "Amethyst often shows colour zoning, with bands or patches of deeper purple; cutters orient the stone to hide it. Ametrine, from Bolivia, combines amethyst and citrine zones in one crystal."
+    ],
+    origins: "Brazil, Uruguay, Zambia (known for deep, slightly reddish purple), Bolivia, Madagascar and Russia. “Siberian” is a trade name for a deep purple with red and blue flashes, now used regardless of origin.",
+    colour: ["The most valued colour is a deep, reddish purple to purple, strongly saturated, without brown or bronze. Lighter lilac stones (sometimes traded as “Rose de France”) are softer and more affordable, and have their own following."],
+    colours: [["Deep purple", "Rich purple with red flashes; the classic.", "#6f2a9e"], ["Light lilac", "Pale and soft, often called Rose de France.", "#b597cf"], ["Citrine (heated amethyst)", "Yellow to orange quartz, most of it heated amethyst.", "#d9a02a"]],
+    optics: ["Amethyst has a refractive index of 1.544–1.553 and low dispersion (0.013), so it shows colour and clean brilliance rather than fire. Pleochroism is weak to moderate: purple and reddish purple."],
+    dur: ["Amethyst is 7 on the Mohs scale with good toughness, suitable for every type of jewellery, including rings, as long as it is not knocked against harder materials. Abrupt temperature changes can fracture it, and some amethyst fades with prolonged exposure to intense light."],
+    trtIntro: ["Heating is common and generally undetectable."],
+    trt: [["Heat", "c", "Lightens dark stones, removes brownish tones, or converts amethyst to citrine. Permanent."],
+      ["Irradiation", "o", "Can create or deepen purple in suitable quartz."],
+      ["Dye or fracture filling", "r", "Seen in low-grade material; such stones should not go in an ultrasonic cleaner."]],
+    syn: "Synthetic amethyst, grown hydrothermally, is produced in large quantities and can be very difficult to separate from natural amethyst without laboratory testing.",
+    sim: "Glass imitates amethyst. Purple sapphire, spinel and iolite are natural stones that can look similar.",
+    tell: "Separating natural from synthetic amethyst relies on growth features and laboratory methods. For a valuable stone, ask for written disclosure and, if needed, a report.",
+    wear: ["Amethyst suits any jewellery. In rings worn every day, its facet edges can show wear over years, because everyday dust is itself largely quartz; re-polishing is possible."],
+    care: ["GIA: warm soapy water is safe. Ultrasonic cleaners are usually safe, except for dyed or fracture-filled stones. Steam cleaning is not recommended. Avoid prolonged strong sunlight and sudden temperature changes."],
+    anniv: "6th and 17th",
+    lore: ["Amethyst is the birthstone for February and the gem of the 6th and 17th wedding anniversaries. Its name comes from the Greek <em>amethystos</em>, “not intoxicated”: the ancient Greeks believed it protected against drunkenness."],
+    faq: [["Is citrine the same mineral as amethyst?", "Yes. Both are quartz. Most citrine on the market is amethyst that has been heated to yellow or orange."],
+      ["Does amethyst fade?", "Some can, with prolonged exposure to intense light. Store it away from strong sunlight."],
+      ["Is synthetic amethyst common?", "Yes. It is produced in quantity and looks identical; only a laboratory can reliably tell them apart."],
+      ["Is amethyst suitable for an everyday ring?", "Yes, with reasonable care. At 7 on the Mohs scale it may gradually show facet wear."]],
+    cta: "Amethyst’s purple ranges from soft lilac to deep red-violet. A specialist can show the range in different metals."
+  },
+  he: {
+    title: "אמטיסט: קוורץ סגול, צבע ומדריך תחזוקה | SILAVU",
+    desc: "אמטיסט הוא קוורץ סגול בקשיות 7 ובעמידות טובה לשבר. מה קובע את הצבע, חימום וציטרין, אמטיסט סינתטי, בחירת תכשיט מתאים וניקוי נכון.",
+    lede: "אמטיסט הוא הזן הסגול של הקוורץ, שצבעו בא מברזל ומקרינה טבעית בסלע. בקשיות 7 בסולם מוס ובעמידות טובה לשבר הוא מתאים לכל תכשיט, והוא מצוי מספיק כדי שאבנים גדולות ונקיות יישארו נגישות במחירן. צבעו עלול לדהות באור חזק וממושך, וניקוי בקיטור אינו מומלץ.",
+    id: [
+      "קוורץ הוא צורן דו־חמצני, מהמינרלים הנפוצים ביותר בכדור הארץ. באמטיסט, עקבות של ברזל יחד עם קרינה טבעית יוצרים את מרכזי הצבע הסגולים; חימום משנה את המרכזים האלה, ולכן אמטיסט מחומם עשוי להפוך לצהוב עד כתום ולהיות ציטרין.",
+      "באמטיסט יש לעיתים קרובות אזורי צבע, פסים או כתמים בסגול עמוק יותר; המלטשים מכוונים את האבן כדי להסתיר אותם. אמטרין, מבוליביה, משלב אזורי אמטיסט וציטרין בגביש אחד."
+    ],
+    origins: "ברזיל, אורוגוואי, זמביה (הידועה בסגול עמוק ומעט אדמדם), בוליביה, מדגסקר ורוסיה. ״סיבירי״ הוא שם מסחרי לסגול עמוק עם הבזקים אדומים וכחולים, המשמש כיום ללא קשר למקור.",
+    colour: ["הצבע המוערך ביותר הוא סגול עמוק עד סגול אדמדם, רווי מאוד, ללא חום או ברונזה. אבנים בהירות בגוון לילך (שלעיתים נסחרות בשם ״רוז דה פראנס״) רכות ונגישות יותר, ויש להן קהל משלהן."],
+    colours: [["סגול עמוק", "סגול עשיר עם הבזקים אדומים; הקלאסי.", "#6f2a9e"], ["לילך בהיר", "חיוור ורך, לעיתים נקרא רוז דה פראנס.", "#b597cf"], ["ציטרין (אמטיסט מחומם)", "קוורץ צהוב עד כתום, רובו אמטיסט מחומם.", "#d9a02a"]],
+    optics: ["לאמטיסט מקדם שבירה של <bdi>1.544–1.553</bdi> ונפיצה נמוכה (<bdi>0.013</bdi>), ולכן הוא מראה צבע וברק נקי ולא אש. הפלאוכרואיזם חלש עד בינוני: סגול וסגול־אדמדם."],
+    dur: ["אמטיסט הוא 7 בסולם מוס ובעל עמידות טובה לשבר, ומתאים לכל סוג של תכשיט, כולל טבעות, כל עוד אינו נחבט בחומרים קשים ממנו. שינויי טמפרטורה חדים עלולים לסדוק אותו, ואמטיסט מסוים דוהה בחשיפה ממושכת לאור חזק."],
+    trtIntro: ["חימום נפוץ, ובדרך כלל אינו ניתן לזיהוי."],
+    trt: [["חימום", "c", "מבהיר אבנים כהות, מסיר גוונים חומים, או הופך אמטיסט לציטרין. קבוע."],
+      ["הקרנה", "o", "עשויה ליצור או להעמיק סגול בקוורץ מתאים."],
+      ["צביעה או מילוי סדקים", "r", "בחומר באיכות נמוכה; אבנים כאלה אין להכניס למנקה אולטרסוני."]],
+    syn: "אמטיסט סינתטי, המגודל בשיטה הידרותרמית, מיוצר בכמויות גדולות, ולעיתים קשה מאוד להבחין בינו לבין אמטיסט טבעי ללא בדיקת מעבדה.",
+    sim: "זכוכית מחקה אמטיסט. ספיר סגול, ספינל ואיוליט הן אבנים טבעיות שעשויות להיראות דומות.",
+    tell: "ההבחנה בין אמטיסט טבעי לסינתטי נשענת על סימני גדילה ועל שיטות מעבדה. לאבן יקרה, בקשו גילוי בכתב, ובמידת הצורך תעודה.",
+    wear: ["אמטיסט מתאים לכל תכשיט. בטבעות שנענדות כל יום, קצוות הפאות עשויים להראות שחיקה לאורך שנים, כי האבק היומיומי עצמו הוא ברובו קוורץ; ליטוש מחדש אפשרי."],
+    care: ["לפי <bdi>GIA</bdi>: מים פושרים וסבון בטוחים. מנקים אולטרסוניים בטוחים לרוב, מלבד לאבנים צבועות או ממולאות סדקים. ניקוי בקיטור אינו מומלץ. הימנעו מאור שמש חזק וממושך ומשינויי טמפרטורה פתאומיים."],
+    anniv: "6 ו־17",
+    lore: ["אמטיסט הוא אבן החודש של פברואר ואבן יום הנישואים ה־6 וה־17. שמו מהמילה היוונית <bdi lang=\"grc\">amethystos</bdi>, ״לא שיכור״: היוונים הקדמונים האמינו שהוא מגן מפני שכרות."],
+    faq: [["ציטרין הוא אותו מינרל כמו אמטיסט?", "כן. שניהם קוורץ. רוב הציטרין בשוק הוא אמטיסט שחומם לצהוב או לכתום."],
+      ["אמטיסט דוהה?", "חלקו כן, בחשיפה ממושכת לאור חזק. אחסנו אותו הרחק מאור שמש חזק."],
+      ["אמטיסט סינתטי נפוץ?", "כן. הוא מיוצר בכמויות ונראה זהה; רק מעבדה יכולה להבחין ביניהם באופן מהימן."],
+      ["אמטיסט מתאים לטבעת יומיומית?", "כן, בזהירות סבירה. בקשיות 7 הוא עשוי להראות בהדרגה שחיקה בפאות."]],
+    cta: "הסגול של האמטיסט נע מלילך רך ועד סגול־אדום עמוק. מומחה יכול להראות את הטווח במתכות שונות."
+  }
+};
+SRC.amethyst = [G("amethyst", "Amethyst"), GC("amethyst", "Amethyst"), S_TRT, S_DISP];
+
+C.opal = {
+  en: {
+    title: "Opal: Play-of-Colour, Types and Careful Wear | SILAVU",
+    desc: "Opal is hydrated silica whose play-of-colour comes from diffraction. Black, white, crystal and fire opal, doublets, treatments, wear and gentle cleaning.",
+    lede: "Opal is hydrated, non-crystalline silica. Precious opal shows play-of-colour: flashes of spectral colour that move as the stone turns, produced as light diffracts through orderly stacks of tiny silica spheres. Opal is soft (5–6.5 on the Mohs scale) with very poor to fair toughness and contains water, so it needs more care than almost any other gem.",
+    id: [
+      "In precious opal, silica spheres of even size are packed in regular arrays; their spacing, comparable to the wavelength of light, splits white light into colours, as a diffraction grating does. Larger spheres can produce red, smaller ones only blue and violet, which is why red play-of-colour is rarer. Common opal lacks the ordered structure and shows no play-of-colour.",
+      "Opal’s water content varies; some opal can crack (craze) as it loses water. Opal from Ethiopia’s Welo region is often hydrophane: it can absorb water and turn temporarily transparent or lose its play-of-colour until it dries."
+    ],
+    origins: "Australia (the great majority of precious opal: black opal from Lightning Ridge, boulder opal from Queensland, white opal from Coober Pedy), Ethiopia, Mexico (fire opal), Brazil and the United States (Nevada).",
+    colour: ["Opal is judged by its body tone, from black to white, and by its play-of-colour: brightness, the range of colours (red is the rarest), the pattern, and how evenly it covers the stone. Fire opal is valued for a transparent, vivid orange body and may or may not show play-of-colour."],
+    colours: [["Black opal", "Dark body tone that makes the colours glow.", "#0b0d12"], ["White or light opal", "Milky body with softer play-of-colour.", "#cfd2d8"], ["Crystal opal", "Transparent to semi-transparent, colours seen in depth.", "#6b7078"], ["Fire opal", "Transparent yellow to red-orange body, often faceted.", "#e2651c"]],
+    optics: ["Opal is amorphous and singly refractive, with a low refractive index (GIA: 1.37–1.47). Dispersion plays no part in its colours: play-of-colour is diffraction, which is why the colours move with the angle of view. In the viewer, the cabochon’s patches each light at their own angle as you turn it; that is an illustration of the principle, not a simulation of a particular stone."],
+    dur: ["GIA gives opal a hardness of 5 to 6.5 and toughness from very poor to fair. High heat and sudden temperature changes can fracture it. It is softer than everyday dust, so its polish dulls with wear and can be renewed by repolishing."],
+    trtIntro: ["Opal treatments aim to improve the background or stabilise the stone. Assembled opals are not treatments but must be disclosed just as clearly."],
+    trt: [["Impregnation with oil, wax or plastic", "c", "GIA lists it among opal treatments; it improves appearance and stability. Avoid heat and solvents."],
+      ["Smoke and sugar-acid treatment", "o", "Darkens the background of porous opal to make play-of-colour stand out."],
+      ["Dye", "o", "Used on porous material, including some Ethiopian opal."],
+      ["Doublets and triplets", "c", "A thin slice of opal glued to a dark backing (doublet), sometimes capped with clear quartz or glass (triplet). Affordable, but not a solid opal; never soak them."]],
+    syn: "Synthetic opal, first produced commercially in the 1970s, has the same structure of silica spheres and shows play-of-colour. Its patches often show a regular, “snakeskin” or columnar pattern under magnification.",
+    sim: "Plastic and resin imitations and glass (“opalite” or slocum stone) imitate opal; some imitations are polymer-impregnated synthetic material.",
+    tell: "Magnification reveals synthetic patterns and the glue line of doublets and triplets (look at the side of the stone). A laboratory can confirm natural, synthetic and treated opal.",
+    wear: ["Opal is at its best in earrings, pendants and brooches. A ring is possible with a protective setting, worn with care and removed for any work with the hands. Doublets and triplets should never be immersed in water."],
+    care: ["GIA: the only safe way to clean opal is with warm, soapy water; avoid ultrasonic and steam. Never soak doublets or triplets: water can weaken the adhesive. Avoid heat and sudden temperature changes, and store opal away from hard gems that could scratch it."],
+    anniv: "14th",
+    lore: ["Opal is a birthstone for October, with tourmaline, and the gem of the 14th wedding anniversary. GIA traces its name to the Sanskrit <em>upala</em>, precious stone, which became <em>opalus</em> in Rome. A 19th-century reputation for bad luck, often attributed to a novel of the period, has long given way to admiration."],
+    faq: [["What causes opal’s play-of-colour?", "Diffraction of light by tiny, regularly stacked silica spheres. The colour depends on the spacing and the angle of view, which is why it moves as you turn the stone."],
+      ["Should I keep my opal in water?", "No. Normal room conditions are fine for most opal. Soaking can damage doublets and triplets and can temporarily change hydrophane opal."],
+      ["Is opal suitable for an engagement ring?", "Only with care. It is soft and can crack from knocks or heat; a protective setting and occasional wear are wise."],
+      ["What is the difference between a doublet and a solid opal?", "A solid opal is opal throughout. A doublet is a thin slice of opal glued to a backing; a triplet adds a clear cap. Both cost far less and must be disclosed."]],
+    cta: "No photograph does justice to play-of-colour: it lives in movement. Opal is a stone to be seen in the hand."
+  },
+  he: {
+    title: "אופל: משחק צבעים, סוגים וענידה זהירה | SILAVU",
+    desc: "אופל הוא סיליקה מימית שמשחק הצבעים שלה נובע מעקיפת אור. אופל שחור, לבן, קריסטל ואש, דאבלטים וטריפלטים, טיפולים, ענידה זהירה וניקוי עדין.",
+    lede: "אופל הוא סיליקה מימית שאינה גבישית. אופל יקר מראה משחק צבעים: הבזקים של צבעי הקשת הזזים כשהאבן מסתובבת, הנוצרים כשהאור עובר עקיפה בערימות מסודרות של כדוריות סיליקה זעירות. האופל רך (5–6.5 בסולם מוס), בעמידות חלשה מאוד עד בינונית לשבר ומכיל מים, ולכן הוא דורש יותר זהירות כמעט מכל אבן אחרת.",
+    id: [
+      "באופל יקר, כדוריות סיליקה בגודל אחיד ארוזות במערכים סדירים; המרווח ביניהן, הקרוב לאורך הגל של האור, מפרק אור לבן לצבעים, כמו סריג עקיפה. כדוריות גדולות יותר יכולות להפיק אדום, קטנות יותר רק כחול וסגול, ולכן משחק צבעים אדום נדיר יותר. לאופל רגיל אין המבנה המסודר, והוא אינו מראה משחק צבעים.",
+      "תכולת המים באופל משתנה; אופל מסוים עלול להיסדק כשהוא מאבד מים. אופל מאזור וולו שבאתיופיה הוא לעיתים קרובות הידרופן: הוא סופג מים ועשוי להפוך זמנית לשקוף או לאבד את משחק הצבעים עד שיתייבש."
+    ],
+    origins: "אוסטרליה (רוב האופל היקר: אופל שחור מלייטנינג רידג', אופל בולדר מקווינסלנד, אופל לבן מקובר פדי), אתיופיה, מקסיקו (אופל אש), ברזיל וארצות הברית (נבדה).",
+    colour: ["אופל נשפט לפי טון הגוף, משחור ועד לבן, ולפי משחק הצבעים: הבהירות, טווח הצבעים (האדום הנדיר ביותר), הדוגמה, ועד כמה הוא מכסה את האבן באופן אחיד. אופל אש מוערך בזכות גוף כתום שקוף ועז, וייתכן שיראה משחק צבעים וייתכן שלא."],
+    colours: [["אופל שחור", "טון גוף כהה שגורם לצבעים לזהור.", "#0b0d12"], ["אופל לבן או בהיר", "גוף חלבי עם משחק צבעים רך יותר.", "#cfd2d8"], ["אופל קריסטל", "שקוף עד שקוף למחצה, הצבעים נראים בעומק.", "#6b7078"], ["אופל אש", "גוף שקוף צהוב עד כתום־אדום, לעיתים קרובות מלוטש בפאות.", "#e2651c"]],
+    optics: ["אופל הוא אמורפי ובעל שבירה יחידה, עם מקדם שבירה נמוך (לפי <bdi>GIA</bdi>: <bdi>1.37–1.47</bdi>). לנפיצה אין חלק בצבעיו: משחק הצבעים הוא עקיפה, ולכן הצבעים זזים עם זווית המבט. בהדמיה, כל כתם בקבושון נדלק בזווית משלו כשמסובבים אותו; זהו איור של העיקרון, לא הדמיה של אבן מסוימת."],
+    dur: ["<bdi>GIA</bdi> מעניק לאופל קשיות של 5 עד 6.5 ועמידות לשבר מחלשה מאוד ועד בינונית. חום גבוה ושינויי טמפרטורה פתאומיים עלולים לסדוק אותו. הוא רך מהאבק היומיומי, ולכן הליטוש שלו מתעמעם עם הענידה, ואפשר לחדש אותו בליטוש מחדש."],
+    trtIntro: ["טיפולים באופל נועדו לשפר את הרקע או לייצב את האבן. אופלים מורכבים אינם טיפול, אך חובה לגלות אותם באותה בהירות."],
+    trt: [["החדרת שמן, שעווה או פלסטיק", "c", "<bdi>GIA</bdi> מונה אותה בין הטיפולים באופל; היא משפרת מראה ויציבות. הימנעו מחום וממסים."],
+      ["טיפול עשן וטיפול סוכר־חומצה", "o", "מכהים את הרקע של אופל נקבובי כדי שמשחק הצבעים יבלוט."],
+      ["צביעה", "o", "בחומר נקבובי, כולל אופל אתיופי מסוים."],
+      ["דאבלטים וטריפלטים", "c", "פרוסה דקה של אופל המודבקת לגב כהה (דאבלט), לעיתים עם כיפה של קוורץ או זכוכית שקופה (טריפלט). נגישים במחיר, אך אינם אופל מלא; לעולם אין להשרות אותם."]],
+    syn: "אופל סינתטי, שיוצר מסחרית לראשונה בשנות ה־70, בעל אותו מבנה של כדוריות סיליקה ומראה משחק צבעים. בכתמים שלו נראית לעיתים קרובות בהגדלה דוגמה סדירה, דמוית ״עור נחש״ או עמודים.",
+    sim: "חיקויים מפלסטיק ומשרף וזכוכית (״אופליט״ או אבן סלוקום) מחקים אופל; חלק מהחיקויים הם חומר סינתטי שהוחדר בפולימר.",
+    tell: "הגדלה חושפת דוגמאות סינתטיות ואת קו ההדבקה של דאבלטים וטריפלטים (הסתכלו על צד האבן). מעבדה יכולה לאשר אופל טבעי, סינתטי ומטופל.",
+    wear: ["אופל במיטבו בעגילים, בתליונים ובסיכות. טבעת אפשרית בשיבוץ מגן, בענידה זהירה ובהסרה לפני כל עבודה בידיים. דאבלטים וטריפלטים לעולם אין לטבול במים."],
+    care: ["לפי <bdi>GIA</bdi>: הדרך הבטוחה היחידה לנקות אופל היא במים פושרים וסבון; הימנעו מאולטרסוני ומקיטור. לעולם אל תשרו דאבלטים או טריפלטים: המים עלולים להחליש את הדבק. הימנעו מחום ומשינויי טמפרטורה פתאומיים, ואחסנו את האופל הרחק מאבנים קשות שעלולות לשרוט אותו."],
+    anniv: "14",
+    lore: ["אופל הוא אבן חודש לאוקטובר, לצד הטורמלין, ואבן יום הנישואים ה־14. <bdi>GIA</bdi> מייחס את שמו למילה הסנסקריטית <bdi lang=\"sa\">upala</bdi>, אבן יקרה, שהפכה ל־<bdi lang=\"la\">opalus</bdi> ברומא. מוניטין של מזל רע מהמאה ה־19, המיוחס לעיתים קרובות לרומן מאותה תקופה, פינה מזמן את מקומו להערצה."],
+    faq: [["מה יוצר את משחק הצבעים באופל?", "עקיפה של אור בכדוריות סיליקה זעירות הערומות בסדר קבוע. הצבע תלוי במרווח ובזווית המבט, ולכן הוא זז כשמסובבים את האבן."],
+      ["כדאי לשמור את האופל במים?", "לא. תנאי חדר רגילים מתאימים לרוב האופלים. השריה עלולה לפגוע בדאבלטים ובטריפלטים ולשנות זמנית אופל הידרופן."],
+      ["אופל מתאים לטבעת אירוסין?", "רק בזהירות. הוא רך ועלול להיסדק ממכות או מחום; שיבוץ מגן וענידה לאירועים הם בחירה נבונה."],
+      ["מה ההבדל בין דאבלט לאופל מלא?", "אופל מלא הוא אופל לכל עומקו. דאבלט הוא פרוסה דקה של אופל המודבקת לגב; טריפלט מוסיף כיפה שקופה. שניהם זולים בהרבה, וחובה לגלות אותם."]],
+    cta: "שום צילום אינו עושה צדק למשחק הצבעים: הוא חי בתנועה. אופל היא אבן שצריך לראות ביד."
+  }
+};
+SRC.opal = [G("opal", "Opal"), GC("opal", "Opal"), S_TRT, S_US, "GIA, “October Birthstones” (gia.edu/birthstones/october-birthstones)"];
+
+C.pearl = {
+  en: {
+    title: "Pearls: Types, Value Factors and Gentle Care | SILAVU",
+    desc: "Pearls are organic gems of nacre, 2.5–3 on the Mohs scale. Akoya, South Sea, Tahitian and freshwater, natural vs cultured, imitations, wear and care.",
+    lede: "A pearl is an organic gem grown inside a mollusc, built from layers of nacre: microscopic platelets of aragonite (calcium carbonate) bound with an organic protein. Almost all pearls sold today are cultured. They are soft (2.5–3 on the Mohs scale) and sensitive to acids, cosmetics and heat, so pearls ask for gentle wear: last on, first off.",
+    id: [
+      "A natural pearl forms without human help, around an irritant or within the mollusc’s tissue; natural pearls are now rare and found mostly in historic jewellery. A cultured pearl forms after a person implants a bead and/or a piece of mantle tissue. Saltwater cultured pearls usually have a shell bead nucleus; most freshwater cultured pearls are tissue-nucleated and solid nacre.",
+      "GIA describes pearl quality through seven value factors: size, shape, colour, lustre, surface quality, nacre quality and, for strands, matching. Lustre, the sharpness and brightness of reflections on the surface, is the most important single factor."
+    ],
+    origins: "Akoya: Japan and China. South Sea: Australia, Indonesia and the Philippines. Tahitian: French Polynesia. Freshwater: mostly China. Natural pearls were historically fished in the Persian Gulf, the Gulf of Mannar and elsewhere.",
+    colour: ["Pearl colour has three parts: the body colour, an overtone (a translucent colour over the surface, such as rosé, silver or green) and, in some pearls, orient, an iridescent shimmer just below the surface. Preference varies by culture and complexion; no single colour is correct."],
+    colours: [["Akoya", "Usually white to cream with rosé or silver overtone; classic round strands.", "#e8e3dc"], ["South Sea", "White, silver and golden; the largest cultured pearls.", "#d8ae62"], ["Tahitian", "Natural dark colours, grey to black, with green, aubergine or peacock overtones.", "#3a3d44"], ["Freshwater", "White and pastel pinks and lavenders; many shapes.", "#ebe0de"]],
+    optics: ["Pearls are not cut, and refractive index, dispersion and pleochroism are not used to judge them. GIA lists a refractive index range of 1.52–1.69 for the aragonite of nacre. What matters optically is lustre and orient, both produced by light reflecting from the many thin, overlapping layers of nacre. In the viewer, the pearl’s reflections are sharp on a softly lit body, which is the look of good lustre."],
+    dur: ["GIA ranks pearl at about 2.5 on the Mohs scale: easily scratched and abraded. Toughness is usually good, but age, dehydration and excessive bleaching can make pearls more fragile. High heat can burn or crack them, and all acids, including perspiration, perfume and some cosmetics, can damage the surface."],
+    trtIntro: ["Pearl treatments are common and range from routine to significant."],
+    trt: [["Bleaching", "u", "Hydrogen peroxide lightens and evens the colour of almost all white pearls. Stable in normal wear."],
+      ["Dye", "c", "Produces colours from gold to black, especially in freshwater and akoya pearls. Can fade or alter."],
+      ["Irradiation", "o", "Turns some pearls dark grey; stable."],
+      ["Coating and polishing", "o", "Coatings improve lustre or durability but can wear away."]],
+    syn: "There is no commercially significant synthetic pearl: a pearl needs a mollusc. Cultured pearls are real pearls grown with human help.",
+    sim: "Imitation pearls are glass, plastic or shell beads coated with a pearlescent finish, from fish-scale essence to modern lacquers. Some high-quality imitations are convincing at first glance.",
+    tell: "Rubbed gently against the edge of a tooth, real pearls usually feel slightly gritty and imitations smooth; it is a hint, not proof. Laboratories use X-radiography to distinguish natural from cultured pearls and other tests for treatments and imitations.",
+    wear: ["Pearls are ideal in necklaces, earrings and pendants. Rings and bracelets are exposed to knocks and abrasion; wear them occasionally. Put pearls on after perfume, hairspray and make-up, and remove them before exercise or swimming. Strands worn often should be checked and restrung periodically, as silk stretches and frays."],
+    care: ["GIA: never clean pearls in an ultrasonic or steam cleaner. For routine care, wipe them with a soft, clean cloth after each wearing. Clean thoroughly from time to time with warm, soapy water, and let a strung necklace dry completely before wearing it. Keep pearls away from cosmetics, hairspray, perfume and perspiration, and store them separately so harder gems cannot scratch them."],
+    anniv: "3rd and 30th",
+    lore: ["Pearl is a birthstone for June, with alexandrite and moonstone, and the gem of the 3rd and 30th wedding anniversaries. Across many cultures pearls have been linked to the moon, purity and wisdom; for centuries before culturing, they were among the most expensive treasures in the world."],
+    faq: [["Are cultured pearls real pearls?", "Yes. A cultured pearl is grown by a mollusc; a person only starts the process. Natural pearls form without any human help and are much rarer."],
+      ["Which pearl type is the most valuable?", "It depends on quality more than type. Fine South Sea and Tahitian pearls are generally the most expensive because of their size; fine akoya strands are prized for their lustre and matching."],
+      ["How do I clean pearls?", "Wipe them with a soft cloth after each wearing. Occasionally use warm, soapy water and let strands dry fully. Never use ultrasonic or steam."],
+      ["How often should a pearl necklace be restrung?", "It depends on how often it is worn. A strand worn regularly should be checked often and restrung when the silk stretches or looks discoloured; many jewellers suggest every year or two for frequent wear."]],
+    cta: "Lustre is the quality photographs capture least. Pearls are best compared side by side, against the skin, in daylight."
+  },
+  he: {
+    title: "פנינים: סוגים, גורמי ערך וטיפול עדין | SILAVU",
+    desc: "פנינים הן אבני חן אורגניות מנקר, בקשיות 2.5–3. אקויה, דרום הים, טהיטיות ומים מתוקים, טבעיות מול מתורבתות, חיקויים, ענידה ותחזוקה.",
+    lede: "פנינה היא אבן חן אורגנית הגדלה בתוך רכיכה, הבנויה משכבות של נקר: לוחיות זעירות של ארגוניט (סידן פחמתי) המחוברות בחלבון אורגני. כמעט כל הפנינים הנמכרות כיום מתורבתות. הן רכות (2.5–3 בסולם מוס) ורגישות לחומצות, לקוסמטיקה ולחום, ולכן פנינים מבקשות ענידה עדינה: אחרונות לענוד, ראשונות להסיר.",
+    id: [
+      "פנינה טבעית נוצרת ללא עזרת אדם, סביב גורם מגרה או בתוך רקמת הרכיכה; פנינים טבעיות נדירות כיום ונמצאות בעיקר בתכשיטים היסטוריים. פנינה מתורבתת נוצרת אחרי שאדם השתיל חרוז ו/או פיסת רקמת מעטפת. בפנינים מתורבתות ממים מלוחים יש בדרך כלל גרעין של חרוז צדף; רוב הפנינים המתורבתות ממים מתוקים מגורענות ברקמה ועשויות נקר מלא.",
+      "<bdi>GIA</bdi> מתאר את איכות הפנינה בשבעה גורמי ערך: גודל, צורה, צבע, ברק, איכות פני השטח, איכות הנקר, ובמחרוזות, ההתאמה. הברק, החדות והבהירות של ההשתקפויות על פני השטח, הוא הגורם החשוב ביותר."
+    ],
+    origins: "אקויה: יפן וסין. דרום הים: אוסטרליה, אינדונזיה והפיליפינים. טהיטיות: פולינזיה הצרפתית. מים מתוקים: בעיקר סין. פנינים טבעיות נדוגו בעבר במפרץ הפרסי, במפרץ מנאר ובמקומות נוספים.",
+    colour: ["לצבע הפנינה שלושה חלקים: צבע הגוף, גוון־על (צבע שקוף על פני השטח, כמו ורדרד, כסוף או ירוק), ובפנינים מסוימות אוריינט, ניצוץ קשתי מתחת לפני השטח. ההעדפה משתנה לפי תרבות וגוון עור; אין צבע אחד נכון."],
+    colours: [["אקויה", "בדרך כלל לבן עד שמנת עם גוון־על ורדרד או כסוף; מחרוזות עגולות קלאסיות.", "#e8e3dc"], ["דרום הים", "לבן, כסוף וזהוב; הפנינים המתורבתות הגדולות ביותר.", "#d8ae62"], ["טהיטיות", "צבעים כהים טבעיים, אפור עד שחור, עם גוון־על ירוק, חציל או טווס.", "#3a3d44"], ["מים מתוקים", "לבן וגווני פסטל של ורוד ולבנדר; צורות רבות.", "#ebe0de"]],
+    optics: ["פנינים אינן מלוטשות בפאות, ומקדם שבירה, נפיצה ופלאוכרואיזם אינם משמשים לשיפוטן. <bdi>GIA</bdi> מציין טווח מקדם שבירה של <bdi>1.52–1.69</bdi> לארגוניט שבנקר. מה שחשוב אופטית הוא הברק והאוריינט, שניהם נוצרים מהחזרת אור מהשכבות הרבות, הדקות והחופפות של הנקר. בהדמיה, ההשתקפויות בפנינה חדות על גוף מואר ברכות, וזה המראה של ברק טוב."],
+    dur: ["<bdi>GIA</bdi> מדרג את הפנינה בכ־2.5 בסולם מוס: נשרטת ונשחקת בקלות. העמידות לשבר בדרך כלל טובה, אבל גיל, התייבשות והלבנה מופרזת עלולים להחליש פנינים. חום גבוה עלול לשרוף או לסדוק אותן, וכל החומצות, כולל זיעה, בושם וחלק מהקוסמטיקה, עלולות לפגוע בפני השטח."],
+    trtIntro: ["טיפולים בפנינים נפוצים, ונעים משגרתיים ועד משמעותיים."],
+    trt: [["הלבנה", "u", "מי חמצן מבהירים ומאחדים את הצבע של כמעט כל הפנינים הלבנות. יציבה בענידה רגילה."],
+      ["צביעה", "c", "יוצרת צבעים מזהב ועד שחור, בעיקר בפנינים ממים מתוקים ובאקויה. עלולה לדהות או להשתנות."],
+      ["הקרנה", "o", "הופכת פנינים מסוימות לאפור כהה; יציבה."],
+      ["ציפוי וליטוש", "o", "ציפויים משפרים ברק או עמידות, אך עלולים להישחק."]],
+    syn: "אין פנינה סינתטית משמעותית מסחרית: פנינה זקוקה לרכיכה. פנינים מתורבתות הן פנינים אמיתיות שגדלו בעזרת אדם.",
+    sim: "פנינים מחוקות הן חרוזי זכוכית, פלסטיק או צדף המצופים בגימור פניני, מתמצית קשקשי דגים ועד לכות מודרניות. חלק מהחיקויים האיכותיים משכנעים במבט ראשון.",
+    tell: "בשפשוף עדין בקצה השן, פנינים אמיתיות מרגישות בדרך כלל מעט גרגריות וחיקויים חלקים; זה רמז, לא הוכחה. מעבדות משתמשות ברנטגן כדי להבחין בין פנינים טבעיות למתורבתות, ובבדיקות אחרות לטיפולים ולחיקויים.",
+    wear: ["פנינים מושלמות בשרשראות, בעגילים ובתליונים. טבעות וצמידים חשופים למכות ולשחיקה; ענדו אותם לאירועים. ענדו פנינים אחרי בושם, ספריי לשיער ואיפור, והסירו אותן לפני ספורט או שחייה. מחרוזות שנענדות לעיתים קרובות יש לבדוק ולהשחיל מחדש מעת לעת, כי חוט המשי נמתח ונשחק."],
+    care: ["לפי <bdi>GIA</bdi>: לעולם אין לנקות פנינים במנקה אולטרסוני או בקיטור. לטיפול שוטף, נגבו אותן במטלית רכה ונקייה אחרי כל ענידה. נקו ביסודיות מדי פעם במים פושרים וסבון, ותנו למחרוזת מושחלת להתייבש לגמרי לפני שתענדו אותה. הרחיקו פנינים מקוסמטיקה, מספריי לשיער, מבושם ומזיעה, ואחסנו אותן בנפרד כדי שאבנים קשות לא ישרטו אותן."],
+    anniv: "3 ו־30",
+    lore: ["פנינה היא אבן חודש ליוני, לצד אלכסנדרייט ואבן הירח, ואבן יום הנישואים ה־3 וה־30. בתרבויות רבות נקשרו פנינים לירח, לטוהר ולחוכמה; במשך מאות שנים, לפני התרבות, הן היו מהאוצרות היקרים בעולם."],
+    faq: [["פנינים מתורבתות הן פנינים אמיתיות?", "כן. פנינה מתורבתת גדלה ברכיכה; אדם רק מתחיל את התהליך. פנינים טבעיות נוצרות ללא כל עזרת אדם ונדירות בהרבה."],
+      ["איזה סוג פנינה הוא היקר ביותר?", "זה תלוי באיכות יותר מאשר בסוג. פנינים משובחות מדרום הים ומטהיטי הן בדרך כלל היקרות ביותר בזכות גודלן; מחרוזות אקויה משובחות מוערכות בזכות הברק וההתאמה."],
+      ["איך מנקים פנינים?", "נגבו אותן במטלית רכה אחרי כל ענידה. מדי פעם השתמשו במים פושרים וסבון ותנו למחרוזות להתייבש לגמרי. לעולם לא אולטרסוני או קיטור."],
+      ["כל כמה זמן יש להשחיל מחדש מחרוזת פנינים?", "זה תלוי בתדירות הענידה. מחרוזת שנענדת באופן קבוע כדאי לבדוק לעיתים קרובות ולהשחיל מחדש כשהמשי נמתח או משנה צבע; צורפים רבים ממליצים פעם בשנה או שנתיים בענידה תכופה."]],
+    cta: "הברק הוא התכונה שצילומים לוכדים פחות מכול. פנינים כדאי להשוות זו לצד זו, על העור, באור יום."
+  }
+};
+SRC.pearl = [G("pearl", "Pearl"), GC("pearl", "Pearl"), S_TRT, S_US, "GIA, “Pearl Quality Factors” (gia.edu/pearl-quality-factor)"];
+
 /* ── the library page ── */
 SRC.lib = ["GIA Gem Encyclopedia (gia.edu/gem-encyclopedia): the stone pages for emerald, ruby, sapphire, aquamarine, amethyst, morganite, tourmaline, tanzanite, garnet, opal, alexandrite, spinel, peridot, topaz and pearl",
   "GIA care and cleaning guides for each stone (gia.edu/<stone>-care-cleaning)", S_TRT, S_US, S_DISP,
@@ -495,8 +1259,6 @@ const LIB = {
     cta: "אבנים צבעוניות כדאי לבחור בעין: אותו שם מכסה טווח עצום של צבעים, והאבן הנכונה היא עניין של מבט."
   }
 };
-/* TEMP stub */
-for (const s of STONES) if (!C[s.s]) { C[s.s] = JSON.parse(JSON.stringify(C.emerald)); SRC[s.s] = SRC.emerald; }
 
 /* ───────────────────────── templates ───────────────────────── */
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

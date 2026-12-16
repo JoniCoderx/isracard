@@ -27,7 +27,7 @@ SD.round = {
   n: { facets: "57–58", lwT: "1.00–1.02", lwDraw: null, lwBase: 1, table: "53–58%", depth: "59–62.5%", extra: [["Crown angle", "זווית הכתר", "34–35°"], ["Pavilion angle", "זווית הפביליון", "40.6–41°"]], area: 32, rel: 100, bow: "no" },
   en: {
     title: "Round Brilliant Diamonds: Proportions and Light | SILAVU",
-    desc: "The round brilliant explained: its 57 facets, the proportions behind its light, colour and clarity advice, how large it looks per carat, and settings that suit it.",
+    desc: "The round brilliant explained: its 57 facets, the proportions behind its light, colour and clarity advice, how large it looks per carat, and the right settings.",
     h1: "The Round Brilliant",
     line: "The benchmark for brilliance; 57 or 58 facets.",
     answer: "The round brilliant is the most light-efficient diamond shape and the most widely chosen. Its 57 or 58 facets are arranged so that light entering the top returns through the top as brightness, fire and sparkle. It is the only shape that GIA grades for cut, and usually the most expensive per carat.",
@@ -315,7 +315,7 @@ SD.radiant = {
   n: { facets: "62–70", lwT: "1.00–1.05 · 1.20–1.35", lwDraw: [1.0, 1.25, 1.35], lwBase: 1.25, table: "61–69%", depth: "61–67%", extra: [], area: 33, rel: 102, bow: "some" },
   en: {
     title: "Radiant Cut Diamonds: Brilliance With Corners | SILAVU",
-    desc: "The radiant cut explained: a cut-corner outline with brilliant faceting, square and rectangular ratios, crushed-ice sparkle, colour advice, size per carat and settings.",
+    desc: "The radiant cut explained: a cut-corner outline with brilliant faceting, square and rectangular ratios, crushed-ice sparkle, colour, size per carat and settings.",
     h1: "The Radiant Cut",
     line: "An emerald’s outline, a brilliant’s fire.",
     answer: "The radiant has the cut-corner outline of an emerald cut and the lively faceting of a brilliant. It sparkles intensely, often with a fine “crushed ice” texture, hides small inclusions well, and its cut corners make it sturdy. It comes square (about 1.00–1.05) or rectangular (commonly about 1.20–1.35).",
@@ -361,7 +361,7 @@ SD.radiant = {
     ],
   },
   he: {
-    title: "יהלום רדיאנט: ברק בריליאנט עם פינות | SILAVU",
+    title: "יהלום רדיאנט: ברק של בריליאנט עם פינות קטומות | SILAVU",
     desc: "ליטוש הרדיאנט בהסבר מלא: קו מתאר עם פינות קטומות ופאות בריליאנט, יחסים ריבועיים ומלבניים, נצנוץ „קרח כתוש“, צבע, גודל לקראט ושיבוצים.",
     h1: "ליטוש הרדיאנט",
     line: "קו המתאר של אמרלד, האש של בריליאנט.",
@@ -459,7 +459,7 @@ SD.cushion = {
     ],
   },
   he: {
-    title: "יהלום קושן: נשמה עתיקה ואש מודרנית | SILAVU",
+    title: "יהלום קושן: נשמה עתיקה ואש מודרנית, מדריך מלא | SILAVU",
     desc: "ליטוש הקושן בהסבר מלא: מליטוש ה־Old Mine ועד סגנונות הבריליאנט והקרח הכתוש, יחסים, צבע וניקיון, למה הוא נראה קטן יותר ואילו שיבוצים מתאימים.",
     h1: "ליטוש הקושן",
     line: "פינות רכות, הבזקים רחבים, היסטוריה ארוכה.",
@@ -511,7 +511,7 @@ SD.princess = {
   n: { facets: "50–76", lwT: "1.00–1.05", lwDraw: null, lwBase: 1, table: "64–75%", depth: "68–75%", extra: [], area: 30, rel: 94, bow: "no" },
   en: {
     title: "Princess Cut Diamonds: Square Brilliance Explained | SILAVU",
-    desc: "The princess cut explained: a square modified brilliant with chevron pavilion facets, how it handles light, why its corners need protection, size per carat, and settings.",
+    desc: "The princess cut explained: a square brilliant with chevron pavilion facets, how it handles light, why its corners need protecting, its size per carat and settings.",
     h1: "The Princess Cut",
     line: "A square brilliant with sharp, clean corners.",
     answer: "The princess is a square diamond with sharp corners and a brilliant-style pavilion of chevron facets that forms a striking X face-up. It is the most popular square shape, sparkles strongly, and usually costs less per carat than a round. Its deep pavilion makes it face up a little smaller for its weight, and its points need a protective setting.",
@@ -703,7 +703,7 @@ SD.marquise = {
   n: { facets: "56–58", lwT: "1.75–2.25", lwDraw: [1.75, 2.0, 2.25], lwBase: 2.0, table: "53–63%", depth: "58–63%", extra: [], area: 35, rel: 108, bow: "yes" },
   en: {
     title: "Marquise Diamonds: Ratio, Bow-Tie and Settings | SILAVU",
-    desc: "The marquise diamond explained: a boat-shaped brilliant with two points, the 1.75–2.25 ratio, bow-tie and symmetry, why it looks largest per carat, and settings.",
+    desc: "The marquise explained: a boat-shaped brilliant with two points, the 1.75–2.25 ratio, bow-tie and symmetry, why it looks largest per carat, and settings.",
     h1: "The Marquise",
     line: "Two points, long curves: the most length per carat.",
     answer: "The marquise, or navette, is a long brilliant-cut diamond with curved sides and a point at each end. Of all shapes it tends to look largest for its weight, and it makes the finger look long and slim. A length-to-width ratio of about 1.75–2.25 is typical; symmetry, a soft bow-tie and well-protected points matter most.",
@@ -748,7 +748,7 @@ SD.marquise = {
     ],
   },
   he: {
-    title: "יהלום מרקיזה: יחס, פפיון ושיבוצים | SILAVU",
+    title: "יהלום מרקיזה: יחס אורך לרוחב, פפיון ושיבוצים | SILAVU",
     desc: "יהלום המרקיזה בהסבר מלא: בריליאנט בצורת סירה עם שני חודים, היחס 1.75–2.25, פפיון וסימטריה, למה הוא נראה הגדול ביותר לקראט, ושיבוצים.",
     h1: "המרקיזה",
     line: "שני חודים, קימורים ארוכים: הכי הרבה אורך לקראט.",
@@ -844,7 +844,7 @@ SD.asscher = {
   },
   he: {
     title: "יהלום בליטוש אשר: מדרגות ברוח הארט דקו | SILAVU",
-    desc: "ליטוש האשר בהסבר מלא: ליטוש המדרגות הריבועי של יוסף אשר מ־1902, הכתר הגבוה ודפוס טחנת הרוח, צבע וניקיון, גודל לקראט ושיבוצים.",
+    desc: "ליטוש האשר בהסבר מלא: ליטוש המדרגות הריבועי של יוסף אשר מ־1902, הכתר הגבוה ודפוס טחנת הרוח, המלצות לצבע ולניקיון, הגודל הנראה לקראט ושיבוצים מתאימים.",
     h1: "ליטוש האשר",
     line: "ליטוש מדרגות ריבועי עם נשמה של ארט דקו.",
     answer: "האשר הוא ליטוש מדרגות ריבועי עם פינות קטומות גדולות, כתר גבוה, שולחן קטן ופביליון עמוק. במבט מלמעלה הוא מראה ריבועים מקוננים ו־X דמוי טחנת רוח — היכל מראות בתוך ריבוע. הוא נוצר ב־1902, נאהב בשנות הארט דקו, מתגמל ניקיון וצבע גבוהים, ונראה קטן יותר לכל קראט מרוב הצורות.",
@@ -939,7 +939,7 @@ SD.heart = {
   },
   he: {
     title: "יהלום בצורת לב: סימטריה, גודל ושיבוץ | SILAVU",
-    desc: "יהלום לב בהסבר מלא: בריליאנט עם שתי אונות ושקע, למה סימטריה וגודל חשובים, היחס 0.90–1.10, צבע, גודל נראה ושיבוצים מתאימים.",
+    desc: "יהלום בצורת לב בהסבר מלא: בריליאנט עם שתי אונות ושקע, למה סימטריה וגודל חשובים כל כך, היחס 0.90–1.10, צבע, הגודל הנראה לקראט ושיבוצים מתאימים.",
     h1: "צורת הלב",
     line: "שתי אונות, שקע וחוד: סימטריה לפני הכול.",
     answer: "לב הוא יהלום בליטוש בריליאנט עם שתי אונות מעוגלות, שקע ביניהן וחוד. זו הצורה המיוחדת התובענית ביותר מבחינה טכנית: האונות צריכות להיות תואמות, השקע חד והחוד מיושר. רוב הלבבות ארוכים בערך כמו שהם רחבים, והצורה נקראת היטב מחצי קראט ומעלה.",
@@ -989,7 +989,7 @@ SD.baguette = {
   n: { facets: "≈ 14", lwT: "2.00–3.50", lwDraw: [2.0, 2.5, 3.5], lwBase: 2.4, table: "60–70%", depth: "60–70%", extra: [], area: 42, rel: 130, bow: "no" },
   en: {
     title: "Baguette Diamonds: Step-Cut Accents Explained | SILAVU",
-    desc: "Baguette diamonds explained: small rectangular step cuts, straight and tapered, their Art Deco history, matching colour and clarity in sets, and the settings they suit.",
+    desc: "Baguette diamonds explained: small rectangular step cuts, straight or tapered, their Art Deco history, matching colour and clarity in sets, and their settings.",
     h1: "The Baguette",
     line: "A slim rectangle of light, mostly as an accent.",
     answer: "A baguette is a small, narrow rectangular step cut, usually with about 14 facets and no cut corners. Straight baguettes are true rectangles; tapered baguettes narrow at one end. They are used mostly as accents — beside a centre stone, in eternity bands, in channel settings — where their clean lines and flashes of light frame other diamonds.",
@@ -1030,7 +1030,7 @@ SD.baguette = {
     ],
   },
   he: {
-    title: "יהלומי באגט: אבני צד בליטוש מדרגות | SILAVU",
+    title: "יהלומי באגט: אבני צד בליטוש מדרגות, מדריך מלא | SILAVU",
     desc: "יהלומי באגט בהסבר מלא: ליטושי מדרגות מלבניים קטנים, ישרים ומתחדדים, ההיסטוריה שלהם בארט דקו, התאמת צבע וניקיון בסט והשיבוצים שמתאימים להם.",
     h1: "הבאגט",
     line: "מלבן דק של אור, לרוב כאבן צד.",
@@ -1119,7 +1119,7 @@ SD.trillion = {
     ],
   },
   he: {
-    title: "יהלום טריליון: הבריליאנט המשולש | SILAVU",
+    title: "יהלום טריליון: הבריליאנט המשולש, מדריך מלא | SILAVU",
     desc: "ליטוש הטריליון (טריליאנט) בהסבר מלא: בריליאנט משולש עם צלעות מקומרות או ישרות, הפריסה הרחבה, ההתנהגות באור, עמידות ושיבוצים מתאימים.",
     h1: "הטריליון",
     line: "בריליאנט משולש עם פריסה רחבה ובוהקת.",
@@ -1269,10 +1269,10 @@ function shapePage(k, lang) {
     ${viewer(lang, k, true)}
     <p class="g-wrap g-small dl-view-note">${U.viewerNote}</p>
   </section>
-  <section class="g-sec g-wrap dl-row"><h2 class="g-h2">${U.history}</h2><div class="g-prose">${P(C.history)}</div></section>
+  <section class="g-sec g-wrap dl-row"><div><h2 class="g-h2">${U.history}</h2>${still(k, 600, he ? `יהלום ${NAMES[k][1]} במבט מלמעלה, הדמיה תלת־ממדית` : `${NAMES[k][0]} diamond seen face-up, 3D render`, "dl-hist-img")}</div><div class="g-prose">${P(C.history)}</div></section>
   <section class="g-sec g-wrap dl-row"><h2 class="g-h2">${U.facetH}</h2><div class="g-prose">${P(C.facets)}</div></section>
-  <section class="g-sec g-wrap dl-row"><h2 class="g-h2">${U.lookH}</h2><div class="g-prose">${P(C.look)}</div></section>
-  <section class="g-sec g-wrap dl-row"><h2 class="g-h2">${U.propsH}</h2><div>
+  <section class="g-sec g-wrap dl-row dl-big"><h2 class="g-h2">${U.lookH}</h2><div class="g-prose">${P(C.look)}</div></section>
+  <section class="g-sec g-wrap dl-row"><h2 class="g-h2">${U.propsH}</h2><div class="dl-props">
     <div class="g-table-wrap"><table class="g-table dl-ptable"><tbody>
       <tr><th scope="row">${U.lwK}</th><td>${bdi(N.lwT)}</td></tr>
       <tr><th scope="row">${U.tableK}</th><td>${bdi(N.table)}</td></tr>
@@ -1423,6 +1423,12 @@ function mainPage(lang) {
   };
 }
 
+/* in Hebrew text, numeric ranges and dimensions (0.90–1.10, 7.7–8.0 × 5.6–5.8, 1:1) are isolated so that the
+   bidirectional algorithm keeps them in reading order */
+const isoNums = (html) => { let inBdi = 0; return html.split(/(<[^>]+>)/).map((t) => {
+  if (t.startsWith("<")) { if (/^<bdi\b/.test(t)) inBdi++; else if (t === "</bdi>") inBdi--; return t; }
+  return inBdi ? t : t.replace(/\d+(?:\.\d+)?(?:\s?[–×:]\s?\d+(?:\.\d+)?)+(?:\s?[%°])?/g, (m) => `<bdi>${m}</bdi>`); }).join(""); };
 const pages = [];
 for (const lang of ["en", "he"]) { pages.push(mainPage(lang)); for (const k of SHAPES) pages.push(shapePage(k, lang)); }
+for (const p of pages) if (p.lang === "he") p.body = isoNums(p.body);
 export default pages;

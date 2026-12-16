@@ -2,7 +2,7 @@
 
    PUBLIC API (stable — other modules import it):
 
-     import { SHAPES, SHAPE_NAMES, SHAPE_SLUGS, SHAPE_INFO, createDiamondViewer, outlinePath } from "./diamond3d.js";
+     import { SHAPES, SHAPE_NAMES, SHAPE_SLUGS, SHAPE_INFO, createDiamondViewer, outlinePath, faceUpSize } from "./diamond3d.js";
 
      SHAPES        ["round","oval","emerald","radiant","cushion","princess","pear","marquise","asscher","heart","baguette","trillion"]
      SHAPE_NAMES   { round: ["Round Brilliant","בריליאנט עגול"], … }      // [en, he]
@@ -12,6 +12,10 @@
                    mm1ct= approximate face-up length × width in mm of a well-proportioned 1 ct stone (trade averages;
                           real stones vary by roughly ±5–10% with their proportions)
      outlinePath(shape, size = 100) → SVG path "d" of the face-up outline, centred in a size×size box (north up)
+     faceUpSize(shape) → { L, W }   the stone's face-up length (north–south) and width in viewer units at setScale(1).
+                   True relative size in two viewers: pick one mmPerUnit (e.g. 10) and call
+                   v.setScale(lengthMM / (faceUpSize(shape).L * mmPerUnit)) on each.
+     facetCount(shape) → number of facets in the model (girdle facets included)
 
      const v = createDiamondViewer(canvas, {
        shape: "round",          // any of SHAPES
@@ -24,12 +28,13 @@
      })
      returns {
        setShape(name, { animate: true }),   // a light sweep crosses the stone and the new cut is revealed behind it
-       setLight(azimuthRad, elevationRad),  // the movable key light (azimuth 0 = towards the viewer, + = clockwise
-                                            // seen from above; elevation 0 = horizon, π/2 = straight overhead)
+       setLight(azimuthRad, elevationRad),  // the movable key light (azimuth 0 = from the viewer's side, +π/2 =
+                                            // from the right, −π/2 = from the left; elevation 0 = horizon, π/2 = straight overhead)
        setRotation(yRad),                   // the stone's turn about its vertical axis
        setZoom(z),                          // 1 = default framing, up to 4 (macro)
-       setScale(s),                         // relative visual scale of the stone (1 = the longest face-up dimension
-                                            // fills ~60% of the canvas's shorter side); for size comparisons
+       setScale(s),                         // relative visual scale (eased). At 1 every cut is normalised so that
+                                            // max(length, width, 0.8 × diagonal) = 1 unit, which fills ~60% of the
+                                            // canvas's shorter side; for true relative sizes use faceUpSize() below
        pause(), resume(),                   // stop / restart drawing (also automatic offscreen and on hidden tabs)
        dispose(),                           // release the WebGL context, listeners and GPU memory
        ready,                               // Promise → {webgl:boolean} (first real frame, or fallback)

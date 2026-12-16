@@ -19,7 +19,7 @@ export function mount(main, ctx) {
     viewers.push(v);
     v.ready.then((info) => { root.classList.toggle("dv-live", !!info.webgl); root.classList.toggle("dv-still", !info.webgl); });
 
-    const nameEl = root.querySelector(".dv-name"), famEl = root.querySelector(".dv-fam"), more = root.querySelector("[data-dv-more]"), live = root.querySelector(".dv-live-msg");
+    const nameEl = root.querySelector(".dv-name"), famEl = root.querySelector(".dv-fam"), more = (root.closest(".dl-view") || root).querySelector("[data-dv-more]"), live = root.querySelector(".dv-live-msg");
     const btns = [...root.querySelectorAll("[data-dv-shape]")];
     function select(key, focus) {
       if (!SHAPES.includes(key) || key === shape) return; shape = key;
@@ -63,7 +63,7 @@ export function mount(main, ctx) {
     let laz = -0.75, lel = 0.95;
     function setLight(az, el) {
       laz = az; lel = Math.max(0.08, Math.min(Math.PI / 2, el)); v.setLight(laz, lel);
-      if (dot) { const r = 1 - lel / (Math.PI / 2); dot.style.transform = `translate(${(Math.sin(laz) * r * 50).toFixed(2)}%, ${(Math.cos(laz) * r * 50).toFixed(2)}%)`; dot.parentElement.style.setProperty("--r", r.toFixed(3)); }
+      if (dot) { const r = (1 - lel / (Math.PI / 2)) * (pad.clientWidth / 2 - 8); dot.style.transform = `translate(${(Math.sin(laz) * r).toFixed(1)}px, ${(Math.cos(laz) * r).toFixed(1)}px)`; }
       if (pad) pad.setAttribute("aria-valuenow", String(Math.round(((laz * 180) / Math.PI + 360) % 360)));
       if (pad) pad.setAttribute("aria-valuetext", (lang === "he" ? "כיוון " : "Direction ") + Math.round(((laz * 180) / Math.PI + 360) % 360) + "°, " + (lang === "he" ? "גובה " : "height ") + Math.round((lel * 180) / Math.PI) + "°");
     }
