@@ -746,6 +746,7 @@ const ART = {
     cir(56, 46, 1, "d") + cir(66.5, 59, .8, "d") + cir(47, 61, .9, "d"),
   character: cir(20, 58, 9, "l") + cir(43, 58, 9, "l") + cir(66, 58, 9, "l") + pth("M98 40L111 70H85Z") + pth("M98 40L98 60L111 70M98 60L85 70", "l")
 };
+const ZOOM = { forgiving: 1.25, size: 1.15, brilliance: 1.05, active: 1.1, mixed: 1.05, earrings: 1.05 };
 const STILL = { sparkle: "round", lines: "emerald", romance: "pear", bold: "trillion", vintage: "cushion" };
 // [value, label, second line] in English and in Hebrew
 const QUIZ = [
@@ -779,7 +780,7 @@ function bodyFind(he) {
   const L = (en, h) => (he ? h : en), pre = he ? "he/" : "";
   const art = (v) => STILL[v]
     ? `<span class="dt-ch-a dt-ch-still"><img src="@/media/diamonds/${STILL[v]}-300.webp" width="300" height="300" alt="" decoding="async"></span>`
-    : `<span class="dt-ch-a"><svg class="dt-art" viewBox="0 0 120 100" aria-hidden="true" focusable="false">${ART[v]}</svg></span>`;
+    : `<span class="dt-ch-a"><svg class="dt-art" viewBox="0 0 120 100" aria-hidden="true" focusable="false">${ZOOM[v] ? `<g transform="translate(60 50) scale(${ZOOM[v]}) translate(-60 -50)">${ART[v]}</g>` : ART[v]}</svg></span>`;
   const steps = QUIZ.map((q, i) => `<fieldset class="dt-q" data-q="${i}"${i ? " hidden" : ""}><legend><span class="dt-qn g-num">${i + 1} / ${QUIZ.length}</span><span class="dt-qt">${he ? q.he : q.en}</span></legend>
     <div class="dt-qo" style="--n:${q.o.length}">${q.o.map(([v, en, h]) => { const [t, s] = he ? h : en; return `<label class="dt-ch"><input type="radio" name="q-${q.id}" value="${v}">${art(v)}<span class="dt-ch-t">${t}</span>${s ? `<span class="dt-ch-s">${s}</span>` : ""}</label>`; }).join("")}</div></fieldset>`).join("");
   return `${css}

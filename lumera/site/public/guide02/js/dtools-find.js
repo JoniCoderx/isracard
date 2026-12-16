@@ -74,6 +74,8 @@ const REASON = {
 const PIECE = { solitaire: ["a solitaire", "סוליטר"], everyday: ["an everyday ring", "טבעת יומיומית"], earrings: ["earrings", "עגילים"], pendant: ["a pendant", "תליון"], bracelet: ["a bracelet", "צמיד"] };
 
 const ARW = `<svg class="g-arrow" viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5h19M14 1l5 4-5 4"/></svg>`;
+// the bottom of the sticky header (taller on phones, where the chapter row sits under it)
+const hdr = () => { const t = document.querySelector(".g-top"); return t ? Math.max(0, t.getBoundingClientRect().bottom) : 64; };
 const still = (k, n, alt = "") => `<img src="${new URL(`../media/diamonds/${k}-${n}.webp`, import.meta.url).href}" width="${n}" height="${n}" alt="${alt}" decoding="async">`;
 
 export function mount(root, ctx) {
@@ -88,7 +90,7 @@ export function mount(root, ctx) {
   const val = (i) => { const c = qs[i].querySelector("input:checked"); return c ? c.value : null; };
   // keep the question and its answers in view when moving between screens (phones: the hero sits above)
   function frame() {
-    const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top")) || 64, r = box.getBoundingClientRect(), nav = box.querySelector(".dt-qnav").getBoundingClientRect();
+    const top = hdr(), r = box.getBoundingClientRect(), nav = box.querySelector(".dt-qnav").getBoundingClientRect();
     if (r.top < top - 1 || nav.bottom > innerHeight) scrollTo({ top: scrollY + r.top - top - 8, behavior: reduced() ? "auto" : "smooth" });
   }
   function show(i, dir = 1, user = false) {
@@ -142,8 +144,8 @@ export function mount(root, ctx) {
         onReady: (info) => { if (!disposed && info && info.webgl) box.querySelector(".dt-res-view").classList.add("gl"); } }); } catch (e) { console.error(e); }
     });
     res.focus({ preventScroll: true });
-    const top0 = res.getBoundingClientRect().top, hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top")) || 64;
-    if (top0 < hdr || top0 > innerHeight * .4) scrollTo({ top: scrollY + top0 - hdr - 12, behavior: reduced() || !push ? "auto" : "smooth" });
+    const top0 = res.getBoundingClientRect().top, h0 = hdr();
+    if (top0 < h0 || top0 > innerHeight * .4) scrollTo({ top: scrollY + top0 - h0 - 12, behavior: reduced() || !push ? "auto" : "smooth" });
   }
   function reopen(i) {
     res.hidden = true; res.classList.remove("rv"); form.hidden = false; progEl.hidden = false; show(i, -1, true);

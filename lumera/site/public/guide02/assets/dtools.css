@@ -325,6 +325,7 @@ html[dir="rtl"] .dt-q.in-f { animation-name: dt-qb; } html[dir="rtl"] .dt-q.in-b
   .dt-qo { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px clamp(16px, 2.4vw, 40px); }
   .dt-qo[style*="--n:3"], .dt-qo[style*="--n:4"] { max-width: calc(var(--n) * 270px); }
   .dt-qo > .dt-ch:last-child:nth-child(odd) { grid-column: auto; width: auto; }
+  .dt-ch-a { height: clamp(110px, 21svh, 210px); }
 }
 .dt-ch { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; min-height: 44px; padding: 4px 4px 12px; cursor: pointer; color: var(--ink2); -webkit-tap-highlight-color: transparent; }
 .dt-ch input { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
@@ -349,6 +350,7 @@ html[dir="rtl"] .dt-q.in-f { animation-name: dt-qb; } html[dir="rtl"] .dt-q.in-b
 .dt-qo:has(input:checked) .dt-ch:not(:has(input:checked)) .dt-art, .dt-qo:has(input:checked) .dt-ch:not(:has(input:checked)) .dt-ch-still img { opacity: .4; }
 .dt-qnav { display: flex; gap: 12px; margin-top: clamp(18px, 3vw, 40px); flex-wrap: wrap; }
 .dt-qnav button:disabled { opacity: .35; cursor: default; pointer-events: none; }
+.dt-qnav .g-btn.solid:disabled { background: transparent; color: var(--ink2); border-color: var(--line); opacity: .5; }
 .dt-quiz:not(.js) .dt-q[hidden] { display: block; margin-bottom: 40px; }
 .dt-quiz:not(.js) .dt-qnav { display: none; }
 @media (max-width: 759px) { .dt-qnav { margin-top: 14px; } .dt-qnav .g-btn { flex: 1 1 0; justify-content: center; } }
