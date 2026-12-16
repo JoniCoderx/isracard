@@ -1,0 +1,121 @@
+/* /test60/ the builder's three choosers, refined (style only: the piece, the engine, the camera and every behaviour are as
+   in /test59/). One label style for all three: uppercase Jost, warm grey at rest, ivory when chosen. Each group has its own
+   quiet sign of the choice instead of a box: a short champagne rule under the shape or the size, a hairline champagne
+   ring standing a little off the metal. The metals are polished discs drawn in CSS (bevelled rim, recessed face, studio
+   reflections in each metal's own colour); under the pointer one band of light crosses the metal once. */
+html body section#build.d21.acc32s {
+  --o60-ink: #f3ede2; --o60-dim: #a99f92; --o60-ch: #cdb187; --o60-ease: cubic-bezier(.25,.8,.25,1);
+}
+/* the buttons: no box, no fill, at rest or chosen */
+html body section#build.d21.acc32s :is(#d21-cuts, #d21-base, #d21-metals) button,
+html body section#build.d21.acc32s :is(#d21-cuts, #d21-base, #d21-metals) button[aria-pressed="true"] {
+  border-color: transparent !important; background: transparent !important; box-shadow: none !important; color: var(--o60-dim) !important;
+  align-content: start !important; gap: 12px !important; padding: 14px 2px 12px !important;
+  transition: color .3s var(--o60-ease) !important; }
+html body section#build.d21.acc32s :is(#d21-cuts, #d21-base, #d21-metals) button[aria-pressed="true"] { color: var(--o60-ink) !important; }
+html body section#build.d21.acc32s #d21-base button + button { border-inline-start: 0 !important; }
+@media (hover: hover) { html body section#build.d21.acc32s :is(#d21-cuts, #d21-base, #d21-metals) button:hover { color: var(--o60-ink) !important; } }
+
+/* the labels: one voice */
+html body section#build.d21.acc32s #d21-cuts button span,
+html body section#build.d21.acc32s #d21-base button,
+html body section#build.d21.acc32s #d21-metals button span {
+  font-family: "Jost", sans-serif !important; font-weight: 400 !important; font-size: 11.5px !important; line-height: 1.2 !important;
+  letter-spacing: .15em !important; text-transform: uppercase !important; white-space: nowrap; }
+html body section#build.d21.acc32s #d21-base button em { font-size: inherit !important; letter-spacing: inherit; }
+html body section#build.d21.acc32s #d21-cuts button span, html body section#build.d21.acc32s #d21-metals button span,
+html body section#build.d21.acc32s #d21-base button { position: relative; padding-left: .15em; }
+html[data-ns] body section#build.d21.acc32s #d21-cuts button span, html[data-ns] body section#build.d21.acc32s #d21-base button,
+html[data-ns] body section#build.d21.acc32s #d21-metals button span { font-family: "Heebo", "Jost", sans-serif !important; font-size: 13px !important; letter-spacing: 0 !important; padding-left: 0; }
+
+/* the chosen shape or size: a short champagne rule under its name */
+html body section#build.d21.acc32s #d21-cuts button span::after,
+html body section#build.d21.acc32s #d21-base button::after {
+  content: "" !important; display: block !important; position: absolute !important; left: 50% !important; top: auto !important; inset-inline-end: auto !important;
+  bottom: -9px !important; width: 18px !important; height: 1px !important; margin-left: -9px; border: 0 !important; background: var(--o60-ch) !important;
+  transform: scaleX(0) !important; opacity: 0; transition: transform .32s var(--o60-ease), opacity .32s var(--o60-ease) !important; rotate: none !important; }
+html body section#build.d21.acc32s #d21-base button::after { bottom: 4px !important; }
+html body section#build.d21.acc32s #d21-cuts button[aria-pressed="true"] span::after,
+html body section#build.d21.acc32s #d21-base#d21-base button[aria-pressed="true"]::after { display: block !important; transform: scaleX(1) !important; opacity: 1; }
+
+/* shapes: about a third larger (42 → 56px), from the same 240px renders, so they stay sharp */
+html body section#build.d21.acc32s #d21-cuts button::before { width: 56px !important; height: 56px !important; opacity: .82; transition: opacity .3s var(--o60-ease), transform .3s var(--o60-ease); }
+html body section#build.d21.acc32s #d21-cuts button[aria-pressed="true"]::before { opacity: 1; }
+@media (hover: hover) { html body section#build.d21.acc32s #d21-cuts button:hover::before { opacity: 1; transform: translateY(-2px); } }
+
+/* sizes: the four stones drawn in their true proportion (10px a millimetre), centred in the same 56px band as the shapes,
+   so every name in the three groups stands on one line */
+html body section#build.d21.acc32s #d21-base button { --sz: 30px; }
+html body section#build.d21.acc32s #d21-base button:nth-child(1) { --sz: 25px; } html body section#build.d21.acc32s #d21-base button:nth-child(2) { --sz: 30px; }
+html body section#build.d21.acc32s #d21-base button:nth-child(3) { --sz: 35px; } html body section#build.d21.acc32s #d21-base button:nth-child(4) { --sz: 40px; }
+html body section#build.d21.acc32s #d21-base button::before { width: var(--sz) !important; height: var(--sz) !important; margin: calc((56px - var(--sz)) / 2) 0 !important; opacity: .82; transition: opacity .3s var(--o60-ease); }
+html body section#build.d21.acc32s #d21-base button[aria-pressed="true"]::before { opacity: 1; }
+
+/* metals: polished discs */
+html body section#build.d21.acc32s #d21-metals button i {
+  --m1: #fbfcfd; --m2: #dadce1; --m3: #8e9198; --m4: #c9ccd2;
+  position: relative; display: block; width: 44px !important; height: 44px !important; margin: 6px 0 !important; border-radius: 50%; overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 66%, rgba(0,0,0,.28) 70%, transparent 73%),
+    linear-gradient(158deg, var(--m1) 0%, var(--m2) 22%, var(--m3) 47%, var(--m1) 53%, var(--m4) 70%, var(--m3) 100%) !important;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.85), inset 0 -1px 2px rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.65), 0 1px 0 rgba(255,255,255,.06) !important;
+  outline: 1px solid transparent; outline-offset: 5px; transition: outline-color .3s var(--o60-ease), outline-offset .3s var(--o60-ease) !important; }
+/* the recessed face inside the bevel: its reflections run the other way, as on a turned and polished disc */
+html body section#build.d21.acc32s #d21-metals button i::before {
+  content: ""; position: absolute; inset: 5px; border-radius: 50%;
+  background:
+    radial-gradient(ellipse 70% 38% at 38% 24%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%),
+    linear-gradient(338deg, var(--m1) 0%, var(--m2) 26%, var(--m4) 44%, var(--m3) 58%, var(--m2) 80%, var(--m1) 100%);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.35); }
+/* the band of light that crosses the metal under the pointer */
+html body section#build.d21.acc32s #d21-metals button i::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: linear-gradient(112deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.5) 50%, rgba(255,255,255,0) 62%) no-repeat;
+  background-size: 260% 100%; background-position: 135% 0; opacity: 0; mix-blend-mode: soft-light;
+  transition: background-position 0s linear .3s, opacity .3s var(--o60-ease); }
+@media (hover: hover) {
+  html body section#build.d21.acc32s #d21-metals button:hover i::after { opacity: 1; background-position: -35% 0; transition: background-position .34s var(--o60-ease), opacity .12s ease; }
+}
+html body section#build.d21.acc32s #d21-metals button[aria-pressed="true"] i { outline-color: var(--o60-ch); }
+html body section#build.d21.acc32s #d21-metals button#d21-metal-yellow i { --m1: #fff3cf; --m2: #e8bb63; --m3: #8f611f; --m4: #d3a14a; }
+html body section#build.d21.acc32s #d21-metals button#d21-metal-rose i { --m1: #ffe6da; --m2: #e3a58d; --m3: #8c4f3d; --m4: #cf8d76; }
+html body section#build.d21.acc32s #d21-metals button#d21-metal-platinum i { --m1: #eef0f3; --m2: #c3c6cc; --m3: #74777e; --m4: #b2b5bb; }
+/* the small dot beside the group's heading takes the same metal */
+html body section#build.d21.acc32s .b32h .v i, html body section#build.d21.acc32s .b32h i.dot { box-shadow: inset 0 1px 1px rgba(255,255,255,.8), inset 0 -1px 1px rgba(0,0,0,.4) !important; }
+
+/* group headings a little clearer */
+@media (min-width: 900px) {
+  html body section#build.d21.acc32s .b32acc .b32h .t { font-size: 13.5px !important; color: rgba(243,237,226,.82) !important; }
+  html body section#build.d21.acc32s .b32acc .b32h .v { font-size: 13.5px !important; }
+}
+
+/* phones: the same, sized for the thumb and the narrow column */
+@media (max-width: 760px) {
+  html body section#build.d21.acc32s :is(#d21-cuts, #d21-base, #d21-metals) button, html body section#build.d21.acc32s :is(#d21-cuts, #d21-base, #d21-metals) button[aria-pressed="true"] { gap: 9px !important; padding: 10px 0 10px !important; min-height: 44px; }
+  html body section#build.d21.acc32s #d21-cuts button::before { width: 44px !important; height: 44px !important; }
+  html body section#build.d21.acc32s #d21-cuts button span, html body section#build.d21.acc32s #d21-base button, html body section#build.d21.acc32s #d21-metals button span { font-size: 10.5px !important; letter-spacing: .11em !important; }
+  html body section#build.d21.acc32s #d21-cuts button span::after { bottom: -7px !important; }
+  html body section#build.d21.acc32s #d21-base button { --k: 9px; }
+  html body section#build.d21.acc32s #d21-base button:nth-child(1) { --sz: 22.5px; } html body section#build.d21.acc32s #d21-base button:nth-child(2) { --sz: 27px; }
+  html body section#build.d21.acc32s #d21-base button:nth-child(3) { --sz: 31.5px; } html body section#build.d21.acc32s #d21-base button:nth-child(4) { --sz: 36px; }
+  html body section#build.d21.acc32s #d21-base button::before { margin: calc((44px - var(--sz)) / 2) 0 !important; }
+  html body section#build.d21.acc32s #d21-metals button i { width: 38px !important; height: 38px !important; margin: 3px 0 !important; outline-offset: 4px; }
+  html[data-ns] body section#build.d21.acc32s #d21-cuts button span, html[data-ns] body section#build.d21.acc32s #d21-base button,
+  html[data-ns] body section#build.d21.acc32s #d21-metals button span { font-size: 12.5px !important; }
+}
+@media (max-width: 370px) {
+  html body section#build.d21.acc32s #d21-cuts button span, html body section#build.d21.acc32s #d21-base button, html body section#build.d21.acc32s #d21-metals button span { font-size: 10px !important; letter-spacing: .08em !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body section#build.d21.acc32s :is(#d21-cuts, #d21-base, #d21-metals) button, html body section#build.d21.acc32s :is(#d21-cuts, #d21-base, #d21-metals) button *,
+  html body section#build.d21.acc32s :is(#d21-cuts, #d21-base, #d21-metals) button::before, html body section#build.d21.acc32s :is(#d21-cuts, #d21-base, #d21-metals) button::after { transition: none !important; }
+  html body section#build.d21.acc32s #d21-metals button i::after { display: none; }
+}
+
+/* the shapes' names need a little less air to keep their own columns at 1440 */
+html body section#build.d21.acc32s #d21-cuts button span { font-size: 11px !important; letter-spacing: .1em !important; padding-left: .1em; }
+html body section#build.d21.acc32s #d21-base button em { margin-inline-start: -.2em; }
+@media (max-width: 760px) { html body section#build.d21.acc32s #d21-cuts button span { font-size: 10.5px !important; letter-spacing: .09em !important; } }
+@media (max-width: 370px) { html body section#build.d21.acc32s #d21-cuts button span { font-size: 10px !important; letter-spacing: .06em !important; } }
+html[data-ns] body section#build.d21.acc32s #d21-cuts button span { letter-spacing: 0 !important; font-size: 13px !important; }
+@media (max-width: 760px) { html[data-ns] body section#build.d21.acc32s #d21-cuts button span { font-size: 12.5px !important; } }

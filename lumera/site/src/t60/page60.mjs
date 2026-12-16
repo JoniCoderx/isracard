@@ -20,6 +20,7 @@ export function preview60(outDir) {
   const at = h.indexOf(marker); if (at < 0) { console.warn("test60: no panther script"); return; }
   const open = h.lastIndexOf("<script>", at);
   h = h.slice(0, open) + "<script>\n" + fs.readFileSync(new URL("e60.js", import.meta.url), "utf8") + "\n</script>\n" + h.slice(open);
+  h = h.replace(/<\/head>/, () => "<style>\n" + fs.readFileSync(new URL("b60.css", import.meta.url), "utf8") + "\n</style></head>");
   if (/d59\//.test(h)) console.warn("test60: d59 still referenced");
   const dir = path.join(outDir, "test60"); fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), h); console.log("preview written: test60");
