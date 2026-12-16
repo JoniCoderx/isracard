@@ -985,6 +985,8 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
   preview54(outDir);
   const { preview55 } = await import("./src/t55/page55.mjs");
   preview55(outDir);
+  const { preview56 } = await import("./src/t56/page56.mjs");
+  preview56(outDir);
   /* /test22/ (the house, 1 Dec 2026: "something that has never been"): test15 with the box first, then "Design yours" as
      the house's own photographs of the tennis bracelet (public/line, every shape in every metal; src/t22). The old
      builder stays in the page, hidden and inert, as on /test21/. */
