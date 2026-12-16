@@ -246,7 +246,7 @@ html[lang="he"] .gm-pn-all { letter-spacing: 0; font-size: 14px; }
 }
 @media (max-width: 900px) {
   .gm-v-hero, html[dir="rtl"] .gm-v-hero { height: clamp(500px, calc(100svh - 170px), 780px); --gx: .5; --gy: .37; --gr: .42; }
-  .gm-v-lib, html[dir="rtl"] .gm-v-lib { height: clamp(400px, 112vw, 680px); --gx: .5; --gy: .43; --gr: .42; }
+  .gm-v-lib, html[dir="rtl"] .gm-v-lib { height: clamp(400px, 112vw, 680px); --gx: .5; --gy: .42; --gr: .39; }
   .gm-hint { top: 12px; }
   .gm-hn { font-size: clamp(3rem, 14.5vw, 6rem); }
   .gm-hero-t { padding-bottom: 26px; }

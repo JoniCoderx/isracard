@@ -129,7 +129,7 @@ export function mount(root, ctx) {
     const d1 = dims(top.k, 1), nm = (k) => NAMES[k][I];
     box.querySelector(".dt-res-1").innerHTML = `<p class="g-k" style="--i:0">${he ? "הצורה שלכם" : "Your shape"}</p><h2 class="g-h2" style="--i:1">${nm(top.k)}</h2>
       <ul class="dt-why" style="--i:2">${why(top).map((s, j) => `<li style="--i:${2 + j}">${cap(s)}</li>`).join("")}</ul>
-      <p class="g-small dt-res-mm" style="--i:4">${he ? `קראט אחד ≈ <bdi>${nf(d1.l, 1)} × ${nf(d1.w, 1)}</bdi> מ"מ (בקירוב, לפי הפרופורציות)` : `1 ct ≈ ${nf(d1.l, 1)} × ${nf(d1.w, 1)} mm (approximate; proportions vary)`}</p>
+      <p class="g-small dt-res-mm" style="--i:4">${he ? `קראט אחד ≈ <bdi dir="ltr">${nf(d1.l, 1)} × ${nf(d1.w, 1)}</bdi> מ"מ (בקירוב, לפי הפרופורציות)` : `1 ct ≈ ${nf(d1.l, 1)} × ${nf(d1.w, 1)} mm (approximate; proportions vary)`}</p>
       <a class="g-btn" style="--i:5" href="${url(top.k)}">${he ? `הכירו את ה${nm(top.k)}` : `Discover the ${nm(top.k)}`} ${ARW}</a>`;
     box.querySelector(".dt-res-more").innerHTML = r.slice(1).map((x, i) => `<li style="--i:${6 + i}"><a class="dt-res-img" href="${url(x.k)}" tabindex="-1" aria-hidden="true">${still(x.k, 300)}</a><div><p class="dt-res-n">${i + 2}</p><h3><a href="${url(x.k)}">${nm(x.k)}</a></h3><p>${cap(why(x).join("; "))}.</p></div></li>`).join("");
     box.querySelector(".dt-res-ans ul").innerHTML = qs.map((q, i) => `<li><button type="button" data-edit="${i}" aria-label="${(he ? "שינוי התשובה: " : "Change answer: ") + label(i)}"><span>${i + 1}</span>${label(i)}</button></li>`).join("");

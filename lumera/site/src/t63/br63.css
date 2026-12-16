@@ -1,0 +1,9 @@
+/* /test63/ the enquiry form's button, painted: with a mouse, ivory is laid where the cursor passes (a soft, slightly
+   blurred brush with a warm champagne sheen) and the letters turn dark beneath it; on leaving, the wet paint is dragged
+   out after the cursor, softening as it goes. Touch and reduced motion keep the house fill. */
+html body #enquire #cform .br63 { position: relative; display: inline-flex; border-radius: 999px; overflow: hidden; isolation: isolate; }
+html body #enquire #cform .br63 canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; filter: blur(var(--b63, 2.4px)); }
+html body #enquire #cform .br63 #csend { position: relative; z-index: 1; isolation: auto; mix-blend-mode: difference; color: #f6f1e6 !important; border-color: rgba(246,241,230,.62) !important; }
+html body #enquire #cform .br63 #csend::before { display: none !important; }
+@media (hover: hover) { html body #enquire #cform .br63 #csend:hover { color: #f6f1e6 !important; border-color: rgba(246,241,230,.9) !important; } }
+@media (max-width: 760px) { html body #enquire #cform .br63 { display: flex; width: 100%; } }

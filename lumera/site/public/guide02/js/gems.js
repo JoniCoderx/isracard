@@ -71,7 +71,7 @@ function buildCut(name) {
 /* ───────────── colour helpers ───────────── */
 const hex = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
 const lin = (c) => c.map((v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
-const toSig = (h, k = 0.85) => lin(hex(h)).map((v) => -Math.log(Math.min(0.985, Math.max(0.004, v))) * k);
+const toSig = (h, k = 0.78) => lin(hex(h)).map((v) => -Math.log(Math.min(0.985, Math.max(0.004, v))) * k);
 const mixA = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const rgbCss = (c) => `rgb(${c.map((v) => Math.round(Math.max(0, Math.min(1, v)) * 255)).join(",")})`;
 const rgbHex = (c) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, "0")).join("");
@@ -100,11 +100,11 @@ uniform highp sampler2D uPl;
 uniform int uK0, uK1, uN0, uN1, uB, uRB, uCh, uNL, uPass;
 uniform float uMix;
 uniform mat3 uM;
-uniform vec2 uC; uniform float uR;
+uniform vec2 uC, uVS; uniform float uR;
 uniform float uIor, uDisp, uLight, uExp, uRefl, uGlowK, uEdge;
 uniform vec3 uS0, uS1, uS2, uBody, uOver, uGlow; uniform vec4 uOp; uniform vec2 uHue;
 out vec4 oC;
-const float D = 5.2, TH = 0.19596, EL = 0.16, FL = 1.05;
+const float D = 5.2, TH = 0.19596, EL = 0.16, FL = 1.0;
 const vec3 SP[9] = vec3[9](vec3(0.55,0.72,0.42), vec3(-0.62,0.66,0.42), vec3(0.2,0.55,0.81), vec3(-0.3,0.82,-0.48), vec3(0.78,0.4,-0.48),
   vec3(-0.8,0.35,-0.48), vec3(0.05,0.93,0.36), vec3(0.42,0.3,0.86), vec3(-0.45,0.25,0.86));
 vec3 lcol(){ return mix(vec3(1.0,0.995,1.01), vec3(1.0,0.83,0.62), uLight); }
@@ -118,14 +118,17 @@ float box(vec3 d, vec3 c, vec2 hs){
 vec3 env(vec3 d, float sp){
   // a dark studio: softboxes and strips, a faint dome, black everywhere else (the camera side stays dark, which is
   // what gives a gem its contrast), and a few small hard lights for the sparkle
-  float v = 0.018 + 0.11 * smoothstep(-0.05, 0.95, d.y) * smoothstep(0.75, -0.2, d.z);
-  v += 2.6 * box(d, vec3(-0.62, 0.64, 0.44), vec2(0.24, 0.5));      // key softbox, high left
-  v += 1.5 * box(d, vec3(0.82, 0.32, 0.46), vec2(0.12, 0.6));       // fill strip, right
-  v += 2.2 * box(d, vec3(0.0, 0.97, 0.2), vec2(0.7, 0.12));         // overhead strip
+  float v = 0.03 + 0.06 * smoothstep(-0.3, 0.1, d.y);
+  v += 0.3 * smoothstep(-0.05, 0.9, d.y);                                          // a light tent over the stone
+  v *= smoothstep(0.985, 0.9, dot(d, vec3(0.0, 0.16, 0.987)));                       // and the dark port of the camera
+  v += 0.16 * smoothstep(0.1, -0.5, d.z) * smoothstep(-0.2, 0.3, d.y);             // its back wall
+  v += 6.5 * box(d, vec3(-0.62, 0.64, 0.44), vec2(0.15, 0.34));     // key softbox, high left
+  v += 3.6 * box(d, vec3(0.82, 0.32, 0.46), vec2(0.07, 0.5));       // fill strip, right
+  v += 4.5 * box(d, vec3(0.0, 0.97, 0.2), vec2(0.6, 0.07));         // overhead strip
   v += 1.1 * box(d, vec3(-0.58, 0.22, -0.78), vec2(0.06, 0.7));     // rim strips behind
   v += 1.1 * box(d, vec3(0.62, 0.2, -0.76), vec2(0.06, 0.7));
   v += 0.5 * box(d, vec3(0.0, 0.42, -0.9), vec2(0.5, 0.3));         // a low back panel, for the body colour
-  if (sp > 0.5) for (int i = 0; i < 9; i++) v += 18.0 * pow(max(dot(d, normalize(SP[i])), 0.0), 3200.0);
+  if (sp > 0.5) for (int i = 0; i < 9; i++) v += 30.0 * pow(max(dot(d, normalize(SP[i])), 0.0), 3600.0);
   return v * lcol();
 }
 vec3 envW(vec3 d){ return env(uM * d, 1.0); }
@@ -269,6 +272,9 @@ void main(){
     vec4 s = stone(o, d, pp, nb, ch, no);
     if (pass == 0) st = s; else rf = s.rgb * fade;
   }
+  // the colour light dies away before the top and bottom of the scene, where it meets the page
+  bg *= smoothstep(0.0, 0.24 * uVS.y, gl_FragCoord.y) * smoothstep(0.0, 0.24 * uVS.y, uVS.y - gl_FragCoord.y);
+  rf *= smoothstep(0.0, 0.26 * uVS.y, gl_FragCoord.y);
   vec3 col = st.rgb + (1.0 - st.a) * (bg + rf);
   col = aces(col * uExp);
   col = pow(col, vec3(1.0 / 2.2));
@@ -293,7 +299,7 @@ void main(){
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { post({ t: "fail", why: "link", log: String(gl.getShaderInfoLog(fs) || "") + String(gl.getProgramInfoLog(prog) || "") }); return; }
       gl.deleteShader(vs); gl.deleteShader(fs);
       gl.useProgram(prog);
-      for (const n of ["uPl", "uK0", "uK1", "uN0", "uN1", "uB", "uRB", "uCh", "uNL", "uPass", "uMix", "uM", "uC", "uR", "uIor", "uDisp", "uLight", "uExp", "uRefl", "uGlowK", "uEdge", "uS0", "uS1", "uS2", "uBody", "uOver", "uGlow", "uOp", "uHue"]) U[n] = gl.getUniformLocation(prog, n);
+      for (const n of ["uPl", "uK0", "uK1", "uN0", "uN1", "uB", "uRB", "uCh", "uNL", "uPass", "uMix", "uM", "uC", "uVS", "uR", "uIor", "uDisp", "uLight", "uExp", "uRefl", "uGlowK", "uEdge", "uS0", "uS1", "uS2", "uBody", "uOver", "uGlow", "uOp", "uHue"]) U[n] = gl.getUniformLocation(prog, n);
       vao = gl.createVertexArray(); gl.bindVertexArray(vao);
       buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(prog, "aP"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
@@ -378,10 +384,10 @@ void main(){
     gl.uniform1f(U.uMix, S.B ? ease(S.mix) : 0);
     gl.uniformMatrix3fv(U.uM, false, rotM());
     gl.uniform2f(U.uC, c.gx * W, (1 - c.gy) * H);
-    gl.uniform1f(U.uR, c.gr * Math.min(W, H));
+    gl.uniform1f(U.uR, c.gr * Math.min(W, H)); gl.uniform2f(U.uVS, W, H);
     gl.uniform1i(U.uB, Q.bounces); gl.uniform1i(U.uRB, Q.rbounces); gl.uniform1i(U.uPass, 2);
     gl.uniform1i(U.uCh, P[1] > Q.fireMin ? 3 : 1);
-    gl.uniform1f(U.uIor, P[0]); gl.uniform1f(U.uDisp, P[1]); gl.uniform1f(U.uExp, P[2]);
+    gl.uniform1f(U.uIor, P[0]); gl.uniform1f(U.uDisp, P[1]); gl.uniform1f(U.uExp, P[2] * 1.4);
     gl.uniform1f(U.uLight, S.light); gl.uniform1f(U.uRefl, 0.2); gl.uniform1f(U.uGlowK, 0.022); gl.uniform1f(U.uEdge, 0.28);
     gl.uniform3f(U.uS0, P[3], P[4], P[5]); gl.uniform3f(U.uS1, P[6], P[7], P[8]); gl.uniform3f(U.uS2, P[9], P[10], P[11]);
     gl.uniform3f(U.uBody, P[12], P[13], P[14]); gl.uniform3f(U.uOver, P[15], P[16], P[17]);
@@ -553,7 +559,7 @@ function createViewer(host, onYaw) {
 function params(v, stone, light) {
   const c0 = v.c || "#d0d0d0";
   const pleo = v.alex ? (light > 0.5 ? [v.alex, v.alex, v.alexP || v.alex] : [c0, c0, v.cP || c0]) : (v.p || [c0, c0, c0]);
-  const k = v.ab || 0.85;
+  const k = v.ab || 0.78;
   const body = lin(hex(v.body || "#cccccc")), over = lin(hex(v.over || v.body || "#cccccc"));
   const cut = v.cut || stone.cut;
   // the colour the stone throws: its own body colour; for the opals, the play-of-colour's middle hue
