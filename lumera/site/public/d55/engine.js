@@ -107,7 +107,9 @@ export function stoneData(cut) {
 /* the stones' quality, shared by every cut and stepped down on a slow device */
 const QU = { disp: { value: 1 }, bounces: { value: 4 }, envRot: { value: new THREE.Matrix3() } };
 function diamondMaterial(env, data, quality) {
-  return new THREE.ShaderMaterial({
+  /* test55: without the fire (phones), the three per-colour traces are not even compiled: the shader the phone has to
+     translate is a quarter of the size, which is most of the second it used to freeze for on first sight */
+  return new THREE.ShaderMaterial({ defines: quality > 0 ? {} : { NODISP: 1 },
     uniforms: { uEnv: { value: env }, uPlanes: { value: data.planes }, uN: { value: data.count }, uBright: { value: 1.72 }, uTint: { value: new THREE.Color(1, 1, 1) }, uDisp: QU.disp, uB: QU.bounces, uEnvRot: QU.envRot },
     vertexShader: /* glsl */`
       varying vec3 vPos; varying vec3 vEye; varying mat3 vRot;
@@ -126,6 +128,7 @@ function diamondMaterial(env, data, quality) {
       varying vec3 vPos; varying vec3 vEye; varying mat3 vRot;
       vec3 envAt(vec3 d){ return texture(uEnv, uEnvRot * normalize(vRot * d)).rgb; }
       float fres(float c, float f0){ c = clamp(c, 0.0, 1.0); return f0 + (1.0 - f0) * pow(1.0 - c, 5.0); }
+      #ifndef NODISP
       float traceCh(vec3 p, vec3 d, float ior, int ch){
         float col = 0.0, thr = 1.0;
         for (int b = 0; b < 5; b++){ if (b >= uB) break;
@@ -143,6 +146,7 @@ function diamondMaterial(env, data, quality) {
         }
         return col + thr * envAt(d)[ch] * 0.9;
       }
+      #endif
       vec3 traceAll(vec3 p, vec3 d, float ior){
         vec3 col = vec3(0.0); float thr = 1.0;
         for (int b = 0; b < 5; b++){ if (b >= uB) break;
@@ -163,13 +167,14 @@ function diamondMaterial(env, data, quality) {
         vec3 refl = envAt(reflect(rd, n));
         vec3 p = vPos - n * 1e-4;
         vec3 tr;
+        #ifndef NODISP
         if (uDisp > 0.5) {
           tr.r = traceCh(p, refract(rd, n, 1.0 / 2.413), 2.413, 0);
           tr.g = traceCh(p, refract(rd, n, 1.0 / 2.424), 2.424, 1);
           tr.b = traceCh(p, refract(rd, n, 1.0 / 2.437), 2.437, 2);
-        } else {
-          tr = traceAll(p, refract(rd, n, 1.0 / 2.42), 2.42);
-        }
+        } else
+        #endif
+        { tr = traceAll(p, refract(rd, n, 1.0 / 2.42), 2.42); }
         vec3 col = (Fr * refl + (1.0 - Fr) * tr) * uBright * uTint;
         /* test55: a real stone reads as crisp light and dark facets (extinction), not an even glow: the mid-tones are
            pressed down a little, the brightest flashes left as they are */

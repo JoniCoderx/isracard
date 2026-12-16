@@ -33,12 +33,16 @@ function toForm(rows) {
   const cs = document.getElementById("csel"), cx = document.getElementById("cselClear"); if (cs && !cs.hidden && cx) cx.click();
   setTimeout(() => { const c = document.querySelector('#cform .want [data-en="Bespoke commission"]'); if (c && c.getAttribute("aria-checked") !== "true") c.click(); }, 60);
 }
-function start() {
+/* test55: the studio is opened in short steps, each its own task, so the page never stops for the whole of it */
+const breathe = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+async function start() {
   try {
 
 
 const $ = (s) => sec.querySelector(s.replace(/#([\w-]+)/g, "#d21-$1"));
+await breathe();
 const st = createStudio($("#c"), { site: true, backdrop: true }); watchPanel(st, $(".panel")); site(st);
+await breathe();
 const SIZES = { S: 0.72, M: 1, L: 1.3 };
 const PRESETS = [
   { id: "classic", en: "Classic", he: "קלאסי", p: [["round", "M"]], g: 0 },
@@ -198,7 +202,7 @@ $("#sheet").onclick = () => { const p = $(".panel"), o = !p.classList.contains("
 $("#enq").onclick = () => { let ct = 0; for (const s of L.list) ct += Math.pow(s.W / CUT_INFO[s.cut].oneCt, 3);
   toForm([[T("Shape", "צורת האבן"), cutName(D.pattern[0].cut)], [T("Stone size", "גודל האבן"), `${fmt(D.base)} ${T("mm", "מ״מ")}`],
     [T("Metal", "מתכת"), metalName(D.metal)]]); };
-rebuild(true); if (st.warmUp) st.warmUp();
+await breathe(); rebuild(true); await breathe(); if (st.warmUp) st.warmUp();
 window.__d21 = { st, D, rebuild, art: () => (W.on ? st.snapshot() : st.card(1100, 760)), play, resetView, saveDesign, makeCard, setLight: (a) => { P.light = a; st.setLight(a); }, get playing() { return P.on; } }; $("#wait").remove();
 
   } catch (e) { console.error(e); const w = document.getElementById("d21-wait"); if (w) { w.className = "d21fail"; w.textContent = T("This needs WebGL, which this browser has turned off.", "כדי לראות את זה צריך WebGL, וכבוי בדפדפן הזה."); } }
