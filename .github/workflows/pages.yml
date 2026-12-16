@@ -121,9 +121,18 @@ jobs:
       # The piece films (SOUL, ICON, MOMENT): three takes joined with crossfades into one loop, plus a
       # phone cut and the poster. If the generation host is down, what shipped
       # last time is taken from the live site.
+      # Kept between builds (made again only when its script changes): cutting the
+      # three films took about a minute on every push.
+      - name: Keep the piece films
+        uses: actions/cache@v4
+        with:
+          path: c-films
+          key: c-films-${{ hashFiles('lumera/site/film-assets.sh') }}
       - name: The piece films
         run: |
-          if ! bash lumera/site/film-assets.sh dist; then
+          if [ -f c-films/.ok ] || { rm -rf c-films; bash lumera/site/film-assets.sh c-films && touch c-films/.ok; }; then
+            mkdir -p dist/v dist/img && cp -r c-films/v/. dist/v/ && cp -r c-films/img/. dist/img/
+          else
             LIVE="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
             mkdir -p dist/v dist/img
             for n in soul icon moment; do
@@ -134,9 +143,16 @@ jobs:
           fi
       # The candidate hero film for /test/. A failure only leaves the test page
       # without its film; the live page does not use it.
+      - name: Keep the hero film on trial
+        uses: actions/cache@v4
+        with:
+          path: c-hero-test
+          key: c-hero-test-${{ hashFiles('lumera/site/hero-test-assets.sh') }}
       - name: The hero film on trial (/test/)
         run: |
-          if ! bash lumera/site/hero-test-assets.sh dist; then
+          if [ -f c-hero-test/.ok ] || { rm -rf c-hero-test; bash lumera/site/hero-test-assets.sh c-hero-test && touch c-hero-test/.ok; }; then
+            mkdir -p dist/v dist/img && cp -r c-hero-test/v/. dist/v/ && cp -r c-hero-test/img/. dist/img/
+          else
             LIVE="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
             for f in v/hero-cloche-4k.mp4 v/hero-cloche.mp4 v/hero-cloche-v.mp4 img/hero-cloche-1600.jpg img/hero-cloche-1920.jpg img/hero-cloche-2560.jpg img/hero-cloche-3840.jpg img/hero-cloche-v-1080.jpg img/hero-cloche-v-1216.jpg; do
               curl -fsSL --retry 3 -o dist/$f "$LIVE/$f" || echo "missing: $f"
@@ -204,12 +220,31 @@ jobs:
               curl -fsSL --retry 3 -o dist/$f "$LIVE/$f" || echo "missing: $f"
             done
           fi
+      # The wrist photographs and the box sequence are cut from fixed sources:
+      # kept between builds, made again only when their scripts change.
+      - name: Keep the wrist photographs
+        uses: actions/cache@v4
+        with:
+          path: c-wrist
+          key: c-wrist-${{ hashFiles('lumera/site/wrist-assets.sh') }}
       - name: Wrist photographs
-        run: bash lumera/site/wrist-assets.sh dist/img
+        run: |
+          set -e
+          if [ ! -f c-wrist/.ok ]; then rm -rf c-wrist; bash lumera/site/wrist-assets.sh c-wrist; touch c-wrist/.ok; fi
+          mkdir -p dist/img && cp -r c-wrist/. dist/img/ && rm -f dist/img/.ok
       - name: Collection photography (committed originals)
         run: bash lumera/site/piece-assets.sh dist/img
+      - name: Keep the box sequence
+        uses: actions/cache@v4
+        with:
+          path: c-box
+          key: c-box-${{ hashFiles('lumera/site/box-frames.sh') }}
       - name: The box sequence, cut from the 4K restoration
-        run: bash lumera/site/box-frames.sh dist/f/box
+        run: |
+          set -e
+          # only a cut from the 4K master is kept; the fallback (published frames) is used once, never cached
+          if [ ! -f c-box/.ok ]; then rm -rf c-box; bash lumera/site/box-frames.sh c-box 2> box.err; cat box.err >&2; grep -q "falling back" box.err || touch c-box/.ok; fi
+          mkdir -p dist/f/box && cp -r c-box/. dist/f/box/ && rm -f dist/f/box/.ok
       # The desk under "Light goes in. Fire comes out.": leather and loose
       # stones. It is decoration, so a missing host does not stop the deploy:
       # what shipped last time is taken from the live site instead, and with
