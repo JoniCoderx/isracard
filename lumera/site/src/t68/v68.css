@@ -18,3 +18,27 @@
   /* the pinch is the piece's now, so the canvas never hands a gesture to the page */
   html body section#build.d21.acc32s.acc32s .b32stage canvas { touch-action: none !important; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 }
+
+/* test68: "Your design": the picture, then four actions in one row (WhatsApp, Instagram, Copy, Save), each a round icon
+   over a small label, all thumb-sized; the line above them says what just happened. Phone first, the same on a desktop. */
+html body section#build.d21.acc32s dialog#d21-shot { width: min(94vw, 420px); padding: 18px 16px 10px !important; max-height: calc(100svh - 24px); overflow-y: auto; }
+html body section#build.d21.acc32s dialog#d21-shot h2 { margin: 2px 0 12px !important; }
+html body section#build.d21.acc32s dialog#d21-shot img { max-height: min(56svh, calc(100svh - 340px), 520px); width: auto !important; max-width: 100%; height: auto !important; aspect-ratio: 4 / 5; object-fit: contain; }
+html body section#build.d21.acc32s dialog#d21-shot p#d21-shotHint { min-height: 1.4em; margin: 4px 0 12px; font-size: .86rem; }
+html body section#build.d21.acc32s dialog#d21-shot .s33row.s68 { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 0 4px !important; }
+html body section#build.d21.acc32s dialog#d21-shot .s33row.s68 button.s68b {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 0; padding: 4px 0 6px; border: 0; border-radius: 12px;
+  background: none; color: #f3ede2; font: 400 .66rem/1.2 "Jost", "Heebo", sans-serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+html[data-ns] body section#build.d21.acc32s dialog#d21-shot .s33row.s68 button.s68b, html[lang="he"] body section#build.d21.acc32s dialog#d21-shot .s33row.s68 button.s68b { letter-spacing: 0; font-size: .74rem; }
+html body section#build.d21.acc32s dialog#d21-shot .s33row.s68 button.s68b i {
+  display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(243,237,226,.28);
+  background: rgba(243,237,226,.04); transition: background .15s ease, border-color .15s ease, transform .12s ease;
+}
+html body section#build.d21.acc32s dialog#d21-shot .s33row.s68 button.s68b svg { width: 23px; height: 23px; }
+html body section#build.d21.acc32s dialog#d21-shot .s33row.s68 button.s68b:active i { transform: scale(.94); }
+@media (hover: hover) { html body section#build.d21.acc32s dialog#d21-shot .s33row.s68 button.s68b:hover i { border-color: #c9a878; background: rgba(201,168,120,.1); } }
+html body section#build.d21.acc32s dialog#d21-shot .s33row.s68 button.s68b:focus-visible { outline: 1px solid #c9a878; outline-offset: 2px; }
+html body section#build.d21.acc32s dialog#d21-shot #d21-shotClose { margin-top: 2px; }
+@media (max-width: 360px) { html body section#build.d21.acc32s dialog#d21-shot .s33row.s68 button.s68b i { width: 48px; height: 48px; } }

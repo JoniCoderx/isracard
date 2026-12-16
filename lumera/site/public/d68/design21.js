@@ -164,11 +164,34 @@ async function saveDesign(btn) {
     const url = URL.createObjectURL(blob), file = typeof File === "function" ? new File([blob], name, { type: "image/jpeg" }) : null;
     window.__d33card = { w: c.width, h: c.height, name, spec: specLine(), url };
     const im = $("#shotImg"); im.src = url; im.alt = T("Your SILAVU design: ", "העיצוב שלכם ב-SILAVU: ") + specLine();
+    /* test68 (owner, 16 Dec 2026: "add WhatsApp, Instagram, copy image, save image, and make it all sit beautifully on a
+       phone"): four actions in one row. A web page cannot hand a picture straight to WhatsApp or Instagram, so on a
+       phone both open the phone's share menu with the picture in it and say which app to pick; where no such menu
+       exists, WhatsApp opens with the design written out and a link, and Instagram saves the picture to post. */
     const sh = $("#shot"); let row = sh.querySelector(".s33row"); if (!row) { row = document.createElement("div"); row.className = "s33row"; const cl = $("#shotClose"); cl.parentNode.insertBefore(row, cl); }
-    const canShare = file && navigator.canShare && navigator.canShare({ files: [file] });
-    row.innerHTML = `<a class="s33dl" href="${url}" download="${name}">${T("Download", "הורדה")}</a>` + (canShare ? `<button type="button" class="s33sh">${T("Share", "שיתוף")}</button>` : "");
-    if (canShare) row.querySelector(".s33sh").onclick = () => navigator.share({ files: [file], title: "SILAVU", text: specLine() }).catch(() => {});
-    $("#shotHint").textContent = canShare ? T("Download it, share it, or press and hold the picture.", "אפשר להוריד, לשתף, או ללחוץ לחיצה ארוכה על התמונה.") : T("Download it, or press and hold the picture to keep it.", "אפשר להוריד, או ללחוץ לחיצה ארוכה על התמונה כדי לשמור אותה.");
+    row.classList.add("s68");
+    const pngP = new Promise((r) => c.toBlob(r, "image/png"));
+    const canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] })), touch = matchMedia("(pointer: coarse)").matches, viaSheet = canShare && touch;
+    const hint = $("#shotHint"), base = T("Send it, copy it or save it.", "אפשר לשלוח, להעתיק או לשמור."); hint.setAttribute("aria-live", "polite");
+    const say = (t) => { hint.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => { hint.textContent = base; }, 4200); };
+    const sheet = (t) => { say(t); return navigator.share({ files: [file] }).catch(() => {}); };
+    const download = () => { const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
+    const I = {
+      wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.1 7.9c.3-.1.6 0 .7.3l.7 1.6c.1.3 0 .5-.1.7l-.5.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.4.3.7-.3 1-1.1 1.6-2.1 1.4-3-.6-5.4-3-6-6-.2-1 .4-1.9 1.3-2.2Z" fill="currentColor"/></svg>',
+      ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="17.1" cy="6.9" r="1" fill="currentColor"/></svg>',
+      cp: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.2" y="8.2" width="11.6" height="11.6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M15.8 8.2V6.4a2.2 2.2 0 0 0-2.2-2.2H6.4a2.2 2.2 0 0 0-2.2 2.2v7.2a2.2 2.2 0 0 0 2.2 2.2h1.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>',
+      sv: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.4-4.4M12 15l4.4-4.4M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
+    const tile = (k, en, he) => `<button type="button" class="s68b" data-k="${k}"><i>${I[k]}</i><span>${T(en, he)}</span></button>`;
+    row.innerHTML = tile("wa", "WhatsApp", "וואטסאפ") + tile("ig", "Instagram", "אינסטגרם") + tile("cp", "Copy", "העתקה") + tile("sv", "Save", "שמירה");
+    const link = location.origin + location.pathname + "#build";
+    row.querySelector('[data-k="wa"]').onclick = () => { if (viaSheet) sheet(T("Choose WhatsApp in the menu.", "בחרו וואטסאפ בתפריט.")); else { open("https://wa.me/?text=" + encodeURIComponent(T("My SILAVU design: ", "העיצוב שלי ב-SILAVU: ") + specLine() + "\n" + link), "_blank", "noopener"); } };
+    row.querySelector('[data-k="ig"]').onclick = () => { if (viaSheet) sheet(T("Choose Instagram in the menu.", "בחרו אינסטגרם בתפריט.")); else { download(); say(T("Saved. Post it from Instagram.", "נשמר. אפשר לפרסם מאינסטגרם.")); } };
+    row.querySelector('[data-k="cp"]').onclick = () => {
+      const fail = () => say(T("Press and hold the picture, then Copy.", "לחיצה ארוכה על התמונה ואז העתקה."));
+      try { if (!navigator.clipboard || typeof ClipboardItem !== "function") return fail();
+        navigator.clipboard.write([new ClipboardItem({ "image/png": pngP })]).then(() => say(T("Picture copied.", "התמונה הועתקה.")), fail); } catch (e) { fail(); } };
+    row.querySelector('[data-k="sv"]').onclick = () => { if (viaSheet) sheet(T("Choose Save Image in the menu.", "בחרו ״שמירת תמונה״ בתפריט.")); else { download(); say(T("Saved.", "נשמר.")); } };
+    hint.textContent = base;
     if (!sh.open) sh.showModal();
   } finally { if (btn) { btn.disabled = false; btn.removeAttribute("aria-busy"); } }
 }
