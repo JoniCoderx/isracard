@@ -319,6 +319,41 @@ export function createStudio(canvas, opt = {}) {
   const metalTarget = new THREE.Color(METALS.white.c);
   /* the clasp's broad flat faces read better a touch satin */
   const claspMat = new THREE.MeshPhysicalMaterial({ color: METALS.white.c, metalness: 1, roughness: 0.32, envMapIntensity: 1.6 });
+  /* test57: the SILAVU knot engraved on the clasp, both faces (the outer one and, read the right way round, the inner one).
+     Nothing is downloaded: the house's own knot path (#symb on the page) is drawn into a small height map at run time.
+     The cut is recessed: its walls catch the light as fine bright and dark edges, its floor is matt (rougher) and a
+     little deeper in tone, as a laser-cut mark in polished gold. */
+  const engraveTex = (() => { try {
+    const el = document.querySelector("#symb path"), d = el && el.getAttribute("d"); if (!d || !window.Path2D) return null;
+    const W = 1024, H = 1024, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+    x.fillStyle = "#000"; x.fillRect(0, 0, W, H);
+    const k = (H * 0.8) / 1000; x.filter = "blur(2.2px)"; x.setTransform(k, 0, 0, k, W / 2 - (875 * k) / 2, H / 2 - (1000 * k) / 2);
+    x.fillStyle = "#fff"; x.fill(new Path2D(d)); x.setTransform(1, 0, 0, 1, 0, 0); x.filter = "none";
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.flipY = true; return t;
+  } catch (e) { return null; } })();
+  if (engraveTex) {
+    claspMat.customProgramCacheKey = () => "silavu-engrave-1";
+    claspMat.onBeforeCompile = (sh) => {
+      sh.uniforms.uEng = { value: engraveTex };
+      sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vEP; varying vec3 vEN; varying vec3 vET; varying vec3 vEB;")
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvEP = position; vEN = normal; vET = normalize(normalMatrix * vec3(1.0, 0.0, 0.0)); vEB = normalize(normalMatrix * vec3(0.0, 0.0, 1.0));");
+      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
+uniform sampler2D uEng; varying vec3 vEP; varying vec3 vEN; varying vec3 vET; varying vec3 vEB;
+float engM = 0.0; vec2 engG = vec2(0.0); float engS = 1.0;`)
+        .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
+/* the top of the clasp, on the part the tongue leaves clear (x from -0.575 to 0.11): a square 0.62 across, centred */
+if (vEN.y > 0.9 && vEP.y < 0.335 && vEP.x < 0.1) {
+  vec2 euv = vec2(0.5 - (vEP.x + 0.235) / 0.62, vEP.z / 0.62 + 0.5); /* read from outside the bracelet: never mirrored */
+  vec2 e = vec2(1.8 / 1024.0);
+  engM = texture2D(uEng, euv).r;
+  engG = vec2(texture2D(uEng, euv + vec2(e.x, 0.0)).r - texture2D(uEng, euv - vec2(e.x, 0.0)).r, texture2D(uEng, euv + vec2(0.0, e.y)).r - texture2D(uEng, euv - vec2(0.0, e.y)).r);
+  roughnessFactor = mix(roughnessFactor, 0.58, engM);
+  diffuseColor.rgb *= mix(1.0, 0.62, engM);
+}`)
+        .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+if (engM > 0.0 || dot(engG, engG) > 0.0) { normal = normalize(normal + (-engG.x * vET + engG.y * vEB) * 2.4); }`);
+    };
+  }
   const diaMats = {};
   const diaMat = (cut) => diaMats[cut] || (diaMats[cut] = diamondMaterial(cubeRT.texture, stoneData(cut), quality));
 
