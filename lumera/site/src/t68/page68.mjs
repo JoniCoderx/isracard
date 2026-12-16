@@ -63,6 +63,11 @@ export function preview68(outDir) {
        '  function kick() { if (window.__n68glide) return; if (near && !raf) raf = requestAnimationFrame(frame); }'],
     ];
     for (const [x, y] of R) { if (h.split(x).length !== 2) { console.warn("test68: gallery " + x.slice(0, 60)); return; } h = h.replace(x, y); } }
+  /* the campaign gallery (owner, 16 Dec 2026: "the Monaco frame screams AI, take it down until we find another"):
+     the Monaco frame is gone from the row and from the whole-screen view */
+  { const n0 = h.length;
+    h = h.replace(/<button class="n42c"[^>]*data-film="noir47\/02-monaco[^"]*"[\s\S]*?<\/button>/, "").replace(/<figure data-film="noir47\/02-monaco[^"]*"[\s\S]*?<\/figure>/, "");
+    if (h.length === n0 || /noir42\/02-monaco|noir47\/02-monaco/.test(h)) { console.warn("test68: monaco"); return; } }
   h = h.replace(/data-film-m="noir47\/([0-9a-z-]+)-640\.mp4"/g, 'data-film-m="noir47/$1-856.mp4"').replace(/v\/(moment|icon|soul)-film-720\.mp4/g, "v/$1-film.mp4");
   if (/-640\.mp4|-film-720\.mp4/.test(h)) console.warn("test68: a small phone film is still referenced");
   const dir = path.join(outDir, "test68"); fs.mkdirSync(dir, { recursive: true });
