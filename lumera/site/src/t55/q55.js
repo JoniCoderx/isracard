@@ -24,7 +24,7 @@
     if (w !== cw || h !== ch) { cw = cv.width = w; ch = cv.height = h; lastKey = -1; } kick(); }
   var ed = function (x0, y0, x1, y1, rx, ry, rw, rh) { var g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, "#000"); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = g; ctx.fillRect(rx, ry, rw, rh); };
   function place(b) {
-    var w = phone ? cw * 1.75 : cw, h = w * b.height / b.width, capped = !phone && cw / ch > 2.4;
+    var w = phone ? cw * 1.5 : cw, h = w * b.height / b.width, capped = !phone && cw / ch > 2.4;
     if (capped) { h = ch * 1.04; w = h * b.width / b.height; }
     var hd = document.getElementById("header"), hb = hd ? hd.offsetHeight * (cw / (cv.clientWidth || cw)) : 0;
     /* the ring sits a little above the middle, leaving the lower part of the screen to the words */
@@ -42,7 +42,7 @@
         if (b0 && b1 && a1 !== a0 && fr > .02) { ctx.globalAlpha = fr; ctx.drawImage(b1, g.x, g.y, g.w, g.h); ctx.globalAlpha = 1; }
         if (g.capped) { var fx = g.w * .08; ed(g.x, 0, g.x + fx, 0, g.x - 1, 0, fx + 1, ch); ed(g.x + g.w, 0, g.x + g.w - fx, 0, g.x + g.w - fx, 0, fx + 1, ch); }
         var fb = Math.min(g.h * .26, ch * .32); if (g.y + g.h <= ch + 1) ed(0, g.y + g.h, 0, g.y + g.h - fb, 0, g.y + g.h - fb, cw, fb + 1);
-        if (g.y > g.hb + 2) { var ft = g.h * .16; ed(0, g.y, 0, g.y + ft, 0, g.y - 1, cw, ft + 1); } }
+        if (g.y > g.hb + 2) { var ft = g.h * (phone ? .3 : .16); ed(0, g.y, 0, g.y + ft, 0, g.y - 1, cw, ft + 1); } }
     }
     /* the words: the line rises once the panther has passed the ring, then THE SIGNATURE is typed beneath it */
     var t = Math.min(1, Math.max(0, (cur - .58) / .16)); t = t * t * (3 - 2 * t);
@@ -57,7 +57,7 @@
     (function step() { if (i <= txt.length) { out.textContent = txt.slice(0, i++); setTimeout(step, i === 1 ? 260 : 85 + Math.random() * 45); } else setTimeout(function () { el.classList.add("done"); }, 1400); })();
   }
   function loop(now) { raf = 0; var dt = lastT ? Math.min(100, now - lastT) : 16.7; lastT = now;
-    var k = 1 - Math.pow(.86, dt / 16.667), d = target - cur; cur = Math.abs(d) < .0004 ? target : cur + d * k; draw();
+    var k = 1 - Math.pow(phone ? .9 : .86, dt / 16.667), d = target - cur; cur = Math.abs(d) < .0004 ? target : cur + d * k; draw();
     if (cur !== target) raf = requestAnimationFrame(loop); else lastT = 0; }
   function kick() { if (!raf) raf = requestAnimationFrame(loop); }
   function onScroll() { /* the section starts under the gallery's lower part (no black gap to cross): the walk begins once the gallery has gone */
