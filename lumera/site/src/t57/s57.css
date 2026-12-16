@@ -15,3 +15,22 @@ html body section#build.d21.acc32s .b32stage .p48 { transition: opacity .28s eas
 @media (max-width: 760px) {
   html body #hero::before { background: linear-gradient(#000 0px, rgba(3,2,2,.86) 9px, rgba(5,4,3,.62) 22px, rgba(6,5,4,.46) 36px, rgba(6,5,4,.28) 67.5px, rgba(6,5,4,0) 150px) !important; }
 }
+/* the builder's enquiry button, "Halo": black glass with a gold edge along which a thread of light travels (faster
+   under the hand), a warm light above the pointer, the arrow leaving and returning on hover */
+@property --h57a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+html body section#build.d21.acc32s #d21-enq, html body section#build.d21.acc32s #d21-enq:hover {
+  --x: 50%; color: #f3ede2 !important; border: 1px solid transparent !important;
+  background: radial-gradient(170px 62px at var(--x) 0%, rgba(217,189,143,.24), rgba(217,189,143,0) 70%) padding-box,
+    linear-gradient(180deg, rgba(42,36,28,.94), rgba(9,8,6,.97)) padding-box,
+    conic-gradient(from var(--h57a), rgba(217,189,143,.2) 0deg, rgba(217,189,143,.2) 245deg, #fff6df 298deg, #d9bd8f 318deg, rgba(217,189,143,.2) 360deg) border-box !important;
+  box-shadow: inset 0 1px 0 rgba(255,240,210,.12), 0 14px 34px -14px rgba(0,0,0,.95), 0 0 24px -10px rgba(217,189,143,.25) !important;
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .4s cubic-bezier(.2,.8,.2,1) !important; }
+html body section#build.d21.acc32s #d21-enq:hover, html body section#build.d21.acc32s #d21-enq.h57on { box-shadow: inset 0 1px 0 rgba(255,240,210,.16), 0 18px 40px -14px rgba(0,0,0,.95), 0 0 34px -8px rgba(217,189,143,.38) !important; }
+html body section#build.d21.acc32s #d21-enq:active { transform: scale(.975) !important; }
+html body section#build.d21.acc32s #d21-enq:hover::before, html body section#build.d21.acc32s #d21-enq:hover::after,
+html body section#build.d21.acc32s #d21-enq.h57on::before, html body section#build.d21.acc32s #d21-enq.h57on::after { animation: h57fly .7s cubic-bezier(.2,.8,.2,1); }
+html[dir="rtl"] body section#build.d21.acc32s #d21-enq:hover::before, html[dir="rtl"] body section#build.d21.acc32s #d21-enq:hover::after,
+html[dir="rtl"] body section#build.d21.acc32s #d21-enq.h57on::before, html[dir="rtl"] body section#build.d21.acc32s #d21-enq.h57on::after { animation-name: h57flyr; }
+@keyframes h57fly { 45% { translate: 22px 0; opacity: 0; } 55% { translate: -14px 0; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
+@keyframes h57flyr { 45% { translate: -22px 0; opacity: 0; } 55% { translate: 14px 0; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html body section#build.d21.acc32s #d21-enq::before, html body section#build.d21.acc32s #d21-enq::after { animation: none !important; } }
