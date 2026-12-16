@@ -7,11 +7,6 @@
      [data-dv-more]                   the link to the selected shape's page (href and text follow the selection) */
 import { SHAPES, SHAPE_NAMES, SHAPE_SLUGS, createDiamondViewer } from "./diamond3d.js";
 
-const FAM = {
-  en: { brilliant: "Brilliant cut", step: "Step cut", mixed: "Mixed cut" },
-  he: { brilliant: "ליטוש בריליאנט", step: "ליטוש מדרגות", mixed: "ליטוש משולב" },
-};
-
 export function mount(main, ctx) {
   const lang = ctx.lang === "he" ? "he" : "en", offs = [], viewers = [];
   const on = (el, ev, f, o) => { el.addEventListener(ev, f, o); offs.push(() => el.removeEventListener(ev, f, o)); };
@@ -69,6 +64,7 @@ export function mount(main, ctx) {
     function setLight(az, el) {
       laz = az; lel = Math.max(0.08, Math.min(Math.PI / 2, el)); v.setLight(laz, lel);
       if (dot) { const r = 1 - lel / (Math.PI / 2); dot.style.transform = `translate(${(Math.sin(laz) * r * 50).toFixed(2)}%, ${(Math.cos(laz) * r * 50).toFixed(2)}%)`; dot.parentElement.style.setProperty("--r", r.toFixed(3)); }
+      if (pad) pad.setAttribute("aria-valuenow", String(Math.round(((laz * 180) / Math.PI + 360) % 360)));
       if (pad) pad.setAttribute("aria-valuetext", (lang === "he" ? "כיוון " : "Direction ") + Math.round(((laz * 180) / Math.PI + 360) % 360) + "°, " + (lang === "he" ? "גובה " : "height ") + Math.round((lel * 180) / Math.PI) + "°");
     }
     if (pad) {
@@ -88,7 +84,7 @@ export function mount(main, ctx) {
 
   // the index stills: a gentle reveal as they enter (once)
   const io = "IntersectionObserver" in window ? new IntersectionObserver((ents) => { for (const en of ents) if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }, { rootMargin: "0px 0px -8% 0px" }) : null;
-  main.querySelectorAll(".dl-rise").forEach((el) => { if (io && !reduce) io.observe(el); else el.classList.add("in"); });
+  main.querySelectorAll(".dl-index").forEach((ul) => { if (io && !reduce) { ul.classList.add("dl-anim"); ul.querySelectorAll(".dl-rise").forEach((el) => io.observe(el)); } });
 
   return () => { offs.forEach((f) => f()); viewers.forEach((v) => v.dispose()); if (io) io.disconnect(); };
 }

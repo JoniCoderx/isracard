@@ -296,7 +296,7 @@ function solidData(shape) {
   // centre and scale: the longest face-up dimension becomes 1
   const all = faces.flatMap((f) => f.v); const bb = new THREE.Box3().setFromPoints(all);
   if (mirror) { bb.max.x = Math.max(bb.max.x, -bb.min.x); }
-  const size = new THREE.Vector3(); bb.getSize(size); const k = 1 / Math.max(size.x, size.z), cen = new THREE.Vector3(); bb.getCenter(cen); if (mirror) cen.x = 0;
+  const size = new THREE.Vector3(); bb.getSize(size); const k = 1 / Math.max(size.x, size.z, 0.8 * Math.hypot(size.x, size.z)), cen = new THREE.Vector3(); bb.getCenter(cen); if (mirror) cen.x = 0;
   const pl = used.map((p) => { const q = planes[p]; return { n: q.n.clone(), d: (q.d - q.n.dot(cen)) * k, tag: q.tag }; });
   faces = faces.map((f) => ({ v: f.v.map((p) => p.clone().sub(cen).multiplyScalar(k)), pl: idx.get(f.pl) }));
   // mesh: fan triangles, flat normals; the heart's west half and its mirror
@@ -311,7 +311,7 @@ function solidData(shape) {
   const ys = all.map((p) => p.y); const depth = (Math.max(...ys) - Math.min(...ys));
   const facets = faces.filter((f) => f.pl !== mirrorId).length * (mirror ? 2 : 1) - (mirror ? faces.filter((f) => f.pl !== mirrorId && Math.abs(pl[f.pl].n.x) < 1e-6).length : 0);
   return (SOLID[shape] = { pos: new Float32Array(pos), nor: new Float32Array(nor), edges: new Float32Array(edges), planes: arr, count: Math.min(96, pl.length), mirror: mirrorId,
-    facets, depthPct: depth / size.x * 100, outline: o, radius: Math.sqrt(0.25 + (depth * k) ** 2 / 4 + 0.25) });
+    facets, depthPct: depth / size.x * 100, faceUp: { L: size.z * k, W: size.x * k }, outline: o, radius: Math.sqrt(0.25 + (depth * k) ** 2 / 4 + 0.25) });
 }
 
 /* the face-up outline as an SVG path (north up), for drawings and the fallback */
@@ -324,18 +324,23 @@ export function outlinePath(shape, size = 100) {
   return d + "Z";
 }
 export function facetCount(shape) { return solidData(shape).facets; }
+/* the stone's face-up length (north–south) and width in viewer units at setScale(1); for true relative sizes, e.g.
+   const u = faceUpSize("oval"); v.setScale(lengthMM / (u.L * mmPerUnit))  — with one mmPerUnit for every stone shown */
+export function faceUpSize(shape) { const f = solidData(shape).faceUp; return { L: f.L, W: f.W }; }
 
 /* ───────────────────────── the studio and the stone's material ───────────────────────── */
 function studioScene() {
   const s = new THREE.Scene(); s.background = new THREE.Color(0x000000);
   const box = (w, h, x, y, z, I, col = [1, 1, 1]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col[0] * I, col[1] * I, col[2] * I), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
-  box(6.5, 6.5, 0, 9, 0, 1.7);                        // the overhead softbox
-  box(2, 10, -9, 3, 2, 2.6, [1, 0.97, 0.92]);         // tall strips left and right
-  box(2, 10, 9, 3, -2, 2.6, [0.94, 0.97, 1]);
-  box(10, 1, 0, 2, -9, 1.6);                          // a long strip behind
-  box(6, 1.6, 0, -2, 9, 0.5, [1, 0.95, 0.88]);        // a low warm card in front
+  // a ring of softboxes high around the stone, the zenith left dark (where the camera would be): the table and the
+  // crown then read as crisp light and dark, as in a real studio photograph
+  for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU + 0.3, el = 0.7, r = 9; box(3.6, 3.6, Math.cos(a) * Math.cos(el) * r, Math.sin(el) * r, Math.sin(a) * Math.cos(el) * r, i % 2 ? 1.5 : 2.1, i % 3 ? [1, 0.98, 0.95] : [0.95, 0.97, 1]); }
+  box(2, 10, -9, 3, 2, 2.2, [1, 0.97, 0.92]);         // tall strips left and right
+  box(2, 10, 9, 3, -2, 2.2, [0.94, 0.97, 1]);
+  box(10, 1, 0, 2, -9, 1.4);                          // a long strip behind
+  box(6, 1.6, 0, -2, 9, 0.45, [1, 0.95, 0.88]);       // a low warm card in front
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 72; i++) { const u = rnd() * TAU, v = Math.acos(rnd() * 1.5 - 0.5), r = 8, sz = 0.16 + rnd() * 0.3; box(sz, sz, Math.sin(v) * Math.cos(u) * r, Math.cos(v) * r, Math.sin(v) * Math.sin(u) * r, 4 + rnd() * 7); }
+  for (let i = 0; i < 80; i++) { const u = rnd() * TAU, v = 0.35 + rnd() * 1.6, r = 8, sz = 0.16 + rnd() * 0.3; box(sz, sz, Math.sin(v) * Math.cos(u) * r, Math.cos(v) * r, Math.sin(v) * Math.sin(u) * r, 4 + rnd() * 7); }
   const fl = new THREE.Mesh(new THREE.CircleGeometry(14, 32), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.03, 0.029, 0.028) })); fl.rotation.x = -Math.PI / 2; fl.position.y = -4; s.add(fl);
   return s;
 }
@@ -405,7 +410,7 @@ export function createDiamondViewer(canvas, opts = {}) {
   let resolveReady; const ready = new Promise((r) => (resolveReady = r));
   let readyDone = false; const announce = (info) => { if (readyDone) return; readyDone = true; resolveReady(info); try { opts.onReady && opts.onReady(info); } catch (e) { console.error(e); } };
   const setFallback = (on) => { canvas.style.backgroundImage = on ? `url("${FALLBACK(st.shape)}")` : ""; };
-  canvas.style.backgroundRepeat = "no-repeat"; canvas.style.backgroundPosition = "center"; canvas.style.backgroundSize = "auto 64%";
+  canvas.style.backgroundRepeat = "no-repeat"; canvas.style.backgroundPosition = "center"; canvas.style.backgroundSize = "contain";
   setFallback(true);
   canvas.setAttribute("role", "img");
   const label = () => canvas.setAttribute("aria-label", lang === "he" ? `יהלום בליטוש ${SHAPE_NAMES[st.shape][1]}, מודל תלת־ממדי` : `${SHAPE_NAMES[st.shape][0]} diamond, interactive 3D model`);
@@ -427,7 +432,7 @@ export function createDiamondViewer(canvas, opts = {}) {
     const S = solidData(shape), g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(S.pos, 3)); g.setAttribute("normal", new THREE.BufferAttribute(S.nor, 3)); g.computeBoundingSphere();
     const m = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, transparent: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
-      uniforms: { uEnv: { value: envRT.texture }, uPlanes: { value: S.planes }, uN: { value: S.count }, uMir: { value: S.mirror }, uBright: { value: 1.55 }, uDisp: Q.disp, uB: Q.bounces,
+      uniforms: { uEnv: { value: envRT.texture }, uPlanes: { value: S.planes }, uN: { value: S.count }, uMir: { value: S.mirror }, uBright: { value: 1.7 }, uDisp: Q.disp, uB: Q.bounces,
         uEnvRot: U.envRot, uKeyDir: U.keyDir, uKey: U.key, uWipe: { value: new THREE.Vector4(0, 40, 1, 0) }, uWipeC: U.wipeC, uWipeDir: U.wipeDir, uFade: { value: 1 } } });
     const mesh = new THREE.Mesh(g, m); const eg = new THREE.BufferGeometry(); eg.setAttribute("position", new THREE.BufferAttribute(S.edges, 3));
     const lines = new THREE.LineSegments(eg, edgeMat); mesh.add(lines);

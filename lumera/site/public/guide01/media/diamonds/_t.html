@@ -1,10 +1,10 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" } }</script>
-<style>body{margin:0;background:#000;display:grid;grid-template-columns:repeat(var(--c,4),1fr);gap:0} canvas{width:100%;aspect-ratio:1;display:block} p{color:#888;font:12px sans-serif;margin:0;position:absolute}</style></head><body>
+<style>body{margin:0;background:var(--bg,#000);display:grid;grid-template-columns:repeat(var(--c,4),1fr);gap:0} canvas{width:100%;aspect-ratio:1;display:block} p{color:#888;font:12px sans-serif;margin:0;position:absolute}</style></head><body>
 <script type="module">
 import { SHAPES, createDiamondViewer } from "../../js/diamond3d.js";
 const q = new URLSearchParams(location.search), list = (q.get("s") || SHAPES.join(",")).split(","), tilt = +(q.get("tilt") || 0), edges = +(q.get("edges")||0);
-document.body.style.setProperty("--c", q.get("c") || 4);
+document.body.style.setProperty("--c", q.get("c") || 4); if (q.get("bg")) document.body.style.setProperty("--bg", q.get("bg"));
 window.V = [];
 for (const s of list) { const c = document.createElement("canvas"); document.body.appendChild(c); const v = createDiamondViewer(c, { shape: s, autoRotate: false, quality: q.get("q") || "high" }); v.setRotation(+(q.get("yaw")||0.3)); v.setTilt(tilt); if (edges) v.setEdges(1); if (q.get("zoom")) v.setZoom(+q.get("zoom")); if (q.get("light")) v.setLight(...q.get("light").split(",").map(Number)); V.push(v); }
 window.allReady = Promise.all(V.map(v => v.ready));
