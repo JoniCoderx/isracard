@@ -1,0 +1,18 @@
+/* /test54/: the panther on a scroll: the screen holds still, and as the page is scrolled the panther walks in from the
+   screen's own edge, passes behind ICON and leaves by the other; edge to edge on every screen, no fades at the sides.
+   A short hold (about one and a third screens of scrolling), the line rising once the panther has passed. */
+#pan54 { position: relative; height: 235svh; background: #000; margin: 0; padding: 0; color: #f3ede2; font-family: "Jost", "Heebo", system-ui, sans-serif; }
+#pan54 .q54pin { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #000; }
+#pan54 canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#pan54 .q54t { position: absolute; left: 0; right: 0; bottom: clamp(28px, 7svh, 84px); display: grid; justify-items: center; text-align: center; padding: 0 24px; pointer-events: none;
+  opacity: var(--t, 0); transform: translateY(calc((1 - var(--t, 0)) * 18px)); }
+#pan54.lit .q54t { pointer-events: auto; }
+#pan54 .q54t small { display: block; font-size: .7rem; letter-spacing: .32em; text-transform: uppercase; color: #b8935f; }
+html[data-ns] #pan54 .q54t small { letter-spacing: 0; font-size: .86rem; }
+#pan54 .q54t h2 { margin: 12px 0 22px; font-family: "Jost", "Heebo", sans-serif; font-weight: 300; text-transform: none; letter-spacing: .01em; line-height: 1.12; font-size: clamp(1.6rem, 3vw, 2.8rem); color: #f3ede2; max-width: 22ch; text-wrap: balance; text-shadow: 0 2px 24px rgba(0,0,0,.8); }
+#pan54 .q54go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 34px; border: 1px solid rgba(243,237,226,.38); border-radius: 999px; color: #f3ede2; text-decoration: none; font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; background: rgba(0,0,0,.35); transition: background .2s ease, color .2s ease, border-color .2s ease; }
+html[data-ns] #pan54 .q54go { letter-spacing: 0; font-size: .95rem; }
+#pan54 .q54go:hover { background: #f3ede2; color: #0a0908; border-color: #f3ede2; }
+#pan54 .q54go:active { scale: .97; }
+@media (max-width: 760px) { #pan54 { height: 200svh; } #pan54 .q54t { bottom: max(84px, 12svh); } }
+@media (prefers-reduced-motion: reduce) { #pan54 { height: auto; } #pan54 .q54pin { position: relative; } #pan54 .q54t { opacity: 1; transform: none; pointer-events: auto; } }
