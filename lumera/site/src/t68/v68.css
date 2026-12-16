@@ -1,0 +1,20 @@
+/* test68 (owner, 16 Dec 2026, phone: "give it more room, and put 3D / Detail on the right or under something, so it reads
+   more logically"): on a phone the piece's stage is taller, and under it the hint and the view switch share one quiet
+   row (the hint at the start, the switch at the end, smaller) instead of two centred rows stacked under each other. */
+@media (max-width: 760px) {
+  html body section#build.d21.acc32s.acc32s:not(.wearing) .b32l > .b32stage { height: clamp(212px, 29svh, 250px) !important; }
+  html body section#build.d21.acc32s.acc32s .b32l.b32l { display: grid !important; grid-template-columns: 1fr auto; grid-template-areas: "st st" "hi vi"; align-items: center; column-gap: 12px; }
+  html body section#build.d21.acc32s.acc32s .b32l > .b32stage { grid-area: st !important; }
+  html body section#build.d21.acc32s.acc32s .b32l nav.views.views {
+    grid-area: vi !important; justify-self: end !important; margin: 6px 0 4px !important; padding: 3px !important; align-self: center !important;
+  }
+  html body section#build.d21.acc32s.acc32s .b32l nav.views.views button:not(.ic) {
+    min-height: 36px !important; height: 36px; padding: 0 14px !important; font-size: .76rem !important;
+  }
+  html body section#build.d21.acc32s.acc32s .b32l .b32hint.b32hint {
+    grid-area: hi !important; justify-self: start !important; margin: 6px 0 4px !important; font-size: .72rem !important; transform: none !important;
+  }
+  html body section#build.d21.acc32s.acc32s .b32l .b32hint.b32hint svg { width: 22px; height: auto; }
+  /* the pinch is the piece's now, so the canvas never hands a gesture to the page */
+  html body section#build.d21.acc32s.acc32s .b32stage canvas { touch-action: none !important; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+}

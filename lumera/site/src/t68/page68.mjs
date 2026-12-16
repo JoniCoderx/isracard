@@ -19,6 +19,11 @@ export function preview68(outDir) {
     ['<source media="(max-width:899px)" srcset="img/hero-desire4k-1600.jpg 1600w, img/hero-desire4k-1920.jpg 1920w" sizes="100vw">', '<source media="(max-width:899px)" srcset="v68/desert-v-poster.jpg">'],
   ];
   for (const [x, y] of R) { if (h.indexOf(x) < 0) { console.warn("test68: not found " + x.slice(0, 80)); return; } h = h.split(x).join(y); }
+  /* the phone builder: its own copy of the builder script (public/d68, the piece takes every touch on it) and the larger stage */
+  for (const [x, y] of [['src="d60/design21.js"', 'src="d68/design21.js"'], ['"d60/engine.js", "d60/ui.js", "d60/design21.js"', '"d68/engine.js", "d68/ui.js", "d68/design21.js"']]) {
+    if (h.indexOf(x) < 0) { console.warn("test68: not found " + x); return; } h = h.split(x).join(y); }
+  if (h.split("</head>").length !== 2) { console.warn("test68: head"); return; }
+  h = h.replace("</head>", "<style>" + fs.readFileSync(new URL("./v68.css", import.meta.url), "utf8") + "</style></head>");
   h = h.replace(/data-film-m="noir47\/([0-9a-z-]+)-640\.mp4"/g, 'data-film-m="noir47/$1-856.mp4"').replace(/v\/(moment|icon|soul)-film-720\.mp4/g, "v/$1-film.mp4");
   if (/-640\.mp4|-film-720\.mp4/.test(h)) console.warn("test68: a small phone film is still referenced");
   const dir = path.join(outDir, "test68"); fs.mkdirSync(dir, { recursive: true });
