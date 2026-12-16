@@ -1,0 +1,24 @@
+/* /test53/: after the builder, the ICON ring on black, a black panther passing behind it (the house's film, 10s loop).
+   One screen, no pin, no waiting: the film plays as it comes into view, its line and link right beneath it. */
+#pan53 { position: relative; background: #000; color: #f3ede2; padding: clamp(8px, 2vw, 32px) 0 clamp(48px, 7vw, 96px); margin: 0; overflow: hidden; font-family: "Jost", "Heebo", system-ui, sans-serif; }
+#pan53 .p53v { position: relative; width: min(100%, calc(62svh * 1920 / 1084), 1680px); aspect-ratio: 1920 / 1084; margin: 0 auto; background: #000;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(#000 0, #000 72%, transparent 100%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(#000 0, #000 72%, transparent 100%); mask-composite: intersect; }
+#pan53 .p53v video, #pan53 .p53v img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+#pan53 .p53v img { transition: opacity .6s ease; }
+#pan53 .p53v.on img { opacity: 0; }
+#pan53 .p53t { display: grid; justify-items: center; text-align: center; gap: 0; padding: 0 24px; margin-top: clamp(-40px, -2.5vw, -12px); position: relative; }
+#pan53 .p53t small { display: block; font-size: .7rem; letter-spacing: .32em; text-transform: uppercase; color: #b8935f; }
+html[data-ns] #pan53 .p53t small { letter-spacing: 0; font-size: .86rem; }
+#pan53 .p53t h2 { margin: 14px 0 26px; font-family: "Jost", "Heebo", sans-serif; font-weight: 300; text-transform: none; letter-spacing: .01em; line-height: 1.12; font-size: clamp(1.6rem, 3vw, 2.8rem); color: #f3ede2; max-width: 22ch; text-wrap: balance; }
+#pan53 .p53go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 34px; border: 1px solid rgba(243,237,226,.38); border-radius: 999px; color: #f3ede2; text-decoration: none; font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+html[data-ns] #pan53 .p53go { letter-spacing: 0; font-size: .95rem; }
+#pan53 .p53go:hover { background: #f3ede2; color: #0a0908; border-color: #f3ede2; }
+#pan53 .p53go:active { scale: .97; }
+@media (max-width: 760px) {
+  #pan53 { padding: 0 0 56px; }
+  #pan53 .p53v { width: 132%; margin-left: -16%; }
+  #pan53 .p53t { margin-top: 4px; }
+}
+/* SILAVU NOIR follows straight on (its curtain rose over the chameleon's long tail; here there is none to cover) */
+html body #noir42 { margin-top: 0 !important; padding-top: clamp(16px, 4svh, 48px) !important; }
