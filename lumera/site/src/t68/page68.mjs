@@ -24,6 +24,10 @@ export function preview68(outDir) {
     if (h.indexOf(x) < 0) { console.warn("test68: not found " + x); return; } h = h.split(x).join(y); }
   if (h.split("</head>").length !== 2) { console.warn("test68: head"); return; }
   h = h.replace("</head>", "<style>" + fs.readFileSync(new URL("./v68.css", import.meta.url), "utf8") + "</style></head>");
+  /* the enquiry's line in two sentences, each on its own line (a line break the language switch keeps) */
+  { const x = `data-en="Tell us what you envision. We'll take care of the rest." data-he="ספרו לנו מה אתם מדמיינים. את השאר נעשה אנחנו.">Tell us what you envision. We'll take care of the rest.<`;
+    if (h.indexOf(x) < 0) { console.warn("test68: concierge line"); return; }
+    h = h.split(x).join(`data-en="Tell us what you envision.&#10;We'll take care of the rest." data-he="ספרו לנו מה אתם מדמיינים.&#10;את השאר נעשה אנחנו.">Tell us what you envision.\nWe'll take care of the rest.<`); }
   /* the social icons' one light, when the footer first comes into view */
   if (h.split("</body>").length !== 2) { console.warn("test68: body"); return; }
   h = h.replace("</body>", '<script>(function(){if(!("IntersectionObserver" in window))return;var l=[].slice.call(document.querySelectorAll("#end .f13soc"));var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("s68in");io.unobserve(e.target);}});},{threshold:.6});l.forEach(function(u){io.observe(u);});})();</script></body>');
