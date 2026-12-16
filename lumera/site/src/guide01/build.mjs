@@ -59,7 +59,7 @@ function render(p) {
 <meta name="description" content="${esc(p.description)}">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="${ORIGIN}${p.path}">
-${p.alt ? `<link rel="alternate" hreflang="en" href="${ORIGIN}${enPath}">
+${p.alt != null ? `<link rel="alternate" hreflang="en" href="${ORIGIN}${enPath}">
 <link rel="alternate" hreflang="he" href="${ORIGIN}${hePath}">
 <link rel="alternate" hreflang="x-default" href="${ORIGIN}${enPath}">` : ""}
 <meta property="og:type" content="article">
@@ -85,7 +85,7 @@ ${he ? `<link rel="preload" as="font" type="font/woff2" href="${site}fonts/heebo
   <a class="g-brand" href="${rel}${home}" aria-label="${he ? "SILAVU, המדריך" : "SILAVU, The Guide"}"><svg class="g-mk" viewBox="0 0 875 1000" aria-hidden="true"><use href="#symb"/></svg><span class="g-wm">SILAVU</span><span class="g-sub">${he ? "המדריך" : "The Jewellery Guide"}</span></a>
   <nav class="g-ch" aria-label="${he ? "פרקים" : "Chapters"}">${nav}</nav>
   <div class="g-tools">
-    ${p.alt ? `<a class="g-lang" href="${rel}${p.alt}" hreflang="${he ? "en" : "he"}" lang="${he ? "en" : "he"}" data-alt>${he ? "EN" : "עב"}</a>` : ""}
+    ${p.alt != null ? `<a class="g-lang" href="${rel}${p.alt}" hreflang="${he ? "en" : "he"}" lang="${he ? "en" : "he"}" data-alt>${he ? "EN" : "עב"}</a>` : ""}
     <a class="g-cta" href="${site}test59/#concierge">${he ? "פגישה פרטית" : "Private viewing"}</a>
   </div>
 </header>
@@ -122,9 +122,9 @@ export async function build() {
     if (p.path == null) throw new Error("page without path"); for (const k of ["lang", "title", "description", "body"]) if (!p[k]) throw new Error(`page ${p.path || "?"}: missing ${k}`);
     const d = path.join(OUT, p.path); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, "index.html"), render(p));
   }
-  for (const p of all) if (p.alt && !seen.has(p.alt)) console.warn("missing alternate " + p.alt + " for " + p.path);
+  for (const p of all) if (p.alt != null && !seen.has(p.alt)) console.warn("missing alternate " + p.alt + " for " + p.path);
   const sm = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
-    all.map((p) => `  <url><loc>${ORIGIN}${p.path}</loc>${p.alt ? `<xhtml:link rel="alternate" hreflang="${p.lang === "he" ? "en" : "he"}" href="${ORIGIN}${p.alt}"/><xhtml:link rel="alternate" hreflang="${p.lang}" href="${ORIGIN}${p.path}"/>` : ""}</url>`).join("\n") + "\n</urlset>\n";
+    all.map((p) => `  <url><loc>${ORIGIN}${p.path}</loc>${p.alt != null ? `<xhtml:link rel="alternate" hreflang="${p.lang === "he" ? "en" : "he"}" href="${ORIGIN}${p.alt}"/><xhtml:link rel="alternate" hreflang="${p.lang}" href="${ORIGIN}${p.path}"/>` : ""}</url>`).join("\n") + "\n</urlset>\n";
   fs.writeFileSync(path.join(OUT, "sitemap.xml"), sm);
   console.log(`guide01: ${all.length} pages written`);
   return all;

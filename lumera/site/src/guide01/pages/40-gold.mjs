@@ -58,7 +58,7 @@ function purityScale(L) {
   </div>
   <div class="gd-comb" aria-hidden="true">${COMB}</div>
   <p class="gd-comb-cap" aria-hidden="true"><span>${he ? "24 חלקים" : "24 parts"}</span><span>${he ? "זהב" : "gold"} <i class="sw g"></i> ${he ? "סגסוגת" : "alloy"} <i class="sw a"></i></span></p>
-  <div class="gd-ruler" aria-hidden="true"><span class="gd-ruler-mk" style="--x:.75"></span>${[375, 585, 750, 875, 916, 999].map((f) => `<b style="--x:${f / 1000}">${f}</b>`).join("")}<em style="--x:0">0</em><em style="--x:1">1000</em></div>
+  <div class="gd-ruler" aria-hidden="true">${[375, 585, 750, 875, 916, 999].map((f) => `<b style="--x:${f / 1000}"></b>`).join("")}<span class="gd-ruler-mk" style="--x:.75"><span data-gd-mk>750</span></span><em>0</em><em>1000 ‰</em></div>
   <div class="gd-kts" role="group" aria-label="${he ? "בחרו קראט" : "Choose a karat"}">
     ${KTS.map((k) => `<button type="button" data-k="${k}" aria-pressed="${k === 18}">${he ? `${k} <small>קראט</small>` : `${k}K`}</button>`).join("")}
   </div>

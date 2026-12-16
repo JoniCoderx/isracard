@@ -62,7 +62,7 @@ export function mount(main, ctx) {
       scale.querySelector("[data-gd-pct]").textContent = d[1]; scale.querySelector("[data-gd-kt]").textContent = k;
       out.textContent = d[2];
       bars.forEach((b, i) => b.classList.toggle("on", i < k));
-      const mk = scale.querySelector(".gd-ruler-mk"); if (mk) mk.style.setProperty("--x", (+d[0] / 1000).toFixed(4));
+      const mk = scale.querySelector(".gd-ruler-mk"); if (mk) { mk.style.setProperty("--x", (+d[0] / 1000).toFixed(4)); mk.firstElementChild.textContent = d[0]; mk.classList.toggle("end", +d[0] > 900); }
       scale.querySelectorAll("[data-k]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.k === k)));
     };
     scale.querySelectorAll("[data-k]").forEach((b) => on(b, "click", () => set(+b.dataset.k)));

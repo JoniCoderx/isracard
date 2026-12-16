@@ -40,10 +40,10 @@ function article(p, headline, extra = {}) {
     mainEntityOfPage: ORIGIN + p.path, publisher: ORG, author: ORG, isPartOf: { "@type": "WebSite", name: "SILAVU — The Jewellery Guide", url: ORIGIN }, ...extra };
 }
 function closing(he, extra = "") {
-  return `<section class="g-next g-wrap dt-close"><p class="g-k">${he ? "הצעד הבא" : "When you are ready"}</p>
+  return `<section class="dt-close g-wrap"><div class="g-next"><p class="g-k">${he ? "הצעד הבא" : "When you are ready"}</p>
   <h2 class="g-h2">${he ? "יהלום נבחר בעיניים, לא בטבלה." : "A diamond is chosen with the eyes, not the spreadsheet."}</h2>
   <p class="g-lede">${he ? "הכלים כאן נותנים שפה ופרופורציה. ההחלטה עצמה נעשית מול אבנים אמיתיות, באור אמיתי, עם מי שיודע להראות את ההבדלים." : "These tools give you the vocabulary and the proportions. The decision itself is made in front of real stones, in real light, with someone who can show you the differences."}</p>
-  <div class="g-acts"><a class="g-btn solid" href="@@/test59/#concierge">${he ? "קביעת פגישה פרטית" : "Book a private viewing"} ${ARROW}</a>${extra}</div></section>`;
+  <div class="g-acts"><a class="g-btn solid" href="@@/test59/#concierge">${he ? "קביעת פגישה פרטית" : "Book a private viewing"} ${ARROW}</a>${extra}</div></div></section>`;
 }
 const css = `<link rel="stylesheet" href="@/assets/dtools.css">`;
 const SRC = {
@@ -224,7 +224,7 @@ ${toolNav("4cs", he)}
     <p class="g-small">${L("Diameters are approximate and depend on proportions. See every shape, true to scale, in the", "הקטרים משוערים ותלויים בפרופורציות. כל הצורות, בקנה מידה אמיתי, ב")} <a href="@/${pre}diamonds/carat-size/">${L("Carat Visualizer", "המחשת הקראט")}</a>.</p>
   </div>
   <figure class="dt-cview" data-caratmini>
-    <svg viewBox="-12 -12 24 24" role="img" aria-label="${L("Outline of the selected weight compared with a one-carat round", "קו המתאר של המשקל שנבחר בהשוואה לבריליאנט של קראט אחד")}"><circle class="ref" r="3.25"/><circle class="cur" r="3.25"/><text class="lbl" x="0" y="-9.2" text-anchor="middle">1 ct</text></svg>
+    <svg viewBox="-7 -7 14 14" role="img" aria-label="${L("Outline of the selected weight compared with a one-carat round", "קו המתאר של המשקל שנבחר בהשוואה לבריליאנט של קראט אחד")}"><circle class="cur" r="3.25"/><circle class="ref" r="3.25"/><text class="lbl cl" x="0" y="4.6" text-anchor="middle">1.00 ct</text></svg>
     <figcaption class="g-small">${L("Dashed: 1 ct round (≈ 6.5 mm). Solid: the weight you choose.", "קו מקווקו: עגול של קראט אחד (≈ 6.5 מ\"מ). קו מלא: המשקל שבחרתם.")}</figcaption>
   </figure>
  </div>

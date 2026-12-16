@@ -35,14 +35,14 @@ export function trace(S, x0, tilt) {
   const P = S.P, d0 = [Math.sin(tilt * D), -Math.cos(tilt * D)], y0 = 2, sx = x0 - d0[0] / -d0[1] * y0;
   const h = hit([sx, y0], d0, P, -1); if (!h || h.i > 2) return null;
   let o = [sx + d0[0] * h.t, y0 + d0[1] * h.t];
-  const pts = [[o[0] - d0[0] * 1.3, o[1] - d0[1] * 1.3], o.slice()];
+  const pts = [[o[0] - d0[0] * .75, o[1] - d0[1] * .75], o.slice()];
   let d = refract(d0, h.n, 1, N), last = h.i, out = null;
   for (let k = 0; k < 10; k++) {
     const g = hit(o, d, P, last); if (!g) break;
     o = [o[0] + d[0] * g.t, o[1] + d[1] * g.t]; pts.push(o.slice());
     const cos = dot(d, g.n), inc = Math.acos(Math.min(1, Math.abs(cos))) / D;
     if (inc > CRIT) { d = [d[0] - 2 * cos * g.n[0], d[1] - 2 * cos * g.n[1]]; last = g.i; continue; }
-    const e = refract(d, g.n, N, 1); out = { d: e, crown: g.i <= 2 }; pts.push([o[0] + e[0] * 1.1, o[1] + e[1] * 1.1]); break;
+    const e = refract(d, g.n, N, 1); out = { d: e, crown: g.i <= 2 }; pts.push([o[0] + e[0] * .8, o[1] + e[1] * .8]); break;
   }
   const kind = !out ? "trap" : !out.crown ? "leak" : Math.acos(Math.max(-1, Math.min(1, out.d[1]))) / D <= 30 ? "ret" : "wide";
   return { pts, kind };
@@ -56,7 +56,7 @@ export function score(pa, ca = 34.5) { // light from −10°…+10° (2.5° step
 function mountRay(fig, he) {
   const svg = fig.querySelector(".dt-ray-svg"), pa = fig.querySelector("#ray-pa"), tl = fig.querySelector("#ray-tl");
   const paO = fig.querySelector("#ray-pa-o"), tlO = fig.querySelector("#ray-tl-o"), out = fig.querySelector("#ray-out");
-  svg.setAttribute("viewBox", "-1.35 -1.25 2.7 2.65");
+  svg.setAttribute("viewBox", "-1.35 -1.12 2.7 2.42");
   const pct = (v) => Math.round(v * 100) + "%";
   let raf = 0, tOut = 0;
   function draw() {
@@ -64,8 +64,8 @@ function mountRay(fig, he) {
     const a = +pa.value, t = +tl.value, S = stone(a), P = S.P;
     const poly = P.map((p) => `${p[0].toFixed(4)},${(-p[1]).toFixed(4)}`).join(" ");
     let paths = "";
-    for (let i = 0; i < 15; i++) {
-      const r = trace(S, -0.9 + i * (1.8 / 14), t); if (!r) continue;
+    for (let i = 0; i < 11; i++) {
+      const r = trace(S, -0.9 + i * (1.8 / 10), t); if (!r) continue;
       const q = r.pts.map((p) => [p[0], -p[1]]), n = q.length;
       paths += `<path class="in" d="M${q[0][0].toFixed(3)} ${q[0][1].toFixed(3)}L${q[1][0].toFixed(3)} ${q[1][1].toFixed(3)}"/>`;
       if (n > 2) paths += `<path class="ins" d="M${q.slice(1, n - (r.kind === "trap" ? 0 : 1)).map((p) => p[0].toFixed(3) + " " + p[1].toFixed(3)).join("L")}"/>`;
@@ -74,7 +74,7 @@ function mountRay(fig, he) {
     const hp = S.hp, lab = (x, y, s, cls = "") => `<text class="lbl ${cls}" x="${x}" y="${y}">${s}</text>`;
     const ar = 0.34, arc = `<path class="ang" d="M${(1 - ar).toFixed(3)} 0A${ar} ${ar} 0 0 0 ${(1 - ar * Math.cos(a * D)).toFixed(3)} ${(ar * Math.sin(a * D)).toFixed(3)}"/>`; // the pavilion angle at the right girdle
     svg.innerHTML = `<g class="dt-ray-g"><polygon class="stone" points="${poly}"/><path class="gird" d="M-1.25 0H1.25"/>${arc}${paths}</g>` +
-      lab(0.6, 0.2, `${a.toFixed(1)}°`, "pa") + lab(-1.3, -1.12, he ? "אור" : "light", "lt");
+      lab(1.04, 0.3, `${a.toFixed(1)}°`, "pa") + lab(-1.3, -1.0, he ? "אור ↓" : "light ↓", "lt");
     paO.textContent = a.toFixed(1) + "°"; tlO.textContent = (t > 0 ? "+" : "") + t + "°";
     clearTimeout(tOut); tOut = setTimeout(() => announce(a), 120);
   }
@@ -152,9 +152,9 @@ function incSVG(list) {
   for (const [t, x, y, z, rot = 0, dark = 0] of list) {
     if (t === "pin") s += `<circle class="i-pin" cx="${x}" cy="${y}" r="${z}"/>`;
     else if (t === "crys") s += `<path class="i-crys${dark ? " dk" : ""}" transform="translate(${x} ${y}) rotate(${rot + 15}) scale(${z})" d="M0-1L.9-.35L.65.8L-.55.85L-1-.2Z"/>`;
-    else if (t === "feat") s += `<path class="i-feat" transform="translate(${x} ${y}) rotate(${rot}) scale(${z})" d="M-1 0L-.6-.08L-.35.06L0-.05L.3.07L.62-.04L1 .02M-.35.06L-.3-.2M.3.07L.36.24M-.6-.08L-.66.12"/>`;
+    else if (t === "feat") { const d = "M-1 0L-.6-.08L-.35.06L0-.05L.3.07L.62-.04L1 .02M-.35.06L-.3-.2M.3.07L.36.24M-.6-.08L-.66.12", tr = `translate(${x} ${y}) rotate(${rot}) scale(${z})`; s += `<path class="i-sh" transform="${tr}" d="${d}" style="stroke-width:${(.5 / z).toFixed(3)}"/><path class="i-feat" transform="${tr}" d="${d}" style="stroke-width:${(.22 / z).toFixed(3)}"/>`; }
     else if (t === "cloud") { for (let k = 0; k < 18; k++) { const a = k * 2.399, r = Math.sqrt(k / 18) * z * .5; s += `<circle class="i-pin cl" cx="${(x + Math.cos(a) * r).toFixed(2)}" cy="${(y + Math.sin(a) * r * .7).toFixed(2)}" r="${(.12 + z * .02).toFixed(2)}"/>`; } }
-    else if (t === "needle") s += `<path class="i-needle" transform="translate(${x} ${y}) rotate(${rot})" d="M${-z} 0H${z}"/>`;
+    else if (t === "needle") s += `<path class="i-sh" transform="translate(${x} ${y}) rotate(${rot})" d="M${-z} 0H${z}" style="stroke-width:.45"/><path class="i-needle" transform="translate(${x} ${y}) rotate(${rot})" d="M${-z} 0H${z}"/>`;
     else if (t === "wisp") s += `<path class="i-wisp" transform="translate(${x} ${y}) rotate(${rot})" d="M${-z} 0Q0 ${-z * .25} ${z} 0"/>`;
     else if (t === "nat") s += `<path class="i-nat" transform="translate(${x} ${y}) scale(${z})" d="M0-1L-.6-.2L0 1"/>`;
   }
@@ -164,7 +164,7 @@ function mountClarity(sec, he) {
   const fig = sec.querySelector("[data-clarity]"), stage = fig.querySelector(".dt-lstage"), scene = fig.querySelector(".dt-lscene"), inc = scene.querySelector(".dt-inc");
   const btns = [...sec.querySelectorAll(".dt-clist button")], desc = sec.querySelector(".dt-cdesc"), leg = sec.querySelector(".dt-ilegend");
   const rows = [...sec.querySelectorAll(".dt-ctable tbody tr")];
-  const Z = 3.2;
+  const Z = 2.6;
   const loupe = document.createElement("div"); loupe.className = "dt-loupe"; loupe.tabIndex = 0; loupe.setAttribute("role", "slider");
   loupe.setAttribute("aria-label", he ? "זכוכית מגדלת — הזיזו בעזרת החצים" : "Loupe — move with the arrow keys"); loupe.setAttribute("aria-valuetext", "");
   const clone = scene.cloneNode(true); clone.classList.add("dt-lclone"); clone.querySelector("img").alt = ""; clone.setAttribute("aria-hidden", "true");
@@ -212,6 +212,7 @@ function mountCarat(sec, he) {
     q("g").textContent = nf(c * 0.2, 3) + (he ? " גרם" : " g"); q("pt").textContent = nf(Math.round(c * 100), 0);
     q("mm").textContent = "≈ " + nf(6.5 * s, 1) + (he ? " מ\"מ" : " mm"); q("ar").textContent = nf(Math.pow(c, 2 / 3) * 100, 0) + "%";
     cur.setAttribute("r", (3.25 * s).toFixed(3));
+    const cl = sec.querySelector(".dt-cview .cl"); cl.textContent = nf(c, 2) + (he ? " קראט" : " ct"); cl.setAttribute("y", (Math.max(3.25, 3.25 * s) + 1.1).toFixed(2));
   }
   r.addEventListener("input", up); up();
   return () => r.removeEventListener("input", up);

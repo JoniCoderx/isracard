@@ -71,7 +71,7 @@ html[lang="he"] :is(.dt-tog, .dt-fw button, .dt-clist button, .dt-otabs button, 
 /* the ray diagram */
 .dt-ray { margin: 0; }
 .dt-ray-stage { border-top: 1px solid var(--line2); border-bottom: 1px solid var(--line2); }
-.dt-ray-svg { width: 100%; height: auto; aspect-ratio: 2.7 / 2.65; max-height: 62vh; margin: 0 auto; }
+.dt-ray-svg { width: 100%; height: auto; aspect-ratio: 2.7 / 2.42; max-height: 62vh; margin: 0 auto; }
 .dt-ray-svg .stone { fill: rgba(243,237,226,.035); stroke: var(--ink2); stroke-width: .008; stroke-linejoin: round; }
 .dt-ray-svg .gird { stroke: var(--line2); stroke-width: .006; stroke-dasharray: .02 .02; }
 .dt-ray-svg .ang { fill: none; stroke: var(--gold2); stroke-width: .007; }
@@ -90,7 +90,7 @@ html[lang="he"] :is(.dt-tog, .dt-fw button, .dt-clist button, .dt-otabs button, 
 .dt-colour-tool { margin-top: clamp(32px, 5vw, 64px); }
 .dt-cstage { position: relative; display: grid; place-items: center; padding: clamp(20px, 4vw, 48px) 0; background: #000; transition: background-color .3s var(--ease); }
 .dt-cstage[data-bg="white"] { background: #f4f3f0; }
-.dt-cbig { width: min(64vw, 340px); height: auto; filter: sepia(calc(var(--t) * .95)) saturate(calc(1 + var(--t) * 2.6)) hue-rotate(calc(var(--t) * -6deg)) brightness(calc(1 - var(--t) * .05)); }
+.dt-cbig { width: min(64vw, 340px); height: auto; filter: sepia(calc(var(--t) * .8)) saturate(calc(1 + var(--t) * 1.5)) brightness(calc(1 - var(--t) * .04)); }
 .dt-cread { position: absolute; inset-inline-start: 0; top: clamp(16px, 3vw, 32px); display: grid; gap: 2px; }
 .dt-cg { font-weight: 300; font-size: clamp(3rem, 8vw, 6rem); line-height: .9; color: var(--ink); }
 .dt-cb { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
@@ -102,7 +102,7 @@ html[lang="he"] .dt-cb { letter-spacing: 0; font-size: 14px; }
 .dt-cchip { display: grid; justify-items: center; gap: 2px; padding: 6px 0 4px; min-height: 44px; border: 0; border-bottom: 1px solid var(--line2); background: none; cursor: pointer; color: var(--ink3); }
 .dt-cchip b { font-weight: 400; font-size: 12px; }
 .dt-cimg { width: 100%; max-width: 40px; aspect-ratio: 1; }
-.dt-cimg img { width: 100%; height: 100%; filter: sepia(calc(var(--t) * .95)) saturate(calc(1 + var(--t) * 2.6)) hue-rotate(calc(var(--t) * -6deg)); }
+.dt-cimg img { width: 100%; height: 100%; filter: sepia(calc(var(--t) * .8)) saturate(calc(1 + var(--t) * 1.5)); }
 .dt-cchip[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--gold); }
 .dt-cchip[aria-pressed="true"] b { color: var(--gold); }
 .dt-cchip:hover { color: var(--ink); }
@@ -129,11 +129,12 @@ html[lang="he"] .dt-cbands { letter-spacing: 0; font-size: 12px; }
 .dt-lscene { position: absolute; inset: 0; }
 .dt-lscene img { width: 100%; height: 100%; }
 .dt-inc { position: absolute; inset: 0; width: 100%; height: 100%; }
-.dt-inc .i-pin { fill: rgba(255,255,255,.85); }
-.dt-inc .i-pin.cl { fill: rgba(255,255,255,.55); }
-.dt-inc .i-crys { fill: rgba(250,248,240,.55); stroke: rgba(255,255,255,.7); stroke-width: .12; }
+.dt-inc .i-pin { fill: rgba(255,255,255,.9); stroke: rgba(0,0,0,.6); stroke-width: .12; }
+.dt-inc .i-sh { fill: none; stroke: rgba(0,0,0,.55); stroke-linejoin: round; stroke-linecap: round; }
+.dt-inc .i-pin.cl { fill: rgba(255,255,255,.7); stroke: rgba(0,0,0,.35); stroke-width: .06; }
+.dt-inc .i-crys { fill: rgba(235,232,224,.7); stroke: rgba(0,0,0,.6); stroke-width: .1; }
 .dt-inc .i-crys.dk { fill: rgba(20,18,16,.85); stroke: rgba(0,0,0,.6); }
-.dt-inc .i-feat { fill: none; stroke: rgba(255,255,255,.75); stroke-width: .09; stroke-linejoin: round; }
+.dt-inc .i-feat { fill: none; stroke: rgba(255,255,255,.92); stroke-linejoin: round; stroke-linecap: round; }
 .dt-inc .i-needle { stroke: rgba(255,255,255,.75); stroke-width: .18; stroke-linecap: round; }
 .dt-inc .i-wisp { fill: none; stroke: rgba(255,255,255,.42); stroke-width: .35; stroke-dasharray: .3 .25; }
 .dt-inc .i-nat { fill: none; stroke: rgba(255,255,255,.7); stroke-width: .25; }
@@ -152,9 +153,10 @@ html[lang="he"] .dt-facts dt { letter-spacing: 0; font-size: 13px; }
 .dt-facts dd { margin: 4px 0 0; font-size: 1.35rem; color: var(--ink); }
 .dt-cview { margin: 0; display: grid; justify-items: center; }
 .dt-cview svg { width: min(100%, 440px); height: auto; aspect-ratio: 1; }
-.dt-cview .ref { fill: none; stroke: var(--ink3); stroke-width: .06; stroke-dasharray: .25 .2; }
-.dt-cview .cur { fill: rgba(243,237,226,.06); stroke: var(--gold); stroke-width: .08; transition: r .2s var(--ease); }
-.dt-cview .lbl { font-size: 1.1px; fill: var(--ink3); }
+.dt-cview .ref { fill: none; stroke: var(--ink2); stroke-dasharray: .18 .14; }
+.dt-cview .cur { fill: rgba(243,237,226,.06); stroke: var(--gold); stroke-width: .045; }
+.dt-cview .lbl { font-size: .62px; fill: var(--gold); font-variant-numeric: tabular-nums; }
+.dt-cview .ref { stroke-width: .035; }
 
 /* ---------- shape drawings (shared) ---------- */
 .dt-st .o { fill: rgba(243,237,226,.07); stroke: var(--ink); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }

@@ -117,7 +117,7 @@ export default [
     title: "Jewellery Guide: Sizing, Diamonds, Gold & Care | SILAVU",
     description: "SILAVU's jewellery guide in five chapters: ring and bracelet sizing, diamonds and the 4Cs, gemstones, gold karats and prices, and caring for fine jewellery.",
     crumbs: [], og: "@@/img/icon-film-poster.jpg", schema: ld("en"), body: body("en") },
-  { path: "he/", lang: "he", alt: "./", chapter: null, mod: "home",
+  { path: "he/", lang: "he", alt: "", chapter: null, mod: "home",
     title: "מדריך התכשיטים: מידות, יהלומים, זהב וטיפול | SILAVU",
     description: "מדריך התכשיטים של SILAVU בחמישה פרקים: מידות טבעת וצמיד, יהלומים וארבעת ה־C, אבני חן, קראטים ומחירי זהב, וטיפול נכון בתכשיטים יקרים לאורך שנים.",
     crumbs: [], og: "@@/img/icon-film-poster.jpg", schema: ld("he"), body: body("he") },
