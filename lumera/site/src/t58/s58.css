@@ -4,3 +4,9 @@
   #pan54 .q54t h2 { max-width: 18ch; font-size: clamp(1.7rem, 2.6vw, 2.7rem) !important; }
   #pan54 .q55sig { margin: 22px 0 32px; }
 }
+/* the builder's three headings, set larger and wholly in capitals (the values too: ROUND · 4.0 MM · WHITE GOLD) */
+@media (min-width: 900px) {
+  html body section#build.d21.acc32s .b32acc .b32h .t { font-size: 13px !important; letter-spacing: .34em !important; color: rgba(243,237,226,.72) !important; font-weight: 400 !important; }
+  html body section#build.d21.acc32s .b32acc .b32h .v { font-size: 13px !important; letter-spacing: .26em !important; text-transform: uppercase !important; font-weight: 400 !important; }
+  html[data-ns] body section#build.d21.acc32s .b32acc .b32h .t, html[data-ns] body section#build.d21.acc32s .b32acc .b32h .v { letter-spacing: 0 !important; font-size: 15px !important; }
+}
