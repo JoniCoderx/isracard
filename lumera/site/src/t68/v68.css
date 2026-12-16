@@ -42,3 +42,12 @@ html body section#build.d21.acc32s dialog#d21-shot .s33row.s68 button.s68b:activ
 html body section#build.d21.acc32s dialog#d21-shot .s33row.s68 button.s68b:focus-visible { outline: 1px solid #c9a878; outline-offset: 2px; }
 html body section#build.d21.acc32s dialog#d21-shot #d21-shotClose { margin-top: 2px; }
 @media (max-width: 360px) { html body section#build.d21.acc32s dialog#d21-shot .s33row.s68 button.s68b i { width: 48px; height: 48px; } }
+
+/* test68 (owner, 16 Dec 2026: "the mark beside SILAVU, put it on the right, not right against the C; and why the odd black
+   gap at the bottom"): the mark now closes the line, after the year, centred on the letters; the 92px under "Back to the
+   top" was room kept for the floating enquiry button, which is no longer shown at the foot of the page. */
+@media (max-width: 760px) {
+  html body #end .f13bot { padding: 30px 0 calc(34px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+html body #end .f13bot > span[dir="ltr"] { display: inline-flex; align-items: center; }
+html body #end .f13bot > span[dir="ltr"] svg.f55k { order: 2; margin: 0 0 0 16px !important; vertical-align: 0; height: 1.9em; width: auto; position: relative; top: -.05em; }
