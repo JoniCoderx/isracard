@@ -1,0 +1,12 @@
+/* /test57/ (surgical): the builder's still steps aside quickly once the real piece is drawn */
+html body section#build.d21.acc32s .b32stage .p48 { transition: opacity .28s ease-out; }
+/* the floating booking button on a phone stays out of the collection's categories and the whole panther section */
+@media (max-width: 760px) { html body.f57off #fab { transform: translate(-50%, 160%) !important; opacity: 0 !important; pointer-events: none !important; } }
+/* the builder on a phone: its enquiry button inside the first screen (16px clear of the bottom at 360×780 and 390×844);
+   only empty space is taken (around the title, between rows); the stage and the piece keep their size */
+@media (max-width: 760px) {
+  html body section#build.d21.acc32s .d21head { padding-top: 8px !important; margin-bottom: 10px !important; }
+  html body section#build.d21.acc32s .d21head h2 { margin-top: 6px !important; }
+  html body section#build.d21.acc32s .b32acc .b32h { min-height: 46px !important; height: 46px !important; }
+  html body section#build.d21.acc32s .b32r .cta { margin-top: 6px !important; }
+}
