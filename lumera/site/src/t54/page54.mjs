@@ -15,11 +15,18 @@ export function preview54(outDir) {
     <div class="q54t">
       <small data-en="ICON · white gold" data-he="ICON · זהב לבן">ICON · white gold</small>
       <h2 data-en="Quiet power. The signature stays." data-he="עוצמה שקטה. החתימה נשארת.">Quiet power. The signature stays.</h2>
-      <a class="q54go" href="pieces/ring/" data-en="Discover ICON" data-he="גלו את ICON">Discover ICON</a>
+      <a class="q54go" href="#concierge" data-en="Book a private viewing" data-he="פגישה פרטית">Book a private viewing</a>
     </div>
   </div>
 </section>`;
-  h = h.slice(0, a) + sec + h.slice(b + "</section>".length);
+  /* order (the house, 16 Dec): builder, then SILAVU NOIR, then the panther as the last picture before the enquiry */
+  h = h.slice(0, a) + h.slice(b + "</section>".length);
+  const n = h.indexOf('<section id="noir42"'), ne = n < 0 ? -1 : h.indexOf("</section>", n);
+  if (ne < 0) { console.warn("test54: noir42 not found"); return; }
+  h = h.slice(0, ne + 10) + "\n" + sec + h.slice(ne + 10);
+  /* the builder's engine in its own copy (public/d54): its shaders compiled in the background, a touch wakes it */
+  if (h.indexOf('src="d51/design21.js"') < 0) { console.warn("test54: d51 not found"); return; }
+  h = h.replace('src="d51/design21.js"', 'src="d54/design21.js"').split('"d51/engine.js", "d51/ui.js", "d51/design21.js"').join('"d54/engine.js", "d54/ui.js", "d54/design21.js"');
   h = h.replace('window.__route="test53/"', 'window.__route="test54/"').replace(hov, "")
     .replace(/<\/head>/, () => "<style>\n" + read("q54.css") + "\n</style></head>");
   const i = h.lastIndexOf("</body>"); h = h.slice(0, i) + "<script>\n" + read("q54.js") + "\n</script>\n" + h.slice(i);
