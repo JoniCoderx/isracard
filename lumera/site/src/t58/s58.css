@@ -1,8 +1,6 @@
-/* /test58/ desktop: this film's ring is larger and sits lower, so the words stand in a column beside the seated panther,
-   not over the ring's reflection */
+/* /test58/ desktop: the words centred in the space on the right that the panther leaves as it glides left */
 @media (min-width: 900px) {
-  #pan54 .q54t { left: auto !important; right: max(4vw, 32px) !important; bottom: 50% !important; translate: 0 50%; width: min(22vw, 360px); justify-items: start; text-align: start; padding: 0 !important; }
-  #pan54 .q54t h2 { max-width: 16ch; font-size: clamp(1.6rem, 2.4vw, 2.5rem) !important; }
-  #pan54 .q55sig { margin: 20px 0 30px; }
-  #pan54 .q55sig::before { display: none; }
+  #pan54 .q54t { left: auto !important; right: 4vw !important; bottom: 50% !important; translate: 0 50%; width: 40vw; justify-items: center; text-align: center; padding: 0 !important; opacity: clamp(0, calc(var(--t, 0) * 2.2 - 1.2), 1) !important; }
+  #pan54 .q54t h2 { max-width: 18ch; font-size: clamp(1.7rem, 2.6vw, 2.7rem) !important; }
+  #pan54 .q55sig { margin: 22px 0 32px; }
 }
