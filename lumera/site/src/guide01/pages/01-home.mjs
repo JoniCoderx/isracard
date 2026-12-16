@@ -92,7 +92,7 @@ function body(lang) {
       <p class="g-k">${t("By appointment", "בתיאום מראש")}</p>
       <h2 class="g-h2" id="he-h">${t("When the reading is done, the pieces are better seen in person.", "כשהקריאה מסתיימת, את התכשיטים עדיף לראות מקרוב.")}</h2>
       <p class="g-prose">${t("SILAVU receives by appointment in Dubai and Tel Aviv. For a question this guide cannot answer about a particular piece, a specialist can.", "<bdi>SILAVU</bdi> מקבלת בתיאום מראש בדובאי ובתל אביב. לשאלה על תכשיט מסוים שהמדריך לא עונה עליה, מומחה יכול לעזור.")}</p>
-      <div class="g-acts"><a class="g-btn solid" href="@@/test59/#concierge">${t("Book a Private Viewing", "קביעת פגישה פרטית")} ${arrow}</a><a class="g-btn" href="@@/test59/#collection">${t("Discover the Collection", "גלו את הקולקציה")} ${arrow}</a></div>
+      <div class="g-acts"><a class="g-btn solid" href="@@/test62/#concierge">${t("Book a Private Viewing", "קביעת פגישה פרטית")} ${arrow}</a><a class="g-btn" href="@@/test62/#collection">${t("Discover the Collection", "גלו את הקולקציה")} ${arrow}</a></div>
     </div>
   </div>
 </section>

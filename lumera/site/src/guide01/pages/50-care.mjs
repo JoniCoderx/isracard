@@ -357,7 +357,7 @@ function careBody(lang) {
     <p class="g-k">${t("Something specific?", "משהו ספציפי?")}</p>
     <h2 class="g-h2">${t("For a piece that needs more than soap and water, ask a specialist.", "לתכשיט שצריך יותר ממים וסבון, שאלו מומחה.")}</h2>
     <p class="g-prose">${t("This page is general guidance. For anything about a particular piece, its stones or its repair, speak to a jewellery specialist.", "העמוד הזה הוא הדרכה כללית. לכל שאלה על תכשיט מסוים, על האבנים שבו או על תיקונו, דברו עם מומחה תכשיטים.")}</p>
-    <div class="g-acts"><a class="g-btn solid" href="@@/test59/#concierge">${t("Speak to a Jewellery Specialist", "שיחה עם מומחה תכשיטים")} ${arrow}</a><a class="g-btn" href="@/${P}ring-resizing/">${t("Ring resizing", "שינוי מידת טבעת")} ${arrow}</a><a class="g-btn" href="@/${P}ring-size/">${t("Find your ring size", "מצאו את מידת הטבעת")} ${arrow}</a></div>
+    <div class="g-acts"><a class="g-btn solid" href="@@/test62/#concierge">${t("Speak to a Jewellery Specialist", "שיחה עם מומחה תכשיטים")} ${arrow}</a><a class="g-btn" href="@/${P}ring-resizing/">${t("Ring resizing", "שינוי מידת טבעת")} ${arrow}</a><a class="g-btn" href="@/${P}ring-size/">${t("Find your ring size", "מצאו את מידת הטבעת")} ${arrow}</a></div>
   </div>
 </section>
 
@@ -484,7 +484,7 @@ function rzBody(lang) {
   <div class="g-wrap cr-next">
     <p class="g-k">${t("About your ring", "לגבי הטבעת שלכם")}</p>
     <h2 class="g-h2">${t("Every ring is its own case. A specialist can tell you what yours allows.", "כל טבעת היא מקרה בפני עצמו. מומחה יכול לומר לכם מה אפשרי בשלכם.")}</h2>
-    <div class="g-acts"><a class="g-btn solid" href="@@/test59/#concierge">${t("Speak to a Jewellery Specialist", "שיחה עם מומחה תכשיטים")} ${arrow}</a><a class="g-btn" href="@/${P}ring-size/">${t("Find your ring size", "מצאו את מידת הטבעת")} ${arrow}</a><a class="g-btn" href="@/${P}jewellery-care/">${t("The care library", "ספריית הטיפול")} ${arrow}</a></div>
+    <div class="g-acts"><a class="g-btn solid" href="@@/test62/#concierge">${t("Speak to a Jewellery Specialist", "שיחה עם מומחה תכשיטים")} ${arrow}</a><a class="g-btn" href="@/${P}ring-size/">${t("Find your ring size", "מצאו את מידת הטבעת")} ${arrow}</a><a class="g-btn" href="@/${P}jewellery-care/">${t("The care library", "ספריית הטיפול")} ${arrow}</a></div>
   </div>
 </section>
 

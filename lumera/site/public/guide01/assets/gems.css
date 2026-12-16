@@ -107,10 +107,11 @@ html[lang="he"] .gm-dt .g-table th[scope="row"] { letter-spacing: 0; font-size: 
 /* the Mohs scale */
 .gm-mohs { margin: 0; max-width: 640px; }
 .gm-mohs-bar { position: relative; height: 34px; border-bottom: 1px solid var(--line); direction: ltr; }
-.gm-mohs-bar i { position: absolute; left: var(--x); bottom: 0; width: 1px; height: 8px; background: var(--line); }
+.gm-mohs-bar i { font-style: normal; position: absolute; left: var(--x); bottom: 0; width: 1px; height: 8px; background: var(--line); }
 .gm-mohs-bar i b { position: absolute; bottom: 12px; left: 0; transform: translateX(-50%); font-weight: 300; font-size: 12px; color: var(--ink3); font-variant-numeric: tabular-nums; }
 .gm-mohs-bar em { position: absolute; left: var(--a); width: max(3px, calc(var(--b) - var(--a))); bottom: -1px; height: 3px; background: var(--gc); box-shadow: 0 0 0 1px rgba(243,237,226,.35); }
-.gm-mohs-ref { position: relative; height: 26px; direction: ltr; }
+.gm-mohs-ref { position: relative; height: 42px; direction: ltr; }
+.gm-mohs-ref span:nth-child(even) { top: 24px; }
 .gm-mohs-ref span { position: absolute; left: var(--x); top: 8px; transform: translateX(-50%); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); white-space: nowrap; }
 html[lang="he"] .gm-mohs-ref span { letter-spacing: 0; font-size: 12px; }
 .gm-mohs-ref span:last-child { transform: translateX(-100%); }
@@ -247,3 +248,12 @@ html[lang="he"] .gm-pn-all { letter-spacing: 0; font-size: 14px; }
 .gm-nums dd, .gm-read { unicode-bidi: isolate; direction: ltr; }
 html[dir="rtl"] .gm-nums dd { text-align: right; }
 @media (max-width: 900px) { html[dir="rtl"] .gm-nums dd { text-align: center; } .gm-nums div, html[dir="rtl"] .gm-nums div { text-align: center; padding-inline: 4px; } }
+/* on a phone the stone comes straight after the name, before the longer answer */
+@media (max-width: 900px) {
+  .gm-hero { gap: 0; padding-top: 22px; }
+  .gm-hero-t { display: contents; }
+  .gm-hero-t .g-k { order: 1; } .gm-hero-t .g-h1 { order: 2; }
+  .gm-hero .gm-stage { order: 3; margin: 8px 0 10px; }
+  .gm-hero-t .g-lede { order: 4; } .gm-hero-t .gm-quick { order: 5; }
+  .gm-hero .gm-view { width: min(100%, 460px); }
+}

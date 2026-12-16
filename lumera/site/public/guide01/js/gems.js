@@ -135,7 +135,7 @@ vec4 facet(int row, int N, vec3 ro, vec3 rd){
   vec3 refl = envW(reflect(rd, n));
   vec3 q = p - n * 1e-4, tr;
 #ifdef FIRE
-  if (uDisp > 0.004){
+  if (uDisp > ${Q.fireMin.toFixed(3)}){
     float a = uIor - uDisp * 0.5, b = uIor, c = uIor + uDisp * 0.5;
     tr.r = inner(row, N, q, refract(rd, n, 1.0 / a), a, f0).r;
     tr.g = inner(row, N, q, refract(rd, n, 1.0 / b), b, f0).g;
@@ -227,8 +227,8 @@ void main(){
 /* ───────────── the viewer ───────────── */
 const QUALITY = () => {
   const small = Math.min(screen.width, screen.height) < 600, cores = navigator.hardwareConcurrency || 4;
-  if (small || cores <= 4) return { dpr: Math.min(devicePixelRatio || 1, 1.6), bounces: 5, fire: true, tier: 1 };
-  return { dpr: Math.min(devicePixelRatio || 1, 2), bounces: 7, fire: true, tier: 2 };
+  if (small || cores <= 4) return { dpr: Math.min(devicePixelRatio || 1, 1.6), bounces: 5, fire: true, fireMin: 0.03, tier: 1 };   // phones: three-colour tracing only where fire is visible (demantoid)
+  return { dpr: Math.min(devicePixelRatio || 1, 2), bounces: 7, fire: true, fireMin: 0.004, tier: 2 };
 };
 
 function createViewer(host, opts) {
@@ -382,13 +382,11 @@ function createViewer(host, opts) {
     if (!state.alive || !state.ready || !state.visible || document.hidden) return;
     const dt = Math.min(0.05, lastT ? (now - lastT) / 1000 : 0.016); lastT = now;
     const moving = step(dt) || state.drag;
-    const t0 = performance.now();
     draw();
     if (!host.classList.contains("gm-live")) { gl.finish && gl.finish(); host.classList.add("gm-live"); host.dispatchEvent(new CustomEvent("gm:first")); }
     // adapt: if frames are slow while moving, lower the resolution once
     if (moving && dt > 0.045) { slow++; if (slow === 4) resize(); }
     if (moving || state.needs) { state.needs = false; state.raf = requestAnimationFrame(frame); } else lastT = 0;
-    void t0;
   }
   function kick() { state.needs = true; if (!state.raf && state.ready && state.visible && state.alive) state.raf = requestAnimationFrame(frame); }
 

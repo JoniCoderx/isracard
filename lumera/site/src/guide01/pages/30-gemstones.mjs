@@ -1265,6 +1265,8 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const ARROW = `<svg class="g-arrow" viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5h19M15 1l4 4-4 4"/></svg>`;
 const ORDER = STONES.map((s) => s.s);
 const lat = (s, he) => (he ? `<bdi>${s}</bdi>` : s);             // Latin text and numbers stay whole inside Hebrew
+/* in Hebrew, a number range such as 7.5–8 must stay one left-to-right unit, or the bidi algorithm reverses it */
+const heNums = (html) => { let inBdi = 0; return html.replace(/(<[^>]*>)|([^<]+)/g, (m, tag, text) => { if (tag) { if (/^<bdi\b/.test(tag)) inBdi++; else if (tag === "</bdi>") inBdi--; return tag; } return inBdi ? text : text.replace(/(\d+(?:\.\d+)?–\d+(?:\.\d+)?)/g, "<bdi>$1</bdi>"); }); };
 const mainColour = (s) => (s.v[0].c || s.v[0].body);
 
 /* the drawing shown before the live rendering, and instead of it where WebGL is missing */
@@ -1357,11 +1359,11 @@ function stoneBody(s, L) {
     <a class="gm-pn-all" href="@/${P}gemstones/">${t.back}</a>
     <a class="gm-pn-a gm-pn-next" href="@/${P}gemstones/${next.s}/" style="--c:${mainColour(next)}"><span class="gm-cl">${t.next}</span><span class="gm-pn-n">${next.n[L]}</span></a>
   </nav>
-  <div class="g-next g-wrap"><p class="g-lede">${c.cta}</p><div class="g-acts"><a class="g-btn solid" href="@@/test59/#concierge">${t.view} ${ARROW}</a><a class="g-btn" href="@@/test59/#concierge">${t.spec}</a></div></div>
+  <div class="g-next g-wrap"><p class="g-lede">${c.cta}</p><div class="g-acts"><a class="g-btn solid" href="@@/test62/#concierge">${t.view} ${ARROW}</a><a class="g-btn" href="@@/test62/#concierge">${t.spec}</a></div></div>
   <footer class="gm-src g-wrap"><h2 class="gm-cl">${t.sources}</h2><ol>${SRC[s.s].map((x) => `<li>${lat(x, he)}</li>`).join("")}</ol></footer>
 </article>
-${json(L, [s])}`;
-  return body;
+`;
+  return (he ? heNums(body) : body) + json(L, [s]);
 }
 
 function stonePages() {
@@ -1389,7 +1391,7 @@ function libBody(L) {
   }).join("");
   const cmp = `<div class="g-table-wrap"><table class="g-table gm-cmp"><caption class="gm-cap">${c.cmpCap}</caption><thead><tr><th scope="col">${he ? "אבן" : "Stone"}</th><th scope="col">${t.rows.mohs}</th><th scope="col">${t.rows.tough}</th><th scope="col">${t.rows.ri}</th><th scope="col">${t.rows.disp}</th><th scope="col">${t.us}</th><th scope="col">${t.st}</th></tr></thead><tbody>${STONES.map((s) => `<tr><th scope="row"><a href="@/${P}gemstones/${s.s}/">${s.n[L]}</a></th><td>${lat(s.mohs, he)}</td><td>${t.tough[s.tough]}</td><td>${lat(s.ri, he)}</td><td>${lat(s.dispS, he)}</td><td class="gm-c-${s.care.us}">${t.care[s.care.us]}</td><td class="gm-c-${s.care.st}">${t.care[s.care.st]}</td></tr>`).join("")}<tr class="gm-ref"><th scope="row"><a href="@/${P}diamonds/">${he ? "יהלום (להשוואה)" : "Diamond (for reference)"}</a></th><td>10</td><td>${he ? "טובה" : "Good"}</td><td>${lat("2.417", he)}</td><td>${lat("0.044", he)}</td><td colspan="2">${he ? "ראו את מדריך הטיפול" : "See the care guide"}</td></tr></tbody></table></div>`;
   const ps = (a) => a.map((p) => `<p>${p}</p>`).join("");
-  return `<link rel="stylesheet" href="@/assets/gems.css">
+  const out = `<link rel="stylesheet" href="@/assets/gems.css">
 <article class="gm gm-lib-page">
   <header class="gm-lhero g-wrap">
     <p class="g-k">${he ? "פרק 03" : "Chapter 03"} · ${t.ch}</p>
@@ -1433,10 +1435,11 @@ function libBody(L) {
     <a href="@/${P}jewellery-care/"><span class="g-k">${he ? "פרק 05" : "Chapter 05"}</span><span class="gm-two-t">${c.careT}</span><span class="gm-two-d">${c.careD}</span>${ARROW}</a>
   </div></section>
   <section class="gm-sec" id="faq" aria-labelledby="faq-h"><div class="g-wrap gm-grid"><h2 class="g-h2" id="faq-h">${t.faq}</h2><div class="gm-col"><div class="g-faq">${c.faq.map(([q, a]) => `<details><summary>${q}</summary><div><p>${a}</p></div></details>`).join("")}</div></div></div></section>
-  <div class="g-next g-wrap"><p class="g-lede">${c.cta}</p><div class="g-acts"><a class="g-btn solid" href="@@/test59/#concierge">${t.view} ${ARROW}</a><a class="g-btn" href="@@/test59/#collection">${he ? "גלו את הקולקציה" : "Discover the Collection"}</a></div></div>
+  <div class="g-next g-wrap"><p class="g-lede">${c.cta}</p><div class="g-acts"><a class="g-btn solid" href="@@/test62/#concierge">${t.view} ${ARROW}</a><a class="g-btn" href="@@/test62/#collection">${he ? "גלו את הקולקציה" : "Discover the Collection"}</a></div></div>
   <footer class="gm-src g-wrap"><h2 class="gm-cl">${t.sources}</h2><ol>${SRC.lib.map((x) => `<li>${lat(x, he)}</li>`).join("")}</ol></footer>
 </article>
-${json(L, STONES)}`;
+`;
+  return (he ? heNums(out) : out) + json(L, STONES);
 }
 
 function libPages() {

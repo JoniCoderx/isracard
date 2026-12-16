@@ -53,6 +53,8 @@ const PRESETS = [
   { id: "emer", en: "Emerald line", he: "קו אמרלד", p: [["emerald", "M"]], g: 0 }
 ];
 const D = { pattern: [{ cut: "round", size: "M" }], sel: 0, base: 3, grad: 0, metal: "white", wrist: 17, preset: "classic" };
+/* the Jewellery Guide's bracelet sizer hands over the wrist it measured (?wrist=15…20) */
+try { const qw = Math.round(+new URLSearchParams(location.search).get("wrist")); if (qw >= 15 && qw <= 20) D.wrist = qw; } catch (e) {}
 let L = null, timer = 0;
 const slotsFn = (k, frac) => { const s = D.pattern[k % D.pattern.length], g = 1 + (D.grad / 100) * 0.75 * Math.exp(-Math.pow((frac - 0.5) / 0.2, 2)); return { cut: s.cut, W: D.base * SIZES[s.size] * g }; };
 function rebuild(now) { clearTimeout(timer); const go = () => { L = layout(slotsFn, D.wrist); st.build(L, D.wrist); readout(); if (typeof W !== "undefined" && W.on) wearNow(); }; if (now) go(); else timer = setTimeout(go, 120); ui(); }
