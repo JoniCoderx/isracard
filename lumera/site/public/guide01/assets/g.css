@@ -22,8 +22,8 @@ a:hover { text-decoration-color: var(--gold); }
 :focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
 ::selection { background: rgba(217,189,143,.35); color: #fff; }
 button, input, select { font: inherit; color: inherit; }
-.g-skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--ink); color: #000; padding: 8px 14px; }
-.g-skip:focus { left: 8px; }
+.g-skip { position: absolute; top: 8px; inset-inline-start: 8px; z-index: 100; background: var(--ink); color: #000; padding: 8px 14px; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+.g-skip:focus { clip-path: none; width: auto; height: auto; }
 
 /* header: the mark, the five chapters, the language and the way to a private viewing */
 .g-top { position: sticky; top: 0; z-index: 50; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; height: var(--top);

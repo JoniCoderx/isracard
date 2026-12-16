@@ -79,7 +79,7 @@ export const SHAPE_INFO = {
   trillion: { family: "brilliant", lw: 0.92, mm1ct: [6.5, 7.0] },
 };
 
-const TAU = Math.PI * 2, D2R = Math.PI / 180;
+const TAU = Math.PI * 2, D2R = Math.PI / 180, EL = 1.0;   // the camera looks down at 57°
 
 /* ───────────────────────── outlines (x across, z along; width 1; north = +z; clockwise) ───────────────────────── */
 function fromHalf(f, n = 400) {           // f(t), t 0→1, north→south on the east side (x ≥ 0)
@@ -92,21 +92,21 @@ function polyCut(W, L, k) {               // a rectangle with 45° cut corners (
   return k > 0 ? [[-x + k, z], [x - k, z], [x, z - k], [x, -z + k], [x - k, -z], [-x + k, -z], [-x, -z + k], [-x, z - k]] : [[-x, z], [x, z], [x, -z], [-x, -z]];
 }
 function heartHalf() {                    // the west half, closed by the line of symmetry, clockwise from the tip
-  const c = [-0.24, 0.2], r = 0.26, T = [0, -0.5];
+  const c = [-0.23, 0.18], r = 0.27, T = [0, -0.5];
   let lo = Math.PI * 0.55, hi = Math.PI * 1.45; const g = (th) => (c[0] - T[0]) * Math.cos(th) + (c[1] - T[1]) * Math.sin(th) + r;
   for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (g(lo) * g(m) <= 0) hi = m; else lo = m; }
-  const tt = (lo + hi) / 2, thC = Math.atan2(0.3 - c[1], 0 - c[0]); // cleft at (0, 0.3)
+  const zc = c[1] + Math.sqrt(r * r - c[0] * c[0]), tt = (lo + hi) / 2, thC = Math.atan2(zc - c[1], 0 - c[0]); // the cleft, on the line of symmetry
   const pts = [T]; const P = [c[0] + r * Math.cos(tt), c[1] + r * Math.sin(tt)];
   for (let i = 1; i <= 24; i++) { const s = i / 24; pts.push([T[0] + (P[0] - T[0]) * s, T[1] + (P[1] - T[1]) * s]); }
   const n = 160; let a0 = tt, a1 = thC; while (a1 > a0) a1 -= TAU;
   for (let i = 1; i <= n; i++) { const a = a0 + (a1 - a0) * (i / n); pts.push([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]); }
-  pts[pts.length - 1] = [0, 0.3];
+  pts[pts.length - 1] = [0, zc];
   return pts;
 }
-function trillionPoly() {
-  const V = [0, 120, 240].map((a) => [Math.sin(a * D2R) * 0.5774, Math.cos(a * D2R) * 0.5774]); const pts = [], sag = 0.055;
+function trillionPoly() {                 // three gently curved sides, each cut as three flats
+  const V = [0, 120, 240].map((a) => [Math.sin(a * D2R) * 0.5774, Math.cos(a * D2R) * 0.5774]); const pts = [], sag = 0.05;
   for (let k = 0; k < 3; k++) { const a = V[k], b = V[(k + 1) % 3], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, ln = Math.hypot(mx, mz);
-    for (let i = 0; i < 80; i++) { const s = i / 80, bul = Math.sin(Math.PI * s) * sag; pts.push([a[0] + (b[0] - a[0]) * s + (mx / ln) * bul, a[1] + (b[1] - a[1]) * s + (mz / ln) * bul]); } }
+    for (const s of [0, 0.3, 0.7]) { const bul = Math.sin(Math.PI * s) * sag / Math.sin(Math.PI * 0.3) * (s ? 0.82 : 0); pts.push([a[0] + (b[0] - a[0]) * s + (mx / ln) * bul, a[1] + (b[1] - a[1]) * s + (mz / ln) * bul]); } }
   return pts;
 }
 const OUTLINE = {
@@ -129,10 +129,10 @@ const PLAN = {
   cushion: { kind: "brilliant", anchors: [0, 45, 90, 135, 180, 225, 270, 315], table: 0.6, crown: 36, pav: 41.5, girdle: 0.034, star: 0.55, lower: 0.72, gN: 32 },
   pear: { kind: "brilliant", arc: [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875], table: 0.56, crown: 34, pav: 41, girdle: 0.03, star: 0.5, lower: 0.78, gN: 32 },
   marquise: { kind: "brilliant", arc: [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875], table: 0.57, crown: 34, pav: 41, girdle: 0.03, star: 0.5, lower: 0.8, gN: 32 },
-  princess: { kind: "brilliant", anchors: [0, 45, 90, 135, 180, 225, 270, 315], table: 0.7, crown: 33, pav: 41, girdle: 0.03, star: 0.45, lower: 0.62, diagPav: true },
-  radiant: { kind: "brilliant", anchors: [0, 45, 90, 135, 180, 225, 270, 315], table: 0.65, crown: 35, pav: 41, girdle: 0.03, star: 0.5, lower: 0.68, diagPav: true },
-  trillion: { kind: "brilliant", arc: [0, 1 / 6, 2 / 6, 3 / 6, 4 / 6, 5 / 6], table: 0.6, crown: 31, pav: 39, girdle: 0.028, star: 0.5, lower: 0.74, gN: 30 },
-  heart: { kind: "brilliant", arc: [0, 0.2, 0.42, 0.6, 0.77, 0.9], table: 0.56, crown: 34, pav: 41, girdle: 0.03, star: 0.5, lower: 0.78, gN: 22 },
+  princess: { kind: "brilliant", anchors: [0, 45, 90, 135, 180, 225, 270, 315], stepCrown: [[0.05, 38], [0.06, 28]], chev: [[0.05, 0.3, 30, 1], [0.16, 0.16, 18, 3], [0.3, 0.06, 8, 5]], table: 0.7, crown: 33, pav: 41, girdle: 0.03, star: 0.45, lower: 0.62, diagPav: 1.45 },
+  radiant: { kind: "brilliant", anchors: [0, 45, 90, 135, 180, 225, 270, 315], stepCrown: [[0.045, 40], [0.045, 32], [0.045, 24]], chev: [[0.05, 0.28, 30, 1], [0.16, 0.14, 16, 3]], table: 0.65, crown: 35, pav: 41, girdle: 0.03, star: 0.5, lower: 0.68, diagPav: 1.25 },
+  trillion: { kind: "brilliant", arc: [0, 1 / 6, 2 / 6, 3 / 6, 4 / 6, 5 / 6], stepCrown: [[0.05, 36], [0.06, 26]], table: 0.6, crown: 31, pav: 39, girdle: 0.028, star: 0.5, lower: 0.74 },
+  heart: { kind: "brilliant", arc: [0, 0.2, 0.42, 0.6, 0.77, 0.9], table: 0.56, crown: 33, pav: 41, diagPav: 0.82, girdle: 0.03, star: 0.5, lower: 0.78, gN: 22 },
   emerald: { kind: "step", table: 0.64, crown: [[0.06, 41], [0.06, 33], [0.06, 25]], pavRows: [[0.12, 52], [0.14, 44], [9, 38]], girdle: 0.03 },
   asscher: { kind: "step", table: 0.58, crown: [[0.07, 41], [0.07, 34], [0.07, 27]], pavRows: [[0.1, 55], [0.12, 47], [9, 40]], girdle: 0.03 },
   baguette: { kind: "step", table: 0.66, crown: [[0.17, 36]], pavRows: [[0.2, 48], [9, 40]], girdle: 0.03 },
@@ -181,7 +181,7 @@ function anchorArc(o, s, south) {
 function brilliantPlanes(shape, o, P) {
   const planes = [], hg = P.girdle / 2, c = P.crown * D2R, C = { x: o.cx, z: MIRROR[shape] ? o.cz : o.cz };
   const hT = hg + (1 - P.table) * 0.5 * Math.tan(c), hS = hT - P.star * (hT - hg);
-  const D = 0.5 * Math.tan(P.pav * D2R) * (P.diagPav ? 1.18 : 1), yC = -hg - D, yL = -hg - P.lower * D;
+  const D = 0.5 * Math.tan(P.pav * D2R) * (P.diagPav || 1), yC = -hg - D, yL = -hg - P.lower * D;
   const mirror = !!MIRROR[shape];
   if (mirror) C.x = 0;
   const inside = V(mirror ? -0.18 : C.x, (hT + yC) * 0.35, C.z);
@@ -196,14 +196,20 @@ function brilliantPlanes(shape, o, P) {
   const main = A.map((a) => { const sk = a.nx * (a.x - C.x) + a.nz * (a.z - C.z); const n = V(a.nx * D, -Math.max(0.02, sk), a.nz * D).normalize(); return { n, d: n.dot(Cu) }; });
   // table corners on the bezels
   const T = A.map((a, k) => { const N = bez[k].n, dx = a.x - C.x, dz = a.z - C.z; const s = (bez[k].d - N.y * hT - N.x * C.x - N.z * C.z) / (N.x * dx + N.z * dz); return V(C.x + s * dx, hT, C.z + s * dz); });
-  add(hPlane(hT), "table");
-  A.forEach((a, k) => { add(bez[k], "bezel"); add(main[k], "main"); });
+  if (P.stepCrown) { stepPlanes(shape, o, { girdle: P.girdle, crown: P.stepCrown, pavRows: [] }).forEach((p) => { if (p.tag !== "girdle") add(p, p.tag); }); A.forEach((a, k) => add(main[k], "main")); }
+  else { add(hPlane(hT), "table"); A.forEach((a, k) => { add(bez[k], "bezel"); add(main[k], "main"); }); }
   const pairs = []; for (let k = 0; k < nA; k++) { const j = (k + 1) % nA; if (mirror && k === nA - 1) break; pairs.push([k, j]); }
   for (const [k, j] of pairs) {
     const a = A[k], b = A[j];
     let sb = b.s; if (sb <= a.s) sb += o.L; const M = pointAt(o, (a.s + sb) / 2);
-    const S = meet3(bez[k], bez[j], hPlane(hS)), Lp = meet3(main[k], main[j], hPlane(yL));
-    if (S) { add(plane3(T[k], T[j], S, inside), "star"); add(plane3(S, top(a), top(M), inside), "ug"); add(plane3(S, top(M), top(b), inside), "ug"); }
+    let S = meet3(bez[k], bez[j], hPlane(hS)); const Lp = meet3(main[k], main[j], hPlane(yL));
+    if (S && !P.stepCrown) {   // a star tip that falls outside its place (flat sides meeting at a corner) is set by hand
+      const tm = T[k].clone().add(T[j]).multiplyScalar(0.5), mm = top(M), u = S.clone().sub(tm), w = mm.clone().sub(tm); u.y = 0; w.y = 0;
+      const f = u.dot(w) / Math.max(1e-9, w.lengthSq()), off = u.clone().addScaledVector(w, -f).length() / Math.max(1e-9, w.length());
+      if (!(f > 0.2 && f < 0.85 && off < 0.35)) { S = tm.clone().lerp(mm, 0.5); S.y = hS; }
+      const sp = plane3(T[k], T[j], S, inside); if (sp.n.y < 0.55) { S = tm.clone().lerp(mm, 0.5); S.y = hS; }
+    }
+    if (S && !P.stepCrown) { add(plane3(T[k], T[j], S, inside), "star"); add(plane3(S, top(a), top(M), inside), "ug"); add(plane3(S, top(M), top(b), inside), "ug"); }
     if (Lp) { add(plane3(Lp, bot(a), bot(M), inside), "lg"); add(plane3(Lp, bot(M), bot(b), inside), "lg"); }
   }
   if (mirror) {
@@ -215,6 +221,15 @@ function brilliantPlanes(shape, o, P) {
     const M = pointAt(o, (last.s + o.cum[o.seg.length - 1]) / 2);
     add(plane3(T[k], top(last), top(M), inside), "ug");
     add({ n: V(1, 0, 0), d: 0 }, "mirror");
+  }
+  // chevrons: pairs of pavilion facets angled off each straight side (princess, radiant)
+  if (P.chev) for (const e of girdlePlanes(o, 0, false)) {
+    const seg = o.seg.find((g) => Math.abs(g.nx - e.n.x) < 1e-6 && Math.abs(g.nz - e.n.z) < 1e-6); if (!seg || seg.l < 0.3) continue;
+    const t = V(-e.n.z, 0, e.n.x), mid = V((seg.a[0] + seg.b[0]) / 2, -hg, (seg.a[1] + seg.b[1]) / 2), sk = e.n.x * (mid.x - C.x) + e.n.z * (mid.z - C.z), pSide = Math.atan2(D, sk);
+    for (const [w, off, gam, dp] of P.chev) for (const sg of [-1, 1]) {
+      const g = gam * D2R * sg, dir = e.n.clone().multiplyScalar(Math.cos(g)).addScaledVector(t, Math.sin(g)), a = pSide - dp * D2R;
+      const n = V(dir.x * Math.sin(a), -Math.cos(a), dir.z * Math.sin(a)), Qp = mid.clone().addScaledVector(t, off * sg * seg.l).addScaledVector(e.n, -w); Qp.y = -hg - w * Math.tan(pSide);
+      add({ n, d: n.dot(Qp) }, "chev"); }
   }
   // the girdle: vertical facets round the outline
   girdlePlanes(o, P.gN, mirror).forEach((p) => add(p, "girdle"));
@@ -314,7 +329,7 @@ export function facetCount(shape) { return solidData(shape).facets; }
 function studioScene() {
   const s = new THREE.Scene(); s.background = new THREE.Color(0x000000);
   const box = (w, h, x, y, z, I, col = [1, 1, 1]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col[0] * I, col[1] * I, col[2] * I), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
-  box(8, 8, 0, 9, 0, 2.3);                            // the overhead softbox
+  box(6.5, 6.5, 0, 9, 0, 1.7);                        // the overhead softbox
   box(2, 10, -9, 3, 2, 2.6, [1, 0.97, 0.92]);         // tall strips left and right
   box(2, 10, 9, 3, -2, 2.6, [0.94, 0.97, 1]);
   box(10, 1, 0, 2, -9, 1.6);                          // a long strip behind
@@ -416,7 +431,7 @@ export function createDiamondViewer(canvas, opts = {}) {
         uEnvRot: U.envRot, uKeyDir: U.keyDir, uKey: U.key, uWipe: { value: new THREE.Vector4(0, 40, 1, 0) }, uWipeC: U.wipeC, uWipeDir: U.wipeDir, uFade: { value: 1 } } });
     const mesh = new THREE.Mesh(g, m); const eg = new THREE.BufferGeometry(); eg.setAttribute("position", new THREE.BufferAttribute(S.edges, 3));
     const lines = new THREE.LineSegments(eg, edgeMat); mesh.add(lines);
-    const holder = new THREE.Group(); holder.add(mesh); return { shape, holder, mesh, lines, mat: m, S };
+    const holder = new THREE.Group(); holder.add(mesh); mesh.rotation.y = Math.PI; /* north (the pear's point, the heart's cleft) up on screen */ return { shape, holder, mesh, lines, mat: m, S };
   }
   function dropStone(s) { if (!s) return; s.holder.parent && s.holder.parent.remove(s.holder); s.mesh.geometry.dispose(); s.lines.geometry.dispose(); s.mat.dispose(); }
 

@@ -370,7 +370,7 @@ function board(L) {
     <div>
       <h3 class="g-h3">${he ? "גרם ואונקיה, בארבעה מטבעות" : "Gram and ounce, in four currencies"}</h3>
       <div class="g-table-wrap"><table class="g-table gd-ctab">
-        <thead><tr><th scope="col">${he ? "מטבע" : "Currency"}</th><th scope="col">${he ? "לגרם (24 קראט)" : "Per gram (24K)"}</th><th scope="col">${he ? "לאונקיית טרוי" : "Per troy oz"}</th></tr></thead>
+        <thead><tr><th scope="col">${he ? "מטבע" : "Currency"}</th><th scope="col">${he ? "לגרם, זהב טהור" : "Per gram, fine gold"}</th><th scope="col">${he ? "לאונקיית טרוי" : "Per troy oz"}</th></tr></thead>
         <tbody>${CUR.map((c) => `<tr data-c="${c}"><th scope="row">${CURN[L][c]} <small>${c}</small></th><td data-g>—</td><td data-oz>—</td></tr>`).join("")}</tbody>
       </table></div>
     </div>
@@ -432,7 +432,7 @@ function pricePage(L) {
       <li><b>עיצוב</b><span>המחשבה, המודלים והתבניות שמאחורי היצירה.</span></li>
       <li><b>אבנים</b><span>יהלומים ואבני חן מתומחרים בנפרד, ולעיתים הם רוב המחיר.</span></li>
       <li><b>בדיקה ומס</b><span>סימון במכון, תעודות, ומע״מ — 18% בישראל, 5% באמירויות.</span></li>
-      <li><b>מרווח</b><span>החנות, הצוות, האחריות והשירות.</span></li>
+      <li><b>מרווח</b><span>החנות, הצוות והשירות לאחר המכירה.</span></li>
     </ul>
   </div>
   <div class="g-wrap"><p class="g-prose gd-buy">גם בכיוון ההפוך: סוחר שקונה זהב משומש משלם בדרך כלל פחות משווי המתכת, כי עליו לבדוק, להתיך ולזקק אותו ולהרוויח מכך. <a href="@/he/gold-calculator/">חשבו כמה זהב יש בתכשיט שלכם ${arrow}</a></p></div>
@@ -481,7 +481,7 @@ ${F.html}
       <li><b>Design</b><span>The thought, the models and the moulds behind the piece.</span></li>
       <li><b>Stones</b><span>Diamonds and gemstones are priced separately, and are often most of the price.</span></li>
       <li><b>Assay and tax</b><span>Hallmarking, certificates, and VAT — 5% in the UAE, 18% in Israel.</span></li>
-      <li><b>Margin</b><span>The house, its people, its guarantee and its service.</span></li>
+      <li><b>Margin</b><span>The jeweller’s premises, people and after-sales service.</span></li>
     </ul>
   </div>
   <div class="g-wrap"><p class="g-prose gd-buy">The other way round, too: a dealer buying used gold usually pays less than its metal value, because it must be tested, melted and refined, and the dealer must earn a living. <a href="@/gold-calculator/">Calculate the gold in your piece ${arrow}</a></p></div>

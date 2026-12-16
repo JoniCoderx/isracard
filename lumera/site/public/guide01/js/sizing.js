@@ -26,6 +26,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const q = (v, s) => Math.round(v / s) * s;
 const f1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
 const f2 = (n) => n.toFixed(2);
+const rg = (a, b) => `\u2066${a}–${b}\u2069`; // isolate numeric ranges (RTL-safe)
 const store = {
   get(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
@@ -81,8 +82,8 @@ const S = {
     live: (s) => `קוטר פנימי ${f1(s.d)} מילימטר, היקף ${f1(s.c)}. ישראל ${s.il}, אירופה ${s.eu}, ארה״ב ${frac(s.us)}, בריטניה ${s.uk}.`,
     adv: [
       () => "פס דק יושב כפי שנמדד: הקריאה היא המידה שלכם.",
-      (a, b) => `פס בינוני עשוי להרגיש מעט צמוד יותר. אם אתם בקצה העליון של מידה, שקלו עד רבע מידה יותר: אירופה ${a.eu}–${b.eu} · ‏US ${frac(a.us)}–${frac(b.us)}.`,
-      (a, b) => `פס רחב יושב צמוד יותר. ההמלצה המקובלת היא לעלות ברבע עד חצי מידה: ישראל ${a.il}–${b.il} · אירופה ${a.eu}–${b.eu} · ‏US ${frac(a.us)}–${frac(b.us)} · ‏UK ${a.uk}–${b.uk}.`,
+      (a, b) => `פס בינוני עשוי להרגיש מעט צמוד יותר. אם אתם בקצה העליון של מידה, שקלו עד רבע מידה יותר: אירופה ${rg(a.eu, b.eu)} · ‏US ${rg(frac(a.us), frac(b.us))}.`,
+      (a, b) => `פס רחב יושב צמוד יותר. ההמלצה המקובלת היא לעלות ברבע עד חצי מידה: ישראל ${rg(a.il, b.il)} · אירופה ${rg(a.eu, b.eu)} · ‏US ${rg(frac(a.us), frac(b.us))} · ‏UK ${rg(a.uk, b.uk)}.`,
     ],
     knuckle: " כשהמפרק רחב, בחרו מידה שבין המפרק לבסיס האצבע, או שאלו צורף על פס בפרופיל מעוגל או על חרוזי התאמה.",
     circBad: "הזינו מספר בין 38 ל־80 (מ״מ).",
@@ -92,12 +93,12 @@ const S = {
     copyRing: (s, cal) => `SILAVU · מידת טבעת\nקוטר פנימי: ${f1(s.d)} מ״מ\nהיקף פנימי: ${f1(s.c)} מ״מ\nישראל: ${s.il} · אירופה (ISO 8653): ${s.eu} · US: ${frac(s.us)} · UK: ${s.uk}\n${cal ? "המסך מכויל." : "המסך לא מכויל: הערכה."} טבלאות המרה נבדלות מעט בין יצרנים. מומלץ לאשר אצל צורף.`,
     copied: "הסיכום הועתק.", copyFail: "ההעתקה נחסמה; הסיכום מסומן למטה.", saved: "כרטיס המידה נשמר.",
     fit: { snug: "צמוד", comfort: "נוח", loose: "רפוי" },
-    lensub: (len, lo, hi) => `≈ ${f1(len / 2.54)} אינץ׳ · טווח מתאים ${f1(lo)}–${f1(hi)} ס״מ`,
+    lensub: (len, lo, hi) => `≈ ${f1(len / 2.54)} אינץ׳ · טווח מתאים ${rg(f1(lo), f1(hi))} ס״מ`,
     bangle: "צמיד קשיח נמדד לפי כף היד ולא לפי פרק היד: קפלו את האגודל אל האצבע הקטנה ומדדו סביב החלק הרחב ביותר. ההיקף הפנימי של הצמיד צריך להיות לפחות כזה.",
     tennis: "צמיד טניס נענד בדרך כלל קרוב לפרק היד, כדי שהאבנים יישארו למעלה: לכן המרווחים מעט קטנים יותר.",
     chain: "צמידי שרשרת וחוליות: מרווחים לפי הנחיות מקובלות בענף.",
     build: (w) => `בונה הצמידים מבקש את היקף פרק היד ולא את האורך: בחרו ${w} ס״מ.`,
-    buildOut: (w) => `פרק היד שלכם (${f1(w)} ס״מ) מחוץ לטווח 15–20 ס״מ של הבונה. מומחה תכשיטים יוכל לייעץ על אורך בהתאמה אישית.`,
+    buildOut: (w) => `פרק היד שלכם (${f1(w)} ס״מ) מחוץ לטווח ${rg(15, 20)} ס״מ של הבונה. מומחה תכשיטים יוכל לייעץ על אורך בהתאמה אישית.`,
     rread: (m, f, w) => `${f1(m)} מ״מ${f > 1 ? ` × ${f}` : ""} = ${f1(w)} ס״מ`,
     rNeedCal: "כיילו קודם את המסך: הסרגל מדויק רק אחרי כיול.",
     liveW: (w, len, fit) => `פרק יד ${f1(w)} סנטימטר. אורך צמיד ${fit} מומלץ ${f1(len)} סנטימטר.`,
@@ -267,6 +268,7 @@ function calibration(K, root, T, onChange, opts = {}) {
   K.on(panel.querySelector("[data-calsave]"), "click", () => {
     cal.v = tmp; cal.m = mode; cal.state = "ok"; store.set(KEY_CAL, { v: tmp, m: mode, t: Date.now(), ...screenSig() });
     show(false); onChange(); openB.focus({ preventScroll: true });
+    const bench = root.querySelector(".sz-bench"); if (bench && opts.scrollAfter) bench.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
   });
   const ro = new ResizeObserver(() => drawCal()); ro.observe(stage); K.add(() => ro.disconnect());
   if (cal.state !== "ok" && opts.autoOpen) { open = true; panel.hidden = false; root.classList.add("sz-calopen"); tmp = cal.v; requestAnimationFrame(drawCal); }
@@ -334,11 +336,11 @@ function ringPage(K, root, lang, ctx) {
   let W = 0, H = 0, cx = 0, cy = 0;
   const OFF = 42;
 
-  const cal = calibration(K, root, T, () => { build(); update(); }, { autoOpen: true, scroll: false });
+  const cal = calibration(K, root, T, () => { build(); update(); }, { autoOpen: true, scroll: false, scrollAfter: true });
 
   function build() {
     const r = stage.getBoundingClientRect(); W = r.width; H = r.height; cx = W / 2; cy = H / 2;
-    const p = cal.v, R = Math.min(W, H) / 2 - 16;
+    const p = cal.v, R = Math.min(W, H) / 2 - 36;
     let s = `<g class="st">`;
     s += `<line x1="0" y1="${cy}" x2="${W}" y2="${cy}" class="hair"/><line x1="${cx}" y1="0" x2="${cx}" y2="${H}" class="hair"/>`;
     // true-scale millimetre graduations along both axes, outwards from the centre
@@ -359,7 +361,7 @@ function ringPage(K, root, lang, ctx) {
       s += `<line x1="${cx + c * R}" y1="${cy + sn * R}" x2="${cx + c * (R - L)}" y2="${cy + sn * (R - L)}" class="${a % 30 === 0 ? "tk2" : "tk"}"/>`;
     }
     s += `<text x="14" y="22" class="lb up">INNER Ø · MM</text><text x="${W - 14}" y="22" text-anchor="end" class="lb up">1 : 1</text>`;
-    s += `<text x="14" y="${H - 14}" class="lb up">${cal.state === "ok" ? "CAL " + (cal.m || "").toUpperCase() + " · " + cal.v.toFixed(2) + " PX/MM" : "EST · " + cal.v.toFixed(2) + " PX/MM"}</text>`;
+    s += `<text x="14" y="40" class="lb up">${cal.state === "ok" ? "CAL " + (cal.m || "").toUpperCase() + " · " + cal.v.toFixed(2) + " PX/MM" : "EST · " + cal.v.toFixed(2) + " PX/MM"}</text>`;
     s += `</g><g class="dy"><circle data-k="ring" cx="${cx}" cy="${cy}" r="10" class="ring"/><path data-k="sight" class="sight"/><line data-k="lead" class="lead"/><text data-k="val" class="val" text-anchor="middle"></text></g>`;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
     draw();
@@ -378,7 +380,7 @@ function ringPage(K, root, lang, ctx) {
   let liveT = 0, saveT = 0;
   function update(fromInput) {
     const s = sizes(d);
-    O.d.textContent = f1(d); O.c.textContent = f1(s.c); O.il.textContent = s.il; O.eu.textContent = s.eu; O.us.textContent = frac(s.us); O.uk.textContent = s.uk;
+    O.d.textContent = f1(d); O.c.textContent = f1(s.c); O.il.textContent = s.il >= 1 ? s.il : "–"; O.eu.textContent = s.eu; O.us.textContent = frac(s.us); O.uk.textContent = s.uk;
     grip.setAttribute("aria-valuenow", f1(d)); grip.setAttribute("aria-valuetext", `${f1(d)} mm`);
     const tp = root.querySelector('[data-tape="d"]'); tp.setAttribute("aria-valuenow", f1(d)); tp.setAttribute("aria-valuemin", D_MIN); tp.setAttribute("aria-valuemax", D_MAX);
     const tc = root.querySelector('[data-tape="c"]'); tc.setAttribute("aria-valuenow", f1(s.c));

@@ -31,7 +31,7 @@ const CUTS = {
   oval: { stretch: [1, 1, 1.34], crown: [[1, 0.025], [0.82, 0.095], [0.56, 0.165]], pav: [[1, -0.025], [0.76, -0.2], [0.44, -0.37], [0.04, -0.54]],
     girdle: 16, ct: [[0, 1, 16, 0], [1, 2, 8, 0.5]], pt: [[0, 1, 16, 0.5], [1, 2, 16, 0], [2, 3, 8, 0.5]] },
   cushion: { stretch: [1, 1, 1.08], crown: [[1, 0.025], [0.82, 0.1], [0.55, 0.17]], pav: [[1, -0.025], [0.74, -0.2], [0.42, -0.38], [0.04, -0.56]],
-    girdle: 16, ct: [[0, 1, 16, 0], [1, 2, 8, 0.5]], pt: [[0, 1, 16, 0.5], [1, 2, 16, 0], [2, 3, 8, 0.5]] },
+    girdle: 24, ct: [[0, 1, 16, 0], [1, 2, 8, 0.5]], pt: [[0, 1, 16, 0.5], [1, 2, 16, 0], [2, 3, 8, 0.5]] },
   round: { stretch: [1, 1, 1], crown: [[1, 0.02], [0.8, 0.09], [0.56, 0.16]], pav: [[1, -0.02], [0.72, -0.19], [0.4, -0.33], [0.02, -0.45]],
     girdle: 16, ct: [[0, 1, 16, 0], [1, 2, 8, 0.5]], pt: [[0, 1, 16, 0.5], [1, 2, 16, 0], [2, 3, 8, 0.5]] },
   emerald: { stretch: [1, 1, 1.4], step: true, crown: [[1, 0.025], [0.9, 0.075], [0.79, 0.12], [0.69, 0.155]], pav: [[1, -0.025], [0.83, -0.17], [0.62, -0.3], [0.38, -0.41], [0.16, -0.5]] }
@@ -67,7 +67,7 @@ function buildCut(name) {
 /* ───────────── colour helpers ───────────── */
 const hex = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
 const lin = (c) => c.map((v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
-const toSig = (h, k = 1.15) => lin(hex(h)).map((v) => -Math.log(Math.min(0.985, Math.max(0.006, v))) * k);
+const toSig = (h, k = 1.2) => lin(hex(h)).map((v) => -Math.log(Math.min(0.985, Math.max(0.006, v))) * k);
 const mixA = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const rgbCss = (c) => `rgb(${c.map((v) => Math.round(Math.max(0, Math.min(1, v)) * 255)).join(",")})`;
 
@@ -87,14 +87,16 @@ const vec3 SP[9] = vec3[9](vec3(0.55,0.72,0.42), vec3(-0.62,0.66,0.42), vec3(0.2
   vec3(-0.8,0.35,-0.48), vec3(0.05,0.93,0.36), vec3(0.42,0.3,0.86), vec3(-0.45,0.25,0.86));
 vec3 lcol(){ return mix(vec3(1.0,0.995,1.01), vec3(1.0,0.76,0.5), uLight); }
 vec3 env(vec3 d){
-  float v = 0.012;
-  v += 2.3 * smoothstep(0.8, 0.88, d.y);                                       // the overhead softbox
+  // a light tent: a soft bright dome, a pale floor, two strips and a back strip, and small hard lights for sparkle
+  float v = 0.03;
+  v += 0.42 * smoothstep(-0.45, 0.05, d.y);                                    // floor and walls
+  v += 0.75 * smoothstep(0.0, 0.75, d.y);                                      // the dome
+  v += 1.5 * smoothstep(0.9, 0.95, d.y);                                       // the overhead softbox
   vec2 h = normalize(d.xz + 1e-5);
-  float band = smoothstep(0.62, 0.5, abs(d.y - 0.18));
-  v += 3.0 * band * smoothstep(0.975, 0.99, dot(h, normalize(vec2(-0.9, 0.42))));   // strip, left
-  v += 2.6 * band * smoothstep(0.975, 0.99, dot(h, normalize(vec2(0.92, 0.36))));   // strip, right
-  v += 1.6 * smoothstep(0.2, 0.12, abs(d.y - 0.3)) * smoothstep(0.93, 0.96, dot(h, vec2(0.0, -1.0)));  // a long back strip
-  v += 0.5 * smoothstep(0.3, 0.1, abs(d.y + 0.25)) * smoothstep(0.7, 0.9, dot(h, vec2(0.0, 1.0)));    // low bounce in front
+  float band = smoothstep(0.5, 0.38, abs(d.y - 0.22));
+  v += 1.5 * band * smoothstep(0.982, 0.993, dot(h, normalize(vec2(-0.9, 0.42))));   // strip, left
+  v += 1.3 * band * smoothstep(0.982, 0.993, dot(h, normalize(vec2(0.92, 0.36))));   // strip, right
+  v += 1.0 * smoothstep(0.16, 0.1, abs(d.y - 0.32)) * smoothstep(0.94, 0.97, dot(h, vec2(0.0, -1.0)));  // a long back strip
   for (int i = 0; i < 9; i++) v += 9.0 * pow(max(dot(d, normalize(SP[i])), 0.0), 2600.0);      // small hard lights: the sparkle
   return v * lcol();
 }
@@ -223,7 +225,7 @@ const QUALITY = () => {
 function createViewer(host, opts) {
   const canvas = host.querySelector("canvas.gm-cv");
   const state = {
-    yaw: 0.5, tilt: 1.08, tYaw: 0.5, tTilt: 1.08,
+    yaw: 0.5, tilt: 1.12, tYaw: 0.5, tTilt: 1.12,
     p: null,            // current optical parameters (lerped)
     t: null,            // target parameters
     shapeA: null, shapeB: null, mix: 0, mixT: 0, light: 0, tLight: 0,
@@ -235,7 +237,7 @@ function createViewer(host, opts) {
     // everything the shader needs for one stone and variety, at a given light (0 daylight, 1 incandescent)
     const c0 = v.c || "#d0d0d0";
     const pleo = v.alex ? (light > 0.5 ? [v.alex, v.alex, v.alexP || v.alex] : [c0, c0, v.cP || c0]) : (v.p || [c0, c0, c0]);
-    const k = v.ab || 1.15;
+    const k = v.ab || 1.2;
     return {
       ior: v.ior || stone.ior, disp: v.disp != null ? v.disp : stone.disp,
       s0: toSig(pleo[0], k), s1: toSig(pleo[1], k), s2: toSig(pleo[2], k),
@@ -470,6 +472,7 @@ function createRibbon(wrap, stops, onTravel, onSelect, lang) {
   function show(x, s) {
     hand.style.transform = `translateX(${x * cv.clientWidth}px)`;
     hand.style.setProperty("--c", rgbCss(colourAt(x)));
+    hand.classList.toggle("gm-l", x < 0.12); hand.classList.toggle("gm-r", x > 0.88);
     if (read) read.textContent = s.label;
     wrap.setAttribute("aria-valuenow", String(Math.round(x * 360)));
     wrap.setAttribute("aria-valuetext", s.label);

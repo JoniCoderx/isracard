@@ -111,12 +111,23 @@ function bathWord(b, t) {
 }
 function machWord(m, t) { return m === "pro" ? t("Professional only", "רק אצל איש מקצוע") : t("Avoid", "להימנע"); }
 
+/* a fine chain for the storage drawing: oval links laid along a cubic curve, alternately face-on and edge-on */
+function chain(p, n) {
+  const at = (t) => { const u = 1 - t; return [0, 1].map((k) => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]); };
+  let out = "";
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, a = at(Math.max(0, t - 0.01)), b = at(Math.min(1, t + 0.01)), c = at(t), ang = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+    out += `<ellipse class="lk" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="5.2" ry="${i % 2 ? 1.2 : 3}" transform="rotate(${ang.toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})"/>`;
+  }
+  return out;
+}
+
 /* ------------------------------------------------------------------------------------------------ the care library */
 function careBody(lang) {
   const t = T(lang), he = lang === "he", P = he ? "he/" : "";
   const L = (o) => (he ? o.he : o.en);
-  const stoneRows = STONES.filter((s) => s.id !== "none").map((s) => `<tr><th scope="row">${L(s)}</th><td>${bathWord(s.bath, t)}</td><td class="${s.ultra}">${machWord(s.ultra, t)}</td><td class="${s.steam}">${machWord(s.steam, t)}</td><td>${s.heat ? t("Sensitive", "רגישה") : t("Tolerant", "עמידה")}</td></tr>`).join("");
-  const metalRows = METALS.map((m) => `<tr><th scope="row">${L(m)}</th><td class="wrap">${L(m.note)}</td></tr>`).join("");
+  const stoneRows = STONES.filter((s) => s.id !== "none").map((s) => `<tr><th scope="row">${L(s)}</th><td data-l="${t("Wash", "רחצה")}">${bathWord(s.bath, t)}</td><td data-l="${t("Ultrasonic", "אולטרסוני")}" class="${s.ultra}">${machWord(s.ultra, t)}</td><td data-l="${t("Steam", "קיטור")}" class="${s.steam}">${machWord(s.steam, t)}</td><td data-l="${t("Heat", "חום")}">${s.heat ? t("Sensitive", "רגישה") : t("Tolerant", "עמידה")}</td></tr>`).join("");
+  const metalRows = METALS.map((m) => `<tr><th scope="row">${L(m)}</th><td class="wrap" data-l="">${L(m.note)}</td></tr>`).join("");
   const opt = (arr, name, def) => arr.map((o) => `<label class="cf-opt"><input type="radio" name="${name}" value="${o.id}"${o.id === def ? " checked" : ""}><span>${L(o)}</span></label>`).join("");
   const data = { stones: STONES, metals: METALS };
 
@@ -275,7 +286,7 @@ function careBody(lang) {
       <svg class="st-svg" viewBox="0 0 640 400" role="img" aria-labelledby="st-svg-t"><title id="st-svg-t">${t("A jewellery box seen from above, with separate compartments for rings, chains, pearls, diamond pieces and silver", "קופסת תכשיטים במבט מלמעלה, עם תאים נפרדים לטבעות, לשרשראות, לפנינים, לתכשיטי יהלום ולכסף")}</title>
         <rect class="st-box" x="10" y="10" width="620" height="380" rx="10"/>
         <g class="st-c" data-k="rings"><rect x="30" y="30" width="270" height="150" rx="4"/>${[0, 1, 2, 3, 4].map((i) => `<path class="f" d="M${60 + i * 50} 52v106"/><ellipse class="rg" cx="${60 + i * 50}" cy="105" rx="15" ry="22"/>`).join("")}<path class="st-gem" d="M110 78l5-7h10l5 7-10 8zM210 78l5-7h10l5 7-10 8z"/></g>
-        <g class="st-c" data-k="chains"><rect x="30" y="200" width="380" height="170" rx="4"/><path class="ch" d="M60 300c40-80 120-80 160-30s110 60 150-20"/><path class="ch" d="M60 300c50 40 120 40 170 10"/><circle class="f" cx="60" cy="300" r="5"/><path class="st-gem" d="M360 252l6-8 6 8-6 8z"/></g>
+        <g class="st-c" data-k="chains"><rect x="30" y="200" width="380" height="170" rx="4"/>${chain([[58, 250], [150, 330], [290, 330], [384, 250]], 30)}${chain([[58, 286], [140, 352], [250, 350], [322, 300]], 24)}<path class="st-gem" d="M384 236l7-9 7 9-7 9z"/><circle class="f" cx="58" cy="250" r="6"/><circle class="f" cx="58" cy="286" r="5"/></g>
         <g class="st-c" data-k="pearls"><rect x="430" y="200" width="180" height="170" rx="40"/>${Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2; return `<circle class="pl" cx="${(520 + Math.cos(a) * 55).toFixed(1)}" cy="${(285 + Math.sin(a) * 45).toFixed(1)}" r="7"/>`; }).join("")}</g>
         <g class="st-c" data-k="diamonds">${[0, 1].map((r) => [0, 1].map((c) => `<rect x="${320 + c * 60}" y="${30 + r * 76}" width="50" height="66" rx="3"/><path class="st-gem" d="M${335 + c * 60} ${58 + r * 76}l5-7h10l5 7-10 9z"/>`).join("")).join("")}</g>
         <g class="st-c" data-k="silver"><rect x="450" y="30" width="160" height="150" rx="4"/><path class="f" d="M470 60h120v100H470z"/><path class="f" d="M470 60l60 40 60-40"/></g>
@@ -297,7 +308,10 @@ function careBody(lang) {
     <p class="g-k">${t("Repairs, maintenance and inspections", "תיקונים, תחזוקה ובדיקות")}</p>
     <h2 class="g-h2" id="mt-h">${t("What wears, and when to look.", "מה נשחק, ומתי לבדוק.")}</h2>
     <div class="mt">
+      <div class="mt-figs">
       <figure class="cr-plate mt-f"><img src="@@/img/ring-macro-900.jpg" srcset="@@/img/ring-macro-640.jpg 640w, @@/img/ring-macro-900.jpg 900w" sizes="(min-width: 900px) 34vw, 90vw" width="900" height="900" loading="lazy" decoding="async" alt="${t("Macro view of a white-gold ring with rows of small pavé diamonds held by tiny beads of metal", "תקריב של טבעת זהב לבן עם שורות של יהלומי פאווה קטנים, המוחזקים בחרוזי מתכת זעירים")}"><figcaption class="g-small">${t("In pavé, each diamond is held by tiny beads of metal. They wear slowly, and evenly enough that it goes unnoticed.", "בשיבוץ פאווה כל יהלום מוחזק בחרוזי מתכת זעירים. הם נשחקים לאט, ובאופן אחיד מספיק כדי שלא יורגש.")}</figcaption></figure>
+        <figure class="cr-plate mt-clasp"><img src="@@/img/knot-clasp-900.jpg" srcset="@@/img/knot-clasp-640.jpg 640w, @@/img/knot-clasp-900.jpg 900w" sizes="(min-width: 900px) 26vw, 70vw" width="900" height="900" loading="lazy" decoding="async" alt="${t("A white-gold chain bracelet with a lobster clasp and an engraved SILAVU tag", "צמיד שרשרת מזהב לבן עם סוגר לובסטר ותגית SILAVU חרוטה")}"><figcaption class="g-small">${t("A lobster clasp should close with a crisp snap on its own.", "סוגר לובסטר אמור להיסגר מעצמו בנקישה חדה.")}</figcaption></figure>
+      </div>
       <dl class="mt-list">
         <div><dt>${t("Prongs and claws", "שיניים ותפסנים")}</dt><dd>${t("The metal tips that hold a stone thin with years of wear, and can bend on a knock. Signs: a stone that turns, a catch on fabric, a tip that looks flat. A jeweller can re-tip or rebuild them.", "קצות המתכת שמחזיקים את האבן נעשים דקים עם שנים של ענידה, ועלולים להתכופף ממכה. סימנים: אבן שמסתובבת, נתפסת בבד, או קצה שנראה שטוח. צורף יכול לחדש או לבנות אותם מחדש.")}</dd></div>
         <div><dt>${t("Rhodium on white gold", "רודיום על זהב לבן")}</dt><dd>${t("Plating life varies from months to several years. When a warmer tone shows on the palm side of a ring, it is time to re-plate; it is routine work.", "משך החיים של הציפוי נע בין חודשים לכמה שנים. כשגוון חם מופיע בצד הפנימי של כף היד, זה הזמן לצפות מחדש; זו עבודה שגרתית.")}</dd></div>
@@ -306,7 +320,6 @@ function careBody(lang) {
         <div><dt>${t("Inspections", "בדיקות תקופתיות")}</dt><dd>${t("General guidance from GIA: have pieces you wear often checked about every six months, and clean them frequently. Rarely worn pieces: before you wear them for an occasion.", "ההנחיה הכללית של GIA: לבדוק תכשיטים שעונדים הרבה בערך פעם בחצי שנה, ולנקות אותם לעתים קרובות. תכשיטים שנענדים לעתים רחוקות: לפני שעונדים אותם לאירוע.")}</dd></div>
       </dl>
     </div>
-    <figure class="cr-plate mt-clasp"><img src="@@/img/knot-clasp-900.jpg" srcset="@@/img/knot-clasp-640.jpg 640w, @@/img/knot-clasp-900.jpg 900w" sizes="(min-width: 900px) 26vw, 70vw" width="900" height="900" loading="lazy" decoding="async" alt="${t("A white-gold chain bracelet with a lobster clasp and an engraved SILAVU tag", "צמיד שרשרת מזהב לבן עם סוגר לובסטר ותגית SILAVU חרוטה")}"><figcaption class="g-small">${t("A lobster clasp should close with a crisp snap on its own.", "סוגר לובסטר אמור להיסגר מעצמו בנקישה חדה.")}</figcaption></figure>
   </div>
 </section>
 
@@ -385,7 +398,7 @@ function rzBody(lang) {
     { "@context": "https://schema.org", "@type": "Article", headline: strip(t("Ring resizing: what is possible by metal and design", "שינוי מידת טבעת: מה אפשרי לפי מתכת ועיצוב")), inLanguage: lang, url: ORIGIN + P + "ring-resizing/", image: "https://jonicoderx.github.io/isracard/img/blush-macro-1254.jpg", author: ORG, publisher: ORG },
     { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: faq.map((q) => ({ "@type": "Question", name: strip(q[0]), acceptedAnswer: { "@type": "Answer", text: strip(q[1]) } })) },
   ];
-  const rows = (arr) => arr.map((o) => `<tr><th scope="row">${L(o)}</th><td><span class="rz-lv l${o.level}">${lv(o.level)}</span></td><td class="wrap">${L(o.note)}</td></tr>`).join("");
+  const rows = (arr) => arr.map((o) => `<tr><th scope="row">${L(o)}</th><td data-l=""><span class="rz-lv l${o.level}">${lv(o.level)}</span></td><td class="wrap" data-l="">${L(o.note)}</td></tr>`).join("");
 
   const body = `<link rel="stylesheet" href="@/assets/care.css">
 <article class="cr" data-page="resize">
@@ -400,7 +413,6 @@ function rzBody(lang) {
   <figure class="rz-diagram" aria-hidden="true">
     <svg viewBox="0 0 300 300" class="rz-svg" data-dir="down">
       <g class="rz-ring"><circle cx="150" cy="150" r="96"/><circle class="f" cx="150" cy="150" r="80"/><path class="st" d="M132 54l8-16h20l8 16-18 14z"/></g>
-      <path class="rz-cut" d="M138 238l-2 20M162 238l2 20"/>
       <path class="rz-seg rz-rm" d="M136 244a96 96 0 0 0 28 0l-2-16a80 80 0 0 1-24 0z"/>
       <path class="rz-seg rz-add" d="M136 244a96 96 0 0 0 28 0l-2-16a80 80 0 0 1-24 0z"/>
     </svg>
@@ -436,12 +448,12 @@ function rzBody(lang) {
 <section class="g-sec" id="rules" aria-labelledby="rr-h">
   <div class="g-wrap">
     <p class="g-k">${t("The rules", "הכללים")}</p>
-    <h2 class="g-h2" id="rr-h">${t("By metal, by design, by distance", "לפי מתכת, לפי עיצוב, לפי מרחק")}</h2>
+    <h2 class="g-h2" id="rr-h">${t("By metal, by design, by how far", "לפי מתכת, לפי עיצוב, לפי גודל השינוי")}</h2>
     <div class="g-table-wrap cr-tw"><table class="g-table cr-table"><caption class="g-small">${t("Metal", "מתכת")}</caption><thead><tr><th scope="col">${t("Metal", "מתכת")}</th><th scope="col">${t("In general", "באופן כללי")}</th><th scope="col">${t("Why", "למה")}</th></tr></thead><tbody>${rows(RZ_METALS)}</tbody></table></div>
     <div class="g-table-wrap cr-tw"><table class="g-table cr-table"><caption class="g-small">${t("Design", "עיצוב")}</caption><thead><tr><th scope="col">${t("Design", "עיצוב")}</th><th scope="col">${t("In general", "באופן כללי")}</th><th scope="col">${t("Why", "למה")}</th></tr></thead><tbody>${rows(RZ_DESIGNS)}</tbody></table></div>
     <div class="g-table-wrap cr-tw"><table class="g-table cr-table"><caption class="g-small">${t("Distance", "גודל השינוי")}</caption><thead><tr><th scope="col">${t("Change", "שינוי")}</th><th scope="col">${t("In general", "באופן כללי")}</th><th scope="col">${t("Why", "למה")}</th></tr></thead><tbody>
-      <tr><th scope="row">${t("Up to 2 sizes", "עד שתי מידות")}</th><td><span class="rz-lv l0">${lv(0)}</span></td><td class="wrap">${t("Within the range jewellers commonly work in.", "בטווח שבו צורפים עובדים בדרך כלל.")}</td></tr>
-      <tr><th scope="row">${t("More than 2 sizes", "יותר משתי מידות")}</th><td><span class="rz-lv l2">${lv(2)}</span></td><td class="wrap">${t("The band can distort and the setting weaken; a remake may be the better answer.", "הטבעת עלולה להתעוות והשיבוץ להיחלש; ייצור מחדש עשוי להיות הפתרון הטוב יותר.")}</td></tr>
+      <tr><th scope="row">${t("Up to 2 sizes", "עד שתי מידות")}</th><td data-l=""><span class="rz-lv l0">${lv(0)}</span></td><td class="wrap" data-l="">${t("Within the range jewellers commonly work in.", "בטווח שבו צורפים עובדים בדרך כלל.")}</td></tr>
+      <tr><th scope="row">${t("More than 2 sizes", "יותר משתי מידות")}</th><td data-l=""><span class="rz-lv l2">${lv(2)}</span></td><td class="wrap" data-l="">${t("The band can distort and the setting weaken; a remake may be the better answer.", "הטבעת עלולה להתעוות והשיבוץ להיחלש; ייצור מחדש עשוי להיות הפתרון הטוב יותר.")}</td></tr>
     </tbody></table></div>
   </div>
 </section>
@@ -497,15 +509,15 @@ for (const lang of ["en", "he"]) {
   pages.push({
     path: P + "jewellery-care/", lang, alt: O + "jewellery-care/", chapter: "care", mod: "care",
     title: he ? "טיפול בתכשיטים: ניקוי זהב, יהלומים ואבני חן | SILAVU" : "Jewellery Care: Cleaning Gold, Diamonds & Gems | SILAVU",
-    description: he ? "איך לנקות ולאחסן תכשיטים לפי מתכת ואבן, לפי הנחיות GIA: מאתר טיפול אינטראקטיבי, טקס ניקוי בשישה שלבים, אחסון, תיקונים ובדיקות תקופתיות."
-      : "How to clean and store fine jewellery by metal and gemstone, after GIA guidance: an interactive care finder, a six-step cleaning ritual, storage, repairs and inspections.",
+    description: he ? "איך לנקות ולאחסן תכשיטים לפי מתכת ולפי אבן, על פי הנחיות GIA: מאתר טיפול אינטראקטיבי, טקס ניקוי בשישה שלבים, אחסון בטוח, תיקונים ובדיקות תקופתיות."
+      : "How to clean and store fine jewellery by metal and gemstone, after GIA: an interactive care finder, a six-step cleaning ritual, storage, repairs and checks.",
     crumbs: [[he ? "טיפול" : "Care", P + "jewellery-care/"]],
     og: "@@/noir42/05-atelier-1120.webp", schema: c.ld, body: c.body,
   });
   pages.push({
     path: P + "ring-resizing/", lang, alt: O + "ring-resizing/", chapter: "care", mod: "care",
     title: he ? "שינוי מידת טבעת: מה אפשרי לפי מתכת ועיצוב | SILAVU" : "Ring Resizing: What's Possible by Metal & Design | SILAVU",
-    description: he ? "באיזו מידה אפשר להקטין או להגדיל טבעת? כלל שתי המידות, טבעות איטרניטי, שיבוצי מתח, חריטות ומתכות קשות, עם בדיקה אינטראקטיבית לטבעת שלכם."
+    description: he ? "באיזו מידה אפשר להקטין או להגדיל טבעת? כלל שתי המידות, טבעות איטרניטי, שיבוצי מתח, חריטות ומתכות קשות, ובדיקה אינטראקטיבית שמתאימה לטבעת שלכם."
       : "How far can a ring be resized? The two-size rule, eternity bands, tension settings, engraved bands and hard metals, with an interactive check for your own ring.",
     crumbs: [[he ? "טיפול" : "Care", P + "jewellery-care/"], [he ? "שינוי מידת טבעת" : "Ring resizing", P + "ring-resizing/"]],
     og: "@@/img/blush-macro-1254.jpg", schema: r.ld, body: r.body,

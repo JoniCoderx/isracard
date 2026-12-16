@@ -145,9 +145,20 @@ export function loadViewer() {
 export function webglOK() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
 export const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* px per mm: the Size Studio's calibration if present (localStorage "silavu.pxPerMm"), else ours, else CSS 96 dpi */
-export const PXMM_KEY = "silavu.pxPerMm";
-export function getPxPerMm() { try { const v = parseFloat(localStorage.getItem(PXMM_KEY)); if (v > 1 && v < 40) return { v, cal: true }; } catch (e) {} return { v: 96 / 25.4, cal: false }; }
-export function setPxPerMm(v) { try { localStorage.setItem(PXMM_KEY, String(v)); } catch (e) {} }
+/* px per mm. Order: the Size Studio's calibration ("silavu.guide.cal", JSON {v, m, t, dpr, sw, sh}, trusted only on the same
+   screen), then ours ("silavu.pxPerMm"), else an estimate by device class (as the Size Studio does). Saving writes both. */
+export const PXMM_KEY = "silavu.pxPerMm", CAL_KEY = "silavu.guide.cal";
+const sig = () => ({ dpr: Math.round((devicePixelRatio || 1) * 100) / 100, sw: screen.width, sh: screen.height });
+export function getPxPerMm() {
+  const g = sig();
+  try { const s = JSON.parse(localStorage.getItem(CAL_KEY) || "null"); if (s && s.v > 1 && s.v < 20 && s.dpr === g.dpr && ((s.sw === g.sw && s.sh === g.sh) || (s.sw === g.sh && s.sh === g.sw))) return { v: s.v, cal: true }; } catch (e) {}
+  try { const v = parseFloat(localStorage.getItem(PXMM_KEY)); if (v > 1 && v < 40) return { v, cal: true }; } catch (e) {}
+  const coarse = matchMedia("(pointer: coarse)").matches, small = Math.min(screen.width, screen.height) < 600;
+  return { v: coarse && small ? 6.1 : coarse ? 5.2 : 96 / 25.4, cal: false };
+}
+export function setPxPerMm(v) {
+  try { localStorage.setItem(PXMM_KEY, String(v)); localStorage.setItem(CAL_KEY, JSON.stringify({ v, m: "card", t: Date.now(), ...sig() })); } catch (e) {}
+}
+export function clearPxPerMm() { try { localStorage.removeItem(PXMM_KEY); localStorage.removeItem(CAL_KEY); } catch (e) {} }
 
 export const fmt = (n, d = 1, lang = "en") => n.toLocaleString(lang === "he" ? "he-IL" : "en-GB", { minimumFractionDigits: d, maximumFractionDigits: d });

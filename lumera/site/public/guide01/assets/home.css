@@ -1,0 +1,83 @@
+/* SILAVU — The Jewellery Guide: the entrance (/guide01/, /guide01/he/). */
+.hm { overflow-x: clip; }
+
+/* opening: the ICON film, square, and the words set low beside it */
+.hm-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; gap: 0 clamp(24px, 4vw, 64px);
+  max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding: 8px var(--pad) clamp(56px, 8vw, 120px); }
+.hm-film { grid-column: 2; grid-row: 1; margin: 0; justify-self: end; width: min(100%, calc(100svh - var(--top) - 96px)); min-width: 320px; }
+.hm-v { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #000; }
+.hm-film figcaption { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--ink3); }
+.hm-pp { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink3); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; transition: color .2s ease; }
+html[lang="he"] .hm-pp, html[lang="he"] .hm-film figcaption { letter-spacing: 0; font-size: 13px; }
+.hm-film figcaption span { direction: ltr; unicode-bidi: isolate; }
+.hm-pp:hover { color: var(--ink); }
+.hm-t { grid-column: 1; grid-row: 1; padding-bottom: 44px; position: relative; z-index: 1; }
+.hm-t .g-h1 { font-size: clamp(2.3rem, 4.4vw, 4.4rem); line-height: 1.06; margin-inline-end: -12%; }
+.hm-t .g-lede { max-width: 44ch; font-size: clamp(1rem, 1.25vw, 1.15rem); }
+.hm-t .g-k bdi { letter-spacing: .32em; }
+
+/* the chapter index: large words, each set a little differently from the last, with a plate that answers */
+.hm-idx { border-top: 1px solid var(--line2); }
+.hx { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 0 clamp(32px, 6vw, 110px); padding-top: clamp(48px, 7vw, 100px); padding-bottom: clamp(56px, 8vw, 120px); }
+.hx-k { font-weight: 400; grid-column: 1 / -1; margin-bottom: clamp(16px, 3vw, 36px); }
+.hx-list { grid-column: 1; list-style: none; margin: 0; padding: 0; }
+.hx-i { padding: clamp(26px, 3.4vw, 44px) 0; margin-inline-start: var(--o); border-top: 1px solid var(--line2); }
+.hx-i:last-child { border-bottom: 1px solid var(--line2); }
+.hx-a { display: inline-flex; align-items: baseline; gap: clamp(14px, 1.6vw, 24px); text-decoration: none; }
+.hx-n { font-size: 12px; letter-spacing: .12em; color: var(--gold2); transform: translateY(-1.2em); }
+.hx-t { position: relative; display: inline-block; white-space: nowrap; font-size: clamp(2.6rem, 6.2vw, 6rem); line-height: 1; letter-spacing: -.01em; color: var(--ink2); transition: color .25s ease; }
+html[lang="he"] .hx-t { letter-spacing: 0; }
+.hx-a:hover .hx-t, .hx-a:focus-visible .hx-t, .hx-i.on .hx-t { color: var(--ink); }
+.hx-d { max-width: 46ch; margin: 18px 0 0; color: var(--ink3); transition: color .25s ease; }
+.hx-i.on .hx-d { color: var(--ink2); }
+.hx-l { display: flex; flex-wrap: wrap; gap: 0 26px; list-style: none; margin: 8px 0 0; padding: 0; }
+.hx-l a { display: inline-flex; align-items: center; min-height: 44px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink2); text-decoration: none; transition: color .2s ease; }
+html[lang="he"] .hx-l a { letter-spacing: 0; font-size: 14px; }
+.hx-l a:hover { color: var(--gold); }
+.hx-m { display: none; }
+.hx-plate { grid-column: 2; grid-row: 2; position: sticky; top: calc(var(--top) + 40px); align-self: start; aspect-ratio: 4 / 5; background: var(--bg2); overflow: hidden; }
+.hx-p { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity .45s var(--ease), transform .7s var(--ease); }
+.hx-p.on { opacity: 1; transform: none; }
+.hx-p.on-black, .hx-m.on-black img { object-fit: contain; padding: 14%; background: #000; }
+
+/* the light: where the pointer passes over a chapter's name, the name warms to champagne (fine pointers only) */
+@media (hover: hover) and (pointer: fine) {
+  .hx-t::after { content: attr(data-t); position: absolute; inset: 0; color: var(--gold); pointer-events: none;
+    -webkit-mask-image: radial-gradient(circle 190px at var(--mx, -999px) var(--my, -999px), #000 0, rgba(0,0,0,.6) 40%, transparent 75%);
+    mask-image: radial-gradient(circle 190px at var(--mx, -999px) var(--my, -999px), #000 0, rgba(0,0,0,.6) 40%, transparent 75%); }
+}
+
+/* questions */
+.hq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 6vw, 96px); align-items: start; }
+.hq-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.hq-list a { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; padding: 18px 0; border-bottom: 1px solid var(--line2); text-decoration: none; font-size: clamp(1.05rem, 1.6vw, 1.35rem); line-height: 1.35; color: var(--ink2); transition: color .2s ease; }
+.hq-list a:hover { color: var(--ink); }
+.hq-list .g-arrow { flex: none; color: var(--gold); }
+
+/* the end: a still and an invitation */
+.hm-end { border-top: 1px solid var(--line2); }
+.he-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 110px); align-items: center; padding-top: clamp(56px, 8vw, 120px); padding-bottom: clamp(40px, 6vw, 80px); }
+.he-f { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg2); }
+.he-f img { width: 100%; height: 100%; object-fit: cover; }
+.he-t .g-h2 { max-width: 18ch; }
+
+@media (max-width: 900px) {
+  .hm-hero { grid-template-columns: minmax(0, 1fr); padding-top: 0; padding-left: 0; padding-right: 0; }
+  .hm-film { grid-column: 1; width: 100%; min-width: 0; }
+  .hm-film figcaption { padding: 0 var(--pad); }
+  .hm-t { grid-column: 1; grid-row: 2; padding: 22px var(--pad) 0; }
+  .hm-t .g-h1 { margin-inline-end: 0; }
+  .hx, .hq, .he-in { grid-template-columns: minmax(0, 1fr); }
+  .hx-plate { display: none; }
+  .hx-i { margin-inline-start: 0; }
+  .hx-m { display: block; margin: 22px 0 0; width: 64%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg2); }
+  .hx-i:nth-child(even) .hx-m { margin-inline-start: auto; }
+  .hx-m img { width: 100%; height: 100%; object-fit: cover; }
+  .hx-n { transform: translateY(-.9em); }
+}
+@media (max-width: 480px) { .hx-t { font-size: clamp(2.4rem, 12vw, 3.2rem); } }
+@media (min-width: 2000px) { .hm-film { width: min(100%, calc(100svh - var(--top) - 96px), 980px); } }
+@media (prefers-reduced-motion: reduce) { .hx-p { transition: none; } }
+
+/* frame workaround (g.css): in RTL the off-screen skip link at left:-9999px makes the page scroll sideways. Reported. */
+html[dir="rtl"] .g-skip:not(:focus) { left: auto; right: 0; clip-path: inset(50%); }

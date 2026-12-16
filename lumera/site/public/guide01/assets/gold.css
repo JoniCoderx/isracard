@@ -91,7 +91,7 @@ html[lang="he"] .gd-dial span { letter-spacing: 0; font-size: 13px; }
 .gd-comb-cap { display: flex; justify-content: space-between; margin: -12px 0 0; font-size: 12px; color: var(--ink3); }
 .gd-comb-cap .sw { display: inline-block; width: 9px; height: 9px; vertical-align: middle; margin-inline: 6px 12px; }
 .gd-comb-cap .sw.g { background: var(--gold); } .gd-comb-cap .sw.a { background: rgba(243,237,226,.2); margin-inline-end: 0; }
-.gd-ruler { position: relative; height: 38px; border-top: 1px solid var(--line); direction: ltr; margin: 4px 0 0; }
+.gd-ruler { position: relative; height: 38px; overflow-x: clip; border-top: 1px solid var(--line); direction: ltr; margin: 4px 0 0; }
 .gd-ruler b, .gd-ruler em { position: absolute; top: 12px; left: calc(var(--x) * 100%); transform: translateX(-50%); font-weight: 300; font-style: normal; font-size: 11px; color: var(--ink3); font-variant-numeric: tabular-nums; }
 .gd-ruler em:first-of-type { transform: none; } .gd-ruler em:last-of-type { transform: translateX(-100%); }
 .gd-ruler b::before { content: ""; position: absolute; left: 50%; top: -12px; width: 1px; height: 7px; background: var(--line); }

@@ -11,9 +11,9 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 const TAU = Math.PI * 2;
 /* the metals' reflectance (linear RGB) and polish; measured-ish F0 values, tuned by eye against photographs */
 export const METAL = {
-  yellow: { c: [0.955, 0.69, 0.36], r: 0.13 },
+  yellow: { c: [1.0, 0.76, 0.4], r: 0.12 },
   white: { c: [0.8, 0.805, 0.82], r: 0.1 },     /* rhodium plate: bright, very slightly cool */
-  rose: { c: [0.94, 0.58, 0.47], r: 0.13 },
+  rose: { c: [0.98, 0.62, 0.5], r: 0.12 },
   platinum: { c: [0.66, 0.64, 0.61], r: 0.17 },  /* greyer and a touch softer in its polish than rhodium */
 };
 
@@ -153,30 +153,35 @@ function lightScene(kind) {
   const s = new THREE.Scene(); s.background = new THREE.Color(0, 0, 0);
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   if (kind === "studio") {
-    box(s, 9, 9, 0, 9, 0, [1, 1, 1], 2.4);
-    box(s, 2.2, 10, -9, 2.5, 2, [1, 0.97, 0.93], 3.0);
-    box(s, 2.2, 10, 9, 2.5, -2, [0.95, 0.97, 1], 3.0);
-    box(s, 10, 1.2, 0, 1.5, -9, [1, 1, 1], 2.0);
-    box(s, 6, 2, 0, -2.5, 9, [1, 0.96, 0.9], 0.8);
+    /* a black studio with large softboxes all round: the metal reads by its bright reflections and the dark gaps between */
+    dome(s, new THREE.Color(0.5, 0.49, 0.47), new THREE.Color(0.1, 0.098, 0.095), new THREE.Color(0.03, 0.029, 0.028));
+    box(s, 12, 12, 0, 9, 0, [1, 1, 1], 3.0);
+    box(s, 4, 13, -9, 2, 2.5, [1, 0.97, 0.93], 4.2);
+    box(s, 4, 13, 9, 2, -2.5, [0.95, 0.97, 1], 4.2);
+    box(s, 9, 5, 0, 2, -9, [1, 1, 1], 2.4);
+    box(s, 12, 4, 0, -1.5, 9, [1, 0.97, 0.92], 1.7);
+    box(s, 2.2, 9, 6.5, 3, 6.5, [1, 1, 1], 3.4);
     for (let i = 0; i < 48; i++) { const u = rnd() * TAU, v = Math.acos(rnd() * 1.6 - 0.6), r = 8, z = 0.18 + rnd() * 0.3; box(s, z, z, Math.sin(v) * Math.cos(u) * r, Math.cos(v) * r, Math.sin(v) * Math.sin(u) * r, [1, 1, 1], 5 + rnd() * 7); }
-    const fl = new THREE.Mesh(new THREE.CircleGeometry(14, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.035, 0.034, 0.033) })); fl.rotation.x = -Math.PI / 2; fl.position.y = -4; s.add(fl);
   } else if (kind === "day") {
     /* an open sky through a tall window: cool above, bright at the horizon, warm stone below, and the sun */
-    dome(s, new THREE.Color(0.42, 0.56, 0.86).multiplyScalar(1.25), new THREE.Color(1.0, 0.98, 0.95).multiplyScalar(1.15), new THREE.Color(0.32, 0.27, 0.22).multiplyScalar(0.55));
-    box(s, 7, 12, -10, 3, 3, [1, 1, 1], 1.8);
-    const sun = new THREE.Mesh(new THREE.SphereGeometry(0.55, 20, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.94, 0.84).multiplyScalar(70) }));
+    dome(s, new THREE.Color(0.34, 0.47, 0.78).multiplyScalar(0.9), new THREE.Color(0.85, 0.85, 0.84).multiplyScalar(0.5), new THREE.Color(0.2, 0.17, 0.14).multiplyScalar(0.3));
+    box(s, 6, 13, -10, 3, 3, [1, 1, 1], 3.6);
+    box(s, 3, 13, 9, 2, -5, [0.9, 0.95, 1], 1.6);
+    const sun = new THREE.Mesh(new THREE.SphereGeometry(0.55, 20, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.94, 0.84).multiplyScalar(80) }));
     sun.position.set(7, 9, 6); s.add(sun);
   } else {
-    /* candlelight: a dark room, three small flames low on the table, a warm glow on one wall */
-    dome(s, new THREE.Color(0.012, 0.008, 0.005), new THREE.Color(0.03, 0.017, 0.008), new THREE.Color(0.02, 0.012, 0.006));
-    const flame = (x, y, z, I) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.56, 0.2).multiplyScalar(I) })); m.scale.set(0.7, 1.6, 0.7); m.position.set(x, y, z); s.add(m); };
-    flame(-5.5, 0.6, 5, 55); flame(-4.6, 0.9, 6, 45); flame(6.2, 0.3, 4.2, 40);
-    box(s, 8, 5, -8, 2, -6, [1, 0.5, 0.18], 0.22);
-    box(s, 6, 3, 7, 4, -5, [1, 0.55, 0.22], 0.08);
+    /* candlelight: a dark room, three small flames low on the table, a warm glow on the walls */
+    dome(s, new THREE.Color(0.012, 0.008, 0.005), new THREE.Color(0.03, 0.017, 0.008), new THREE.Color(0.018, 0.011, 0.006));
+    const flame = (x, y, z, I) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.68, 0.36).multiplyScalar(I * 1.6) })); m.scale.set(0.7, 1.6, 0.7); m.position.set(x, y, z); s.add(m); };
+    flame(-5.5, 0.6, 5, 80); flame(-4.6, 0.9, 6, 70); flame(6.2, 0.3, 4.2, 60); flame(1.5, 0.2, 7.5, 50);
+    box(s, 9, 6, -8, 2, -6, [1, 0.6, 0.3], 0.22);
+    box(s, 7, 4, 7, 4, -5, [1, 0.62, 0.32], 0.1);
+    box(s, 10, 3, 0, -1, 9, [1, 0.6, 0.3], 0.12);
+    flame(-1.5, 3.5, -7, 40); flame(4, 1.2, -6.5, 45);
   }
   return s;
 }
-const EXPO = { studio: 1.0, day: 0.95, candle: 1.25 };
+const EXPO = { studio: 1.0, day: 1.0, candle: 1.9 };
 
 /* ───────── the studio ───────── */
 export function createRing(canvas, opt = {}) {
@@ -206,7 +211,7 @@ export function createRing(canvas, opt = {}) {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vObj;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvObj = position;");
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vObj; uniform vec3 uA; uniform vec3 uB; uniform float uRA; uniform float uRB; uniform float uP;\nfloat pourF(){ float u = clamp((14.5 - vObj.y) / 25.0, 0.0, 1.0); float e = uP * 1.3 - 0.15; return 1.0 - smoothstep(e - 0.15, e, u); }")
+      .replace("#include <common>", "#include <common>\nvarying vec3 vObj; uniform vec3 uA; uniform vec3 uB; uniform float uRA; uniform float uRB; uniform float uP;\nfloat pourF(){ float u = clamp((14.5 - vObj.y) / 25.0, 0.0, 1.0); float e = uP * 1.44 - 0.22; return 1.0 - smoothstep(e - 0.22, e, u); }")
       .replace("#include <color_fragment>", "#include <color_fragment>\nfloat pf = pourF(); diffuseColor.rgb = mix(uA, uB, pf);")
       .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nfloat pe = pf * (1.0 - pf) * 4.0; roughnessFactor = mix(uRA, uRB, pf) * (1.0 - 0.55 * pe);");
   };
@@ -224,17 +229,25 @@ export function createRing(canvas, opt = {}) {
   const poolTex = radial([[0, "rgba(255,255,255,1)"], [0.35, "rgba(255,255,255,.45)"], [0.7, "rgba(255,255,255,.08)"], [1, "rgba(255,255,255,0)"]]);
   const shTex = radial([[0, "rgba(0,0,0,.9)"], [0.5, "rgba(0,0,0,.55)"], [1, "rgba(0,0,0,0)"]]);
   const FLOOR = -1.6 - 8.6 - 0.05;
-  const pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, depthWrite: false, color: 0x2a2724, toneMapped: false })); pool.rotation.x = -Math.PI / 2; pool.position.y = FLOOR; pool.scale.set(70, 50, 1); scene.add(pool);
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, depthWrite: false, color: 0x2a2724, toneMapped: false })); pool.rotation.x = -Math.PI / 2; pool.position.y = FLOOR; pool.scale.set(54, 34, 1); scene.add(pool);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, opacity: 0.85 })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = FLOOR + 0.02; shadow.scale.set(20, 7, 1); scene.add(shadow);
-  const POOL = { studio: 0x2a2724, day: 0x34383d, candle: 0x1c0f06 };
+  const POOL = { studio: 0x1f1d1b, day: 0x2a2d31, candle: 0x170c05 };
 
+  /* small hard lights for the crisp glints a prefiltered environment softens: the sun by day, the flames by night.
+     They are always in the scene (so switching never recompiles a shader); only their intensity changes. */
+  const sunL = new THREE.DirectionalLight(0xfff1dc, 0), fl1 = new THREE.PointLight(0xffa860, 0, 0, 0), fl2 = new THREE.PointLight(0xffb474, 0, 0, 0);
+  const LBASE = [[sunL, new THREE.Vector3(70, 90, 60)], [fl1, new THREE.Vector3(-55, 8, 50)], [fl2, new THREE.Vector3(62, 4, 42)]];
+  const LSET = { studio: [0, 0, 0], day: [2.4, 0, 0], candle: [0, 2.6, 1.8] };
+  scene.add(sunL, fl1, fl2);
   let light = "studio", lightA = 0.6, metalKey = opt.metal || "yellow";
   const setColor = (col, k) => col.setRGB(METAL[k].c[0], METAL[k].c[1], METAL[k].c[2], THREE.LinearSRGBColorSpace);
   setColor(U.uA.value, metalKey); setColor(U.uB.value, metalKey); U.uRA.value = U.uRB.value = METAL[metalKey].r;
   function applyLight() {
     const e = env(light); scene.environment = e.pm; dMat.uniforms.uEnv.value = e.cubeRT.texture;
     scene.environmentRotation.y = lightA; envRot.setFromMatrix4(new THREE.Matrix4().makeRotationY(-lightA));
-    renderer.toneMappingExposure = EXPO[light]; pool.material.color.set(POOL[light]);
+    const rot = new THREE.Matrix4().makeRotationY(-lightA);
+    LBASE.forEach(([l, p], i) => { l.intensity = LSET[light][i]; l.position.copy(p).applyMatrix4(rot); });
+    renderer.toneMappingExposure = EXPO[light]; dMat.uniforms.uBright.value = light === "candle" ? 2.4 : 1.6; pool.material.color.set(POOL[light]);
     shadow.rotation.z = 0; need = true;
   }
 
@@ -255,7 +268,7 @@ export function createRing(canvas, opt = {}) {
   const onMove = (e) => {
     if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.on) { if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { drag.on = true; try { canvas.setPointerCapture(e.pointerId); } catch (er) {} canvas.classList.add("grab"); } else if (Math.abs(dy) > 8) { drag = null; return; } else return; }
-    const now = performance.now(), dt = Math.max(8, now - drag.t), k = 0.0105;
+    const now = performance.now(), dt = Math.max(8, now - drag.t), k = 0.0075;
     yaw += dx * k; yawV = (dx * k) / dt * 16; pitch = THREE.MathUtils.clamp(pitch + dy * 0.004, -0.25, 0.35);
     drag.x = e.clientX; drag.y = e.clientY; drag.t = now; need = true; kick();
   };
@@ -286,6 +299,7 @@ export function createRing(canvas, opt = {}) {
 
   /* compile off the main thread where the browser can, then draw the first frame */
   applyLight();
+  if (opt.debug) window.__gdRing = { U, get pour() { return pour; } };
   const ready = renderer.compileAsync(scene, camera).catch(() => {}).then(() => { if (!running) return; built = true; need = true; kick(); });
 
   return {
@@ -295,7 +309,7 @@ export function createRing(canvas, opt = {}) {
       if (pour) { U.uA.value.lerpColors(U.uA.value, U.uB.value, U.uP.value); U.uRA.value = U.uRA.value + (U.uRB.value - U.uRA.value) * U.uP.value; }
       setColor(U.uB.value, k); U.uRB.value = METAL[k].r;
       if (instant || opt.reduced) { U.uA.value.copy(U.uB.value); U.uRA.value = U.uRB.value; U.uP.value = 0; pour = null; need = true; }
-      else { U.uP.value = 0; pour = { t0: performance.now(), dur: 1100 }; }
+      else { U.uP.value = 0; pour = { t0: performance.now(), dur: opt.pourDur || 1100 }; }
       kick();
     },
     setLight(k) { if (!EXPO[k]) return; light = k; applyLight(); kick(); },

@@ -22,8 +22,8 @@ const NOTES = {
   },
 };
 const LIGHTS = {
-  en: { studio: "Studio: soft, even boxes of light — how jewellers photograph metal.", day: "Daylight: a cool sky and a hard sun — the colour you see by a window.", candle: "Candlelight: low, warm flames — every metal turns warmer, and white gold shows its gold." },
-  he: { studio: "סטודיו: תיבות אור רכות ואחידות — כך מצלמים צורפים מתכת.", day: "אור יום: שמיים קרירים ושמש חדה — הצבע שרואים ליד חלון.", candle: "אור נרות: להבות נמוכות וחמות — כל מתכת מתחממת, והזהב הלבן מגלה את הזהב שבו." },
+  en: { studio: "Studio: soft, even boxes of light — how jewellers photograph metal.", day: "Daylight: a cool sky and a hard sun — the colour you see by a window.", candle: "Candlelight: low, warm flames — every metal turns warmer, and the four draw closer together." },
+  he: { studio: "סטודיו: תיבות אור רכות ואחידות — כך מצלמים צורפים מתכת.", day: "אור יום: שמיים קרירים ושמש חדה — הצבע שרואים ליד חלון.", candle: "אור נרות: להבות נמוכות וחמות — כל מתכת מתחממת, וההבדלים בין הארבע מצטמצמים." },
 };
 
 /* purity: the karats, their hallmark fineness, and a few words on each */
@@ -93,7 +93,8 @@ export function mount(main, ctx) {
       stage.classList.add("loading");
       try {
         const m = await import("./gold-ring.js"); if (!alive) return;
-        studio = m.createRing(canvas, { metal, reduced, onFirstFrame: () => { stage.classList.remove("loading"); stage.classList.add("live"); } });
+        const qs = new URLSearchParams(location.search);
+        studio = m.createRing(canvas, { metal, reduced, debug: qs.has("gddebug"), pourDur: +qs.get("gdpour") || 0, onFirstFrame: () => { stage.classList.remove("loading"); stage.classList.add("live"); } });
         if (lightK !== "studio") studio.setLight(lightK); if (angle !== 0.6) studio.setLightAngle(angle);
         canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); fail(); }, { once: true });
       } catch (e) { console.error(e); fail(); }

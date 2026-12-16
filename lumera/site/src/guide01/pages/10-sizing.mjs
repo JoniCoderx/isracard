@@ -92,8 +92,8 @@ function ringTable(he) {
   }
   const h = he ? ["<bdi>US</bdi> / קנדה", "<bdi>UK</bdi> / אוסטרליה", "אירופה (<bdi>ISO</bdi>)", "ישראל", "קוטר (מ״מ)", "היקף (מ״מ)"]
     : ["US / Canada", "UK / Australia", "Europe (ISO)", "Israel", "Diameter (mm)", "Circumference (mm)"];
-  return `<div class="g-table-wrap" dir="ltr"><table class="g-table sz-table" data-ringtable><caption class="sz-cap">${he ? "טבלת המרה בין שיטות המידה. הקוטר וההיקף הם פנימיים." : "International ring size conversion. Diameter and circumference are inside measurements."}</caption>
-<thead><tr>${(he ? h : h).map((x) => `<th scope="col"${he ? ' dir="rtl"' : ""}>${x}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+  return `<div class="g-table-wrap"><table class="g-table sz-table" data-ringtable><caption class="sz-cap">${he ? "טבלת המרה בין שיטות המידה. הקוטר וההיקף הם פנימיים." : "International ring size conversion. Diameter and circumference are inside measurements."}</caption>
+<thead><tr>${(he ? h : h).map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 }
 
 function wristTable(he) {
@@ -103,8 +103,8 @@ function wristTable(he) {
     rows.push(`<tr data-w="${w}"><td>${f1(w)}</td><td>${c(1)}</td><td>${c(1.8)}</td><td>${c(2.5)}</td></tr>`);
   }
   const h = he ? ["היקף פרק היד (ס״מ)", "צמוד +1.0", "נוח +1.8", "רפוי +2.5"] : ["Wrist (cm)", "Snug +1.0", "Comfortable +1.8", "Loose +2.5"];
-  return `<div class="g-table-wrap" dir="ltr"><table class="g-table sz-table" data-wristtable><caption class="sz-cap">${he ? "אורך צמיד מומלץ בסנטימטרים (באינצ׳ים בסוגריים), לפי היקף פרק היד וההעדפה." : "Recommended bracelet length in centimetres (inches in brackets) by wrist size and fit."}</caption>
-<thead><tr>${h.map((x) => `<th scope="col"${he ? ' dir="rtl"' : ""}>${x}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+  return `<div class="g-table-wrap"><table class="g-table sz-table" data-wristtable><caption class="sz-cap">${he ? "אורך צמיד מומלץ בסנטימטרים (באינצ׳ים בסוגריים), לפי היקף פרק היד וההעדפה." : "Recommended bracelet length in centimetres (inches in brackets) by wrist size and fit."}</caption>
+<thead><tr>${h.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 }
 
 /* ---------- the printable sheet: SVG drawn in millimetres, so it prints at true scale ---------- */
@@ -114,30 +114,33 @@ function checkLine(x, y, he) {
   for (let i = 0; i <= 50; i++) { const h = i % 10 === 0 ? 4 : i % 5 === 0 ? 2.6 : 1.5; t += `<line x1="${x + i}" y1="${y}" x2="${x + i}" y2="${y - h}" stroke="${INK}" stroke-width="0.12"/>`; }
   for (let i = 0; i <= 50; i += 10) t += `<text x="${x + i}" y="${y - 5.2}" font-size="2.4" text-anchor="middle" fill="${INK}">${i}</text>`;
   return `<g>${t}<line x1="${x}" y1="${y}" x2="${x + 50}" y2="${y}" stroke="${INK}" stroke-width="0.25"/>
-  <text x="${x + 54}" y="${y - 0.6}" font-size="2.6" fill="${INK}"${he ? ' direction="rtl" text-anchor="end" ' : ""}>${he ? "" : "← this line must measure exactly 50 mm"}</text></g>`;
+  ${he ? "" : `<text x="${x + 54}" y="${y - 0.6}" font-size="2.6" fill="${INK}">← this line must measure exactly 50 mm</text>`}</g>`;
 }
 function sheet(he) {
   const ff = he ? "Heebo, Arial, sans-serif" : "Jost, Arial, sans-serif";
-  const txt = (x, y, s, size = 2.8, o = "") => `<text x="${x}" y="${y}" font-size="${size}" fill="${INK}"${he ? ' direction="rtl" text-anchor="end"' : ""} ${o}>${s}</text>`;
+  // Hebrew lines: direction rtl + text-anchor start = the right edge of the line sits at x
+  const txt = (x, y, s, size = 2.8, o = "") => `<text x="${x}" y="${y}" font-size="${size}" fill="${INK}"${he ? ' direction="rtl" text-anchor="start"' : ""} ${o}>${s}</text>`;
+  const brand = (y) => `<text x="${he ? 180 : 0}" y="${y}" font-size="4.2" fill="${INK}" letter-spacing="1.6" direction="ltr" text-anchor="${he ? "end" : "start"}">SILAVU</text>`;
   const X = (x) => (he ? 180 - x : x); // mirror text anchors for Hebrew; the geometry itself stays put
   // page 1: scale check + ring circles US 3–13
   let p1 = `<svg class="sz-svg" xmlns="http://www.w3.org/2000/svg" width="180mm" height="250mm" viewBox="0 0 180 250" font-family="${ff}" role="img" aria-label="${he ? "דף 1: קו בדיקה של 50 מ״מ ועיגולי מידה בקנה מידה אמיתי" : "Sheet 1: a 50 mm check line and true-scale ring circles"}">
   <rect x="0" y="0" width="180" height="250" fill="#fff"/>
-  ${txt(X(0), 6, "SILAVU", 4.2, 'letter-spacing="1.6" direction="ltr"')}
+  ${brand(6)}
   ${txt(X(0), 12, he ? "מודד טבעות להדפסה · דף 1 מתוך 2" : "Printable ring sizer · sheet 1 of 2", 3.2)}
   ${txt(X(0), 17, he ? "הדפיסו ב־100% (״גודל אמיתי״), ללא ״התאמה לדף״. ודאו בסרגל שהקו שלהלן באורך 50 מ״מ בדיוק." : "Print at 100% (“Actual size”), never “Fit to page”. Check with a ruler that the line below is exactly 50 mm.", 2.6)}
   ${checkLine(he ? 125 : 5, 32, he)}
-  ${he ? txt(120, 31.4, "← הקו הזה חייב להיות באורך 50 מ״מ בדיוק", 2.6) : ""}
+  ${he ? txt(120, 31.4, "→ הקו הזה חייב להיות באורך 50 מ״מ בדיוק", 2.6) : ""}
   <line x1="0" y1="40" x2="180" y2="40" stroke="${INK2}" stroke-width="0.1"/>
   ${txt(X(0), 47, he ? "הניחו טבעת שמתאימה לכם על העיגולים. המידה שלכם היא העיגול שהקו שלו נראה בדיוק לאורך השוליים הפנימיים של הטבעת." : "Lay a ring that fits on the circles. Your size is the circle whose line sits exactly along the ring’s inner edge.", 2.6)}
   ${txt(X(0), 51.5, he ? "בין שני עיגולים? בחרו את הגדול מביניהם. מתחת לכל עיגול: מידת US, UK, אירופה (היקף במ״מ) וישראל." : "Between two? Choose the larger. Under each circle: US size, UK, Europe (circumference in mm) and Israel.", 2.6)}`;
   let i = 0;
   for (let s = 3; s <= 13.001; s += 0.5, i++) {
-    const col = i % 4, row = Math.floor(i / 4), cx = 22.5 + col * 45, cy = 74 + row * 36.5, d = usD(s), c = PI * d, eu = Math.round(c);
+    const col = i % 5, row = Math.floor(i / 5), cx = 18 + col * 36, cy = 72 + row * 37, d = usD(s), c = PI * d, eu = Math.round(c);
     p1 += `<circle cx="${cx}" cy="${cy}" r="${f2(d / 2)}" fill="none" stroke="${INK}" stroke-width="0.15"/>
     <line x1="${cx - 1.2}" y1="${cy}" x2="${cx + 1.2}" y2="${cy}" stroke="${INK2}" stroke-width="0.08"/><line x1="${cx}" y1="${cy - 1.2}" x2="${cx}" y2="${cy + 1.2}" stroke="${INK2}" stroke-width="0.08"/>
-    <text x="${cx}" y="${cy + 14.6}" font-size="2.5" text-anchor="middle" fill="${INK}" direction="ltr">US ${frac(s)} · UK ${ukOf(c)} · EU ${eu} · IL ${eu - 40}</text>
-    <text x="${cx}" y="${cy + 17.4}" font-size="2" text-anchor="middle" fill="${INK2}" direction="ltr">Ø ${f1(d)} mm</text>`;
+    <text x="${cx}" y="${cy + 14.4}" font-size="2.6" text-anchor="middle" fill="${INK}" direction="ltr">US ${frac(s)} · UK ${ukOf(c)}</text>
+    <text x="${cx}" y="${cy + 17.4}" font-size="2.2" text-anchor="middle" fill="${INK}" direction="ltr">EU ${eu} · IL ${eu - 40}</text>
+    <text x="${cx}" y="${cy + 20.2}" font-size="1.9" text-anchor="middle" fill="${INK2}" direction="ltr">Ø ${f1(d)} mm</text>`;
   }
   p1 += `</svg>`;
 
@@ -146,9 +149,9 @@ function sheet(he) {
   const sx = he ? 30 : 10, sy = 34; // finger strip: 0 at sx, the scale runs from 40 to 76 mm
   fs += `<rect x="${sx - 6}" y="${sy}" width="${76 + 10}" height="14" fill="none" stroke="${INK2}" stroke-width="0.12" stroke-dasharray="1 0.8"/>`;
   fs += `<line x1="${sx}" y1="${sy}" x2="${sx}" y2="${sy + 14}" stroke="${INK}" stroke-width="0.35"/><text x="${sx + 1}" y="${sy + 8.4}" font-size="2.3" fill="${INK}" direction="ltr">0 ▸</text>`;
-  for (let m = 38; m <= 76; m++) { const x = sx + m, h = m % 2 === 0 ? 3.2 : 1.8; fs += `<line x1="${x}" y1="${sy}" x2="${x}" y2="${sy + h}" stroke="${INK}" stroke-width="0.12"/>`; if (m % 2 === 0) fs += `<text x="${x}" y="${sy + 6}" font-size="1.9" text-anchor="middle" fill="${INK}" direction="ltr">${m}</text>`; }
+  for (let m = 38; m <= 76; m++) { const x = sx + m, h = m % 2 === 0 ? 3.2 : 1.8; fs += `<line x1="${x}" y1="${sy}" x2="${x}" y2="${sy + h}" stroke="${INK}" stroke-width="0.12"/>`; if (m % 4 === 0) fs += `<text x="${x}" y="${sy + 6}" font-size="2.1" text-anchor="middle" fill="${INK}" direction="ltr">${m}</text>`; }
   for (let s = 3; s <= 13; s++) { const x = sx + PI * usD(s); fs += `<line x1="${f2(x)}" y1="${sy + 14}" x2="${f2(x)}" y2="${sy + 11}" stroke="${INK}" stroke-width="0.12"/><text x="${f2(x)}" y="${sy + 10}" font-size="1.7" text-anchor="middle" fill="${INK2}" direction="ltr">${s}</text>`; }
-  fs += `<text x="${sx + 82}" y="${sy + 6}" font-size="1.7" fill="${INK2}" direction="ltr">EU</text><text x="${sx + 82}" y="${sy + 10}" font-size="1.7" fill="${INK2}" direction="ltr">US</text>`;
+  fs += `<text x="${sx + 30}" y="${sy + 6}" font-size="1.9" fill="${INK2}" direction="ltr">EU · mm</text><text x="${sx + 30}" y="${sy + 10}" font-size="1.9" fill="${INK2}" direction="ltr">US</text>`;
   // card check
   const kx = he ? 40 : 10, ky = 70;
   const card = `<rect x="${kx}" y="${ky}" width="85.6" height="53.98" rx="3.18" fill="none" stroke="${INK}" stroke-width="0.2"/>
@@ -160,18 +163,18 @@ function sheet(he) {
   let ws = `<rect x="${wx}" y="${wy - 3}" width="16" height="246" fill="none" stroke="${INK2}" stroke-width="0.12" stroke-dasharray="1 0.8"/><line x1="${wx}" y1="${wy}" x2="${wx + 16}" y2="${wy}" stroke="${INK}" stroke-width="0.35"/>`;
   for (let m = 0; m <= 240; m++) { const y = wy + m, h = m % 10 === 0 ? 5 : m % 5 === 0 ? 3.2 : 1.8; ws += `<line x1="${wx}" y1="${y}" x2="${wx + h}" y2="${y}" stroke="${INK}" stroke-width="0.11"/>`; if (m % 10 === 0 && m) ws += `<text x="${wx + 6.4}" y="${y + 0.9}" font-size="2.4" fill="${INK}" direction="ltr">${m / 10}</text>`; }
   ws += `<text x="${wx + 12.5}" y="${wy + 120}" font-size="2.2" fill="${INK2}" transform="rotate(90 ${wx + 12.5} ${wy + 120})" text-anchor="middle"${he ? ' direction="rtl"' : ""}>${he ? "סרט פרק יד · ס״מ" : "Wrist strip · cm"}</text>`;
-  const tx = he ? 150 : 0;
+  const tx = he ? 180 : 0;
   const lines = he
-    ? ["1. גזרו את הסרט הקטן לאורך הקו המקווקו.", "2. עטפו את בסיס האצבע, הצד המודפס כלפי חוץ, כך שהסרט צמוד אך עדיין עובר מעל המפרק.", "3. המידה היא המספר שבו קצה ה־0 פוגש את הסולם: היקף במ״מ (מידה אירופית); מתחת — מידות US.", "4. לפרק היד: גזרו את הסרט הארוך שבצד, עטפו מעל עצם פרק היד וקראו בס״מ."]
+    ? ["1. גזרו את הסרט הקטן לאורך הקו המקווקו.", "2. עטפו את בסיס האצבע, הצד המודפס כלפי חוץ, כך שהסרט צמוד אך עדיין עובר מעל המפרק.", "3. המידה היא המספר שבו קצה ה־0 פוגש את הסולם: היקף במ״מ (מידה אירופית), ומתחת — מידות אמריקאיות.", "4. לפרק היד: גזרו את הסרט הארוך שבצד, עטפו מעל עצם פרק היד וקראו בס״מ."]
     : ["1. Cut out the short strip along the dashed line.", "2. Wrap it around the base of your finger, printed side out: snug, yet able to slide over the knuckle.", "3. Read where the 0 end meets the scale: circumference in mm (the EU size); US sizes below.", "4. For a wrist: cut out the long strip at the side, wrap it just above the wrist bone and read in cm."];
   const p2 = `<svg class="sz-svg" xmlns="http://www.w3.org/2000/svg" width="180mm" height="250mm" viewBox="0 0 180 250" font-family="${ff}" role="img" aria-label="${he ? "דף 2: סרט מדידה לאצבע, מסגרת כרטיס לבדיקה וסרט מדידה לפרק היד" : "Sheet 2: a finger strip, a card outline check and a wrist strip"}">
   <rect x="0" y="0" width="180" height="250" fill="#fff"/>
-  ${txt(he ? 150 : 0, 6, "SILAVU", 4.2, 'letter-spacing="1.6" direction="ltr"')}
-  ${txt(he ? 150 : 0, 12, he ? "סרטי מדידה · דף 2 מתוך 2" : "Measuring strips · sheet 2 of 2", 3.2)}
+  ${brand(6)}
+  ${txt(he ? 180 : 0, 12, he ? "סרטי מדידה · דף 2 מתוך 2" : "Measuring strips · sheet 2 of 2", 3.2)}
   ${lines.map((l, k) => txt(tx, 18 + k * 3.6, l, 2.3)).join("")}
   ${fs}${card}
   ${checkLine(he ? 40 : 10, 145, he)}
-  ${he ? txt(140, 144.4, "← בדיקה: 50 מ״מ", 2.6) : ""}
+  ${he ? txt(140, 144.4, "בדיקה: 50 מ״מ בדיוק ←", 2.6) : ""}
   ${txt(tx, 160, he ? "בדיקה שנייה: אם הכרטיס או הקו אינם תואמים, ההדפסה הוקטנה או הוגדלה — הדפיסו שוב ב־100%." : "Second check: if the card or the line does not match, the print was scaled — print again at 100%.", 2.3)}
   ${txt(tx, 166, he ? "מדידה ביתית היא הערכה. לטבעת אירוסין או לטבעת שקשה להגדיל, מדדו אצל צורף." : "A home measurement is an estimate. For an engagement ring or a ring that is hard to resize, be sized by a jeweller.", 2.3)}
   ${ws}
@@ -183,19 +186,19 @@ function sheet(he) {
 function ring(lang) {
   const he = lang === "he", L = T[lang];
   const faq = he ? [
-    ["האם מידת טבעת היא קוטר או היקף?", "שתיהן מתארות את אותו הדבר. הקוטר הפנימי כפול π נותן את ההיקף הפנימי: טבעת בקוטר 17.3 מ״מ היא בהיקף 54.4 מ״מ. השיטה האירופית (<bdi>ISO 8653</bdi>) משתמשת בהיקף ישירות, ושיטת <bdi>US</bdi> מבוססת על הקוטר."],
+    ["האם מידת טבעת היא קוטר או היקף?", "שתיהן מתארות את אותו הדבר. הקוטר הפנימי כפול π נותן את ההיקף הפנימי: טבעת בקוטר 17.3 מ״מ היא בהיקף 54.35 מ״מ. השיטה האירופית (<bdi>ISO 8653</bdi>) משתמשת בהיקף ישירות, ושיטת <bdi>US</bdi> מבוססת על הקוטר."],
     ["האם בטוח להשתמש בכרטיס אשראי לכיול?", "כן. הכרטיס רק מוצמד למסך כדי להשוות את גודלו למסגרת. אין מצלמה, אין הקלדה של פרטים ושום דבר לא נשלח. הדבר היחיד שנשמר הוא מספר אחד — כמה פיקסלים יש במילימטר — ורק בדפדפן שלכם. אפשר להפוך את הכרטיס או להשתמש בכרטיס מועדון."],
     ["מה עושים כשהמידה יוצאת בין שתי מידות?", "לטבעת עם פס רחב או לאצבע עם מפרק בולט, בדרך כלל עדיף לבחור את המידה הגדולה. לפס דק מאוד אפשר לשקול את הקטנה, כדי שהטבעת לא תסתובב. הכי בטוח: למדוד שוב בשעה אחרת ביום, או אצל צורף."],
     ["האם מידה ישראלית זהה למידה האירופית?", "המספרים שונים, אבל הבסיס זהה. צורפים רבים בישראל מציינים את ההיקף במ״מ פחות 40 — מידה 14 היא היקף של 54 מ״מ, כמו המספור באיטליה, בספרד ובשווייץ. אחרים משתמשים במספר האירופי עצמו (54). שאלו תמיד באיזו שיטה מדובר, או תנו את ההיקף במילימטרים."],
     ["איך מגלים מידה בלי שהמקבל יידע?", "שאלו בשקט טבעת שהוא או היא עונדים, באותה אצבע ועדיף באותה יד, והניחו אותה על העיגול שבמכשיר. טבעת מאצבע אחרת מטעה: אצבעות שונות, וגם שתי הידיים, נבדלות לרוב בחצי מידה ויותר."],
-    ["אפשר להגדיל או להקטין טבעת אחר כך?", "טבעות מתכת רבות אפשר להתאים בכמה מידות אצל צורף, אבל לא את כולן: טבעות נצח, שיבוץ פווה לאורך כל הפס ועיצובים מסוימים מאפשרים מעט שינוי או כלל לא. זהו מידע כללי; בכל תכשיט מסוים כדאי לשאול מראש."],
+    ["אפשר להגדיל או להקטין טבעת אחר כך?", "טבעות מתכת רבות אפשר להתאים בכמה מידות אצל צורף, אבל לא את כולן: טבעות נצח, שיבוץ פווה לאורך כל הפס ועיצובים מסוימים מאפשרים מעט שינוי או כלל לא. זהו מידע כללי; בכל תכשיט מסוים כדאי לשאול מראש. עוד בנושא <a href=\"@/he/ring-resizing/\">התאמת מידת טבעת</a>."],
   ] : [
-    ["Is ring size the diameter or the circumference?", "Both describe the same ring. Inside diameter × π gives inside circumference, so a 17.3 mm ring is 54.4 mm round. The European system (ISO 8653) uses the circumference directly; the US scale is built on the diameter."],
+    ["Is ring size the diameter or the circumference?", "Both describe the same ring. Inside diameter × π gives inside circumference, so a 17.3 mm ring is 54.35 mm round (17.3 × 3.1416). The European system (ISO 8653) uses the circumference directly; the US scale is built on the diameter."],
     ["Is it safe to calibrate with a credit card?", "Yes. The card is only held against the glass so its size can be compared with an outline. There is no camera, nothing is typed and nothing is sent. The only thing stored is one number, pixels per millimetre, and only in your browser. Turn the card face-down or use a loyalty card if you prefer."],
     ["What if I am between two sizes?", "For a wide band, or if your knuckle is larger than the base of your finger, the larger size is usually the comfortable choice. For a very slim band the smaller can stop it spinning. Safest of all: measure again at another time of day, or with a jeweller."],
     ["Are Israeli ring sizes the same as European sizes?", "The numbers differ but the basis is the same. Many Israeli jewellers quote the inside circumference in mm minus 40, so size 14 is 54 mm round, the numbering also used in Italy, Spain and Switzerland. Others quote the European number itself (54). Always ask which scale is meant, or give the circumference in millimetres."],
     ["How can I find someone’s size for a surprise?", "Borrow a ring they wear on the same finger, ideally the same hand, and lay it on the instrument’s circle. A ring from another finger misleads: fingers, and the two hands, often differ by half a size or more."],
-    ["Can a ring be resized later?", "Many plain metal rings can be made larger or smaller by a size or two at a jeweller’s bench, but not all: eternity bands, pavé that runs all the way round and some designs allow little or no change. This is general guidance; ask about any specific piece before you buy."],
+    ["Can a ring be resized later?", "Many plain metal rings can be made larger or smaller by a size or two at a jeweller’s bench, but not all: eternity bands, pavé that runs all the way round and some designs allow little or no change. This is general guidance; ask about any specific piece before you buy. More in <a href=\"@/ring-resizing/\">ring resizing</a>."],
   ];
   const howto = {
     "@context": "https://schema.org", "@type": "HowTo", name: he ? "איך למדוד מידת טבעת על המסך" : "How to measure your ring size on screen",
@@ -211,7 +214,7 @@ function ring(lang) {
   <p class="g-k">${he ? "פרק 01 · סטודיו המידות" : "Chapter 01 · The Size Studio"}</p>
   <h1 class="g-h1">${he ? "מצאו את מידת הטבעת" : "Find your ring size"}</h1>
   <p class="g-lede">${he ? "מידת טבעת היא פשוט המידה הפנימית של טבעת שמתאימה לכם. הניחו טבעת שלכם על המסך, כוונו את העיגול המוזהב אל השוליים הפנימיים שלה, וקראו את המידה בכל שיטה — אחרי כיול של עשר שניות עם כרטיס או סרגל." : "A ring size is simply the inside measurement of a ring that fits. Lay a ring you own on the screen, match the gold circle to its inner edge and read the size in every system, after a ten-second calibration with any card or ruler."}</p>
-  <p class="sz-ref g-num" dir="ltr"><span>Ø 17.3 mm</span><span>⟶</span><span>54.4 mm</span><span>EU 54</span><span>US 7</span><span>UK N½</span><span>${he ? "ישראל" : "IL"} 14</span></p>
+  <p class="sz-ref g-num" dir="ltr"><span>Ø 17.3 mm</span><span>⟶</span><span>54.35 mm</span><span>EU 54</span><span>US 7</span><span>UK N½</span><span>${he ? "ישראל" : "IL"} 14</span></p>
   <a class="sz-jump" href="#studio">${he ? "למכשיר המדידה" : "Open the instrument"}<svg class="g-arrow" viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5h19M15 1l4 4-4 4"/></svg></a>
 </header>
 
@@ -235,7 +238,7 @@ function ring(lang) {
       <div class="sz-pane" id="sz-p-ring" role="tabpanel" aria-labelledby="sz-t-ring" data-pane="ring">
         <p class="sz-hint">${he ? "הסתכלו ישר מלמעלה. כוונו עד שהקו המוזהב נעלם בדיוק מתחת לשוליים הפנימיים של הטבעת — לא החיצוניים." : "Look straight down. Adjust until the gold line just disappears beneath the ring’s inner edge, not its outer edge."}</p>
         ${fine(L, "d", he ? "כוונון עדין של הקוטר" : "Fine adjustment of the diameter")}
-        <p class="g-small sz-keys">${he ? "מקלדת: חצים ±0.1 · <bdi>Shift</bdi> ±1 מ״מ. לחיצה ארוכה על − / + חוזרת." : "Keyboard: arrows ±0.1 · Shift ±1 mm. Press and hold − / + to repeat."}</p>
+        <p class="g-small sz-keys">${he ? "מקלדת: החצים משנים ב־0.1 מ״מ, ועם <bdi>Shift</bdi> ב־1 מ״מ. לחיצה ארוכה על − או + חוזרת על הצעד." : "Keyboard: arrows ±0.1 · Shift ±1 mm. Press and hold − / + to repeat."}</p>
       </div>
       <div class="sz-pane" id="sz-p-finger" role="tabpanel" aria-labelledby="sz-t-finger" data-pane="finger" hidden>
         <p class="sz-hint">${he ? "עטפו את בסיס האצבע ברצועת נייר ברוחב כ־5 מ״מ, סמנו היכן היא נפגשת, ומדדו את האורך בסרגל." : "Wrap a 5 mm strip of paper around the base of the finger, mark where it meets, and measure the length on a ruler."}</p>
@@ -247,7 +250,7 @@ function ring(lang) {
       <div class="sz-read" aria-labelledby="sz-read-h">
         <h3 class="sz-label" id="sz-read-h">${he ? "קריאה" : "Reading"}</h3>
         <div class="sz-big g-num" dir="ltr"><span data-o="d">17.3</span><em>mm</em></div>
-        <p class="sz-sub">${he ? "קוטר פנימי" : "Inner diameter"} · <span class="g-num" dir="ltr"><span data-o="c">54.4</span> mm</span> ${he ? "היקף" : "circumference"}</p>
+        <p class="sz-sub">${he ? `קוטר פנימי · היקף <span class="g-num"><bdi data-o="c">54.4</bdi> מ״מ</span>` : `Inner diameter · <span class="g-num"><span data-o="c">54.4</span> mm</span> circumference`}</p>
         <dl class="sz-sys">
           <div><dt>${he ? "ישראל" : "Israel"}</dt><dd class="g-num" data-o="il">14</dd></div>
           <div><dt>${he ? "אירופה" : "Europe"} <bdi>ISO</bdi></dt><dd class="g-num" data-o="eu">54</dd></div>
@@ -576,4 +579,6 @@ function printable(lang) {
   };
 }
 
-export default [ring("en"), ring("he"), bracelet("en"), bracelet("he"), printable("en"), printable("he")];
+/* Hebrew: an en dash between two numbers is a bidi neutral, so "17.5–18" would read "18–17.5" in RTL; isolate ranges */
+const isoRanges = (p) => { if (p.lang === "he") p.body = p.body.replace(/(?<![\w.])(\d+(?:\.\d+)?)–(\d+(?:\.\d+)?)(?![\w.])/g, '<span dir="ltr" class="sz-rng">$1–$2</span>'); return p; };
+export default [ring("en"), ring("he"), bracelet("en"), bracelet("he"), printable("en"), printable("he")].map(isoRanges);

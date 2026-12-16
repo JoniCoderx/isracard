@@ -108,13 +108,21 @@ export function mount(main, ctx) {
 
   /* ---- the ritual: the drawing follows the step being read ---- */
   const svg = main.querySelector(".rt-svg"), steps = [...main.querySelectorAll(".rt-steps > li")], num = main.querySelector("#rt-n");
-  let io = null;
+  let raf = 0;
   if (svg && steps.length) {
     const setStep = (i) => { svg.dataset.s = i; if (num) num.textContent = i; steps.forEach((s) => s.classList.toggle("on", +s.dataset.i === i)); steps.forEach((s) => s.querySelector(".rt-b").setAttribute("aria-current", +s.dataset.i === i ? "step" : "false")); };
-    setStep(1);
-    io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setStep(+e.target.dataset.i); }, { rootMargin: "-48% 0px -48% 0px" });
-    steps.forEach((s) => io.observe(s));
-    steps.forEach((s) => on(s.querySelector(".rt-b"), "click", () => { setStep(+s.dataset.i); s.scrollIntoView({ block: "center", behavior: reduce() ? "auto" : "smooth" }); }));
+    // the active step is the last one whose top has passed a line just below the middle of the screen (works for
+    // ordinary scrolling and for jumps to #step-n alike); measured once per frame, only while the list is on screen
+    let cur = 0;
+    const measure = () => {
+      raf = 0; const line = innerHeight * 0.56, list = steps[0].parentElement.getBoundingClientRect();
+      if (list.bottom < 0 || list.top > innerHeight) return;
+      let i = 1; for (const s of steps) if (s.getBoundingClientRect().top < line) i = +s.dataset.i;
+      if (i !== cur) { cur = i; setStep(i); }
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    setStep(1); on(window, "scroll", onScroll, { passive: true }); on(window, "resize", onScroll); onScroll();
+    steps.forEach((s) => on(s.querySelector(".rt-b"), "click", () => { cur = +s.dataset.i; setStep(cur); s.scrollIntoView({ block: "center", behavior: reduce() ? "auto" : "smooth" }); }));
   }
 
   /* ---- storage: a compartment and its reason ---- */
@@ -146,5 +154,5 @@ export function mount(main, ctx) {
     on(rz, "change", paint); paint();
   }
 
-  return () => { offs.forEach((f) => f()); if (io) io.disconnect(); };
+  return () => { offs.forEach((f) => f()); if (raf) cancelAnimationFrame(raf); };
 }
