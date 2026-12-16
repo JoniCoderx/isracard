@@ -28,9 +28,41 @@ export function preview68(outDir) {
   { const x = `data-en="Tell us what you envision. We'll take care of the rest." data-he="ספרו לנו מה אתם מדמיינים. את השאר נעשה אנחנו.">Tell us what you envision. We'll take care of the rest.<`;
     if (h.indexOf(x) < 0) { console.warn("test68: concierge line"); return; }
     h = h.split(x).join(`data-en="Tell us what you envision.&#10;We'll take care of the rest." data-he="ספרו לנו מה אתם מדמיינים.&#10;את השאר נעשה אנחנו.">Tell us what you envision.\nWe'll take care of the rest.<`); }
-  /* the social icons' one light, when the footer first comes into view */
-  if (h.split("</body>").length !== 2) { console.warn("test68: body"); return; }
-  h = h.replace("</body>", '<script>(function(){if(!("IntersectionObserver" in window))return;var l=[].slice.call(document.querySelectorAll("#end .f13soc"));var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("s68in");io.unobserve(e.target);}});},{threshold:.6});l.forEach(function(u){io.observe(u);});})();</script></body>');
+  /* the footer: the city line first, then the address with a copy button beside it (phone and desktop) */
+  { const CP = '<button type="button" class="f68copy" data-copy="concierge@silavu.com" aria-label="Copy the email address" data-aria-he="העתקת כתובת המייל"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tip" data-en="Copied" data-he="הועתק">Copied</span></button>';
+    const m1 = '<a class="f55mail" href="mailto:concierge@silavu.com">concierge@silavu.com</a>\n    <p class="f55city" data-en="Dubai · Tel Aviv · By appointment" data-he="דובאי · תל אביב · בתיאום מראש">Dubai · Tel Aviv · By appointment</p>';
+    const m2 = '<p class="f55city" data-en="Dubai · Tel Aviv · By appointment" data-he="דובאי · תל אביב · בתיאום מראש">Dubai · Tel Aviv · By appointment</p>\n    <div class="f68mail"><a class="f55mail" href="mailto:concierge@silavu.com">concierge@silavu.com</a>' + CP + '</div>';
+    const d1 = '<p class="k24" data-en="Contact" data-he="יצירת קשר">Contact</p><a href="mailto:concierge@silavu.com">concierge@silavu.com</a>';
+    const d2 = '<p class="k24" data-en="Contact" data-he="יצירת קשר">Contact</p><div class="f68mail f68d"><a href="mailto:concierge@silavu.com">concierge@silavu.com</a>' + CP + '</div>';
+    for (const [x, y] of [[m1, m2], [d1, d2]]) { if (h.split(x).length !== 2) { console.warn("test68: footer contact"); return; } h = h.replace(x, y); }
+    h = h.replace("</body>", '<script>(function(){function cp(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);return new Promise(function(r,j){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")?r():j()}catch(e){j(e)}a.remove();});}[].forEach.call(document.querySelectorAll(".f68copy"),function(b){b.addEventListener("click",function(e){e.preventDefault();cp(b.getAttribute("data-copy")).then(function(){b.classList.add("done");clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove("done")},1800);},function(){location.href="mailto:"+b.getAttribute("data-copy");});});});})();</script></body>'); }
+  /* the menu: the new guide, as its own row */
+  { const x = '["#concierge", "Enquire", "פנייה"]];';
+    if (h.split(x).length !== 2) { console.warn("test68: menu list"); return; }
+    h = h.replace(x, '["#concierge", "Enquire", "פנייה"], ["guide02/", "The guide", "המדריך"]];'); }
+  /* the gallery (owner, 16 Dec 2026: "the carousel pauses when you scroll, even on a computer; make it super smooth"):
+     - a mouse wheel over the row stopped it for 1.8s even when it only scrolled the page down: now only a sideways
+       wheel (a trackpad swipe along the row) rests it;
+     - a finger that landed on the row while scrolling the page held it until a second after it lifted: now only a
+       sideways finger holds it; an up-or-down one lets it glide on;
+     - each frame measured a card and restyled it, card after card (sixteen forced layouts a frame): now every card is
+       measured first, then all are restyled, and a value that has not changed is not written again;
+     - the older per-scroll pass over the same cards stands down while the glide is running (it did the same work twice). */
+  { const R = [
+      ['track.addEventListener("wheel", function () { rest = performance.now() + 1800; }, { passive: true });',
+       'track.addEventListener("wheel", function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) rest = performance.now() + 1800; }, { passive: true });'],
+      ['track.addEventListener("touchstart", pause, { passive: true }); track.addEventListener("touchend", release, { passive: true });',
+       'var tx = 0, ty = 0, tk = 0; track.addEventListener("touchstart", function (e) { var t = e.touches[0]; tx = t.clientX; ty = t.clientY; tk = 0; }, { passive: true });' +
+       ' track.addEventListener("touchmove", function (e) { if (tk) return; var t = e.touches[0], dx = Math.abs(t.clientX - tx), dy = Math.abs(t.clientY - ty); if (dx + dy < 8) return; tk = dx > dy ? 1 : 2; if (tk === 1) pause(); }, { passive: true });' +
+       ' track.addEventListener("touchend", function () { if (tk === 1) release(); tk = 0; }, { passive: true }); track.addEventListener("touchcancel", function () { if (tk === 1) release(); tk = 0; }, { passive: true });'],
+      ['  function breathe() { var mid = innerWidth / 2, half = innerWidth / 2;\n    all.forEach(function (c) { var r = c.getBoundingClientRect(); if (r.right < -200 || r.left > innerWidth + 200) return; var d = (r.left + r.width / 2 - mid) / half; d = Math.max(-1.4, Math.min(1.4, d)); var a = Math.abs(d);\n      c.style.setProperty("--s", (1 - Math.min(.05, a * .05)).toFixed(4)); c.style.setProperty("--d", d.toFixed(3)); c.style.setProperty("--a", (a * .3).toFixed(3)); }); }',
+       '  function breathe() { var mid = innerWidth / 2, half = innerWidth / 2, W = innerWidth;\n    var rs = all.map(function (c) { return c.getBoundingClientRect(); });\n    all.forEach(function (c, i) { var r = rs[i]; if (r.right < -200 || r.left > W + 200) return; var d = (r.left + r.width / 2 - mid) / half; d = Math.max(-1.4, Math.min(1.4, d)); var a = Math.abs(d);\n      var ds = d.toFixed(2); if (c.__d === ds) return; c.__d = ds; c.style.setProperty("--s", (1 - Math.min(.05, a * .05)).toFixed(4)); c.style.setProperty("--d", ds); c.style.setProperty("--a", (a * .3).toFixed(3)); }); }'],
+      ['function step(t) { if (!on) { last = 0; return; } requestAnimationFrame(step);',
+       'function step(t) { window.__n68glide = on; if (!on) { last = 0; return; } requestAnimationFrame(step);'],
+      ['  function kick() { if (near && !raf) raf = requestAnimationFrame(frame); }',
+       '  function kick() { if (window.__n68glide) return; if (near && !raf) raf = requestAnimationFrame(frame); }'],
+    ];
+    for (const [x, y] of R) { if (h.split(x).length !== 2) { console.warn("test68: gallery " + x.slice(0, 60)); return; } h = h.replace(x, y); } }
   h = h.replace(/data-film-m="noir47\/([0-9a-z-]+)-640\.mp4"/g, 'data-film-m="noir47/$1-856.mp4"').replace(/v\/(moment|icon|soul)-film-720\.mp4/g, "v/$1-film.mp4");
   if (/-640\.mp4|-film-720\.mp4/.test(h)) console.warn("test68: a small phone film is still referenced");
   const dir = path.join(outDir, "test68"); fs.mkdirSync(dir, { recursive: true });

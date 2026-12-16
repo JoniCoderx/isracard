@@ -499,7 +499,7 @@ function braceletPage(K, root, lang, ctx) {
     out("wr").textContent = f1(w); out("ease").textContent = bangle ? "—" : "+" + f1(r.ease);
     const bw = clamp(Math.round(w), 15, 20), inB = w >= 14.5 && w < 20.5;
     out("bw").textContent = inB ? String(bw) : "—";
-    buildA.href = new URL(`test62/?wrist=${bw}#build`, ctx.site).href;
+    buildA.href = new URL(`test68/?wrist=${bw}#build`, ctx.site).href;
     buildNote.textContent = inB ? T.build(bw) : T.buildOut(w);
     advice.textContent = bangle ? T.bangle : piece === "tennis" ? T.tennis : T.chain;
     if (!fromInput && document.activeElement !== wIn) wIn.value = f1(w);

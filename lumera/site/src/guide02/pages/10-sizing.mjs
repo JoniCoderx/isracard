@@ -325,7 +325,7 @@ function ring(lang) {
         <li>${he ? "<strong>המסך.</strong> מגן מסך עבה, שוליים מעוגלים או שינוי זום בדפדפן — כייל שוב אחרי כל שינוי." : "<strong>The screen.</strong> A thick protector, curved edges or a change of browser zoom. Recalibrate after any change."}</li>
       </ul>
       <p>${he ? "לטבעת אירוסין, לטבעת נצח או לכל טבעת שקשה להגדיל, המדידה הטובה ביותר היא אצל צורף, עם טבעות מדידה בפרופיל הדומה לטבעת שבחרתם, ובשני מועדים שונים." : "For an engagement ring, an eternity band or any ring that is hard to resize, the best measurement is a jeweller’s, taken with sizing rings close in profile to the one you are choosing, on two different occasions."}</p>
-      <p><a class="sz-link-a" href="@@/test62/#concierge">${he ? "קביעת פגישה פרטית" : "Book a private viewing"}</a></p>
+      <p><a class="sz-link-a" href="@@/test68/#concierge">${he ? "קביעת פגישה פרטית" : "Book a private viewing"}</a></p>
     </div>
   </div>
 </section>
@@ -361,7 +361,7 @@ function ring(lang) {
       <a href="@/${he ? "he/" : ""}ring-size/printable/"><span class="sz-label">${he ? "להדפסה" : "Printable"}</span><span>${he ? "מודד טבעות בקנה מידה אמיתי" : "A true-scale ring sizer for paper"}</span></a>
       <a href="@/${he ? "he/" : ""}diamonds/find-your-diamond/"><span class="sz-label">${he ? "יהלומים" : "Diamonds"}</span><span>${he ? "מצאו את היהלום שלכם" : "Find your diamond"}</span></a>
     </div>
-    <div class="g-acts"><a class="g-btn solid" href="@@/test62/#concierge">${he ? "קביעת פגישה פרטית" : "Book a private viewing"}</a><a class="g-btn" href="@@/test62/#collection">${he ? "גלו את הקולקציה" : "Discover the collection"}</a></div>
+    <div class="g-acts"><a class="g-btn solid" href="@@/test68/#concierge">${he ? "קביעת פגישה פרטית" : "Book a private viewing"}</a><a class="g-btn" href="@@/test68/#collection">${he ? "גלו את הקולקציה" : "Discover the collection"}</a></div>
   </div>
 </div>
 </article>`;
@@ -462,7 +462,7 @@ function bracelet(lang) {
         <p class="sz-sr" aria-live="polite" data-live></p>
       </div>
       <div class="sz-save">
-        <a class="g-btn solid" data-build href="@@/test62/?wrist=16#build">${he ? "עצבו את הצמיד שלכם" : "Design your bracelet"}</a>
+        <a class="g-btn solid" data-build href="@@/test68/?wrist=16#build">${he ? "עצבו את הצמיד שלכם" : "Design your bracelet"}</a>
         <button type="button" class="g-btn" data-card>${he ? "הורדת כרטיס מידה" : "Download size card"}</button>
         <button type="button" class="g-btn" data-copy>${he ? "העתקת הסיכום" : "Copy summary"}</button>
         <p class="g-small" data-buildnote></p>
@@ -516,7 +516,7 @@ function bracelet(lang) {
       <a href="@/${he ? "he/" : ""}ring-size/printable/"><span class="sz-label">${he ? "להדפסה" : "Printable"}</span><span>${he ? "סרט מדידה לפרק היד ולאצבע" : "Paper strips for wrist and finger"}</span></a>
       <a href="@/${he ? "he/" : ""}jewellery-care/"><span class="sz-label">${he ? "טיפול" : "Care"}</span><span>${he ? "שמירה על התכשיטים לאורך שנים" : "Keeping jewellery beautiful for years"}</span></a>
     </div>
-    <div class="g-acts"><a class="g-btn solid" href="@@/test62/#concierge">${he ? "קביעת פגישה פרטית" : "Book a private viewing"}</a></div>
+    <div class="g-acts"><a class="g-btn solid" href="@@/test68/#concierge">${he ? "קביעת פגישה פרטית" : "Book a private viewing"}</a></div>
   </div>
 </div>
 </article>`;
@@ -561,7 +561,7 @@ function printable(lang) {
       <a href="@/${he ? "he/" : ""}ring-size/"><span class="sz-label">${he ? "מידת טבעת" : "Ring size"}</span><span>${he ? "מכשיר המדידה, טבלת ההמרה והנחיות התאמה" : "The instrument, the chart and fit guidance"}</span></a>
       <a href="@/${he ? "he/" : ""}bracelet-size/"><span class="sz-label">${he ? "מידת צמיד" : "Bracelet size"}</span><span>${he ? "מאורך פרק היד לאורך הצמיד" : "From wrist to bracelet length"}</span></a>
     </div>
-    <div class="g-acts"><a class="g-btn solid" href="@@/test62/#concierge">${he ? "קביעת פגישה פרטית" : "Book a private viewing"}</a></div>
+    <div class="g-acts"><a class="g-btn solid" href="@@/test68/#concierge">${he ? "קביעת פגישה פרטית" : "Book a private viewing"}</a></div>
   </div>
 </div>
 </article>`;

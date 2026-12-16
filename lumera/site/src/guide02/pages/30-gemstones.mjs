@@ -1371,7 +1371,7 @@ function stoneBody(s, L) {
     <a class="gm-pn-all" href="@/${P}gemstones/">${t.back}</a>
     <a class="gm-pn-a gm-pn-next" href="@/${P}gemstones/${next.s}/" style="--c:${mainColour(next)}"><span class="gm-cl">${t.next}</span><span class="gm-pn-n">${next.n[L]}</span></a>
   </nav>
-  <div class="g-next g-wrap"><p class="g-lede">${c.cta}</p><div class="g-acts"><a class="g-btn solid" href="@@/test62/#concierge">${t.view} ${ARROW}</a><a class="g-btn" href="@@/test62/#concierge">${t.spec}</a></div></div>
+  <div class="g-next g-wrap"><p class="g-lede">${c.cta}</p><div class="g-acts"><a class="g-btn solid" href="@@/test68/#concierge">${t.view} ${ARROW}</a><a class="g-btn" href="@@/test68/#concierge">${t.spec}</a></div></div>
   <footer class="gm-src g-wrap"><h2 class="gm-cl">${t.sources}</h2><ol>${SRC[s.s].map((x) => `<li>${lat(x, he)}</li>`).join("")}</ol></footer>
 </article>
 `;
@@ -1451,7 +1451,7 @@ function libBody(L) {
     <a href="@/${P}jewellery-care/"><span class="g-k">${he ? "פרק 05" : "Chapter 05"}</span><span class="gm-two-t">${c.careT}</span><span class="gm-two-d">${c.careD}</span>${ARROW}</a>
   </div></section>
   <section class="gm-sec" id="faq" aria-labelledby="faq-h"><div class="g-wrap gm-grid"><h2 class="g-h2" id="faq-h">${t.faq}</h2><div class="gm-col"><div class="g-faq">${c.faq.map(([q, a]) => `<details><summary>${q}</summary><div><p>${a}</p></div></details>`).join("")}</div></div></div></section>
-  <div class="g-next g-wrap"><p class="g-lede">${c.cta}</p><div class="g-acts"><a class="g-btn solid" href="@@/test62/#concierge">${t.view} ${ARROW}</a><a class="g-btn" href="@@/test62/#collection">${he ? "גלו את הקולקציה" : "Discover the Collection"}</a></div></div>
+  <div class="g-next g-wrap"><p class="g-lede">${c.cta}</p><div class="g-acts"><a class="g-btn solid" href="@@/test68/#concierge">${t.view} ${ARROW}</a><a class="g-btn" href="@@/test68/#collection">${he ? "גלו את הקולקציה" : "Discover the Collection"}</a></div></div>
   <footer class="gm-src g-wrap"><h2 class="gm-cl">${t.sources}</h2><ol>${SRC.lib.map((x) => `<li>${lat(x, he)}</li>`).join("")}</ol></footer>
 </article>
 `;

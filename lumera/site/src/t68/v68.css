@@ -2,21 +2,27 @@
    more logically"): on a phone the piece's stage is taller, and under it the hint and the view switch share one quiet
    row (the hint at the start, the switch at the end, smaller) instead of two centred rows stacked under each other. */
 @media (max-width: 760px) {
-  html body section#build.d21.acc32s.acc32s:not(.wearing) .b32l > .b32stage { height: clamp(212px, 29svh, 250px) !important; }
-  html body section#build.d21.acc32s.acc32s .b32l.b32l { display: grid !important; grid-template-columns: 1fr auto; grid-template-areas: "st st" "hi vi"; align-items: center; column-gap: 12px; }
-  html body section#build.d21.acc32s.acc32s .b32l > .b32stage { grid-area: st !important; }
+  /* second pass (owner: "put the 3D / Detail switch on the piece's stage itself, not on a black strip, so more of the
+     screen is the piece"): the stage takes the whole block, and the hint and the switch float on its lower edge */
+  html body section#build.d21.acc32s.acc32s:not(.wearing) .b32l > .b32stage { height: clamp(258px, 35svh, 300px) !important; }
+  html body section#build.d21.acc32s.acc32s .b32l.b32l { background: none !important; box-shadow: none !important; border: 0 !important; padding-bottom: 0 !important; }
+  html body section#build.d21.acc32s.acc32s .b32l.b32l::before, html body section#build.d21.acc32s.acc32s .b32l.b32l::after { display: none !important; }
   html body section#build.d21.acc32s.acc32s .b32l nav.views.views {
-    grid-area: vi !important; justify-self: end !important; margin: 6px 0 4px !important; padding: 3px !important; align-self: center !important;
+    position: absolute !important; top: auto !important; bottom: 12px !important; right: 0 !important; left: auto !important; z-index: 4;
+    margin: 0 !important; padding: 3px !important; align-self: auto !important;
+    background: rgba(12, 11, 10, .55) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(243,236,224,.12) !important;
   }
-  html body section#build.d21.acc32s.acc32s .b32l nav.views.views button:not(.ic) {
-    min-height: 36px !important; height: 36px; padding: 0 14px !important; font-size: .76rem !important;
-  }
+  html body section#build.d21.acc32s.acc32s .b32l nav.views.views button:not(.ic) { min-height: 34px !important; height: 34px; padding: 0 14px !important; font-size: .74rem !important; }
   html body section#build.d21.acc32s.acc32s .b32l .b32hint.b32hint {
-    grid-area: hi !important; justify-self: start !important; margin: 6px 0 4px !important; font-size: .72rem !important; transform: none !important;
+    position: absolute !important; top: auto !important; bottom: 21px !important; left: 2px !important; right: auto !important; z-index: 4; margin: 0 !important;
+    font-size: .7rem !important; pointer-events: none; transform: none !important; color: rgba(243,236,224,.62) !important; text-shadow: 0 1px 8px rgba(0,0,0,.9);
   }
-  html body section#build.d21.acc32s.acc32s .b32l .b32hint.b32hint svg { width: 22px; height: auto; }
+  html body section#build.d21.acc32s.acc32s .b32l .b32hint.b32hint svg { width: 20px; height: auto; }
+  html[dir="rtl"] body section#build.d21.acc32s.acc32s .b32l nav.views.views { right: auto !important; left: 0 !important; }
+  html[dir="rtl"] body section#build.d21.acc32s.acc32s .b32l .b32hint.b32hint { left: auto !important; right: 2px !important; }
   /* the pinch is the piece's now, so the canvas never hands a gesture to the page */
   html body section#build.d21.acc32s.acc32s .b32stage canvas { touch-action: none !important; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+}
 }
 
 /* test68: "Your design": the picture, then four actions in one row (WhatsApp, Instagram, Copy, Save), each a round icon
@@ -54,78 +60,12 @@ html body #end .f13bot > span[dir="ltr"] svg.f55k { order: 2; margin: 0 0 0 16px
 
 /* test68 (owner, 16 Dec 2026: "make the Dubai / Tel Aviv line a little larger, on the phone too; and social icons that
    are more inviting, more striking"): the line a step larger (narrower tracking on the desktop so it keeps its column);
-   the icons become small jewels: a polished champagne-gold rim (a conic gradient, like light going round a ring), a
-   dark lacquer face with a soft highlight, the glyph in warm gold. When the footer first comes into view one light
-   passes over them, one after another (seen once, at the end of the page); a press sinks them, a hover lifts them. */
+   (the gold-rimmed icons that followed were not liked and are gone; see the footer block further down). */
 html body #end .f13col .f13city { font-size: .72rem !important; letter-spacing: .16em !important; }
 html[data-ns] body #end .f13col .f13city { font-size: .9rem !important; letter-spacing: 0 !important; }
 @media (max-width: 760px) {
   html body .f55m .f55city { font-size: .8rem; letter-spacing: .24em; margin-top: 10px; color: rgba(243,236,224,.72); }
   html[data-ns] body .f55m .f55city { font-size: .98rem; letter-spacing: 0; }
-}
-html body #end ul.f13soc.f13soc { gap: 10px !important; }
-html body #end .f13soc a, html body #end .f13soc a.soon {
-  position: relative; overflow: hidden; width: 46px; height: 46px; opacity: 1; cursor: pointer; isolation: isolate;
-  border: 1px solid transparent !important; color: #ecd9b0 !important;
-  background:
-    radial-gradient(120% 90% at 30% 18%, rgba(255,240,208,.16), rgba(255,240,208,0) 55%) padding-box,
-    linear-gradient(160deg, #15120e, #070605) padding-box,
-    conic-gradient(from 200deg, #5e4a2e, #f6e3b8, #a8854f, #fff3d6, #7a6038, #e9cf98, #5e4a2e) border-box !important;
-  box-shadow: 0 8px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,240,208,.14), inset 0 -6px 12px rgba(0,0,0,.45);
-  transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, color .2s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-html body #end .f13soc a svg { width: 19px !important; height: 19px !important; filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
-html body #end .f13soc a::after {
-  content: ""; position: absolute; inset: -2px; border-radius: 50%; pointer-events: none; z-index: 1;
-  background: linear-gradient(115deg, rgba(255,246,226,0) 32%, rgba(255,246,226,.42) 50%, rgba(255,246,226,0) 68%);
-  transform: translateX(-130%);
-}
-html body #end .f13soc.s68in li:nth-child(1) a::after { animation: s68sheen 1.1s .15s cubic-bezier(.4,0,.2,1) both; }
-html body #end .f13soc.s68in li:nth-child(2) a::after { animation: s68sheen 1.1s .27s cubic-bezier(.4,0,.2,1) both; }
-html body #end .f13soc.s68in li:nth-child(3) a::after { animation: s68sheen 1.1s .39s cubic-bezier(.4,0,.2,1) both; }
-html body #end .f13soc.s68in li:nth-child(4) a::after { animation: s68sheen 1.1s .51s cubic-bezier(.4,0,.2,1) both; }
-html body #end .f13soc.s68in li:nth-child(5) a::after { animation: s68sheen 1.1s .63s cubic-bezier(.4,0,.2,1) both; }
-@keyframes s68sheen { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
-@media (hover: hover) {
-  html body #end .f13soc a:hover, html body #end .f13soc a.soon:hover { transform: translateY(-2px); color: #fff6e2 !important;
-    box-shadow: 0 12px 28px rgba(0,0,0,.6), 0 0 22px rgba(222,190,130,.22), inset 0 1px 0 rgba(255,240,208,.2), inset 0 -6px 12px rgba(0,0,0,.45); }
-}
-html body #end .f13soc a:active { transform: scale(.94); }
-html body #end .f13soc a:focus-visible { outline: 1px solid #e9cf98; outline-offset: 3px; }
-@media (max-width: 760px) {
-  html body #end .f55m ul.f13soc.f13soc { gap: 14px !important; }
-  html body #end .f13soc a, html body #end .f13soc a.soon { width: 50px; height: 50px; }
-  html body #end .f13soc a svg { width: 22px !important; height: 22px !important; }
-}
-@media (max-width: 350px) { html body #end .f13soc a, html body #end .f13soc a.soon { width: 46px; height: 46px; } html body #end .f55m ul.f13soc.f13soc { gap: 10px !important; } }
-@media (prefers-reduced-motion: reduce) { html body #end .f13soc a::after { animation: none !important; } }
-
-/* test68 (owner, 16 Dec 2026, phone: "Private concierge on the left with Enquire under it, the two sentences on the right,
-   one under the other, on the same row; and less space before the fields"): the enquiry's head is two columns, the
-   title block at the start and the line at the end, centred on each other with a fine rule between them. */
-#concierge p.fine[data-en^="Tell us"] { white-space: pre-line; }
-@media (max-width: 760px) {
-  html body #concierge .cbody > div:first-child {
-    display: grid !important; grid-template-columns: auto 1px 1fr; grid-template-rows: auto auto; column-gap: 18px; align-items: center;
-    width: 100% !important; max-width: none !important; margin: 0 0 6px !important; padding: 0 !important; text-align: start !important;
-  }
-  html body #concierge .cbody > div:first-child::before {
-    content: ""; grid-column: 2; grid-row: 1 / 3; align-self: stretch; width: 1px; background: linear-gradient(rgba(222,200,156,0), rgba(222,200,156,.45), rgba(222,200,156,0));
-  }
-  html body #concierge .cbody > div:first-child > .k { grid-column: 1; grid-row: 1; margin: 0 !important; text-align: start !important; font-size: .56rem !important; letter-spacing: .3em !important; white-space: nowrap; align-self: end; }
-  html body #concierge .cbody > div:first-child > h2 { grid-column: 1; grid-row: 2; margin: 10px 0 0 !important; text-align: start !important; justify-self: start; align-self: start; }
-  html body #concierge .cbody > div:first-child > h2 .clpw { justify-content: flex-start !important; }
-  html body #concierge .cbody > div:first-child > p.fine { grid-column: 3; grid-row: 1 / 3; margin: 0 !important; text-align: end !important; font-size: .86rem !important; line-height: 1.55 !important; max-width: none !important; }
-  html[data-ns] body #concierge .cbody > div:first-child > .k { letter-spacing: 0 !important; font-size: .78rem !important; }
-  html body #concierge .cbody { row-gap: 0 !important; gap: 0 !important; }
-  html body #concierge .cbody > div:first-child > h2 .clpseam, html body #concierge .cbody > div:first-child > h2.clpdone::after, html body #concierge .cbody > div:first-child > h2.clpdone::before { display: none !important; }
-  html body #concierge form.cf { margin-top: 14px !important; }
-}
-@media (max-width: 370px) {
-  html body #concierge .cbody > div:first-child { column-gap: 12px; }
-  html body #concierge .cbody > div:first-child > p.fine { font-size: .78rem !important; }
-  html body #concierge .cbody > div:first-child > .k { letter-spacing: .22em !important; }
 }
 
 /* test68 (owner, 16 Dec 2026: "on the phone I liked the menu as a sheet that opens; the logo at the top as everywhere
@@ -134,13 +74,13 @@ html body #end .f13soc a:focus-visible { outline: 1px solid #e9cf98; outline-off
    stays visible behind it, softly blurred and only lightly darkened. Its top is the site's header line: close at the
    start, the knot and the name side by side in the middle, the languages at the end. */
 @media (max-width: 899px) {
-  html body div#menu.m14c.m14c { background: rgba(10, 9, 8, .28) !important; -webkit-backdrop-filter: blur(16px) saturate(1.08) !important; backdrop-filter: blur(16px) saturate(1.08) !important; }
+  html body div#menu.m14c.m14c { background: rgba(10, 9, 8, .3) !important; -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important; }
   html body div#menu.m14c.m14c .msheet {
     position: fixed !important; inset: auto 10px auto 10px !important; top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
     width: auto !important; height: auto !important; max-height: calc(100svh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
     overflow-y: auto !important; overscroll-behavior: contain; padding: 10px 16px 18px !important; border-radius: 28px !important;
     background: linear-gradient(180deg, rgba(24, 22, 20, .86), rgba(12, 11, 10, .9)) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(1.1) !important; backdrop-filter: blur(28px) saturate(1.1) !important;
+    -webkit-backdrop-filter: blur(14px) !important; backdrop-filter: blur(14px) !important;
     border: 1px solid rgba(243, 236, 224, .09) !important; box-shadow: 0 30px 80px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 244, 222, .06) !important;
     opacity: 0; transform: translateY(-10px) scale(.985); transform-origin: 50% 0;
     transition: opacity .24s cubic-bezier(.2,.8,.2,1), transform .3s cubic-bezier(.2,.8,.2,1) !important;
@@ -198,3 +138,108 @@ html body #end .f13soc a:focus-visible { outline: 1px solid #e9cf98; outline-off
   html body div#menu.m14c.m14c .m14mk b { font-size: 12px !important; letter-spacing: .28em !important; margin-right: -.28em !important; }
 }
 @media (prefers-reduced-motion: reduce) { html body div#menu.m14c.m14c .msheet { transition: opacity .15s ease !important; transform: none !important; } }
+
+/* test68, the footer again (owner, 16 Dec 2026: "fix the social icons, I didn't like them; a copy button by the email;
+   city and email in the right order; © SILAVU and the mark | Back to the top on one line, all aligned"):
+   - the city line is the small heading, the address under it is what you act on, with a copy button beside it;
+   - the social icons are the glyphs alone, ivory, evenly spaced, no rings: the quietest form, as the great houses do;
+   - the last line: © SILAVU 2026 and the mark, a fine rule, Back to the top, one centred line. */
+html body #end .f68mail { display: inline-flex; align-items: center; gap: 6px; }
+html body #end .f68copy { position: relative; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; margin: 0; border: 0; border-radius: 50%; background: none; color: rgba(243,236,224,.7); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .15s ease, background .15s ease, transform .12s ease; }
+html body #end .f68copy svg { width: 17px; height: 17px; grid-area: 1 / 1; transition: opacity .15s ease, transform .2s cubic-bezier(.2,.8,.2,1); }
+html body #end .f68copy svg.ok { opacity: 0; transform: scale(.7); color: #d9bd8f; }
+html body #end .f68copy.done svg:not(.ok) { opacity: 0; transform: scale(.7); }
+html body #end .f68copy.done svg.ok { opacity: 1; transform: none; }
+html body #end .f68copy .tip { position: absolute; bottom: calc(100% + 2px); left: 50%; transform: translate(-50%, 4px); padding: 4px 9px; border-radius: 999px; background: #efe6d4; color: #15110c; font: 500 .62rem/1.2 "Jost", "Heebo", sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s ease, transform .2s cubic-bezier(.2,.8,.2,1); }
+html[data-ns] body #end .f68copy .tip { letter-spacing: 0; text-transform: none; font-size: .74rem; }
+html body #end .f68copy.done .tip { opacity: 1; transform: translate(-50%, 0); }
+html body #end .f68copy:active { transform: scale(.92); }
+@media (hover: hover) { html body #end .f68copy:hover { color: #f3ede2; background: rgba(243,236,224,.06); } }
+html body #end .f68copy:focus-visible { outline: 1px solid #d9bd8f; outline-offset: 2px; }
+html body #end .f68mail.f68d { gap: 4px; }
+html body #end .f68mail.f68d .f68copy { width: 30px; height: 30px; }
+html body #end .f68mail.f68d .f68copy svg { width: 14px; height: 14px; }
+html body #end .f13col .f68mail.f68d > a { line-height: 2.25 !important; }
+
+html body #end ul.f13soc.f13soc { gap: 6px !important; }
+html body #end .f13soc a, html body #end .f13soc a.soon {
+  width: 44px; height: 44px; border: 0 !important; background: none !important; box-shadow: none !important; opacity: 1;
+  color: rgba(243,236,224,.82) !important; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent;
+  transition: color .15s ease, transform .12s ease;
+}
+html body #end .f13soc a svg { width: 19px !important; height: 19px !important; }
+html body #end .f13soc a:active { transform: scale(.9); }
+@media (hover: hover) { html body #end .f13soc a:hover, html body #end .f13soc a.soon:hover { color: #e6cf9f !important; background: none !important; } }
+html body #end .f13soc a:focus-visible { outline: 1px solid #d9bd8f; outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  html body .f55m .f55city { margin: 0 !important; order: 0; }
+  html body .f55m .f68mail { margin: 8px 0 0; padding-inline-start: 36px; }
+  html body .f55m .f68mail .f55mail { font-size: 1.02rem !important; }
+  html body #end .f55m ul.f13soc.f13soc { gap: 14px !important; margin-top: 24px !important; }
+  html body #end .f13soc a svg { width: 21px !important; height: 21px !important; }
+  /* the last line */
+  html body #end .f13bot.f13bot { flex-direction: row !important; flex-wrap: nowrap; justify-content: center !important; align-items: center !important; gap: 0 !important; padding: 26px 0 calc(28px + env(safe-area-inset-bottom, 0px)) !important; }
+  html body #end .f13bot.f13bot, html body #end .f13bot.f13bot a { font-size: .56rem !important; letter-spacing: .26em !important; white-space: nowrap; }
+  html body #end .f13bot > span[dir="ltr"]::after { content: ""; order: 3; width: 1px; height: 14px; margin: 0 16px 0 18px; background: rgba(222,200,156,.45); }
+  html body #end .f13bot > span[dir="ltr"] svg.f55k { margin-left: 10px !important; height: 1.8em; }
+  html body #end .f13bot a { gap: 10px !important; min-height: 44px; }
+  html body #end .f13bot a::after { width: 7px !important; height: 7px !important; }
+  html[data-ns] body #end .f13bot.f13bot, html[data-ns] body #end .f13bot.f13bot a { font-size: .74rem !important; letter-spacing: 0 !important; }
+}
+@media (max-width: 370px) {
+  html body #end .f13bot.f13bot, html body #end .f13bot.f13bot a { letter-spacing: .18em !important; font-size: .52rem !important; }
+  html body #end .f13bot > span[dir="ltr"]::after { margin: 0 12px 0 13px; }
+}
+
+/* test68, the enquiry's head back to one centred column (the two columns were not liked): the eyebrow, ENQUIRE, then
+   the two sentences, each on its own line, and a shorter step down to the fields */
+#concierge p.fine[data-en^="Tell us"] { white-space: pre-line; }
+@media (max-width: 760px) {
+  html body #concierge .cbody > div:first-child > p.fine[data-en^="Tell us"] { margin-top: 14px !important; line-height: 1.6 !important; max-width: none !important; }
+  html body #concierge .cbody > div:first-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+  html body #concierge .cbody { row-gap: 0 !important; gap: 0 !important; }
+  html body #concierge form.cf { margin-top: 12px !important; }
+}
+html body #end ul.f13soc.f13soc > li { width: auto !important; height: auto !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+@media (max-width: 370px) { html body .f55m .f55city { font-size: .7rem !important; letter-spacing: .14em !important; white-space: nowrap; } }
+/* desktop footer: "Authenticity & Certificates" ran over "Shipping & Delivery"; the two lists now size to their words */
+@media (min-width: 761px) { html body #end nav.f13col[aria-label="Client care"] { grid-template-columns: max-content max-content !important; column-gap: 40px !important; } }
+@media (min-width: 761px) and (max-width: 1199px) {
+  html body #end nav.f13col[aria-label="Client care"] { grid-template-columns: max-content !important; }
+  html body #end .f13col .f13city, html body #end .f13col .f68mail > a { white-space: normal !important; line-height: 1.5 !important; }
+  html body #end .f13col .f13city { padding: 6px 0; }
+}
+/* tablets (761–1099px): the four footer columns were squeezed into one row and the contact ran off the screen; they
+   now sit two by two */
+@media (min-width: 761px) and (max-width: 1099px) {
+  html body #end .f13top.f13top { grid-template-columns: 1fr 1fr !important; row-gap: 44px !important; column-gap: 40px !important; }
+  html body #end .f13top.f13top > * { border-inline-start: 0 !important; padding-inline: 0 !important; margin: 0 !important; }
+  html body #end .f13top.f13top > .f13house { justify-self: start; }
+  html body #end .f13col .f13city, html body #end .f13col .f68mail > a { white-space: nowrap !important; }
+  html body #end ul.f13soc.f13soc { flex-wrap: nowrap !important; }
+}
+
+/* test68, the menu, second pass (owner: "the menu can be less blurred; the button can be much better; add the new page"):
+   - the page behind is blurred lightly (6px, was 16) and the card itself less (14px, was 28);
+   - the guide is the last row, across both columns, with a small "New";
+   - the button: a dark glass pill drawn with a fine gold rim, the words in ivory, the arrow in a champagne disc. */
+@media (max-width: 899px) {
+  html body div#menu.m14c.m14c .m14grid a[href="guide02/"] { grid-column: 1 / -1; justify-content: flex-start !important; gap: 12px; }
+  html body div#menu.m14c.m14c .m14grid a[href="guide02/"]::before { content: "New"; order: 2; padding: 3px 8px 2px; border-radius: 999px; border: 1px solid rgba(212,182,132,.55); color: #e3c993; font-size: .52rem; letter-spacing: .2em; line-height: 1.2; }
+  html[data-lang="he"] body div#menu.m14c.m14c .m14grid a[href="guide02/"]::before { content: "חדש"; letter-spacing: 0; font-size: .7rem; }
+  html body div#menu.m14c.m14c .m14grid a[href="guide02/"]::after { order: 3; margin-inline-start: auto; }
+  html body div#menu.m14c.m14c .m14cta .btn.solid {
+    min-height: 58px !important; padding: 0 7px 0 26px !important; color: #f6efe2 !important; font-weight: 400 !important; font-size: .64rem !important; letter-spacing: .3em !important;
+    border: 1px solid transparent !important;
+    background: linear-gradient(180deg, rgba(40,35,28,.92), rgba(18,16,13,.96)) padding-box, linear-gradient(120deg, rgba(233,207,152,.85), rgba(120,96,60,.5) 40%, rgba(246,227,184,.9) 70%, rgba(150,120,74,.55)) border-box !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,240,210,.1) !important;
+  }
+  html body div#menu.m14c.m14c .m14cta .btn.solid::after {
+    width: 44px !important; height: 44px !important; color: #17120b !important; font-size: 1rem !important;
+    background: radial-gradient(circle at 35% 30%, #fbf0d6, #e2c58e 60%, #c4a066) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 8px rgba(0,0,0,.4);
+  }
+  html[dir="rtl"] body div#menu.m14c.m14c .m14cta .btn.solid { padding: 0 26px 0 7px !important; }
+  html[data-ns] body div#menu.m14c.m14c .m14cta .btn.solid { font-size: .9rem !important; letter-spacing: 0 !important; }
+}
+html body div#menu.m14c.m14c .m14grid a[href="guide02/"] { grid-column: 1 / -1; }

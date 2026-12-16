@@ -155,7 +155,19 @@ function diamondMaterial(env, data, quality) {
             if (dn > 1e-5){ float t = (uPlanes[i].w - dot(p, n)) / dn; if (t < tm){ tm = t; nm = n; } } }
           p += d * tm; float c = dot(d, nm); vec3 r = refract(d, -nm, ior);
           if (dot(r, r) < 1e-6){ d = reflect(d, nm); continue; }
-          float F = fres(c, 0.172); col += thr * (1.0 - F) * envAt(r); thr *= F; d = reflect(d, nm); if (thr < 0.02) break;
+          float F = fres(c, 0.172);
+          #ifdef NODISP
+          /* test68 (phones): the fire, cheaply and steadily: one path through the stone, and only where the light leaves
+             it are red and blue bent a little apart, as a diamond's dispersion does. Two more looks at the studio per
+             exit, no extra traces, so nothing can drift into flares. */
+          vec3 ex = envAt(r);
+          if (uDisp > 0.5) { vec3 rr = refract(d, -nm, ior * 0.9935), rb = refract(d, -nm, ior * 1.0085);
+            if (dot(rr, rr) > 1e-6) ex.r = envAt(rr).r; if (dot(rb, rb) > 1e-6) ex.b = envAt(rb).b; }
+          col += thr * (1.0 - F) * ex;
+          #else
+          col += thr * (1.0 - F) * envAt(r);
+          #endif
+          thr *= F; d = reflect(d, nm); if (thr < 0.02) break;
         }
         return col + thr * envAt(d) * 0.9;
       }
@@ -263,7 +275,7 @@ function frameAt(A, B, th) {
 export function createStudio(canvas, opt = {}) {
   const phone = matchMedia("(max-width: 700px)").matches;
   const qp = new URLSearchParams(location.search).get("q"); const quality = qp !== null ? +qp : (opt.quality ?? (phone ? 0 : 1)); /* the fire stays off on phones: iPhone draws it as green flares */
-  QU.disp.value = quality > 0 ? 1 : 0; QU.bounces.value = quality > 0 ? 4 : 3;
+  QU.disp.value = 1; /* test68: phones get the light fire too */ QU.bounces.value = quality > 0 ? 4 : 3;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance", preserveDrawingBuffer: false });
   const DPR = Math.min(devicePixelRatio || 1, 2), MIN = phone ? Math.min(DPR, 1.5) : Math.min(DPR, 1.25); /* test55: phones start at 2x (2.5x cost 56% more pixels for detail a phone cannot show) */ /* test48: sharper on desktop, never below 1.25 */
   renderer.setPixelRatio(DPR); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08; renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -492,7 +504,7 @@ if (engM > 0.0 || dot(engG, engG) > 0.0) { normal = normalize(normal + (-engG.x 
     } else if (avg < 0.0135 && ++settleUp > 2) { settleUp = 0;
       if (QU.bounces.value < (quality > 0 ? 4 : 3)) QU.bounces.value++;
       else if (dpr < DPR - 0.01 && (QU.disp.value > 0 || quality === 0)) { dpr = Math.min(DPR, dpr + 0.125); renderer.setPixelRatio(dpr); resize(); }
-      else if (quality > 0 && QU.disp.value === 0) QU.disp.value = 1;
+      else if (QU.disp.value === 0) QU.disp.value = 1;
     }
   }
   function placeTry() {

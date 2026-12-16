@@ -5,7 +5,7 @@ import { createStudio, layout, CUTS, METALS, CUT_INFO } from "./engine.js";
 import { T, fmt, onLang, followDocLang, cutIcon, cutName, metalName, metalShort, seg, watchPanel } from "./ui.js";
 const sec = document.getElementById("build");
 function site(st) {
-  const ph = innerWidth <= 760; st.controls.enableZoom = ph; st.__siteTop = 1; st.__siteBottom = ph ? 64 : 84;
+  const ph = innerWidth <= 760; st.controls.enableZoom = ph; st.__siteTop = ph ? 46 : 1; st.__siteBottom = ph ? 60 : 84;
   /* test31: on a phone the piece is the app's stage: one finger turns it, two fingers bring it closer, the page stays put */
   /* test33: in the page a vertical swipe scrolls it and a sideways drag turns the piece; the play mode takes every gesture */
   st.renderer.domElement.style.touchAction = ph ? "none" : "pan-y"; st.controls.enableZoom = ph; if (ph) st.controls.zoomToCursor = false;
@@ -13,7 +13,7 @@ function site(st) {
      piece takes every touch on it: one finger turns it, two fingers bring it closer, the page stays where it is. The
      page still scrolls from anywhere outside the piece. */
   /* test34: on phones the piece a quarter larger in its stage */
-  if (ph && st.setFitScale) st.setFitScale(1);
+  if (ph && st.setFitScale) st.setFitScale(1.2);
   if (ph) { st.controls.minDistance = 2.2; st.controls.maxDistance = 14; st.controls.rotateSpeed = .75; st.controls.zoomSpeed = .8; st.controls.dampingFactor = .07; st.controls.minPolarAngle = .78; st.controls.maxPolarAngle = 1.32; }
   new IntersectionObserver((es) => es.forEach((e) => st.setActive(e.isIntersecting)), { rootMargin: "120px" }).observe(sec);
   /* the build: hidden until the reader is really looking, then the settings grow around the line and the diamonds fall in */
@@ -104,7 +104,7 @@ $("#z-in").onclick = () => { if (!W.on) st.zoom(0.72); }; $("#z-out").onclick = 
 const P = { on: false, y: 0, light: 0 };
 function play(on) {
   if (on === P.on) return; P.on = on; const c = st.renderer.domElement, ph = innerWidth <= 760, rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (on) { P.y = scrollY; if (W.on) setWear(false); } st.__play = on; if (st.setFitScale) st.setFitScale(1);
+  if (on) { P.y = scrollY; if (W.on) setWear(false); } st.__play = on; if (st.setFitScale) st.setFitScale(on || !ph ? 1 : 1.2);
   sec.classList.toggle("play33", on); document.documentElement.classList.toggle("play33on", on);
   c.style.touchAction = on || ph ? "none" : "pan-y"; st.controls.enableZoom = on || ph;
   /* test55: two fingers in the full view turn into the piece, never the page: pinch-zoom of the page itself (which
@@ -153,9 +153,22 @@ async function makeCard() {
   const m = await mark("#f3ede2"); if (m) { const mh = 120, mw = mh * m.width / m.height; x.drawImage(m, (W0 - mw) / 2, 110, mw, mh); }
   x.textAlign = "center"; x.direction = "ltr"; x.fillStyle = "#f3ede2"; x.font = "500 40px 'Silavu Name', Jost, sans-serif"; x.letterSpacing = "18px"; x.fillText("SILAVU", W0 / 2 + 9, 300);
   x.letterSpacing = "0px"; const he = document.documentElement.lang === "he"; x.direction = he ? "rtl" : "ltr";
-  x.fillStyle = "#c9a878"; x.font = `400 30px ${he ? "Heebo" : "Jost"}, sans-serif`; if (!he) x.letterSpacing = "10px"; x.fillText(T("YOUR DESIGN", "העיצוב שלכם"), W0 / 2, 1770); x.letterSpacing = "0px";
-  x.fillStyle = "#f6f1e6"; x.font = `300 62px ${he ? "Heebo" : "Jost"}, sans-serif`; x.fillText(specLine(), W0 / 2, 1860);
-  x.fillStyle = "rgba(243,237,226,.55)"; x.font = `300 30px ${he ? "Heebo" : "Jost"}, sans-serif`; x.fillText(T("Tennis bracelet · Price on request", "צמיד טניס · מחיר לפי פנייה"), W0 / 2, 1925);
+  /* test68 (owner, 16 Dec 2026: "on the card add the type of diamond, and the domain, silavu.com"): the foot is a small
+     specification, three labelled columns (diamond, stone size, metal), the piece and its terms under a fine rule, and
+     the house's address last */
+  const F = he ? "Heebo" : "Jost", gold = "#c9a878", ink = "#f6f1e6", dim = "rgba(243,237,226,.56)";
+  const sp = (px) => { x.letterSpacing = he ? "0px" : px; };
+  x.fillStyle = gold; x.font = `400 26px ${F}, sans-serif`; sp("10px"); x.fillText(T("YOUR DESIGN", "העיצוב שלכם"), W0 / 2, 1662);
+  const cols = [[T("DIAMOND", "יהלום"), cutName(D.pattern[0].cut)], [T("STONE SIZE", "גודל אבן"), `${fmt(D.base)} ${T("mm", "מ״מ")}`], [T("METAL", "מתכת"), metalName(D.metal)]];
+  if (he) cols.reverse();
+  cols.forEach(([k, v], i) => { const cx = W0 / 2 + (i - 1) * 470;
+    x.fillStyle = dim; x.font = `400 22px ${F}, sans-serif`; sp("7px"); x.fillText(k, cx, 1738);
+    x.fillStyle = ink; x.font = `300 46px ${F}, sans-serif`; sp("0px"); x.fillText(v, cx, 1800); });
+  x.fillStyle = "rgba(201,168,120,.35)"; x.fillRect(W0 / 2 - 330, 1712, 1, 0); [-235, 235].forEach((o) => x.fillRect(W0 / 2 + o, 1712, 1.5, 100));
+  g = x.createLinearGradient(W0 / 2 - 600, 0, W0 / 2 + 600, 0); g.addColorStop(0, "rgba(201,168,120,0)"); g.addColorStop(.5, "rgba(201,168,120,.5)"); g.addColorStop(1, "rgba(201,168,120,0)");
+  x.fillStyle = g; x.fillRect(W0 / 2 - 600, 1856, 1200, 1.5);
+  x.fillStyle = dim; x.font = `300 27px ${F}, sans-serif`; sp("1px"); x.fillText(T("Tennis bracelet · Natural diamonds · Price on request", "צמיד טניס · יהלומים טבעיים · מחיר לפי פנייה"), W0 / 2, 1908);
+  x.direction = "ltr"; x.fillStyle = ink; x.font = `400 26px Jost, sans-serif`; x.letterSpacing = "12px"; x.fillText("SILAVU.COM", W0 / 2 + 6, 1960); x.letterSpacing = "0px";
   return out;
 }
 async function saveDesign(btn) {
