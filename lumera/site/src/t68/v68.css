@@ -243,3 +243,8 @@ html body #end ul.f13soc.f13soc > li { width: auto !important; height: auto !imp
   html[data-ns] body div#menu.m14c.m14c .m14cta .btn.solid { font-size: .9rem !important; letter-spacing: 0 !important; }
 }
 html body div#menu.m14c.m14c .m14grid a[href="guide02/"] { grid-column: 1 / -1; }
+/* the builder on a phone: the last choice (Metal) and "Enquire about my design" were pressed together; the button now
+   stands apart, with room to breathe above it and below it */
+@media (max-width: 760px) {
+  html body section#build.d21.acc32s.acc32s .b32r .cta { margin-top: 34px !important; margin-bottom: 10px !important; }
+}

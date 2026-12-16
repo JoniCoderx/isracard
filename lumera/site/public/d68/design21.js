@@ -141,34 +141,56 @@ function mark(col) { if (markImg) return markImg; const sym = document.getElemen
   const vb = sym.getAttribute("viewBox") || "0 0 875 1000", svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"><g fill="${col}">${sym.innerHTML}</g></svg>`;
   return markImg = new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); }); }
 const specLine = () => `${cutName(D.pattern[0].cut)} · ${fmt(D.base)} ${T("mm", "מ״מ")} · ${metalName(D.metal)}`;
+/* test68 (owner, 16 Dec 2026: "add the date, a nice shot from the side, no need to say natural diamonds, the text in
+   capitals, and the diamond's own picture because it looks so good"): the card is the piece in three views of one sheet:
+   the whole bracelet, then two framed panels (the bracelet seen from the side, and the stone itself as the chooser shows
+   it), the specification in capitals, and the date beside the house's address. */
+const loadImg = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+function rrect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
 async function makeCard() {
   const wasOn = W.on; if (wasOn) { setWear(false); }
-  await settle(); const W0 = 1600, H0 = 2000, art = st.card(W0, 1640); if (wasOn) setWear(true); if (!art) return null;
+  await settle(); const W0 = 1600, H0 = 2000, cut = D.pattern[0].cut;
+  const art = st.card(W0, 1120, undefined, 0.84);
+  const side = st.card(1360, 600, new st.THREE.Vector3(0.97, 0.13, 0.2), 0.9);
+  if (wasOn) setWear(true); if (!art) return null;
+  const gem = await loadImg(`cuts13/${cut}-600.webp`);
   const out = document.createElement("canvas"); out.width = W0; out.height = H0; const x = out.getContext("2d");
-  x.fillStyle = "#070606"; x.fillRect(0, 0, W0, H0); x.drawImage(art, 0, 150);
+  const bg = "#070606"; x.fillStyle = bg; x.fillRect(0, 0, W0, H0); x.drawImage(art, 0, 220);
   /* the render melts into the card's black at its top and foot */
-  let g = x.createLinearGradient(0, 150, 0, 420); g.addColorStop(0, "#070606"); g.addColorStop(1, "rgba(7,6,6,0)"); x.fillStyle = g; x.fillRect(0, 150, W0, 270);
-  g = x.createLinearGradient(0, 1500, 0, 1790); g.addColorStop(0, "rgba(7,6,6,0)"); g.addColorStop(1, "#070606"); x.fillStyle = g; x.fillRect(0, 1500, W0, 300);
+  let g = x.createLinearGradient(0, 220, 0, 420); g.addColorStop(0, bg); g.addColorStop(1, "rgba(7,6,6,0)"); x.fillStyle = g; x.fillRect(0, 220, W0, 200);
+  g = x.createLinearGradient(0, 1130, 0, 1340); g.addColorStop(0, "rgba(7,6,6,0)"); g.addColorStop(1, bg); x.fillStyle = g; x.fillRect(0, 1130, W0, 212);
   try { await Promise.all([document.fonts.load("300 64px Jost"), document.fonts.load("500 40px 'Silavu Name'"), document.fonts.load("300 64px Heebo")]); } catch (e) {}
-  const m = await mark("#f3ede2"); if (m) { const mh = 120, mw = mh * m.width / m.height; x.drawImage(m, (W0 - mw) / 2, 110, mw, mh); }
-  x.textAlign = "center"; x.direction = "ltr"; x.fillStyle = "#f3ede2"; x.font = "500 40px 'Silavu Name', Jost, sans-serif"; x.letterSpacing = "18px"; x.fillText("SILAVU", W0 / 2 + 9, 300);
+  const m = await mark("#f3ede2"); if (m) { const mh = 104, mw = mh * m.width / m.height; x.drawImage(m, (W0 - mw) / 2, 92, mw, mh); }
+  x.textAlign = "center"; x.direction = "ltr"; x.fillStyle = "#f3ede2"; x.font = "500 36px 'Silavu Name', Jost, sans-serif"; x.letterSpacing = "18px"; x.fillText("SILAVU", W0 / 2 + 9, 252);
   x.letterSpacing = "0px"; const he = document.documentElement.lang === "he"; x.direction = he ? "rtl" : "ltr";
-  /* test68 (owner, 16 Dec 2026: "on the card add the type of diamond, and the domain, silavu.com"): the foot is a small
-     specification, three labelled columns (diamond, stone size, metal), the piece and its terms under a fine rule, and
-     the house's address last */
-  const F = he ? "Heebo" : "Jost", gold = "#c9a878", ink = "#f6f1e6", dim = "rgba(243,237,226,.56)";
+  const F = he ? "Heebo" : "Jost", gold = "#c9a878", ink = "#f6f1e6", dim = "rgba(243,237,226,.58)";
   const sp = (px) => { x.letterSpacing = he ? "0px" : px; };
-  x.fillStyle = gold; x.font = `400 26px ${F}, sans-serif`; sp("10px"); x.fillText(T("YOUR DESIGN", "העיצוב שלכם"), W0 / 2, 1662);
-  const cols = [[T("DIAMOND", "יהלום"), cutName(D.pattern[0].cut)], [T("STONE SIZE", "גודל אבן"), `${fmt(D.base)} ${T("mm", "מ״מ")}`], [T("METAL", "מתכת"), metalName(D.metal)]];
+  const UP = (t) => (he ? t : String(t).toUpperCase());
+  /* the two panels */
+  const PY = 1318, PH = 318, PW = 680, PX = [100, 820];
+  const panel = (X, label, draw) => {
+    x.save(); rrect(x, X, PY, PW, PH, 24); x.fillStyle = "rgba(243,237,226,.028)"; x.fill(); x.clip(); draw(X); x.restore();
+    x.save(); rrect(x, X + .75, PY + .75, PW - 1.5, PH - 1.5, 24); x.strokeStyle = "rgba(201,168,120,.32)"; x.lineWidth = 1.5; x.stroke(); x.restore();
+    x.save(); x.textAlign = he ? "right" : "left"; x.fillStyle = gold; x.font = `400 19px ${F}, sans-serif`; sp("6px"); x.fillText(label, he ? X + PW - 30 : X + 30, PY + 46); x.restore(); sp("0px"); };
+  const [pa, pb] = he ? [PX[1], PX[0]] : PX;
+  panel(pa, T("SIDE VIEW", "מבט מהצד"), (X) => { if (side) { x.drawImage(side, X, PY, PW, PH);
+      let s = x.createLinearGradient(0, PY, 0, PY + 90); s.addColorStop(0, "rgba(7,6,6,.85)"); s.addColorStop(1, "rgba(7,6,6,0)"); x.fillStyle = s; x.fillRect(X, PY, PW, 90); } });
+  panel(pb, T("THE DIAMOND", "היהלום"), (X) => { const r = x.createRadialGradient(X + PW / 2, PY + PH / 2 + 14, 10, X + PW / 2, PY + PH / 2 + 14, 220); r.addColorStop(0, "rgba(243,237,226,.07)"); r.addColorStop(1, "rgba(243,237,226,0)"); x.fillStyle = r; x.fillRect(X, PY, PW, PH);
+      if (gem) { const gh = 232, gw = gh * gem.width / gem.height; x.drawImage(gem, X + (PW - gw) / 2, PY + (PH - gh) / 2 + 18, gw, gh); } });
+  /* the specification */
+  x.fillStyle = gold; x.font = `400 24px ${F}, sans-serif`; sp("10px"); x.fillText(T("YOUR DESIGN", "העיצוב שלכם"), W0 / 2, 1712);
+  const cols = [[T("DIAMOND", "יהלום"), UP(cutName(cut))], [T("STONE SIZE", "גודל אבן"), UP(`${fmt(D.base)} ${T("mm", "מ״מ")}`)], [T("METAL", "מתכת"), UP(metalName(D.metal))]];
   if (he) cols.reverse();
-  cols.forEach(([k, v], i) => { const cx = W0 / 2 + (i - 1) * 470;
-    x.fillStyle = dim; x.font = `400 22px ${F}, sans-serif`; sp("7px"); x.fillText(k, cx, 1738);
-    x.fillStyle = ink; x.font = `300 46px ${F}, sans-serif`; sp("0px"); x.fillText(v, cx, 1800); });
-  x.fillStyle = "rgba(201,168,120,.35)"; x.fillRect(W0 / 2 - 330, 1712, 1, 0); [-235, 235].forEach((o) => x.fillRect(W0 / 2 + o, 1712, 1.5, 100));
-  g = x.createLinearGradient(W0 / 2 - 600, 0, W0 / 2 + 600, 0); g.addColorStop(0, "rgba(201,168,120,0)"); g.addColorStop(.5, "rgba(201,168,120,.5)"); g.addColorStop(1, "rgba(201,168,120,0)");
-  x.fillStyle = g; x.fillRect(W0 / 2 - 600, 1856, 1200, 1.5);
-  x.fillStyle = dim; x.font = `300 27px ${F}, sans-serif`; sp("1px"); x.fillText(T("Tennis bracelet · Natural diamonds · Price on request", "צמיד טניס · יהלומים טבעיים · מחיר לפי פנייה"), W0 / 2, 1908);
-  x.direction = "ltr"; x.fillStyle = ink; x.font = `400 26px Jost, sans-serif`; x.letterSpacing = "12px"; x.fillText("SILAVU.COM", W0 / 2 + 6, 1960); x.letterSpacing = "0px";
+  cols.forEach(([k, v], i) => { const cx = W0 / 2 + (i - 1) * 480;
+    x.fillStyle = dim; x.font = `400 20px ${F}, sans-serif`; sp("7px"); x.fillText(k, cx, 1772);
+    x.fillStyle = ink; x.font = `300 38px ${F}, sans-serif`; sp("5px"); x.fillText(v, cx, 1826); });
+  sp("0px"); x.fillStyle = "rgba(201,168,120,.35)"; [-240, 240].forEach((o) => x.fillRect(W0 / 2 + o - .75, 1746, 1.5, 92));
+  g = x.createLinearGradient(W0 / 2 - 620, 0, W0 / 2 + 620, 0); g.addColorStop(0, "rgba(201,168,120,0)"); g.addColorStop(.5, "rgba(201,168,120,.5)"); g.addColorStop(1, "rgba(201,168,120,0)");
+  x.fillStyle = g; x.fillRect(W0 / 2 - 620, 1872, 1240, 1.5);
+  /* the piece, the date, the house */
+  const date = new Date().toLocaleDateString(he ? "he-IL" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+  x.fillStyle = dim; x.font = `300 23px ${F}, sans-serif`; sp("6px"); x.fillText(UP(T("Tennis bracelet · Price on request", "צמיד טניס · מחיר לפי פנייה")), W0 / 2, 1925);
+  x.fillStyle = ink; x.font = `400 23px ${F}, sans-serif`; sp("8px"); x.fillText(`${UP(date)}   ·   SILAVU.COM`, W0 / 2, 1968); x.letterSpacing = "0px";
   return out;
 }
 async function saveDesign(btn) {
