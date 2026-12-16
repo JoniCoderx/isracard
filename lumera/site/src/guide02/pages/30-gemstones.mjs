@@ -1269,25 +1269,28 @@ const lat = (s, he) => (he ? `<bdi>${s}</bdi>` : s);             // Latin text a
 const heNums = (html) => { let inBdi = 0; return html.replace(/(<[^>]*>)|([^<]+)/g, (m, tag, text) => { if (tag) { if (/^<bdi\b/.test(tag)) inBdi++; else if (tag === "</bdi>") inBdi--; return tag; } return inBdi ? text : text.replace(/(\d+(?:\.\d+)?–\d+(?:\.\d+)?)/g, "<bdi>$1</bdi>"); }); };
 const mainColour = (s) => (s.v[0].c || s.v[0].body);
 
-/* the drawing shown before the live rendering, and instead of it where WebGL is missing */
+/* the still shown before the first live frame (and instead of it where WebGL is missing): the stone drawn face-up
+   inside the circle the live rendering fills, with its body colour deepening towards the edge */
 function fallback(s) {
-  const v = s.v[0], c = v.c || v.body || "#888", cut = s.cut;
-  const line = `stroke="rgba(243,237,226,.28)" stroke-width=".6" fill="none"`;
+  const v = s.v[0], c = v.c || v.body || "#888", cut = s.cut, id = "gmfb-" + s.s;
+  const line = `stroke="rgba(243,237,226,.22)" stroke-width=".5" fill="none"`;
+  const grad = `<defs><radialGradient id="${id}" cx="45%" cy="40%" r="62%"><stop offset="0" stop-color="${c}" stop-opacity="1"/><stop offset=".62" stop-color="${c}" stop-opacity=".78"/><stop offset="1" stop-color="#000" stop-opacity=".9"/></radialGradient></defs>`;
+  const fill = `fill="url(#${id})"`;
   let shape = "", facets = "";
-  if (cut === "pearl") { shape = `<circle cx="100" cy="100" r="62" fill="${c}"/>`; facets = `<circle cx="100" cy="100" r="62" ${line}/>`; }
-  else if (cut === "cab") { shape = `<ellipse cx="100" cy="100" rx="58" ry="74" fill="${c}"/>`; facets = `<ellipse cx="100" cy="100" rx="58" ry="74" ${line}/>`; }
+  if (cut === "pearl") { shape = `<circle cx="100" cy="100" r="66" ${fill}/>`; facets = `<circle cx="100" cy="100" r="66" ${line}/>`; }
+  else if (cut === "cab") { shape = `<ellipse cx="100" cy="100" rx="62" ry="80" ${fill}/>`; facets = `<ellipse cx="100" cy="100" rx="62" ry="80" ${line}/>`; }
   else if (cut === "emerald") {
-    shape = `<path d="M70 30h60l14 14v112l-14 14H70l-14-14V44z" fill="${c}"/>`;
-    facets = `<path d="M70 30h60l14 14v112l-14 14H70l-14-14V44z" ${line}/><path d="M76 42h48l8 8v100l-8 8H76l-8-8V50z" ${line}/><path d="M82 54h36l4 4v84l-4 4H82l-4-4V58z" ${line}/>`;
+    shape = `<path d="M70 26h60l16 16v116l-16 16H70l-16-16V42z" ${fill}/>`;
+    facets = `<path d="M70 26h60l16 16v116l-16 16H70l-16-16V42z" ${line}/><path d="M76 40h48l9 9v102l-9 9H76l-9-9V49z" ${line}/><path d="M82 54h36l5 5v82l-5 5H82l-5-5V59z" ${line}/>`;
   } else {
-    const rx = cut === "round" ? 66 : cut === "cushion" ? 64 : 56, ry = cut === "round" ? 66 : cut === "cushion" ? 68 : 76;
+    const rx = cut === "round" ? 72 : cut === "cushion" ? 70 : 58, ry = cut === "round" ? 72 : cut === "cushion" ? 74 : 80;
     const P = (k, a, b) => Array.from({ length: k }, (_, i) => { const t = (i / k) * Math.PI * 2; return [100 + Math.cos(t) * a, 100 + Math.sin(t) * b]; });
-    shape = cut === "cushion" ? `<rect x="${100 - rx}" y="${100 - ry}" width="${rx * 2}" height="${ry * 2}" rx="30" fill="${c}"/>` : `<ellipse cx="100" cy="100" rx="${rx}" ry="${ry}" fill="${c}"/>`;
+    shape = cut === "cushion" ? `<rect x="${100 - rx}" y="${100 - ry}" width="${rx * 2}" height="${ry * 2}" rx="34" ${fill}/>` : `<ellipse cx="100" cy="100" rx="${rx}" ry="${ry}" ${fill}/>`;
     const tab = P(8, rx * 0.55, ry * 0.55), out = P(8, rx, ry);
     facets = `<polygon points="${tab.map((p) => p.map((n) => n.toFixed(1)).join(",")).join(" ")}" ${line}/>` + tab.map((p, i) => `<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${out[i][0].toFixed(1)} ${out[i][1].toFixed(1)}" ${line}/>`).join("") +
-      (cut === "cushion" ? `<rect x="${100 - rx}" y="${100 - ry}" width="${rx * 2}" height="${ry * 2}" rx="30" ${line}/>` : `<ellipse cx="100" cy="100" rx="${rx}" ry="${ry}" ${line}/>`);
+      (cut === "cushion" ? `<rect x="${100 - rx}" y="${100 - ry}" width="${rx * 2}" height="${ry * 2}" rx="34" ${line}/>` : `<ellipse cx="100" cy="100" rx="${rx}" ry="${ry}" ${line}/>`);
   }
-  return `<svg class="gm-fb" viewBox="0 0 200 200" aria-hidden="true"><g opacity=".9">${shape}</g>${facets}</svg>`;
+  return `<svg class="gm-fb" viewBox="0 0 200 200" aria-hidden="true">${grad}${shape}${facets}</svg>`;
 }
 
 function controls(L, s, opts = {}) {
@@ -1297,9 +1300,9 @@ function controls(L, s, opts = {}) {
   const turn = `<label class="gm-turn"><span class="gm-cl">${t.turn}</span><input type="range" min="0" max="359" step="1" value="29"></label>`;
   return `<div class="gm-ctl">${opts.beyond || ""}${vars}${light}${turn}</div>`;
 }
-function view(L, s) {
+function view(L, s, kind) {
   const t = T[L];
-  return `<div class="gm-view">${fallback(s)}<canvas class="gm-cv" role="img" aria-label="${esc(t.viewerAria(s.n[L]))}"></canvas><p class="gm-nogl-note g-small">${t.nogl}</p><p class="gm-hint" aria-hidden="true">${t.drag}</p></div>`;
+  return `<div class="gm-view gm-v-${kind}">${fallback(s)}<canvas class="gm-cv" role="img" aria-label="${esc(t.viewerAria(s.n[L]))}"></canvas><p class="gm-nogl-note g-small">${t.nogl}</p><p class="gm-hint" aria-hidden="true">${t.drag}</p></div>`;
 }
 function json(L, stones) {
   const D = { ui: { read: T[L].read }, stones: stones.map((s) => ({ s: s.s, cut: s.cut, ior: s.ior, disp: s.disp, n: s.n, min: s.min, ri: s.ri, mohs: s.mohs, dispS: s.dispS, v: s.v.map(({ k2, ...v }) => v) })) };
@@ -1327,33 +1330,42 @@ function stoneBody(s, L) {
   const c = C[s.s][L], t = T[L], he = L === "he", P = t.pre, i = ORDER.indexOf(s.s);
   const prev = BY[ORDER[(i + ORDER.length - 1) % ORDER.length]], next = BY[ORDER[(i + 1) % ORDER.length]];
   const ps = (arr) => arr.map((p) => `<p>${p}</p>`).join("");
-  const sec = (id, title, inner, cls = "") => `<section class="gm-sec ${cls}" id="${id}" aria-labelledby="${id}-h"><div class="g-wrap gm-grid"><h2 class="g-h2" id="${id}-h">${title}</h2><div class="gm-col">${inner}</div></div></section>`;
+  /* sections share one universe but not one layout: the heading beside (side), above (top), on the far side (end),
+     or centred over a narrow column (centre) */
+  const sec = (id, title, inner, lay = "side", cls = "") => lay === "side" || lay === "end"
+    ? `<section class="gm-sec gm-L-${lay} ${cls}" id="${id}" aria-labelledby="${id}-h"><div class="g-wrap gm-grid"><h2 class="g-h2" id="${id}-h">${title}</h2><div class="gm-col">${inner}</div></div></section>`
+    : `<section class="gm-sec gm-L-${lay} ${cls}" id="${id}" aria-labelledby="${id}-h"><div class="g-wrap"><h2 class="g-h2 gm-bigh" id="${id}-h">${title}</h2><div class="gm-col">${inner}</div></div></section>`;
   const quick = `<dl class="gm-quick"><div><dt>${t.rows.mohs}</dt><dd class="g-num">${lat(s.mohs, he)}</dd></div><div><dt>${t.rows.ri}</dt><dd class="g-num">${lat(s.ri, he)}</dd></div><div><dt>${t.rows.tough}</dt><dd>${t.tough[s.tough]}</dd></div>${s.birth ? `<div><dt>${t.birth}</dt><dd>${s.birth[L]}</dd></div>` : ""}</dl>`;
+  const [id1, ...idRest] = c.id;
   const body = `<link rel="stylesheet" href="@/assets/gems.css">
 <article class="gm gm-page" style="--gc:${mainColour(s)}">
-  <header class="gm-hero g-wrap">
-    <div class="gm-hero-t">
-      <p class="g-k">${t.ch} · ${s.min[L]}</p>
-      <h1 class="g-h1">${c.h1 || s.n[L]}</h1>
-      <p class="g-lede">${c.lede}</p>
-      ${quick}
-    </div>
+  <header class="gm-hero">
     <div class="gm-stage gm-single" data-stone="${s.s}">
-      ${view(L, s)}
-      ${controls(L, s)}
-      <p class="gm-vnote g-small">${t.viewerNote}</p>
+      <div class="gm-scene">
+        ${view(L, s, "hero")}
+        <div class="gm-hero-t g-wrap">
+          <p class="g-k">${t.ch} · ${s.min[L]}</p>
+          <h1 class="g-h1 gm-hn">${c.h1 || s.n[L]}</h1>
+          <p class="gm-hv"><i aria-hidden="true"></i><span data-f="hvar">${esc(s.v[0].n[L])}</span></p>
+        </div>
+      </div>
+      <div class="g-wrap gm-hctl">${controls(L, s)}</div>
     </div>
   </header>
-  ${sec("identity", t.secs.id, `<div class="g-prose">${ps(c.id)}</div><div class="gm-origins"><p class="gm-cl">${he ? "מקורות עיקריים" : "Principal sources"}</p><p>${c.origins}</p></div>`)}
-  ${sec("colour", t.secs.col, `<div class="g-prose">${ps(c.colour)}</div><ul class="gm-cols">${c.colours.map(([n, d, col]) => `<li><i style="--c:${col}"></i><div><h3 class="g-h3">${n}</h3><p>${d}</p></div></li>`).join("")}</ul>`)}
-  ${sec("optics", t.secs.opt, `${dataTable(L, s)}<div class="g-prose">${ps(c.optics)}</div>`)}
-  ${sec("durability", t.secs.dur, `${mohsScale(L, s)}<div class="g-prose">${ps(c.dur)}</div>`)}
-  ${sec("treatments", t.secs.trt, `<div class="g-prose">${ps(c.trtIntro)}</div><ul class="gm-trt">${c.trt.map(([n, f, d]) => `<li><div class="gm-trt-h"><h3 class="g-h3">${n}</h3><span class="gm-freq gm-f-${f}">${t.freq[f]}</span></div><p>${d}</p></li>`).join("")}</ul>`)}
-  ${sec("synthetics", t.secs.syn, `<div class="gm-three"><div><h3 class="g-h3">${t.syn}</h3><p>${c.syn}</p></div><div><h3 class="g-h3">${t.sim}</h3><p>${c.sim}</p></div><div><h3 class="g-h3">${t.tell}</h3><p>${c.tell}</p></div></div>`)}
-  ${sec("jewellery", t.secs.wear, `<p class="gm-verdict">${t.ring[s.ring]}</p><div class="g-prose">${ps(c.wear)}</div>`)}
-  ${sec("care", t.secs.care, `${careTable(L, s)}<div class="g-prose">${ps(c.care)}</div><p><a href="@/${P}jewellery-care/">${t.careLink}</a></p>`)}
-  ${sec("tradition", t.secs.trad, `<p class="gm-label">${t.tradition}</p><dl class="gm-trad">${s.birth ? `<div><dt>${t.birth}</dt><dd>${s.birth[L]}</dd></div>` : ""}${c.anniv ? `<div><dt>${t.anniv}</dt><dd>${c.anniv}</dd></div>` : ""}</dl><div class="g-prose">${ps(c.lore)}<p class="g-small">${t.tradNote}</p></div>`, "gm-tradsec")}
-  ${sec("faq", t.faq, `<div class="g-faq">${c.faq.map(([q, a]) => `<details><summary>${q}</summary><div><p>${a}</p></div></details>`).join("")}</div>`)}
+  <section class="gm-intro g-wrap" aria-label="${esc(s.n[L])}">
+    <p class="gm-lede">${c.lede}</p>
+    <div class="gm-intro-r">${quick}<p class="gm-vnote g-small">${t.viewerNote}</p></div>
+  </section>
+  ${sec("identity", t.secs.id, `<p class="gm-pull">${id1}</p><div class="gm-id2"><div class="g-prose">${ps(idRest)}</div><div class="gm-origins"><p class="gm-cl">${he ? "מקורות עיקריים" : "Principal sources"}</p><p>${c.origins}</p></div></div>`, "top")}
+  ${sec("colour", t.secs.col, `<div class="g-prose">${ps(c.colour)}</div><ul class="gm-cols">${c.colours.map(([n, d, col]) => `<li><i style="--c:${col}"></i><div><h3 class="g-h3">${n}</h3><p>${d}</p></div></li>`).join("")}</ul>`, "side")}
+  ${sec("optics", t.secs.opt, `${dataTable(L, s)}<div class="g-prose">${ps(c.optics)}</div>`, "end")}
+  ${sec("durability", t.secs.dur, `${mohsScale(L, s)}<div class="g-prose">${ps(c.dur)}</div>`, "centre")}
+  ${sec("treatments", t.secs.trt, `<div class="g-prose">${ps(c.trtIntro)}</div><ul class="gm-trt">${c.trt.map(([n, f, d]) => `<li><div class="gm-trt-h"><h3 class="g-h3">${n}</h3><span class="gm-freq gm-f-${f}">${t.freq[f]}</span></div><p>${d}</p></li>`).join("")}</ul>`, "top")}
+  ${sec("synthetics", t.secs.syn, `<div class="gm-three"><div><h3 class="g-h3">${t.syn}</h3><p>${c.syn}</p></div><div><h3 class="g-h3">${t.sim}</h3><p>${c.sim}</p></div><div><h3 class="g-h3">${t.tell}</h3><p>${c.tell}</p></div></div>`, "side")}
+  ${sec("jewellery", t.secs.wear, `<p class="gm-verdict">${t.ring[s.ring]}</p><div class="g-prose">${ps(c.wear)}</div>`, "centre")}
+  ${sec("care", t.secs.care, `${careTable(L, s)}<div class="g-prose">${ps(c.care)}</div><p><a href="@/${P}jewellery-care/">${t.careLink}</a></p>`, "end")}
+  ${sec("tradition", t.secs.trad, `<p class="gm-label">${t.tradition}</p><dl class="gm-trad">${s.birth ? `<div><dt>${t.birth}</dt><dd>${s.birth[L]}</dd></div>` : ""}${c.anniv ? `<div><dt>${t.anniv}</dt><dd>${c.anniv}</dd></div>` : ""}</dl><div class="g-prose">${ps(c.lore)}<p class="g-small">${t.tradNote}</p></div>`, "side", "gm-tradsec")}
+  ${sec("faq", t.faq, `<div class="g-faq">${c.faq.map(([q, a]) => `<details><summary>${q}</summary><div><p>${a}</p></div></details>`).join("")}</div>`, "side")}
   <nav class="gm-pn g-wrap" aria-label="${t.back}">
     <a class="gm-pn-a" href="@/${P}gemstones/${prev.s}/" style="--c:${mainColour(prev)}"><span class="gm-cl">${t.prev}</span><span class="gm-pn-n">${prev.n[L]}</span></a>
     <a class="gm-pn-all" href="@/${P}gemstones/">${t.back}</a>
@@ -1383,7 +1395,7 @@ function stonePages() {
 
 function libBody(L) {
   const t = T[L], c = LIB[L], he = L === "he", P = t.pre, first = BY.emerald;
-  const labels = STONES.filter((s) => s.v.some((v) => v.h != null) && s.s !== "opal").map((s) => { const v = s.v.find((x) => x.h != null); return `<span style="--x:${(v.h * 100).toFixed(2)}%">${s.n[L]}</span>`; }).join("");
+  const labels = STONES.filter((s) => s.v.some((v) => v.h != null) && s.s !== "opal").map((s) => { const v = s.v.find((x) => x.h != null); return `<span data-s="${s.s}" style="--x:${(v.h * 100).toFixed(2)}%">${s.n[L]}</span>`; }).join("");
   const beyond = `<div class="gm-beyond" role="group" aria-label="${t.beyond}"><span class="gm-cl">${t.beyond}</span>${[["opal", "white"], ["opal", "black"], ["alexandrite", "change"], ["pearl", "akoya"], ["pearl", "tahitian"]].map(([s, v], i) => { const st = BY[s], vv = st.v.find((x) => x.k === v); return `<button type="button" data-pick="${s}" data-v="${v}" aria-pressed="false"><i style="--c:${vv.c || vv.body}"></i>${s === "alexandrite" ? st.n[L] : vv.n[L].split(",")[0]}</button>`; }).join("")}</div>`;
   const index = STONES.map((s) => {
     const bars = s.v.map((v) => `<i style="--c:${v.c || v.body}"></i>`).join("");
@@ -1398,25 +1410,29 @@ function libBody(L) {
     <h1 class="g-h1">${c.h1}</h1>
     <p class="g-lede">${c.lede}</p>
   </header>
-  <section class="gm-lstage g-wrap" aria-label="${c.stageAria}">
+  <section class="gm-lstage" aria-label="${c.stageAria}">
     <div class="gm-stage gm-lib" data-stone="emerald">
-      ${view(L, first)}
-      <div class="gm-info" aria-live="polite">
-        <p class="g-k" data-f="min">${first.min[L]}</p>
-        <p class="gm-name" data-f="name">${first.n[L]}</p>
-        <p class="gm-var" data-f="var">${first.v[0].n[L]}</p>
-        <dl class="gm-nums"><div><dt>${t.rows.ri}</dt><dd class="g-num" data-f="ri">${lat(first.ri, he)}</dd></div><div><dt>${t.rows.mohs}</dt><dd class="g-num" data-f="mohs">${lat(first.mohs, he)}</dd></div><div><dt>${t.rows.disp}</dt><dd class="g-num" data-f="disp">${lat(first.dispS, he)}</dd></div></dl>
-        <a class="gm-more" data-f="link" href="emerald/"><span>${t.read} ${he ? first.n.he : "emerald"}</span> ${ARROW}</a>
+      <div class="gm-scene">
+        ${view(L, first, "lib")}
+        <div class="gm-info-w g-wrap"><div class="gm-info" aria-live="polite">
+          <p class="g-k" data-f="min">${first.min[L]}</p>
+          <p class="gm-name" data-f="name">${first.n[L]}</p>
+          <p class="gm-var" data-f="var">${first.v[0].n[L]}</p>
+          <dl class="gm-nums"><div><dt>${t.rows.ri}</dt><dd class="g-num" data-f="ri">${lat(first.ri, he)}</dd></div><div><dt>${t.rows.mohs}</dt><dd class="g-num" data-f="mohs">${lat(first.mohs, he)}</dd></div><div><dt>${t.rows.disp}</dt><dd class="g-num" data-f="disp">${lat(first.dispS, he)}</dd></div></dl>
+          <a class="gm-more" data-f="link" href="emerald/"><span>${t.read} ${he ? first.n.he : "emerald"}</span> ${ARROW}</a>
+        </div></div>
       </div>
-      <div class="gm-spec" role="slider" tabindex="0" aria-label="${t.ribbon}" aria-valuemin="0" aria-valuemax="360" aria-valuenow="158" aria-valuetext="${first.n[L]}">
-        <div class="gm-labels" aria-hidden="true">${labels}</div>
-        <canvas class="gm-rib" aria-hidden="true"></canvas>
-        <div class="gm-track" aria-hidden="true"></div>
-        <div class="gm-hand" aria-hidden="true"><span class="gm-read"></span></div>
+      <div class="g-wrap gm-specw">
+        <div class="gm-spec" role="slider" tabindex="0" aria-label="${t.ribbon}" aria-valuemin="0" aria-valuemax="360" aria-valuenow="158" aria-valuetext="${first.n[L]}">
+          <div class="gm-labels" aria-hidden="true">${labels}</div>
+          <canvas class="gm-rib" aria-hidden="true"></canvas>
+          <div class="gm-track" aria-hidden="true"></div>
+          <div class="gm-hand" aria-hidden="true"><span class="gm-read"></span></div>
+        </div>
+        <p class="gm-rhint g-small">${c.ribbonHint}</p>
+        ${controls(L, null, { beyond })}
+        <p class="gm-vnote g-small">${t.viewerNote}</p>
       </div>
-      <p class="gm-rhint g-small">${c.ribbonHint}</p>
-      ${controls(L, null, { beyond })}
-      <p class="gm-vnote g-small">${t.viewerNote}</p>
     </div>
   </section>
   <section class="gm-sec" id="index" aria-labelledby="index-h"><div class="g-wrap">
