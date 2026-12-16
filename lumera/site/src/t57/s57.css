@@ -10,3 +10,8 @@ html body section#build.d21.acc32s .b32stage .p48 { transition: opacity .28s eas
   html body section#build.d21.acc32s .b32acc .b32h { min-height: 46px !important; height: 46px !important; }
   html body section#build.d21.acc32s .b32r .cta { margin-top: 6px !important; }
 }
+/* the hero on a phone: the existing top shade now starts at pure black on its first pixel and meets its own curve by
+   36px, so the page runs on from Safari's black bar without a seam (same element, same height; desktop unchanged) */
+@media (max-width: 760px) {
+  html body #hero::before { background: linear-gradient(#000 0px, rgba(3,2,2,.86) 9px, rgba(5,4,3,.62) 22px, rgba(6,5,4,.46) 36px, rgba(6,5,4,.28) 67.5px, rgba(6,5,4,0) 150px) !important; }
+}
