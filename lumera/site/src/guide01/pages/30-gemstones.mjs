@@ -121,7 +121,7 @@ const STONES = [
     tough: "ex", pleo: { en: "Strong trichroism: green, orange and purplish red", he: "טריכרואיזם חזק: ירוק, כתום ואדום־סגלגל" }, optic: "b+",
     care: { us: "cond", st: "cond" }, ring: "yes", birth: { en: "June", he: "יוני" },
     v: [
-      { k: "change", n: { en: "Colour change", he: "החלפת צבע" }, c: "#2e7a62", cP: "#4a7a3a", alex: "#8e2a4e", alexP: "#a0402a", h: 0.465, h2: 0.972 }
+      { k: "change", n: { en: "Colour change", he: "החלפת צבע" }, c: "#2e7a62", cP: "#4a7a3a", alex: "#8a2a62", alexP: "#9a3048", h: 0.465, h2: 0.972 }
     ] },
   { s: "spinel", cut: "cushion", ior: 1.718, disp: 0.020,
     n: { en: "Spinel", he: "ספינל" }, min: { en: "Spinel", he: "ספינל" },
@@ -159,9 +159,9 @@ const STONES = [
     tough: "gd", pleo: { en: "Not applicable", he: "לא רלוונטי" }, optic: "org",
     care: { us: "no", st: "no" }, ring: "occ", birth: { en: "June", he: "יוני" },
     v: [
-      { k: "akoya", n: { en: "Akoya, white with rosé", he: "אקויה, לבנה עם גוון ורוד" }, body: "#e8e3dc", over: "#efcdd6", op: [1.1, 1.0, 0, 0] },
+      { k: "akoya", n: { en: "Akoya, white with rosé", he: "אקויה, לבנה עם גוון ורוד" }, body: "#e8e3dc", over: "#efcdd6", op: [0.9, 1.0, 0, 0] },
       { k: "southsea", n: { en: "South Sea, golden", he: "דרום הים, זהובה" }, body: "#d8ae62", over: "#efd59a", op: [0.9, 0.7, 0, 0] },
-      { k: "tahitian", n: { en: "Tahitian, dark peacock", he: "טהיטית, טווס כהה" }, body: "#35383e", over: "#3c5c50", op: [1.25, 1.3, 0, 0] },
+      { k: "tahitian", n: { en: "Tahitian, dark peacock", he: "טהיטית, טווס כהה" }, body: "#3a3d44", over: "#3f6656", op: [1.0, 1.3, 0, 0] },
       { k: "freshwater", n: { en: "Freshwater, pastel", he: "מים מתוקים, פסטל" }, body: "#ebe0de", over: "#e2c2d6", op: [0.9, 0.9, 0, 0] }
     ] }
 ];

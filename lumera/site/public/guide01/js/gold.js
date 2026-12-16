@@ -2,8 +2,8 @@
    it mounts only what the page holds — the atelier ring (WebGL, lazy), the purity scale, the live price board or the
    calculator — and returns one cleanup that removes every listener, timer and GPU resource. */
 const T = {
-  en: { webgl: "The 3D view is not available on this device; the photograph shows the ring instead.", loading: "Preparing the atelier…" },
-  he: { webgl: "תצוגת התלת־ממד אינה זמינה במכשיר הזה; הצילום מציג את הטבעת במקומה.", loading: "מכינים את הסדנה…" },
+  en: { webgl: "The 3D view is not available on this device; a photograph of a SILAVU ring is shown instead.", loading: "Preparing the atelier…" },
+  he: { webgl: "תצוגת התלת־ממד אינה זמינה במכשיר הזה; במקומה מוצג צילום של טבעת SILAVU.", loading: "מכינים את הסדנה…" },
 };
 
 /* the metals' notes for the caption under the ring */

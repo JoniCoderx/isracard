@@ -89,3 +89,10 @@ export function day(iso, lang) {
   const t = Date.parse(iso + "T12:00:00Z"); if (!isFinite(t)) return iso || "";
   return new Intl.DateTimeFormat(LOC[lang] || "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(t));
 }
+/* the same moment for innerHTML, the clock and its zone kept left-to-right inside Hebrew text */
+export function whenHTML(ms, lang) {
+  const d = new Date(ms), L = LOC[lang] || "en-GB";
+  const date = new Intl.DateTimeFormat(L, { day: "numeric", month: "short", year: "numeric" }).format(d);
+  const time = new Intl.DateTimeFormat(L, { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZoneName: "short" }).format(d);
+  return `<time datetime="${d.toISOString()}">${date}, <bdi dir="ltr">${time}</bdi></time>`;
+}

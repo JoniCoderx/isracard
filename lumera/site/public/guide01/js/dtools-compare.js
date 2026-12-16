@@ -88,7 +88,7 @@ export function mount(root, ctx) {
   // dragging either stone turns both (horizontal only; vertical page scroll stays free: touch-action pan-y)
   let drag = null;
   on(panes, "pointerdown", (e) => { if (!e.target.closest(".dt-pane-stage")) return; drag = { x: e.clientX, y0: yaw, id: e.pointerId }; });
-  on(panes, "pointermove", (e) => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) { panes.classList.add("dragging"); setYaw(drag.y0 + dx * 0.0085 * (he ? -1 : 1)); } });
+  on(panes, "pointermove", (e) => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) { panes.classList.add("dragging"); setYaw(drag.y0 + dx * 0.0085); } });
   const end = (e) => { if (drag && e.pointerId === drag.id) { drag = null; panes.classList.remove("dragging"); } };
   on(panes, "pointerup", end); on(panes, "pointercancel", end);
 

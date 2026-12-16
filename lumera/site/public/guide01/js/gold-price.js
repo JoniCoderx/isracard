@@ -1,7 +1,7 @@
 /* SILAVU Guide — gold-price/: the live board. Spot gold (gold-api.com, USD per troy ounce) × ECB reference rates
    (Frankfurter) and the AED peg; per gram and per troy ounce in USD, ILS, EUR and AED, and per gram by carat.
    Every figure on it is computed from a real answer of those sources; if one fails, its figures say "unavailable". */
-import { getPrices, rates, money, when, day, OZ, AED_PEG, CURRENCIES } from "./gold-data.js";
+import { getPrices, rates, money, when, whenHTML, day, OZ, AED_PEG, CURRENCIES } from "./gold-data.js";
 
 const KT = [[24, 999], [22, 916], [21, 875], [18, 750], [14, 585], [9, 375]];
 const S = {
@@ -54,7 +54,7 @@ export function mountBoard(el, lang) {
     if (!data) { st.textContent = s.loading; return; }
     if (!ok) { st.innerHTML = `<b>${s.na}</b> ${s.fail}${data.last ? " " + s.lastOk(when(data.last, lang)) : ""}`; src.hidden = true; return; }
     src.hidden = false;
-    st.innerHTML = `<b>${s.live}</b> ${s.spot(`<time datetime="${new Date(data.gold.at).toISOString()}">${when(data.gold.at, lang)}</time>`)} · ${s.checked(when(data.fetchedAt, lang, { hour: "2-digit", minute: "2-digit", second: "2-digit" }))}${data.fx ? "" : `<br>${s.fxFail}`}`;
+    st.innerHTML = `<b>${s.live}</b> ${s.spot(whenHTML(data.gold.at, lang))} · ${s.checked(`<bdi dir="ltr">${when(data.fetchedAt, lang, { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</bdi>`)}${data.fx ? "" : `<br>${s.fxFail}`}`;
     q("[data-src-fx]").textContent = data.fx ? s.fx(day(data.fx.date, lang)) : s.na;
     el.dispatchEvent(new CustomEvent("gd:prices", { detail: data }));
   }

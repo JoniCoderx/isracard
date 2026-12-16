@@ -109,14 +109,15 @@ export function mount(root, ctx) {
     if (push) { try { history.replaceState(history.state, "", location.pathname + location.search + "#r=" + QIDS.map((q) => a[q]).join(".")); } catch (e) {} }
     form.hidden = true; box.querySelector(".dt-prog").hidden = true; res.hidden = false;
     const pre = ctx.root + (he ? "he/" : ""), url = (k) => `${pre}diamonds/${k === "emerald" ? "emerald-cut" : k}/`;
+    const cap = (t) => (he ? t : t.charAt(0).toUpperCase() + t.slice(1));
     const why = (x) => x.why.map((n) => n === "piece" ? (he ? `בחירה קלאסית ל${PIECE[a.piece][1]}` : `a classic choice for ${PIECE[a.piece][0]}`)
       : n === "spread" ? (he ? `נראית נדיבה ביחס למשקלה (כ-${nf(x.t.ratio * 100, 0)}% משטח הפנים של עגול)` : `looks generous for its weight (about ${nf(x.t.ratio * 100, 0)}% of a round's face-up area)`) : REASON[n][I]);
     const d1 = dims(top.k, 1);
     box.querySelector(".dt-res-1").innerHTML = `<p class="dt-res-n">1</p><h2 class="g-h2">${NAMES[top.k][I]}</h2>
-      <ul class="dt-why">${why(top).map((s) => `<li>${s}</li>`).join("")}</ul>
+      <ul class="dt-why">${why(top).map((s) => `<li>${cap(s)}</li>`).join("")}</ul>
       <p class="g-small">${he ? `קראט אחד ≈ ${nf(d1.l, 1)} × ${nf(d1.w, 1)} מ"מ` : `1 ct ≈ ${nf(d1.l, 1)} × ${nf(d1.w, 1)} mm`}</p>
       <a class="g-btn" href="${url(top.k)}">${he ? `הכירו את ה${NAMES[top.k][1]}` : `Discover the ${NAMES[top.k][0]}`} <svg class="g-arrow" viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5h19M14 1l5 4-5 4"/></svg></a>`;
-    box.querySelector(".dt-res-more").innerHTML = r.slice(1).map((x, i) => `<li><span class="dt-res-ico">${stoneSVG(x.k)}</span><div><p class="dt-res-n">${i + 2}</p><h3 class="g-h3"><a href="${url(x.k)}">${NAMES[x.k][I]}</a></h3><p>${why(x).join(he ? "; " : "; ")}.</p></div></li>`).join("");
+    box.querySelector(".dt-res-more").innerHTML = r.slice(1).map((x, i) => `<li><span class="dt-res-ico">${stoneSVG(x.k)}</span><div><p class="dt-res-n">${i + 2}</p><h3 class="g-h3"><a href="${url(x.k)}">${NAMES[x.k][I]}</a></h3><p>${cap(why(x).join("; "))}.</p></div></li>`).join("");
     const v2 = box.querySelector(".dt-res-2d"); v2.innerHTML = stoneSVG(top.k, NAMES[top.k][I]); box.querySelector(".dt-res-view").classList.remove("gl");
     box.querySelector(".dt-share-o").textContent = "";
     if (viewer) { try { viewer.setShape(top.k, { animate: true }); } catch (e) {} }

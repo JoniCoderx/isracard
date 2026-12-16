@@ -11,7 +11,7 @@ html[dir="rtl"] .g-skip:not(:focus) { left: auto; right: 0; clip-path: inset(50%
 
 /* the six tools, as a quiet index */
 .dt-tools { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; padding-top: 18px; padding-bottom: 18px; border-top: 1px solid var(--line2); border-bottom: 1px solid var(--line2); }
-.dt-tools-k { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--ink3); }
+.dt-tools-k { white-space: nowrap; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--ink3); }
 html[lang="he"] .dt-tools-k { letter-spacing: 0; font-size: 13px; }
 .dt-tools ul { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 0; list-style: none; }
 .dt-tools a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--ink2); text-decoration: none; }
@@ -118,7 +118,10 @@ html[lang="he"] .dt-cbands { letter-spacing: 0; font-size: 12px; }
 }
 
 /* clarity */
-.dt-clist { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 14px; }
+.dt-cla { display: grid; gap: 28px clamp(36px, 6vw, 96px); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 980px) { .dt-cla { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-areas: "fig copy" "fig ctl"; align-items: start; } .dt-cla .dt-copy { grid-area: copy; } .dt-cla .dt-loupe-fig { grid-area: fig; position: sticky; top: calc(var(--top) + 24px); } .dt-cla .dt-cla-ctl { grid-area: ctl; } }
+@media (max-width: 600px) { .dt-ctable .nm { display: none; } }
+.dt-clist { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
 .dt-clist button { padding: 0 14px; min-width: 56px; }
 .dt-cdesc { min-height: 3.4em; color: var(--ink2); margin: 0 0 10px; }
 .dt-cdesc b { color: var(--gold); font-weight: 400; }
@@ -167,19 +170,27 @@ html[lang="he"] .dt-facts dt { letter-spacing: 0; font-size: 13px; }
 /* ---------- carat visualizer ---------- */
 .dt-viz { display: grid; gap: clamp(24px, 4vw, 56px); padding-top: clamp(28px, 4vw, 56px); padding-bottom: clamp(40px, 6vw, 80px); }
 @media (min-width: 1040px) { .dt-viz { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: start; } }
+.dt-viz-box { min-width: 0; }
+@media (max-width: 1039px) { .dt-viz-box { position: sticky; top: calc(var(--top) + 46px); z-index: 2; background: #000; padding-bottom: 4px; } }
+@media (max-width: 1039px) and (min-width: 901px) { .dt-viz-box { top: var(--top); } }
+.dt-fw[hidden] { display: none; }
 .dt-viz-stage { position: relative; overflow-x: auto; overflow-y: hidden; border-top: 1px solid var(--line2); border-bottom: 1px solid var(--line2); min-width: 0; scrollbar-width: thin; }
 .dt-viz-svg { display: block; max-width: none; }
-.dt-viz-svg .fg { fill: #1b1815; stroke: rgba(243,237,226,.18); stroke-width: 1; }
+.dt-viz-svg .fg { fill: #1d1a17; stroke: rgba(243,237,226,.16); stroke-width: 1; }
+.dt-viz-svg .nail { fill: none; stroke: rgba(243,237,226,.12); }
+.dt-viz-svg .crease { fill: none; stroke: rgba(243,237,226,.08); }
+.dt-viz-svg .rule { stroke: var(--ink3); stroke-width: 1; fill: none; }
 .dt-viz-svg .fg.side { fill: #110f0d; }
 .dt-viz-svg .band { fill: #b8935f; }
 .dt-viz-svg .dim { fill: var(--ink3); font-size: 12px; font-family: inherit; font-variant-numeric: tabular-nums; }
 .dt-viz-svg .dim.on { fill: var(--gold); }
-.dt-viz-read { position: absolute; top: 0; inset-inline-start: 0; }
+.dt-viz-read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 16px 0 6px; }
 .dt-viz-read b { font-weight: 300; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1; color: var(--ink); }
-.dt-viz-read span { font-size: 13px; color: var(--ink2); }
+.dt-viz-read span { font-size: 14px; color: var(--ink2); }
+.dt-viz-read [data-o="area"] { flex-basis: 100%; font-size: 13px; color: var(--ink3); }
 .dt-viz-read span:first-of-type { color: var(--gold); letter-spacing: .16em; text-transform: uppercase; font-size: 11px; }
 html[lang="he"] .dt-viz-read span:first-of-type { letter-spacing: 0; font-size: 13px; }
-.dt-viz-cal { position: sticky; inset-inline-start: 0; margin: 0; padding: 10px 0 12px; }
+.dt-viz-cal { margin: 0; padding: 10px 0 0; }
 .dt-viz-cal.ok { color: var(--gold); }
 .dt-schips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line2); }
 .dt-schip { display: grid; justify-items: center; gap: 6px; padding: 12px 4px 10px; min-height: 44px; border: 0; border-bottom: 1px solid var(--line2); background: none; color: var(--ink3); font-size: 12px; cursor: pointer; transition: color .15s var(--ease); }
@@ -237,7 +248,8 @@ html[lang="he"] .dt-sel span { letter-spacing: 0; font-size: 13px; }
 .dt-otabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .dt-opanel { display: grid; gap: clamp(24px, 4vw, 64px); align-items: center; padding-top: 28px; }
 @media (min-width: 900px) { .dt-opanel:not([hidden]) { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
-.dt-odia { width: 100%; height: auto; }
+.dt-opanel[hidden] { display: none; }
+.dt-odia { width: 100%; max-width: 480px; height: auto; direction: ltr; }
 .dt-odia text { fill: var(--ink3); font-size: 12px; font-family: inherit; }
 .dt-odia .ln { stroke: var(--line); stroke-width: 1; fill: none; }
 .dt-odia .ln.f { stroke: var(--line2); stroke-dasharray: 4 6; }
@@ -252,7 +264,7 @@ html[lang="he"] .dt-sel span { letter-spacing: 0; font-size: 13px; }
 .dt-anno-grid { display: grid; gap: clamp(28px, 4vw, 64px); margin-top: 28px; align-items: start; }
 @media (min-width: 980px) { .dt-anno-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } .dt-rep-fig { position: sticky; top: calc(var(--top) + 24px); } }
 .dt-rep-fig { margin: 0; }
-.dt-rep { width: 100%; height: auto; }
+.dt-rep { width: 100%; height: auto; direction: ltr; }
 .dt-rep .sheet { fill: #0c0b0a; stroke: var(--line); }
 .dt-rep text { font-family: "Jost", sans-serif; fill: var(--ink2); }
 .dt-rep .hd { font-size: 15px; letter-spacing: .24em; fill: var(--ink); }
@@ -342,3 +354,5 @@ html[dir="rtl"] .dt-q.in-f { animation-name: dt-qb; } html[dir="rtl"] .dt-q.in-b
 .dt-close .g-h2 { max-width: 18ch; }
 
 @media (prefers-reduced-motion: reduce) { .dt-q.in-f, .dt-q.in-b { animation: none; } }
+.dt-rep .pin:focus { outline: none; }
+@media (max-width: 600px) { .dt-rep-fig { overflow-x: auto; overscroll-behavior-x: contain; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); scrollbar-width: none; } .dt-rep-fig::-webkit-scrollbar { display: none; } .dt-rep { min-width: 540px; } }

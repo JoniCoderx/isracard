@@ -86,7 +86,7 @@ const CLAR = [
 ];
 function body4cs(he) {
   const L = (en, h) => (he ? h : en), pre = he ? "he/" : "";
-  const chips = GRADES_C.map((c, i) => `<button type="button" class="dt-cchip" data-c="${i}" aria-pressed="${c === "G" ? "true" : "false"}"><span class="dt-cimg"><img src="@@/cuts13/round-240.webp" alt="" width="240" height="240" loading="lazy" decoding="async" style="--t:${(i / 22).toFixed(3)}"></span><b>${c}</b></button>`).join("");
+  const chips = GRADES_C.map((c, i) => `<button type="button" class="dt-cchip" data-c="${i}" aria-pressed="${c === "G" ? "true" : "false"}"><span class="dt-cimg"><img src="@@/cuts13/round-240.webp" alt="" width="240" height="240" decoding="async" style="--t:${(i / 22).toFixed(3)}"></span><b>${c}</b></button>`).join("");
   return `${css}
 <article class="dt dt-4cs" data-dt="4cs">
 <header class="dt-hero g-wrap">
@@ -172,7 +172,7 @@ ${toolNav("4cs", he)}
 </section>
 
 <section class="g-sec dt-clarity" id="clarity" aria-labelledby="h-cla">
- <div class="g-wrap dt-split rev">
+ <div class="g-wrap dt-cla">
   <div class="dt-copy">
     <p class="g-k">${L("III · Clarity", "III · ניקיון")}</p>
     <h2 class="g-h2" id="h-cla">${L("Clarity is a stone's fingerprint", "הניקיון הוא טביעת האצבע של האבן")}</h2>
@@ -182,6 +182,8 @@ ${toolNav("4cs", he)}
       <p>${L("Choose a grade and move the loupe over the stone. The inclusions shown are representative types placed by hand to illustrate each grade — every real diamond's plot is unique.",
         "בחרו דרגה והזיזו את הזכוכית המגדלת על פני האבן. הפנימיות המוצגות הן סוגים מייצגים שמוקמו ביד כדי להמחיש כל דרגה — מפת הפנימיות של כל יהלום אמיתי היא ייחודית.")}</p>
     </div>
+  </div>
+  <div class="dt-cla-ctl">
     <div class="dt-clist" role="group" aria-label="${L("Clarity grades", "דרגות ניקיון")}">${CLAR.map((c, i) => `<button type="button" data-g="${i}" aria-pressed="${i === 5 ? "true" : "false"}"><bdi>${c[0]}</bdi></button>`).join("")}</div>
     <p class="dt-cdesc" aria-live="polite"><b><bdi>${CLAR[5][0]}</bdi></b> — ${he ? CLAR[5][4] : CLAR[5][3]}</p>
     <ul class="dt-ilegend"></ul>
@@ -195,8 +197,8 @@ ${toolNav("4cs", he)}
  </div>
  <div class="g-wrap dt-after">
   <div class="g-table-wrap"><table class="g-table dt-ctable">
-    <thead><tr><th>${L("Grade", "דרגה")}</th><th>${L("Name", "שם")}</th><th>${L("At 10× magnification", "בהגדלה של 10×")}</th></tr></thead>
-    <tbody>${CLAR.map((c) => `<tr><td><bdi>${c[0]}</bdi></td><td>${he ? `<bdi>${c[1]}</bdi>` : c[1]}</td><td class="wrap">${he ? c[4] : c[3]}</td></tr>`).join("")}</tbody></table></div>
+    <thead><tr><th>${L("Grade", "דרגה")}</th><th class="nm">${L("Name", "שם")}</th><th>${L("At 10× magnification", "בהגדלה של 10×")}</th></tr></thead>
+    <tbody>${CLAR.map((c) => `<tr><td><bdi>${c[0]}</bdi></td><td class="nm">${he ? `<bdi>${c[1]}</bdi>` : c[1]}</td><td class="wrap">${he ? c[4] : c[3]}</td></tr>`).join("")}</tbody></table></div>
   <p class="g-small">${L("“Eye-clean” is not a grade: whether inclusions are visible without magnification depends on their position, colour and the shape. Brilliant cuts (round, oval, cushion, radiant) disguise inclusions far better than step cuts (emerald, Asscher, baguette), whose open, mirror-like facets show what is inside.",
     "\"נקי לעין\" אינו דרגה: האם פנימיות נראות בלי הגדלה תלוי במיקומן, בצבען ובצורת האבן. ליטושי בריליאנט (עגול, אובל, קושן, רדיאנט) מסווים פנימיות הרבה יותר טוב מליטושי מדרגות (אמרלד, אשר, באגט), שפאותיהם הפתוחות, דמויות המראה, חושפות את מה שבפנים.")}</p>
  </div>
@@ -293,9 +295,11 @@ function bodyCarat(he) {
 ${toolNav("carat-size", he)}
 
 <section class="dt-viz g-wrap" data-carat aria-label="${L("Carat visualizer", "המחשת קראט")}">
+  <div class="dt-viz-box">
+    <div class="dt-viz-read" aria-live="polite"><b class="g-num" data-o="ct">1.00 ct</b><span data-o="name">${NAMES.round[he ? 1 : 0]}</span><span class="g-num" data-o="mm">≈ 6.5 × 6.5 mm</span><span class="g-num" data-o="area"></span></div>
   <div class="dt-viz-stage">
     <svg class="dt-viz-svg" role="img" aria-label="${L("The selected diamond drawn to scale", "היהלום שנבחר משורטט בקנה מידה")}"></svg>
-    <div class="dt-viz-read" aria-live="polite"><b class="g-num" data-o="ct">1.00 ct</b><span data-o="name">${NAMES.round[he ? 1 : 0]}</span><span class="g-num" data-o="mm">≈ 6.5 × 6.5 mm</span><span class="g-num" data-o="area"></span></div>
+  </div>
     <p class="dt-viz-cal g-small" data-o="cal">${L("Approximate scale — calibrate for true size.", "קנה מידה משוער — כיילו לקבלת גודל אמיתי.")}</p>
   </div>
   <div class="dt-viz-ctl">
@@ -488,11 +492,11 @@ ${toolNav("lab-vs-natural", he)}
         <div class="g-prose"><p>${L("Natural diamonds crystallised deep in the Earth's mantle, typically around 150–200 km down, under enormous pressure and heat, mostly between about one and three and a half billion years ago. Volcanic eruptions through kimberlite (and lamproite) pipes carried some of them to the surface, where they are mined from the pipes or from riverbeds and shorelines they later washed into.", "יהלומים טבעיים התגבשו עמוק במעטפת כדור הארץ, לרוב בעומק של כ-150–200 ק\"מ, בלחץ ובחום עצומים, ברובם לפני כמיליארד עד שלושה וחצי מיליארד שנה. התפרצויות געשיות דרך ארובות קימברליט (ולמפרואיט) נשאו חלק מהם אל פני השטח, ושם הם נכרים מהארובות או ממשקעי נהרות וחופים שאליהם נסחפו.")}</p></div>
       </div>
       <div class="dt-opanel" role="tabpanel" id="op-h" aria-labelledby="ot-h" hidden>
-        <svg viewBox="0 0 400 240" aria-hidden="true" class="dt-odia"><path class="ln" d="M60 20h280M60 220h280"/><path class="pr" d="M200 28v40M200 212v-40M70 120h40M330 120h-40"/><rect class="cap" x="120" y="70" width="160" height="100"/><path class="xt" d="M200 140l10 12-10 12-10-12z"/><circle class="seed" cx="200" cy="164" r="2.5"/><text x="12" y="124">${L("press", "מכבש")}</text><text x="214" y="196">${L("seed", "זרע")}</text><text x="128" y="92">${L("metal solvent + carbon", "ממס מתכתי + פחמן")}</text></svg>
+        <svg viewBox="0 0 400 240" aria-hidden="true" class="dt-odia"><path class="ln" d="M60 20h280M60 220h280"/><path class="pr" d="M200 28v40M200 212v-40M70 120h40M330 120h-40"/><rect class="cap" x="120" y="70" width="160" height="100"/><path class="xt" d="M200 140l10 12-10 12-10-12z"/><circle class="seed" cx="200" cy="164" r="2.5"/><text x="12" y="112">${L("press", "מכבש")}</text><text x="214" y="196">${L("seed", "זרע")}</text><text x="200" y="92" text-anchor="middle">${L("metal solvent + carbon", "ממס מתכתי + פחמן")}</text></svg>
         <div class="g-prose"><p>${L("<strong>High pressure, high temperature</strong> recreates the mantle in a press: around 5–6 GPa and about 1,300–1,600 °C. Carbon dissolves in a molten metal solvent and crystallises onto a small diamond seed over days to weeks. HPHT crystals tend to grow as cuboctahedra and can trap tiny metallic flux inclusions — one of the clues laboratories read.", "<strong>לחץ גבוה, טמפרטורה גבוהה</strong> משחזר את המעטפת בתוך מכבש: כ-5–6 ג'יגה-פסקל וכ-1,300–1,600 מעלות. הפחמן מתמוסס בממס מתכתי מותך ומתגבש על זרע יהלום קטן במשך ימים עד שבועות. גבישי <bdi>HPHT</bdi> נוטים לגדול בצורת קובואוקטהדרון ועלולים ללכוד פנימיות זעירות של מתכת — אחד הרמזים שהמעבדות קוראות.")}</p></div>
       </div>
       <div class="dt-opanel" role="tabpanel" id="op-c" aria-labelledby="ot-c" hidden>
-        <svg viewBox="0 0 400 240" aria-hidden="true" class="dt-odia"><rect class="cap" x="90" y="30" width="220" height="180" rx="4"/><ellipse class="pl" cx="200" cy="100" rx="70" ry="34"/><path class="ln" d="M120 170h160"/><g class="xt"><rect x="140" y="152" width="20" height="18"/><rect x="190" y="152" width="20" height="18"/><rect x="240" y="152" width="20" height="18"/></g><text x="214" y="64">${L("plasma: methane + hydrogen", "פלזמה: מתאן + מימן")}</text><text x="120" y="196">${L("diamond seed plates", "לוחיות זרע של יהלום")}</text></svg>
+        <svg viewBox="0 0 400 240" aria-hidden="true" class="dt-odia"><rect class="cap" x="90" y="30" width="220" height="180" rx="4"/><ellipse class="pl" cx="200" cy="100" rx="70" ry="34"/><path class="ln" d="M120 170h160"/><g class="xt"><rect x="140" y="152" width="20" height="18"/><rect x="190" y="152" width="20" height="18"/><rect x="240" y="152" width="20" height="18"/></g><text x="200" y="54" text-anchor="middle">${L("plasma: methane + hydrogen", "פלזמה: מתאן + מימן")}</text><text x="200" y="196" text-anchor="middle">${L("diamond seed plates", "לוחיות זרע של יהלום")}</text></svg>
         <div class="g-prose"><p>${L("<strong>Chemical vapour deposition</strong> works at low pressure: a carbon-bearing gas, usually methane with hydrogen, is broken into a plasma (commonly by microwaves) in a vacuum chamber, and carbon settles atom by atom onto thin diamond seed plates, building tabular crystals layer by layer over weeks. Many CVD stones are given a post-growth treatment, often HPHT annealing, to improve colour.", "<strong>שיקוע אדים כימי</strong> פועל בלחץ נמוך: גז נושא פחמן, לרוב מתאן עם מימן, מפורק לפלזמה (בדרך כלל באמצעות מיקרוגל) בתא ואקום, והפחמן שוקע אטום אחר אטום על לוחיות זרע דקות של יהלום ובונה גבישים שטוחים שכבה אחר שכבה במשך שבועות. אבני <bdi>CVD</bdi> רבות עוברות טיפול לאחר הגידול, לרוב חישול <bdi>HPHT</bdi>, לשיפור הצבע.")}</p></div>
       </div>
     </div>
@@ -577,9 +581,9 @@ const NOTES = [
 function mockReport(he) {
   const L = (en, h) => (he ? h : en);
   // all coordinates in a 600 × 820 sample sheet; clearly marked SAMPLE
-  const m = [[70, 132], [70, 196], [70, 236], [70, 300], [70, 430], [70, 470], [70, 510], [70, 552], [330, 150], [330, 420], [330, 690]];
+  const m = [[70, 132], [70, 196], [70, 236], [70, 300], [70, 430], [70, 470], [70, 510], [70, 552], [338, 104], [338, 350], [338, 610]];
   const ln = (y, a, b) => `<text x="40" y="${y}" class="k">${a}</text><text x="300" y="${y}" class="v" text-anchor="end">${b}</text><path class="r" d="M40 ${y + 8}H300"/>`;
-  return `<svg class="dt-rep" viewBox="0 0 600 820" role="img" aria-labelledby="rep-t rep-d">
+  return `<svg class="dt-rep" viewBox="0 0 600 820" direction="ltr" role="img" aria-labelledby="rep-t rep-d">
 <title id="rep-t">${L("Sample grading report, annotated", "תעודת דירוג לדוגמה, עם הסברים")}</title><desc id="rep-d">${L("An illustrative layout, not a real report and not any laboratory's design.", "פריסה להמחשה בלבד — לא תעודה אמיתית ולא העיצוב של מעבדה כלשהי.")}</desc>
 <rect class="sheet" x="10" y="10" width="580" height="800" rx="4"/>
 <text x="40" y="58" class="hd">${L("DIAMOND GRADING REPORT", "DIAMOND GRADING REPORT")}</text><text x="560" y="58" class="smp" text-anchor="end">SAMPLE · ${L("NOT A REAL REPORT", "לא תעודה אמיתית")}</text>
@@ -592,8 +596,8 @@ ${ln(196, "Shape and cutting style", "Round Brilliant")}${ln(236, "Measurements"
 ${ln(300, "Carat weight", "1.01 ct")}${ln(320, "Colour grade", "G")}${ln(340, "Clarity grade", "VS2")}${ln(360, "Cut grade", "Excellent")}
 <text x="40" y="404" class="sec">ADDITIONAL INFORMATION</text>
 ${ln(430, "Polish / Symmetry", "Excellent / Excellent")}${ln(470, "Fluorescence", "None")}${ln(510, "Inscription", "“0000000000”")}${ln(552, "Comments", "Clouds are not shown.")}
-<g class="prop" transform="translate(450 150)"><path class="d" d="M-100 0L-58 -24H58L100 0L0 86Z"/><path class="g" d="M-100 0H100"/><text y="-32" text-anchor="middle">57%</text><text x="-108" y="-6" text-anchor="end">34.5°</text><text x="-60" y="52" text-anchor="end">40.8°</text><text x="106" y="40">61.7%</text></g>
-<text x="350" y="276" class="sec">PROPORTIONS</text>
+<g class="prop" transform="translate(452 178)"><path class="d" d="M-100 0L-58 -24H58L100 0L0 86Z"/><path class="g" d="M-100 0H100"/><text y="-32" text-anchor="middle">57%</text><text x="-108" y="-6" text-anchor="end">34.5°</text><text x="-60" y="52" text-anchor="end">40.8°</text><text x="106" y="40">61.7%</text></g>
+<text x="350" y="104" class="sec">PROPORTIONS</text>
 <g class="plot" transform="translate(395 420)"><circle r="54"/><path d="M0-54L38-38L54 0L38 38L0 54L-38 38L-54 0L-38-38Z M0-28L20-20L28 0L20 20L0 28L-20 20L-28 0L-20-20Z"/><circle class="in" cx="12" cy="-8" r="2.5"/><path class="in" d="M-22 14l8-6"/></g>
 <g class="plot" transform="translate(515 420)"><circle r="54"/><path d="M0 0L0-54M0 0L38-38M0 0L54 0M0 0L38 38M0 0L0 54M0 0L-38 38M0 0L-54 0M0 0L-38-38"/><path class="ex" d="M30 30l6 2"/></g>
 <text x="350" y="350" class="sec">CLARITY CHARACTERISTICS</text>
@@ -746,6 +750,7 @@ function bodyFind(he) {
   <div>${faq(FAQ_FIND(he))}</div>
  </div>
 </section>
+${toolNav("find-your-diamond", he)}
 ${sources(he, ["gia4c", "giacut"])}
 ${closing(he, `<a class="g-btn" href="@/${pre}diamonds/compare/">${L("Compare shapes", "השוואת צורות")}</a>`)}
 </article>`;

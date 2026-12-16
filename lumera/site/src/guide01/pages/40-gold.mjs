@@ -60,13 +60,13 @@ function purityScale(L) {
   <p class="gd-comb-cap" aria-hidden="true"><span>${he ? "24 חלקים" : "24 parts"}</span><span>${he ? "זהב" : "gold"} <i class="sw g"></i> ${he ? "סגסוגת" : "alloy"} <i class="sw a"></i></span></p>
   <div class="gd-ruler" aria-hidden="true">${[375, 585, 750, 875, 916, 999].map((f) => `<b style="--x:${f / 1000}"></b>`).join("")}<span class="gd-ruler-mk" style="--x:.75"><span data-gd-mk>750</span></span><em>0</em><em>1000 ‰</em></div>
   <div class="gd-kts" role="group" aria-label="${he ? "בחרו קראט" : "Choose a karat"}">
-    ${KTS.map((k) => `<button type="button" data-k="${k}" aria-pressed="${k === 18}">${he ? `${k} <small>קראט</small>` : `${k}K`}</button>`).join("")}
+    ${KTS.map((k) => `<button type="button" data-k="${k}" aria-pressed="${k === 18}"${he ? ` aria-label="${k} קראט"` : ""}>${he ? k : `${k}K`}</button>`).join("")}
   </div>
   <p class="gd-out" data-gd-out aria-live="polite">${he ? "תקן התכשיטים העדינים באירופה, ונפוץ מאוד גם באמירויות: צבע עמוק, עמידות טובה להשחרה, ובסגסוגת הנכונה — עמיד בשחיקה כמו קראטים נמוכים יותר." : "The fine-jewellery standard across Europe, and widely made in the UAE: deep colour, good resistance to tarnish, and — with the right alloy — as hard-wearing as lower carats."}</p>
 </div>`;
 }
 
-const bar = (parts) => `<div class="gd-bar">${parts.map(([w, cls, label]) => `<span class="${cls}" style="--w:${w}"><em>${label}</em></span>`).join("")}</div>`;
+const bar = (parts) => `<div class="gd-bar" aria-hidden="true">${parts.map(([w, cls]) => `<span class="${cls}" style="--w:${w}"></span>`).join("")}</div><p class="gd-leg">${parts.map(([w, cls, label]) => `<span><i class="${cls}"></i>${label} <b>${w}%</b></span>`).join("")}</p>`;
 
 function hallmarkArt(he) {
   const cap = he ? ["סימן היצרן", "סימן הטוהר", "סימן מכון הבדיקה", "אות השנה (רשות)"] : ["Sponsor’s mark", "Fineness", "Assay office", "Date letter (optional)"];
@@ -162,9 +162,9 @@ ${atelier("he")}
     <h2 class="g-h2" id="gd-c">הצבע הוא הסגסוגת</h2>
     <p class="g-lede">בזהב 18 קראט יש תמיד 75% זהב. רבע המשקל שנותר — כסף, נחושת, פלדיום — הוא שמכריע את הגוון.</p>
     <div class="gd-alloys">
-      <div class="gd-alloy"><h3 class="g-h3">זהב צהוב</h3>${bar([[75, "au", "זהב 75"], [12.5, "ag", "כסף"], [12.5, "cu", "נחושת"]])}<p>כסף ונחושת בחלקים כמעט שווים שומרים על הצבע הטבעי של הזהב ומחזקים אותו. יותר כסף — גוון ירקרק־בהיר; יותר נחושת — חם יותר.</p></div>
-      <div class="gd-alloy"><h3 class="g-h3">זהב לבן</h3>${bar([[75, "au", "זהב 75"], [13, "pd", "פלדיום"], [12, "ag", "כסף ועוד"]])}<p>פלדיום (או ניקל) מלבין את הזהב, אבל לא לגמרי: הסגסוגת לבנה־אפרפרה או שמנתית. לכן רוב הזהב הלבן מצופה ב<strong>רודיום</strong>, מתכת ממשפחת הפלטינה, לגימור בוהק.</p></div>
-      <div class="gd-alloy"><h3 class="g-h3">זהב אדום (ורוד)</h3>${bar([[75, "au", "זהב 75"], [20.5, "cu", "נחושת"], [4.5, "ag", "כסף"]])}<p>הנחושת היא הסומק. ככל שיש יותר ממנה הגוון מתקרב לאדום, והמתכת מעט קשיחה יותר. ‏<bdi>ISO 8654</bdi> נותן לגוונים הסטנדרטיים שמות כמו <bdi>3N</bdi> (צהוב) ו־<bdi>5N</bdi> (אדום).</p></div>
+      <div class="gd-alloy"><h3 class="g-h3">זהב צהוב</h3>${bar([[75, "au", "זהב"], [12.5, "ag", "כסף"], [12.5, "cu", "נחושת"]])}<p>כסף ונחושת בחלקים כמעט שווים שומרים על הצבע הטבעי של הזהב ומחזקים אותו. יותר כסף — גוון ירקרק־בהיר; יותר נחושת — חם יותר.</p></div>
+      <div class="gd-alloy"><h3 class="g-h3">זהב לבן</h3>${bar([[75, "au", "זהב"], [13, "pd", "פלדיום"], [12, "ag", "כסף ואחרות"]])}<p>פלדיום (או ניקל) מלבין את הזהב, אבל לא לגמרי: הסגסוגת לבנה־אפרפרה או שמנתית. לכן רוב הזהב הלבן מצופה ב<strong>רודיום</strong>, מתכת ממשפחת הפלטינה, לגימור בוהק.</p></div>
+      <div class="gd-alloy"><h3 class="g-h3">זהב אדום (ורוד)</h3>${bar([[75, "au", "זהב"], [20.5, "cu", "נחושת"], [4.5, "ag", "כסף"]])}<p>הנחושת היא הסומק. ככל שיש יותר ממנה הגוון מתקרב לאדום, והמתכת מעט קשיחה יותר. ‏<bdi>ISO 8654</bdi> נותן לגוונים הסטנדרטיים שמות כמו <bdi>3N</bdi> (צהוב) ו־<bdi>5N</bdi> (אדום).</p></div>
     </div>
     <p class="g-small">ההרכבים מקורבים: כל בית יציקה מאזן את הסגסוגת שלו, וזהב לבן מבוסס ניקל קיים לצד זהב לבן מבוסס פלדיום. באיחוד האירופי שחרור ניקל ממוצרים במגע ממושך עם העור מוגבל בחוק.</p>
     <aside class="gd-pt"><h3 class="g-h3">ופלטינה?</h3><p>פלטינה אינה זהב. בתכשיטים היא מסומנת לרוב 950, לבנה מטבעה, צפופה בכשליש מזהב 18 קראט ולכן כבדה יותר ביד. היא אינה צריכה ציפוי; שריטות בה מזיזות מתכת במקום להסיר אותה, ונוצרת פטינה סאטנית.</p></aside>
@@ -218,11 +218,11 @@ ${atelier("he")}
   </div>
 </section>
 ${F.html}
-<section class="g-wrap g-next">
+<div class="g-wrap"><section class="g-next">
   <p class="g-k">המשך</p>
   <p class="gd-next-links"><a href="@/he/gold-price/">מחיר הזהב לגרם היום ${arrow}</a><a href="@/he/gold-calculator/">חשבו כמה שווה הזהב בתכשיט ${arrow}</a></p>
   <div class="g-acts"><a class="g-btn solid" href="@@/test59/#concierge">קבעו פגישה פרטית</a><a class="g-btn" href="@@/test59/#collection">גלו את הקולקציה</a></div>
-</section>
+</section></div>
 <p class="g-wrap g-small gd-src">מקורות: <a href="https://www.gold.org/about-gold/gold-jewellery/gold-hallmarks" rel="noopener">World Gold Council — Gold hallmarks</a>; <a href="https://www.gov.uk/government/publications/hallmarking-guidance-notes" rel="noopener">UK Government — Hallmarking guidance</a>; <a href="https://hallmarkingconvention.org/en/country-profile/israel" rel="noopener">Hallmarking Convention — Israel</a>; <a href="https://uaelegislation.gov.ae/en/legislations/1056" rel="noopener">UAE Legislation — hallmarking of precious metals</a>. נבדק בדצמבר 2026.</p>
 </article>` : `${CSS}
 <article class="gd">
@@ -272,9 +272,9 @@ ${atelier("en")}
     <h2 class="g-h2" id="gd-c">Colour is the alloy</h2>
     <p class="g-lede">18K gold is always 75% gold. The remaining quarter — silver, copper, palladium — is what sets the shade.</p>
     <div class="gd-alloys">
-      <div class="gd-alloy"><h3 class="g-h3">Yellow gold</h3>${bar([[75, "au", "Gold 75"], [12.5, "ag", "Silver"], [12.5, "cu", "Copper"]])}<p>Silver and copper in near-equal measure keep gold’s own colour and strengthen it. More silver turns it greener and paler; more copper, warmer.</p></div>
-      <div class="gd-alloy"><h3 class="g-h3">White gold</h3>${bar([[75, "au", "Gold 75"], [13, "pd", "Palladium"], [12, "ag", "Silver &amp; others"]])}<p>Palladium (or nickel) whitens gold, but not entirely: the alloy is a greyish or creamy white. So most white gold is plated with <strong>rhodium</strong>, a platinum-group metal, for its bright finish.</p></div>
-      <div class="gd-alloy"><h3 class="g-h3">Rose gold</h3>${bar([[75, "au", "Gold 75"], [20.5, "cu", "Copper"], [4.5, "ag", "Silver"]])}<p>Copper is the blush. The more of it, the redder the shade, and the alloy becomes a little harder. ISO 8654 names the standard shades, such as 3N (yellow) and 5N (red).</p></div>
+      <div class="gd-alloy"><h3 class="g-h3">Yellow gold</h3>${bar([[75, "au", "Gold"], [12.5, "ag", "Silver"], [12.5, "cu", "Copper"]])}<p>Silver and copper in near-equal measure keep gold’s own colour and strengthen it. More silver turns it greener and paler; more copper, warmer.</p></div>
+      <div class="gd-alloy"><h3 class="g-h3">White gold</h3>${bar([[75, "au", "Gold"], [13, "pd", "Palladium"], [12, "ag", "Silver, others"]])}<p>Palladium (or nickel) whitens gold, but not entirely: the alloy is a greyish or creamy white. So most white gold is plated with <strong>rhodium</strong>, a platinum-group metal, for its bright finish.</p></div>
+      <div class="gd-alloy"><h3 class="g-h3">Rose gold</h3>${bar([[75, "au", "Gold"], [20.5, "cu", "Copper"], [4.5, "ag", "Silver"]])}<p>Copper is the blush. The more of it, the redder the shade, and the alloy becomes a little harder. ISO 8654 names the standard shades, such as 3N (yellow) and 5N (red).</p></div>
     </div>
     <p class="g-small">Compositions are approximate: every refiner balances its own alloys, and nickel white golds exist alongside palladium ones. In the EU, nickel release from items in prolonged contact with the skin is restricted by law.</p>
     <aside class="gd-pt"><h3 class="g-h3">And platinum?</h3><p>Platinum is not gold. In jewellery it is usually stamped 950, naturally white, and roughly a third denser than 18K gold, so it feels heavier in the hand. It needs no plating; a scratch moves the metal rather than removing it, and a satin patina forms.</p></aside>
@@ -328,11 +328,11 @@ ${atelier("en")}
   </div>
 </section>
 ${F.html}
-<section class="g-wrap g-next">
+<div class="g-wrap"><section class="g-next">
   <p class="g-k">Continue</p>
   <p class="gd-next-links"><a href="@/gold-price/">Today’s gold price per gram ${arrow}</a><a href="@/gold-calculator/">Calculate what your piece is worth ${arrow}</a></p>
   <div class="g-acts"><a class="g-btn solid" href="@@/test59/#concierge">Book a Private Viewing</a><a class="g-btn" href="@@/test59/#collection">Discover the Collection</a></div>
-</section>
+</section></div>
 <p class="g-wrap g-small gd-src">Sources: <a href="https://www.gold.org/about-gold/gold-jewellery/gold-hallmarks" rel="noopener">World Gold Council — Gold hallmarks</a>; <a href="https://www.gov.uk/government/publications/hallmarking-guidance-notes" rel="noopener">UK Government — Hallmarking guidance</a>; <a href="https://hallmarkingconvention.org/en/country-profile/israel" rel="noopener">Hallmarking Convention — Israel</a>; <a href="https://uaelegislation.gov.ae/en/legislations/1056" rel="noopener">UAE Legislation — hallmarking of precious metals</a>. Reviewed December 2026.</p>
 </article>`;
 
@@ -406,7 +406,7 @@ function pricePage(L) {
   ], "Questions");
   const title = he ? "מחיר זהב לגרם היום: 24–14 קראט בשקלים | SILAVU" : "Gold Price per Gram Today: 24K–14K in AED & ILS | SILAVU";
   const description = he
-    ? "מחיר הזהב לגרם ולאונקיה היום ל־24, 22, 21, 18 ו־14 קראט בשקלים, בדירהם, בדולר ובאירו, עם מקור ושעת עדכון. שווי מתכת בלבד, לא מחיר תכשיט."
+    ? "מחיר הזהב לגרם ולאונקיה היום ל־24, 22, 21, 18 ו־14 קראט בשקלים, בדירהם, בדולר ובאירו, מתעדכן לאורך היום עם מקור ושעה. שווי מתכת בלבד, לא מחיר תכשיט."
     : "Today’s gold price per gram and per ounce for 24K, 22K, 21K, 18K and 14K in AED, ILS, USD and EUR, with source and update time. Metal value only.";
   const h1 = he ? "מחיר הזהב לגרם, היום" : "Gold price per gram, today";
   const body = he ? `${CSS}
@@ -444,7 +444,7 @@ function pricePage(L) {
     <div class="g-prose">
       <p><strong>מחיר הספוט</strong> מגיע מ־<bdi>gold-api.com</bdi>, שירות חינמי ללא מפתח, בדולרים לאונקיית טרוי, עם שעת העדכון שלו. הוא נשלף ישירות מהדפדפן שלכם מ־<bdi>api.gold-api.com/price/XAU</bdi>, ונשמר לדקה בלבד.</p>
       <p><strong>שערי החליפין</strong> לשקל ולאירו הם שערי הייחוס היומיים של הבנק המרכזי האירופי, דרך <bdi>Frankfurter</bdi>. <strong>הדירהם</strong> מחושב לפי שער ההצמדה הרשמי לדולר, 3.6725.</p>
-      <p class="gd-formula"><bdi dir="ltr">price per gram = USD per troy oz ÷ 31.1034768 × fineness ÷ 1000 × exchange rate</bdi></p>
+      <p class="gd-formula">מחיר לגרם = מחיר בדולר לאונקיית טרוי ÷ 31.1034768 × (טוהר ÷ 1000) × שער החליפין</p>
       <p>אם אחד המקורות אינו זמין, העמוד אומר זאת ואינו מציג מספר במקומו — לא מחיר ישן ולא הערכה.</p>
       <p><strong>למה אין גרף היסטורי?</strong> לא מצאנו מקור חינמי, אמין ופתוח לשימוש מהדפדפן בלי מפתח: נקודת ההיסטוריה של <bdi>gold-api.com</bdi> דורשת מפתח (וכל מפתח בדפדפן חשוף לכולם), מחירי הייחוס של <bdi>LBMA</bdi> מוגנים ברישיון, והחלופות החינמיות שבדקנו לא היו מעודכנות. גרף בלי מקור כזה היה מטעה, ולכן אין גרף.</p>
       <p>בקצרה על קראט: 24 קראט הם זהב טהור, 18 קראט — 75%, ‏14 קראט — ‎58.5%‎. <a href="@/he/gold/">ההסבר המלא על קראטים וחותמות</a>.</p>
@@ -452,11 +452,11 @@ function pricePage(L) {
   </div>
 </section>
 ${F.html}
-<section class="g-wrap g-next">
+<div class="g-wrap"><section class="g-next">
   <p class="g-k">המשך</p>
   <p class="gd-next-links"><a href="@/he/gold-calculator/">מחשבון שווי הזהב ${arrow}</a><a href="@/he/gold/">מה זה 18 קראט? ${arrow}</a></p>
   <div class="g-acts"><a class="g-btn solid" href="@@/test59/#concierge">שיחה עם מומחה תכשיטים</a></div>
-</section>
+</section></div>
 <p class="g-wrap g-small gd-src">המידע כללי ואינו ייעוץ פיננסי. מקורות: <a href="https://gold-api.com/terms" rel="noopener">gold-api.com — תנאי שימוש</a>; <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener">ECB — שערי ייחוס</a>; <a href="https://www.centralbank.ae/" rel="noopener">הבנק המרכזי של איחוד האמירויות</a>.</p>
 </article>` : `${CSS}
 <article class="gd gd-price">
@@ -501,11 +501,11 @@ ${F.html}
   </div>
 </section>
 ${F.html}
-<section class="g-wrap g-next">
+<div class="g-wrap"><section class="g-next">
   <p class="g-k">Continue</p>
   <p class="gd-next-links"><a href="@/gold-calculator/">The gold value calculator ${arrow}</a><a href="@/gold/">What does 18K mean? ${arrow}</a></p>
   <div class="g-acts"><a class="g-btn solid" href="@@/test59/#concierge">Speak to a Jewellery Specialist</a></div>
-</section>
+</section></div>
 <p class="g-wrap g-small gd-src">General information, not financial advice. Sources: <a href="https://gold-api.com/terms" rel="noopener">gold-api.com — terms</a>; <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener">ECB — euro reference rates</a>; <a href="https://www.centralbank.ae/" rel="noopener">Central Bank of the UAE</a>.</p>
 </article>`;
   return {
@@ -525,7 +525,7 @@ function calcTool(L) {
   <h2 class="gd-sr" id="gd-calc-h">${he ? "המחשבון" : "The calculator"}</h2>
   <div class="gd-c-in">
     <fieldset class="gd-f"><legend>${he ? "קראט" : "Karat"}</legend>
-      <div class="gd-kts gd-kts-c">${kts.map(([k, f]) => `<button type="button" data-kt="${k}" data-f="${f}" aria-pressed="${k === 18}">${he ? `${k} <small>קראט</small>` : `${k}K`}<em>${f}</em></button>`).join("")}<button type="button" data-kt="c" aria-pressed="false">${he ? "אחר" : "Other"}<em>‰</em></button></div>
+      <div class="gd-kts gd-kts-c">${kts.map(([k, f]) => `<button type="button" data-kt="${k}" data-f="${f}" aria-pressed="${k === 18}">${he ? k : `${k}K`}<em>${f}</em></button>`).join("")}<button type="button" data-kt="c" aria-pressed="false">${he ? "אחר" : "Other"}<em>‰</em></button></div>
       <label class="gd-fine"><span>${he ? "טוהר באלפיות" : "Fineness, parts per thousand"}</span><input type="number" inputmode="decimal" min="1" max="1000" step="0.1" value="750" data-fine></label>
     </fieldset>
     <label class="gd-w"><span>${he ? "משקל התכשיט" : "Weight of the piece"}</span><span class="gd-unit"><input type="number" inputmode="decimal" min="0" step="0.01" value="10" data-w aria-describedby="gd-w-h"><i>${he ? "גרם" : "g"}</i></span></label>
@@ -560,7 +560,7 @@ function calcPage(L) {
   ], "Questions");
   const title = he ? "מחשבון זהב: כמה שווה תכשיט הזהב שלכם? | SILAVU" : "Gold Value Calculator: What Is Your Gold Worth? | SILAVU";
   const description = he
-    ? "הזינו משקל וקראט וקבלו את שווי הזהב בתכשיט בשקלים, בדירהם, בדולר ובאירו לפי מחיר הספוט העדכני — וגם למה סוחרים משלמים פחות משווי המתכת."
+    ? "הזינו משקל וקראט וקבלו את שווי הזהב בתכשיט בשקלים, בדירהם, בדולר ובאירו לפי מחיר הספוט העדכני — וגם למה סוחרים משלמים בדרך כלל פחות משווי המתכת."
     : "Enter weight and karat to see the metal value of your gold in AED, ILS, USD or EUR at today’s spot price — and why dealers pay less than melt value.";
   const h1 = he ? "מחשבון שווי זהב" : "Gold value calculator";
   const ex = 10 * 0.75 * 3000 / 31.1034768;  // the worked example, done here so the page and the arithmetic agree
@@ -577,7 +577,7 @@ function calcPage(L) {
   <div class="g-wrap gd-cols">
     <h2 class="g-h2" id="gd-f">הנוסחה</h2>
     <div class="g-prose">
-      <p class="gd-formula"><bdi dir="ltr">value = grams × fineness ÷ 1000 × (USD per troy oz ÷ 31.1034768) × exchange rate</bdi></p>
+      <p class="gd-formula">שווי = משקל בגרמים × (טוהר ÷ 1000) × (מחיר בדולר לאונקיית טרוי ÷ 31.1034768) × שער החליפין</p>
       <p>הטוהר באלפיות הוא מה שמוטבע בחותמת: 750 ל־18 קראט, 585 ל־14 קראט. מחלקים את מחיר האונקיה ב־31.1034768, מספר הגרמים באונקיית טרוי, כדי לקבל מחיר לגרם.</p>
       <p><strong>דוגמה, לחישוב בלבד:</strong> אילו מחיר הספוט היה 3,000 דולר לאונקיה, ‏10 גרם זהב 18 קראט היו שווים <bdi dir="ltr">10 × 0.75 × 3,000 ÷ 31.1034768 = $${exS}</bdi>. המחשבון למעלה משתמש במחיר האמיתי של הרגע.</p>
     </div>
@@ -601,10 +601,10 @@ function calcPage(L) {
   </div>
 </section>
 ${F.html}
-<section class="g-wrap g-next">
+<div class="g-wrap"><section class="g-next">
   <p class="g-k">המשך</p>
   <p class="gd-next-links"><a href="@/he/gold-price/">מחיר הזהב לגרם היום ${arrow}</a><a href="@/he/gold/">קראט בזהב, בהסבר אחד ${arrow}</a></p>
-</section>
+</section></div>
 <p class="g-wrap g-small gd-src">המידע כללי ואינו ייעוץ פיננסי. מחיר: <a href="https://gold-api.com" rel="noopener">gold-api.com</a>; שערים: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener">ECB</a> דרך <a href="https://frankfurter.dev" rel="noopener">Frankfurter</a>; דירהם לפי ההצמדה, 3.6725.</p>
 </article>` : `${CSS}
 <article class="gd gd-calcp">
@@ -642,10 +642,10 @@ ${F.html}
   </div>
 </section>
 ${F.html}
-<section class="g-wrap g-next">
+<div class="g-wrap"><section class="g-next">
   <p class="g-k">Continue</p>
   <p class="gd-next-links"><a href="@/gold-price/">Today’s gold price per gram ${arrow}</a><a href="@/gold/">Gold karats, explained ${arrow}</a></p>
-</section>
+</section></div>
 <p class="g-wrap g-small gd-src">General information, not financial advice. Price: <a href="https://gold-api.com" rel="noopener">gold-api.com</a>; rates: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener">ECB</a> via <a href="https://frankfurter.dev" rel="noopener">Frankfurter</a>; dirham at the 3.6725 peg.</p>
 </article>`;
   return {

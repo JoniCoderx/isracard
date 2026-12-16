@@ -16,7 +16,7 @@
 html[dir="rtl"] .gd-more a:hover .g-arrow, html[dir="rtl"] .gd-next-links a:hover .g-arrow { transform: scaleX(-1) translateX(4px); }
 .gd .g-arrow { transition: transform .2s var(--ease); flex: none; }
 .gd-next-links { display: grid; gap: 6px; margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.9rem); font-weight: 300; }
-.gd-src { padding-top: 8px; padding-bottom: 24px; max-width: calc(var(--max) + 2 * var(--pad)); }
+.gd-src { padding-top: 8px; padding-bottom: 24px; }
 .gd-src a { color: var(--ink2); }
 .gd-formula { font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: .01em; overflow-wrap: anywhere; }
 .gd-prose-wide { max-width: none; }
@@ -76,6 +76,7 @@ html[lang="he"] .gd-dial span { letter-spacing: 0; font-size: 13px; }
   .gd-stage { margin: 0; aspect-ratio: 5 / 4; }
   .gd-panel { padding-top: 0; }
 }
+@media (min-width: 600px) and (max-width: 959px) { .gd-stage { aspect-ratio: 4 / 3; } }
 @media (min-width: 1800px) { .gd-stage { aspect-ratio: 16 / 11; } }
 
 /* ───────── the purity scale ───────── */
@@ -118,10 +119,12 @@ html[lang="he"] .gd-dial span { letter-spacing: 0; font-size: 13px; }
 .gd-bar span { position: relative; flex: 0 0 calc(var(--w) * 1%); }
 .gd-bar span + span { border-inline-start: 1px solid #000; }
 .gd-bar .au { background: var(--au); } .gd-bar .ag { background: var(--ag); } .gd-bar .cu { background: var(--cu); } .gd-bar .pd { background: var(--pd); }
-.gd-bar em { position: absolute; top: calc(100% + 10px); inset-inline-start: 0; font-style: normal; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); white-space: nowrap; }
-html[lang="he"] .gd-bar em { letter-spacing: 0; font-size: 12px; }
-.gd-bar span:last-child em { inset-inline-start: auto; inset-inline-end: 0; }
-.gd-bar span:nth-child(2):not(:last-child) em { top: calc(100% + 26px); }
+.gd-bar { margin-bottom: 14px; }
+.gd-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 18px !important; font-size: 13px; color: var(--ink3) !important; }
+.gd-leg span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.gd-leg i { width: 9px; height: 9px; display: inline-block; }
+.gd-leg i.au { background: var(--au); } .gd-leg i.ag { background: var(--ag); } .gd-leg i.cu { background: var(--cu); } .gd-leg i.pd { background: var(--pd); }
+.gd-leg b { font-weight: 300; color: var(--ink2); font-variant-numeric: tabular-nums; }
 .gd-pt { margin-top: clamp(48px, 6vw, 80px); padding-inline-start: clamp(18px, 3vw, 32px); border-inline-start: 1px solid var(--gold); max-width: 64ch; }
 .gd-pt p { margin: 0; color: var(--ink2); }
 .gd-colour .g-small { margin-top: 28px; max-width: 70ch; }
@@ -203,7 +206,8 @@ html[lang="he"] .gd-status b { letter-spacing: 0; font-size: 13px; }
 .gd-f { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
 .gd-f legend, .gd-w > span:first-child, .gd-fine > span { display: block; padding: 0; margin-bottom: 10px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
 html[lang="he"] .gd-f legend, html[lang="he"] .gd-w > span:first-child, html[lang="he"] .gd-fine > span { letter-spacing: 0; font-size: 13px; }
-.gd-kts-c button { display: grid; gap: 2px; place-items: center; padding: 8px 0; min-height: 60px; }
+.gd-kts-c { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.gd-kts-c button { min-width: 0; display: grid; gap: 2px; place-items: center; padding: 8px 0; min-height: 60px; }
 .gd-kts-c button em { font-style: normal; font-size: 10.5px; letter-spacing: .1em; color: var(--ink3); }
 .gd-fine { display: none; margin-top: 18px; }
 .gd-calc.custom .gd-fine { display: block; }
@@ -233,3 +237,16 @@ html[lang="he"] .gd-f legend, html[lang="he"] .gd-w > span:first-child, html[lan
 .gd-c-out .gd-status { margin-top: 8px; font-size: 13px; color: var(--ink3); }
 .gd-aside { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(18px, 3vw, 36px); }
 .gd-faq-sec .g-h2 { margin-bottom: 0; }
+
+/* phones and tablets: the metal and light choices sit right under the ring, so the change is seen as it happens */
+@media (max-width: 959px) {
+  .gd-panel { padding-top: 0; gap: 18px; }
+  .gd-metals { order: -3; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 0; border-bottom: 1px solid var(--line2); }
+  .gd-metals button { grid-template-columns: 1fr; justify-items: center; gap: 8px; min-height: 72px; padding: 12px 2px 10px; border-bottom: 0; text-align: center; }
+  .gd-metals button span { font-size: 13.5px; line-height: 1.25; }
+  .gd-metals button small { display: none; }
+  .gd-lights { order: -2; }
+  .gd-dial { order: -1; }
+  .gd-lnote { margin-top: -10px; }
+  .gd-ph { margin-top: 18px; }
+}

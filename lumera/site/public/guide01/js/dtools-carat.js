@@ -26,28 +26,35 @@ export function mount(root, ctx) {
     const c = +ct.value, W = Math.max(280, stage.clientWidth), px = cal.v, d = dims(shape, c);
     let h, body = "";
     if (view === "finger") {
-      const f = FINGERS[finger][0], H = Math.max(300, Math.min(520, 62 * px)); h = H;
+      const f = FINGERS[finger][0], H = Math.round(Math.max(240, Math.min(520, (W < 700 ? 44 : 62) * px))); h = H;
       const cx = W / 2, cy = H * 0.46, fwpx = f * px, gap = 2.2 * px;
       const fingerPath = (x, w, top) => `M${x - w / 2} ${H + 4}V${top + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w / 2} ${top + w / 2}V${H + 4}Z`;
-      const side = fwpx * 0.93, top0 = cy - 28 * px;
+      const side = fwpx * 0.93, top0 = cy - Math.min(28 * px, cy - 8);
       body += `<path class="fg side" d="${fingerPath(cx - fwpx / 2 - gap - side / 2, side, top0 + 6 * px)}"/><path class="fg side" d="${fingerPath(cx + fwpx / 2 + gap + side / 2, side * .9, top0 + 3 * px)}"/>`;
       body += `<path class="fg" d="${fingerPath(cx, fwpx, top0)}"/>`;
       body += `<rect class="band" x="${cx - fwpx / 2 - .4 * px}" y="${cy - 1.1 * px}" width="${fwpx + .8 * px}" height="${2.2 * px}" rx="${.6 * px}"/>`;
       body += stoneGroup(shape, cx, cy, d.w * px);
-      body += `<text class="dim" x="${cx}" y="${H - 14}" text-anchor="middle">${he ? "אצבע ברוחב" : "finger"} ${nf(f, 1)}${MM}</text>`;
+      const nw = fwpx * .62; body += `<path class="nail" d="M${cx - nw / 2} ${top0 + fwpx * .95}V${top0 + fwpx * .55}A${nw / 2} ${nw / 2} 0 0 1 ${cx + nw / 2} ${top0 + fwpx * .55}V${top0 + fwpx * .95}"/>`;
+      for (const yy of [cy + 9 * px, cy + 10 * px]) body += `<path class="crease" d="M${cx - fwpx * .3} ${yy}Q${cx} ${yy + 1.2 * px} ${cx + fwpx * .3} ${yy}"/>`;
+      body += rule(16, H - 20) + `<text class="dim" x="${W - 16}" y="${H - 14}" text-anchor="end">${he ? "אצבע ברוחב" : "finger"} ${nf(f, 1)}${MM}</text>`;
     } else {
-      const g = 4 * px, tot = ROW.reduce((s, r) => s + dims(shape, r).w * px, 0) + g * (ROW.length - 1);
-      const maxL = dims(shape, 5).l * px; h = Math.max(220, maxL + 90);
+      const g = 3 * px, tot = ROW.reduce((s, r) => s + dims(shape, r).w * px, 0) + g * (ROW.length - 1);
+      const maxL = dims(shape, 5).l * px; h = Math.max(220, maxL + 110);
       const W2 = Math.max(W, tot + 40); svg.style.width = W2 + "px";
-      let x = (W2 - tot) / 2; const base = h - 46;
+      let x = (W2 - tot) / 2; const base = h - 72;
       for (const r of ROW) { const dd = dims(shape, r), ww = dd.w * px, on = Math.abs(r - c) < 0.026;
         body += stoneGroup(shape, x + ww / 2, base - dd.l * px / 2, ww, on ? "dt-st on" : "dt-st");
         body += `<text class="dim${on ? " on" : ""}" x="${x + ww / 2}" y="${base + 22}" text-anchor="middle">${nf(r, r < 1 && r !== .5 ? 2 : r % 1 ? 1 : 0)}</text>`; x += ww + g; }
+      body += rule(Math.max(16, (W2 - tot) / 2), h - 18);
       svg.setAttribute("viewBox", `0 0 ${W2} ${h}`); svg.setAttribute("width", W2); svg.setAttribute("height", h); svg.innerHTML = body;
       readout(c, d); return;
     }
     svg.style.width = ""; svg.setAttribute("viewBox", `0 0 ${W} ${h}`); svg.setAttribute("width", W); svg.setAttribute("height", h); svg.innerHTML = body;
     readout(c, d);
+  }
+  function rule(x, y) { // a 10 mm scale bar, so the scale is always stated
+    const L = 10 * cal.v; let t = `<path class="rule" d="M${x} ${y - 5}V${y}H${x + L}V${y - 5}M${x + L / 2} ${y - 3}V${y}"/>`;
+    return t + `<text class="dim" x="${x}" y="${y + 14}">10${MM}</text>`;
   }
   function readout(c, d) {
     ctO.textContent = nf(c, 2) + CT; q("ct").textContent = nf(c, 2) + CT; q("name").textContent = NAMES[shape][he ? 1 : 0];

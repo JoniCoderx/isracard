@@ -21,7 +21,7 @@ function outlineH(kind) {
   const pts = [];
   for (let i = 0; i < 96; i++) {
     const a = (i / 96) * TAU, c = Math.cos(a), s = Math.sin(a);
-    if (kind === "cushion") { const e = 0.62; pts.push([Math.sign(c) * Math.pow(Math.abs(c), e) * 0.5, Math.sign(s) * Math.pow(Math.abs(s), e) * 0.5]); }
+    if (kind === "cushion") { const e = 0.72; pts.push([Math.sign(c) * Math.pow(Math.abs(c), e) * 0.5, Math.sign(s) * Math.pow(Math.abs(s), e) * 0.5]); }
     else pts.push([c * 0.5, s * 0.5]);
   }
   return { pts, H: (ux, uz) => { let m = -1e9; for (const [a, b] of pts) m = Math.max(m, a * ux + b * uz); return m; } };
@@ -67,7 +67,7 @@ function buildCut(name) {
 /* ───────────── colour helpers ───────────── */
 const hex = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
 const lin = (c) => c.map((v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
-const toSig = (h, k = 1.2) => lin(hex(h)).map((v) => -Math.log(Math.min(0.985, Math.max(0.006, v))) * k);
+const toSig = (h, k = 0.7) => lin(hex(h)).map((v) => -Math.log(Math.min(0.985, Math.max(0.006, v))) * k);
 const mixA = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const rgbCss = (c) => `rgb(${c.map((v) => Math.round(Math.max(0, Math.min(1, v)) * 255)).join(",")})`;
 
@@ -85,22 +85,23 @@ uniform vec3 uBody, uOver; uniform vec4 uOp; uniform vec2 uHue;
 out vec4 oC;
 const vec3 SP[9] = vec3[9](vec3(0.55,0.72,0.42), vec3(-0.62,0.66,0.42), vec3(0.2,0.55,0.81), vec3(-0.3,0.82,-0.48), vec3(0.78,0.4,-0.48),
   vec3(-0.8,0.35,-0.48), vec3(0.05,0.93,0.36), vec3(0.42,0.3,0.86), vec3(-0.45,0.25,0.86));
-vec3 lcol(){ return mix(vec3(1.0,0.995,1.01), vec3(1.0,0.76,0.5), uLight); }
-vec3 env(vec3 d){
+vec3 lcol(){ return mix(vec3(1.0,0.995,1.01), vec3(1.0,0.86,0.68), uLight); }
+vec3 env(vec3 d, float sp){
   // a light tent: a soft bright dome, a pale floor, two strips and a back strip, and small hard lights for sparkle
   float v = 0.03;
-  v += 0.42 * smoothstep(-0.45, 0.05, d.y);                                    // floor and walls
-  v += 0.75 * smoothstep(0.0, 0.75, d.y);                                      // the dome
+  v += 0.3 * smoothstep(-0.45, 0.05, d.y);                                    // floor and walls
+  v += 0.5 * smoothstep(0.0, 0.75, d.y);                                      // the dome
   v += 1.5 * smoothstep(0.9, 0.95, d.y);                                       // the overhead softbox
   vec2 h = normalize(d.xz + 1e-5);
   float band = smoothstep(0.5, 0.38, abs(d.y - 0.22));
   v += 1.5 * band * smoothstep(0.982, 0.993, dot(h, normalize(vec2(-0.9, 0.42))));   // strip, left
   v += 1.3 * band * smoothstep(0.982, 0.993, dot(h, normalize(vec2(0.92, 0.36))));   // strip, right
   v += 1.0 * smoothstep(0.16, 0.1, abs(d.y - 0.32)) * smoothstep(0.94, 0.97, dot(h, vec2(0.0, -1.0)));  // a long back strip
-  for (int i = 0; i < 9; i++) v += 9.0 * pow(max(dot(d, normalize(SP[i])), 0.0), 2600.0);      // small hard lights: the sparkle
+  if (sp > 0.5) for (int i = 0; i < 9; i++) v += 9.0 * pow(max(dot(d, normalize(SP[i])), 0.0), 2600.0);      // small hard lights: the sparkle
   return v * lcol();
 }
-vec3 envW(vec3 d){ return env(uM * d); }
+vec3 envW(vec3 d){ return env(uM * d, 1.0); }
+vec3 envS(vec3 d){ return env(uM * d, 0.0); }
 float fres(float c, float f0){ c = clamp(c, 0.0, 1.0); return f0 + (1.0 - f0) * pow(1.0 - c, 5.0); }
 vec4 PL(int row, int i){ return texelFetch(uPl, ivec2(i, row), 0); }
 vec3 sig(vec3 d){ return uS0 * d.x * d.x + uS1 * d.y * d.y + uS2 * d.z * d.z; }
@@ -152,16 +153,17 @@ float h31(vec3 p){ p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz +
 vec3 h33(vec3 p){ return vec3(h31(p), h31(p + 17.1), h31(p + 41.7)); }
 vec3 hue(float h){ return clamp(abs(fract(h + vec3(0.0, 2.0/3.0, 1.0/3.0)) * 6.0 - 3.0) - 1.0, 0.0, 1.0); }
 vec3 poc(vec3 p, vec3 hv){
+  p += 0.32 * sin(p.yzx * 1.9 + 1.3);                                  // patches with soft, irregular boundaries
   vec3 g = floor(p), f = fract(p); float d1 = 9.0, d2 = 9.0; vec3 id = vec3(0.0);
   for (int z = -1; z <= 1; z++) for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++){
     vec3 o = vec3(x, y, z), r = o + h33(g + o) * 0.85 - f; float d = dot(r, r);
     if (d < d1){ d2 = d1; d1 = d; id = g + o; } else if (d < d2) d2 = d; }
   vec3 rn = h33(id * 1.7 + 3.0), ax = normalize(rn * 2.0 - 1.0);
   float c = dot(hv, ax);
-  float flash = pow(max(0.0, sin(TAU_ * (c * 1.25 + rn.x))), 4.0);
-  float edge = smoothstep(0.0, 0.18, sqrt(d2) - sqrt(d1));
-  float hh = mix(uHue.x, uHue.y, fract(rn.y + c * 0.9));
-  return mix(vec3(1.0), hue(hh), 0.82) * flash * mix(0.35, 1.0, edge) * (0.45 + 0.55 * rn.z);
+  float flash = pow(max(0.0, sin(TAU_ * (c * 1.1 + rn.x))), 7.0);    // each patch lights up only at its own angle
+  float edge = smoothstep(0.0, 0.5, sqrt(d2) - sqrt(d1));
+  float hh = mix(uHue.x, uHue.y, fract(rn.y + c * 0.7));
+  return mix(vec3(1.0), hue(hh), 0.68) * flash * edge * (0.35 + 0.65 * rn.z);
 }
 vec4 cab(vec3 ro, vec3 rd, int pearl){
   vec3 E = pearl == 1 ? vec3(0.8) : vec3(0.64, 0.4, 0.84);
@@ -176,15 +178,22 @@ vec4 cab(vec3 ro, vec3 rd, int pearl){
   vec3 n = normalize(p / (E * E)), v = -rd;
   float nv = max(dot(n, v), 0.0);
   vec3 up = transpose(uM) * vec3(0.0, 1.0, 0.0);
-  vec3 refl = envW(reflect(rd, n));
-  float dif = 0.18 + 0.62 * pow(0.5 + 0.5 * dot(n, up), 1.6);
+  vec3 rf = reflect(rd, n);
+  vec3 refl = envW(rf);
+  if (pearl == 1){
+    // nacre is not a mirror: the broad surroundings blur, the small hard lights stay sharp
+    vec3 t1 = normalize(cross(rf, vec3(0.31, 0.95, 0.07))), t2 = cross(rf, t1);
+    vec3 soft = (envS(normalize(rf + 0.32 * t1)) + envS(normalize(rf - 0.32 * t1)) + envS(normalize(rf + 0.32 * t2)) + envS(normalize(rf - 0.32 * t2))) * 0.25;
+    refl = mix(soft, refl, 0.3);
+  }
+  float dif = 0.12 + 0.75 * pow(0.5 + 0.5 * dot(n, up), 2.0);
   vec3 L = lcol();
   if (pearl == 1){
     float F = fres(nv, 0.05);
     vec3 body = uBody * dif * L;
     body = mix(body, uOver * dif * L, 0.55 * pow(1.0 - nv, 1.4));       // the overtone, strongest towards the edge
     body += hue(fract(nv * 1.6 + 0.55)) * 0.05 * uOp.y * pow(1.0 - nv, 2.0) * L;   // a little orient
-    vec3 col = body + refl * (0.06 + F * 0.9) * uOp.x;                 // lustre: sharp reflections on a soft body
+    vec3 col = body + refl * (0.05 + F * 0.75) * uOp.x;                 // lustre: sharp reflections on a soft body
     return vec4(col, 1.0);
   }
   float F = fres(nv, 0.034);
@@ -237,7 +246,7 @@ function createViewer(host, opts) {
     // everything the shader needs for one stone and variety, at a given light (0 daylight, 1 incandescent)
     const c0 = v.c || "#d0d0d0";
     const pleo = v.alex ? (light > 0.5 ? [v.alex, v.alex, v.alexP || v.alex] : [c0, c0, v.cP || c0]) : (v.p || [c0, c0, c0]);
-    const k = v.ab || 1.2;
+    const k = v.ab || 0.7;
     return {
       ior: v.ior || stone.ior, disp: v.disp != null ? v.disp : stone.disp,
       s0: toSig(pleo[0], k), s1: toSig(pleo[1], k), s2: toSig(pleo[2], k),

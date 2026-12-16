@@ -1,7 +1,7 @@
 /* SILAVU Guide — gold-calculator/: purity × weight × the live spot price → the melt value of the gold, in USD, ILS,
    EUR and AED. value = net grams × (fineness ÷ 1000) × (USD per troy ounce ÷ 31.1034768) × rate. Diamonds and other stones
    are not gold: their weight (1 carat = 0.2 g) can be taken off first. The price is the same real feed as gold-price/. */
-import { getPrices, meltValue, rates, money, when, day, OZ, AED_PEG, CURRENCIES } from "./gold-data.js";
+import { getPrices, meltValue, rates, money, when, whenHTML, day, OZ, AED_PEG, CURRENCIES } from "./gold-data.js";
 
 const S = {
   en: {
@@ -9,7 +9,7 @@ const S = {
     fail: "The live gold price is unavailable right now, so no value is shown. The gold content above is still exact.",
     lastOk: (t) => ` Last successful update in this session: ${t}.`,
     spot: (p, t) => `Spot gold ${p} per troy ounce, updated ${t}.`, fx: (d) => `ECB rates of ${d}; AED at the ${AED_PEG} peg.`, fxna: "ECB rates unavailable: ILS and EUR hidden.",
-    pure: (g) => `${g} g of fine gold`, stonesOver: "The stones weigh as much as the piece: check the figures.",
+    pure: (g) => `${g} g of fine gold`, badFine: "Enter a fineness between 1 and 1000.", stonesOver: "The stones weigh as much as the piece: check the figures.",
     net: (g) => `Net metal: ${g} g`,
   },
   he: {
@@ -17,7 +17,7 @@ const S = {
     fail: "מחיר הזהב העדכני אינו זמין כרגע, ולכן לא מוצג שווי. תכולת הזהב שלמעלה עדיין מדויקת.",
     lastOk: (t) => ` העדכון המוצלח האחרון בביקור הזה: ${t}.`,
     spot: (p, t) => `מחיר ספוט ${p} לאונקיית טרוי, עודכן ${t}.`, fx: (d) => `שערי הבנק המרכזי האירופי מ־${d}; דירהם לפי ההצמדה (${AED_PEG}).`, fxna: "שערי החליפין אינם זמינים: שקל ואירו מוסתרים.",
-    pure: (g) => `${g} גרם זהב טהור`, stonesOver: "משקל האבנים שווה למשקל התכשיט או גדול ממנו: בדקו את הנתונים.",
+    pure: (g) => `${g} גרם זהב טהור`, badFine: "הזינו טוהר בין 1 ל־1000.", stonesOver: "משקל האבנים שווה למשקל התכשיט או גדול ממנו: בדקו את הנתונים.",
     net: (g) => `משקל מתכת נטו: ${g} גרם`,
   },
 };
@@ -50,7 +50,7 @@ export function mountCalc(el, lang) {
     const okW = g > 0, okF = fine > 0 && fine <= 1000;
     const r = okW && okF ? compute(g, ct, fine) : null, bad = r && r.net <= 0;
     q("[data-net]").textContent = r && ct > 0 ? (bad ? s.stonesOver : s.net(num(r.net, lang))) : "";
-    q("[data-pure]").textContent = r && !bad ? s.pure(num(r.pure, lang, 4)) : (okW ? "" : s.enter);
+    q("[data-pure]").textContent = r && !bad ? s.pure(num(r.pure, lang, 4)) : (!okW ? s.enter : !okF ? s.badFine : "");
     const R = rates(data);
     qa("[data-v]").forEach((n) => { const c = n.dataset.v;
       const v = r && !bad ? meltValue(data, r.net, fine, c) : null;
@@ -66,7 +66,7 @@ export function mountCalc(el, lang) {
     const st = q("[data-status]");
     if (!data) st.textContent = s.loading;
     else if (!data.gold) st.textContent = s.fail + (data.last ? s.lastOk(when(data.last, lang)) : "");
-    else st.innerHTML = `${s.spot(`<bdi>${money(data.gold.usdOz, "USD", lang)}</bdi>`, `<time datetime="${new Date(data.gold.at).toISOString()}">${when(data.gold.at, lang)}</time>`)} ${data.fx ? s.fx(day(data.fx.date, lang)) : s.fxna}`;
+    else st.innerHTML = `${s.spot(`<bdi>${money(data.gold.usdOz, "USD", lang)}</bdi>`, whenHTML(data.gold.at, lang))} ${data.fx ? s.fx(day(data.fx.date, lang)) : s.fxna}`;
     el.dataset.state = !data ? "loading" : data.gold ? "live" : "down";
   }
   async function load(force) {
