@@ -496,7 +496,7 @@ function rzBody(lang) {
     <li><a href="https://www.gia.edu/emerald-care-cleaning" rel="noopener">GIA, Emerald</a> · <a href="https://www.gia.edu/opal-care-cleaning" rel="noopener">Opal</a> · <a href="https://www.gia.edu/tanzanite-care-cleaning" rel="noopener">Tanzanite care</a> ${t("(heat sensitivity)", "(רגישות לחום)")}</li>
     <li><a href="https://www.bluenile.com/blog/diamonds-jewelry/rhodium-plating-guide" rel="noopener">Blue Nile, Rhodium plating guide</a></li>
   </ul>
-  <p class="g-small">${t("General information, checked in December 2026. What is possible for a particular ring depends on its construction and condition; this page describes common practice, not a SILAVU service.", "מידע כללי, נבדק בדצמבר 2026. מה שאפשרי לטבעת מסוימת תלוי במבנה ובמצב שלה; העמוד מתאר נוהג מקובל ולא שירות של <bdi>SILAVU</bdi>.")}</p>
+  <p class="g-small">${t("General information, checked in December 2026. What is possible for a particular ring depends on its construction and condition; this page describes common practice for information only; SILAVU does not offer ring resizing.", "מידע כללי, נבדק בדצמבר 2026. מה שאפשרי לטבעת מסוימת תלוי במבנה ובמצב שלה; העמוד מתאר נוהג מקובל, לשם מידע בלבד; <bdi>SILAVU</bdi> אינו מציע שירות שינוי מידה.")}</p>
 </footer>
 </article>`;
   return { body, ld };
