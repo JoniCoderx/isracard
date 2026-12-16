@@ -309,7 +309,7 @@ export function createStudio(canvas, opt = {}) {
   const pool = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshBasicMaterial({ map: poolTex, toneMapped: false, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.35 })); pool.rotation.x = -Math.PI / 2; pool.scale.setScalar(0.3); scene.add(pool);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, opacity: 0.9 })); shadow.rotation.x = -Math.PI / 2; scene.add(shadow); if (LIGHT) { shadow.material.opacity = 0.1; }
 
-  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: phone ? 2 : 4 }));
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: phone ? 0 : 4 })  /* test55: no multisampling on phones (on an iPhone it made every frame far slower) */);
   const rpass = new RenderPass(scene, camera); composer.addPass(rpass);
   const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.13, 0.24, 0.975); composer.addPass(bloom); if (LIGHT) bloom.enabled = false;
   composer.addPass(new OutputPass());
@@ -423,7 +423,7 @@ export function createStudio(canvas, opt = {}) {
   function flyTo(pos, target, dur = 1.2) { fly = { t0: performance.now() / 1000, dur, p0: camera.position.clone(), p1: pos.clone(), q0: controls.target.clone(), q1: target.clone() }; }
   /* while a finger is turning it on a phone, the piece is drawn at a lower resolution; full again the moment it rests */
   let dragLow = false, restT = 0;
-  controls.addEventListener("start", () => { fly = null; if (phone && !dragLow && dpr > 2) { dragLow = true; renderer.setPixelRatio(Math.max(MIN, Math.min(2, dpr))); resize(); } clearTimeout(restT); });
+  controls.addEventListener("start", () => { fly = null; if (phone && !dragLow && dpr > MIN + .01) { dragLow = true; renderer.setPixelRatio(MIN); resize(); } clearTimeout(restT); });
   controls.addEventListener("end", () => { if (!dragLow) return; clearTimeout(restT); restT = setTimeout(() => { dragLow = false; renderer.setPixelRatio(dpr); resize(); needRender = true; }, 260); });
 
   const hooks = [];
@@ -435,8 +435,18 @@ export function createStudio(canvas, opt = {}) {
      the fire, then a bounce; if it is fast again, they come back. Nothing is touched while the piece is still. */
   let dpr = DPR, fts = [], lastT = 0, still = 0, settleUp = 0;
   function adapt(now) {
-    const dt = lastT ? now - lastT : 0; lastT = now; if (!dt || dt > 0.25) return;
-    fts.push(dt); if (fts.length < 40) return; const avg = fts.reduce((a, b) => a + b, 0) / fts.length; fts = [];
+    /* test55: frames slower than a quarter second used to be ignored, so a device that slow never stepped down at all
+       (the builder looked frozen); now a very slow start is answered within a few frames, straight to the floor */
+    const dt = lastT ? now - lastT : 0; lastT = now; if (!dt || dt > 2) return;
+    fts.push(dt);
+    if (fts.length >= 6) { const a6 = fts.reduce((a, b) => a + b, 0) / fts.length;
+      if (a6 > 0.055) { fts = [];
+        if (dpr > MIN + .01) { dpr = MIN; renderer.setPixelRatio(dpr); resize(); }
+        else if (QU.disp.value > 0) QU.disp.value = 0;
+        else if (QU.bounces.value > 2) QU.bounces.value = 2;
+        else if (dpr > 1.01) { dpr = 1; renderer.setPixelRatio(dpr); resize(); }
+        return; } }
+    if (fts.length < 40) return; const avg = fts.reduce((a, b) => a + b, 0) / fts.length; fts = [];
     if (avg > 0.026) {
       /* test47: the stones' fire is what makes them read as diamonds; a slow device gives up sharpness and a bounce first */
       if (dpr > Math.max(1.26, MIN + .01)) { dpr = Math.max(Math.max(1.25, MIN), dpr - 0.25); renderer.setPixelRatio(dpr); resize(); }
