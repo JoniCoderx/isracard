@@ -53,7 +53,8 @@ let inflight = null;
 /* → { gold: {usdOz, at, url} | null, fx: {EUR, ILS, date, url} | null, fetchedAt, cached, last } */
 export function getPrices(force = false) {
   const c = ss.get(KEY);
-  if (!force && c && c.gold && Date.now() - c.fetchedAt < TTL) return Promise.resolve({ ...c, cached: true, last: ss.get(LAST) });
+  /* a manual refresh still waits 15 s between real requests: the feed itself only moves every ~30 s */
+  if (c && c.gold && Date.now() - c.fetchedAt < (force ? 15000 : TTL)) return Promise.resolve({ ...c, cached: true, last: ss.get(LAST) });
   if (inflight) return inflight;
   inflight = Promise.allSettled([fetchGold(), fetchFx()]).then(([g, f]) => {
     const out = { gold: g.status === "fulfilled" ? g.value : null, fx: f.status === "fulfilled" ? f.value : null, fetchedAt: Date.now(), cached: false };
