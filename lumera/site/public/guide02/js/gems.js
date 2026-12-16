@@ -401,7 +401,7 @@ void main(){
   function frame(now) {
     S.raf = 0;
     if (!S.alive || !S.ready || !S.vis || !S.P || !S.css) return;
-    const dt = Math.min(0.05, S.last ? (now - S.last) / 1000 : 1 / 60); S.last = now;
+    const dt = Math.min(0.1, S.last ? (now - S.last) / 1000 : 1 / 60); S.last = now;
     const moving = step(dt, now) || S.drag;
     draw();
     if (!S.first) { S.first = true; post({ t: "first" }); }
@@ -565,8 +565,8 @@ function params(v, stone, light) {
   // the colour the stone throws: its own body colour; for the opals, the play-of-colour's middle hue
   let glow = v.alex && light > 0.5 ? lin(hex(v.alex)) : lin(hex(c0));
   if (cut === "pearl") glow = body.map((x) => x * 0.5);
-  else if (cut === "cab") glow = v.k === "white" ? [0.25, 0.42, 0.5] : [0.12, 0.42, 0.36];
-  const mx = Math.max(...glow, 1e-3); glow = glow.map((x) => (x / mx) * 0.9);
+  else if (cut === "cab") glow = v.k === "white" ? [0.12, 0.2, 0.24] : [0.06, 0.2, 0.17];
+  if (cut !== "cab" && cut !== "pearl") { const mx = Math.max(...glow, 1e-3); glow = glow.map((x) => (x / mx) * 0.9); }
   return [v.ior || stone.ior, v.disp != null ? v.disp : stone.disp, v.exp || 1.0,
     ...toSig(pleo[0], k), ...toSig(pleo[1], k), ...toSig(pleo[2], k), ...body, ...over,
     ...(v.op || [5.5, 1, 0, 0]), ...(v.hue || [0, 1]), ...glow];
@@ -612,7 +612,7 @@ function createRibbon(wrap, stops, onTravel, onSelect) {
     cv.width = w; cv.height = h; const c = cv.getContext("2d"), img = c.createImageData(w, h), px = img.data;
     const mid = (h - 1) / 2, core = Math.max(1, 1.1 * d), halo = h * 0.2;
     const prof = new Float32Array(h);
-    for (let y = 0; y < h; y++) { const t = Math.abs(y - mid); prof[y] = Math.exp(-(t * t) / (2 * core * core)) * 1.15 + Math.exp(-(t * t) / (2 * halo * halo)) * 0.24; }
+    for (let y = 0; y < h; y++) { const t = Math.abs(y - mid); prof[y] = Math.exp(-(t * t) / (2 * core * core)) * 1.15 + Math.exp(-(t * t) / (2 * halo * halo)) * 0.11; }
     for (let x = 0; x < w; x++) {
       const L = lum(colourAt(x / (w - 1)));
       // the ends dissolve rather than stop
