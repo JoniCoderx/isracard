@@ -18,6 +18,7 @@ import { designerPage } from "./designer69.mjs";
 import { guide69 } from "./guide69.mjs";
 import { prune } from "./prune69.mjs";
 import { builder69 } from "./builder69.mjs";
+import { perf69 } from "./perf69.mjs";
 import { WM_CSS } from "./wm69.mjs";
 import { CANON, ROBOTS, PAGE, SLUG, slug, orgGraph, ld, forward, lpath } from "./seo69.mjs";
 import { heText, heHtmlTag, langScript, hreflang } from "./he69.mjs";
@@ -113,6 +114,7 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
     h = h.slice(0, i0) + hd + h.slice(i1); }
   const dir = path.join(outDir, "test69"); fs.mkdirSync(dir, { recursive: true });
   if (!process.env.T69_OLDBUILDER) h = builder69(h, outDir, root);
+  if (!process.env.T69_NOPERF) h = perf69(h);
   const hOut = process.env.T69_NOPRUNE ? h : await prune(h, { outDir, root });
   fs.writeFileSync(path.join(dir, "index.html"), hOut); console.log("preview written: test69");
 
