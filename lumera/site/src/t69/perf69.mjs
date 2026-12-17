@@ -46,8 +46,25 @@ export function perf69(h) {
      pixel comes into view (its first frame is drawn on the next frame, before anyone could notice). */
   must(`kick(); }, { rootMargin: "100px 0px" }).observe(sec);
   document.addEventListener("visibilitychange", function () { if (document.hidden) { vis = false; return; } var r = sec.getBoundingClientRect(); vis = r.bottom > -100 && r.top < innerHeight + 100;`,
-    `kick(); }, { rootMargin: "0px" }).observe(sec);
+    `kick(); }, { rootMargin: "-1px 0px" }).observe(sec);
   document.addEventListener("visibilitychange", function () { if (document.hidden) { vis = false; return; } var r = sec.getBoundingClientRect(); vis = r.bottom > 0 && r.top < innerHeight;`);
+  /* 6 (traces, 17 Dec): an observer counts a section that only touches the screen's edge as seen, and this one begins
+     exactly at the bottom of the first screen, so the sky ran unseen from the first second (the -1px above). And it
+     asked for a new frame on every frame, also while it draws nothing (during a scroll, and between its drawings,
+     which are at least 32 ms apart when nothing moves): each such frame made the browser commit all of the page's
+     layers again (530 commits in the first 10 s). It now asks for a frame only when it will draw: the same
+     drawings at the same moments, so it looks exactly as before. */
+  /* the sky is there before it is seen (as when it drew unseen): one drawing as it comes within half a screen, and
+     its first frame on view is drawn at once, also during a scroll */
+  must(`    if (!(now - scrolled < 180 && !P.on) && (busy || now - last >= 32)) {`, `    if (!(now - scrolled < 180 && !P.on && last) && (busy || now - last >= 32)) {`);
+  must(`kick(); }, { rootMargin: "-1px 0px" }).observe(sec);`, `kick(); }, { rootMargin: "-1px 0px" }).observe(sec);
+  new IntersectionObserver(function (es) { if (!es[0].isIntersecting || vis || reduce || document.hidden) return; if (!W) size(); requestAnimationFrame(function () { if (!vis && W) { T += .016; draw(.016); } }); }, { rootMargin: "50% 0px" }).observe(sec);`);
+  must(`    if (vis && !reduce) raf = requestAnimationFrame(frame); else last = 0; }
+  function kick() { if (!raf && vis && !reduce) raf = requestAnimationFrame(frame); }`,
+    `    if (!vis || reduce) { last = 0; return; }
+    var wait = now - scrolled < 180 && !P.on ? 181 - (now - scrolled) : busy ? 0 : last + 22 - performance.now();
+    if (wait > 0) { raf = -1; setTimeout(function () { raf = 0; kick(); }, wait); } else raf = requestAnimationFrame(frame); }
+  function kick() { if (!raf && vis && !reduce) raf = requestAnimationFrame(frame); }`);
   /* 2 */
   h = h.replace("</head>", `<style>/* perf69: the VOW pulse only while its dot is shown */ #pan54 .v68:not(.ready) .v68dot::after, #pan54 .v68.open .v68dot::after { animation: none; }
 /* perf69: the old builder, already invisible, is not rendered */ #build-old.old21 { display: none !important; }</style></head>`);
