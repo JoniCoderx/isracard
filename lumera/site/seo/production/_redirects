@@ -9,3 +9,11 @@
 /pieces/cadence/   /jewellery/cadence-diamond-tennis-bracelet/   301
 /collection/       /jewellery/                                   301
 /guide02/*         /guide/:splat                                 301
+/he/pieces/knot/    /he/jewellery/moment-white-gold-bracelet/        301
+/he/pieces/ring/    /he/jewellery/icon-diamond-ring/                 301
+/he/pieces/pave/    /he/jewellery/soul-diamond-necklace/             301
+/he/pieces/aura/    /he/jewellery/aura-diamond-earrings/             301
+/he/pieces/promise/ /he/jewellery/promise-baguette-engagement-ring/  301
+/he/pieces/blush/   /he/jewellery/blush-pink-sapphire-eternity-ring/ 301
+/he/pieces/cadence/ /he/jewellery/cadence-diamond-tennis-bracelet/   301
+/he/collection/    /he/jewellery/                                301

@@ -32,8 +32,11 @@ export async function guide69({ root, outDir, PIECES }) {
   for (const d of ["assets", "js"]) fs.cpSync(path.join(root, "public/guide02", d), path.join(out, d), { recursive: true });
   const shown = shownPieces(PIECES), byId = Object.fromEntries(shown.map(p => [p.id, p]));
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-  const fixLd = j => { const walk = o => { if (Array.isArray(o)) return o.map(walk); if (o && typeof o === "object") {
+  /* the house's entity, and the house at the head of every breadcrumb (SILAVU › The Guide › …) */
+  const fixLd = (j, he) => { const walk = o => { if (Array.isArray(o)) return o.map(walk); if (o && typeof o === "object") {
       if (o["@type"] === "Organization" && o.name === "SILAVU") return { "@type": "Organization", "@id": ORG_ID, "name": "SILAVU" };
+      if (o["@type"] === "BreadcrumbList" && Array.isArray(o.itemListElement)) o.itemListElement = [{ "@type": "ListItem", "position": 1, "name": "SILAVU", "item": CANON + (he ? "/he/" : "/") }]
+        .concat(o.itemListElement.map((e, i) => Object.assign({}, e, { position: i + 2 })));
       for (const k of Object.keys(o)) o[k] = walk(o[k]); } return o; }; return walk(j); };
   const post = (html, p) => {
     const he = p.lang === "he", depth = p.path.split("/").filter(Boolean).length, site = ("../".repeat(depth) || "./") + "../";
@@ -45,7 +48,7 @@ export async function guide69({ root, outDir, PIECES }) {
       /* the house's pages in the reader's language; "Design your bracelet" opens the designer's own page */
       .replace(/(href=")((?:\.\/)?(?:\.\.\/)+)test69\/#build"/g, `$1$2${H}design-your-tennis-bracelet/"`)
       .replace(/(href=")((?:\.\/)?(?:\.\.\/)+)test69\/(?!he\/)/g, `$1$2${H}`)
-      .replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, j, b) => { try { return a + JSON.stringify(fixLd(JSON.parse(j))).replace(/</g, "\\u003c") + b; } catch (e) { return m; } });
+      .replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, j, b) => { try { return a + JSON.stringify(fixLd(JSON.parse(j), he)).replace(/</g, "\\u003c") + b; } catch (e) { return m; } });
     const key = he ? p.path.replace(/^he\//, "") : p.path, rel = REL[key];
     if (rel) {
       const item = id => {
