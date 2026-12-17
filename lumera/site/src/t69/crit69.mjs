@@ -25,7 +25,12 @@ export async function crit69(h, { outDir, root, dir, mode = "body" }) {
   const styles = [...head.matchAll(/<style[^>]*>([\s\S]*?)<\/style>\n?/g)];
   if (styles.length < 5) throw new Error("crit69: head styles not found");
   const parts = [fs.readFileSync(bundleFile, "utf8"), ...styles.map(m => m[1])];
-  const full = parts.join("\n");
+  /* the file lives in test69/: every relative url() is re-pointed from where its rule used to be read (the bundle in
+     assets/, the head rules from the site root, through the page's <base>) */
+  const rebase = (css, from) => css.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, (m, q, u) => {
+    if (/^(data:|https?:|\/\/|\/|#|about:|blob:)/i.test(u)) return m;
+    const abs = path.posix.normalize(path.posix.join(from, u)); return "url(" + q + path.posix.relative("test69", abs) + q + ")"; });
+  const full = [rebase(parts[0], path.posix.dirname(lm[1])), ...parts.slice(1).map(p => rebase(p, "."))].join("\n");
   const parse = css => { for (let t = 0; t < 30; t++) { try { return postcss.parse(css); } catch (e) { if (!e.line) throw e; const L = css.split("\n"); L[e.line - 1] = L[e.line - 1].slice(0, e.column - 1) + " " + L[e.line - 1].slice(e.column); css = L.join("\n"); } } throw new Error("crit69: unparsable CSS"); };
   const used = new Set();
   const roots = parts.map(css => { const r = parse(css);
@@ -47,11 +52,19 @@ export async function crit69(h, { outDir, root, dir, mode = "body" }) {
   const name = `site69.${hash}.css`; fs.writeFileSync(path.join(dir, name), full);
   head = head.replace(lm[0], "");
   let first = true; head = head.replace(/<style[^>]*>[\s\S]*?<\/style>\n?/g, () => { if (!first) return ""; first = false; return "<style>" + crit + "</style>\n"; });
-  const href = (h.includes('<base href="../">') ? "test69/" : "") + name;
+  const href = (/<base href="(\.\.\/)+">/.test(h) ? "test69/" : "") + name;
   let out = head + rest;
+  /* a url() set from a script into a custom property is read where the property is used, now the external file:
+     written absolute, so it still finds the image */
+  const cu = '"url(cuts13/" + cut + "-240.webp)"';
+  if (out.split(cu).length !== 2) throw new Error("crit69: the cut-image custom property was not found");
+  out = out.replace(cu, '"url(" + new URL("cuts13/" + cut + "-240.webp", document.baseURI).href + ")"');
   if (mode === "preload") out = out.replace("</head>", `<link rel="preload" as="style" href="${href}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="${href}"></noscript>\n</head>`);
   else { const he = out.indexOf("</section>", out.indexOf('id="hero"')); if (he < 0) throw new Error("crit69: hero not found");
-    out = out.slice(0, he + 10) + `\n<link rel="stylesheet" href="${href}">` + out.slice(he + 10); }
+    /* the opening's own entrance (header, the line under it, the headline) starts as soon as the hero is there, as the
+       page's script would start it a moment later; the same classes, the same transitions */
+    const early = `<script>(function(){var h=document.getElementById("header"),w=document.getElementById("where");if(h)h.classList.add("show");if(w)w.classList.add("show");[].forEach.call(document.querySelectorAll(".late"),function(e){e.classList.add("in")})})();</script>`;
+    out = out.slice(0, he + 10) + `\n${early}\n<link rel="stylesheet" href="${href}">` + out.slice(he + 10); }
   console.log(`test69: CSS ${(full.length / 1024) | 0} KB to ${name}; ${(crit.length / 1024) | 0} KB kept inline for the first screen`);
   return { h: out, name, href };
 }
