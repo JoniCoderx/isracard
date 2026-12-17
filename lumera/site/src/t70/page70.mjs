@@ -10,6 +10,7 @@ import path from "node:path";
 import { has69 } from "../t69/has69.mjs";
 import { crit70 } from "./crit70.mjs";
 import { consolidate } from "./cascade70.mjs";
+import { builder70 } from "./builder70.mjs";
 
 export async function preview70({ hEn, hHe, outDir, root }) {
   const dir = path.join(outDir, "test70"); fs.mkdirSync(dir, { recursive: true });
@@ -31,6 +32,8 @@ export async function preview70({ hEn, hHe, outDir, root }) {
   if (!process.env.T70_FILMNOW) steps.push(x => { const a = 'v.preload="auto";v.src=d?s:', b = 'var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script>';
     const i = x.indexOf(a), j = x.indexOf(b, i); if (i < 0 || j < 0 || x.split(a).length !== 2) throw new Error("test70: the hero film's start was not found");
     return x.slice(0, i) + 'var go=function(){' + x.slice(i, j) + 'var p=v.play();if(p&&p.catch)p.catch(function(){});};requestAnimationFrame(function(){setTimeout(go,0)});})();</script>' + x.slice(j + b.length); });
+  /* 4: the builder's code runs when it is about to be needed (builder70) */
+  if (!process.env.T70_LIBNOW) steps.push(x => builder70(x, outDir, root));
   if (!process.env.T70_PROBE) steps.push(x => { const a = 'else { var tc = document.createElement("canvas"); if (!(tc.getContext("webgl2") || tc.getContext("webgl"))) fallback(); }';
     const k = x.split(a).length - 1; if (k !== 1) throw new Error("test70: the WebGL probe was not found (" + k + ")"); return x.replace(a, ""); });
   /* 2: the consolidation (cascade70), on all the home's rules in their order */
