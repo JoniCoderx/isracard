@@ -1,0 +1,7 @@
+# silavu.com — production robots.txt (DRAFT, not active until the owner's GO)
+# Same policy as the live file today. AI-training crawlers (GPTBot, ClaudeBot,
+# Google-Extended, Applebot-Extended, CCBot) are NOT changed here: that is the owner's decision.
+User-agent: *
+Allow: /
+
+Sitemap: https://silavu.com/sitemap.xml

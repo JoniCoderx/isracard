@@ -4,6 +4,18 @@
    R is the way back to the site root from the page that links ("", "../", "../../"). */
 export const HOME = "test69/";
 
+/* each piece's permanent address under /jewellery/ (the old /pieces/<id>/ addresses forward here) */
+export const SLUG = {
+  knot: "moment-white-gold-bracelet",
+  ring: "icon-diamond-ring",
+  pave: "soul-diamond-necklace",
+  aura: "aura-diamond-earrings",
+  promise: "promise-baguette-engagement-ring",
+  blush: "blush-pink-sapphire-eternity-ring",
+  cadence: "cadence-diamond-tennis-bracelet",
+};
+export const slug = id => SLUG[id] || id;
+
 export function routes(R) {
   const H = R + HOME;
   return {
@@ -16,7 +28,7 @@ export function routes(R) {
     jewellery: H + "jewellery/",
     category: c => H + "jewellery/?c=" + encodeURIComponent(c),
     collection: c => H + "jewellery/?collection=" + encodeURIComponent(c),
-    piece: id => H + "pieces/" + encodeURIComponent(id) + "/",
+    piece: id => H + "jewellery/" + slug(id) + "/",
     about: H + "about/",
     guide: R + "guide02/",
     doc: name => R + name + "/",

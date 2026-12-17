@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { routes, shownPieces, COLLECTIONS } from "./routes69.mjs";
+import { CANON, ROBOTS, ORG_ID, SITE_ID, PIECE_TITLE, slug, brand, crumbs, ld, spec } from "./seo69.mjs";
 import { wrap } from "./chrome69.mjs";
 import { FONTS, SEL_JS } from "./catalogue69.mjs";
 
@@ -30,7 +31,7 @@ export function piecePages({ c, PIECES, markDefs, markUse, root, base }) {
   const js = fs.readFileSync(path.join(root, "src", "t14", "piece14.js"), "utf8").replace("seen && cur === 0 &&", 'seen && slides[cur] && slides[cur].classList.contains("film") &&') + fs.readFileSync(new URL("./piece69.js", import.meta.url), "utf8") + SEL_JS(shown);
 
   return shown.map(p => {
-    const url = base + "/pieces/" + p.id + "/";
+    const path0 = "/jewellery/" + slug(p.id) + "/", url = CANON + path0;
     const name = p.plain || plain(p.name.en);
     const others = shown.filter(o => o !== p);
     const col = COLLECTIONS.find(k => k.pieces.includes(p.id));
@@ -44,28 +45,30 @@ export function piecePages({ c, PIECES, markDefs, markUse, root, base }) {
     const specs = (p.specs || []).map(([k, v]) => `<div>${T(k, "dt")}${T(v, "dd")}</div>`).join("");
     const card = o => `<li><a href="${r.piece(o.id)}"><span class="pmpic">${img(o.shots[0], o, "(min-width: 900px) 22vw, 60vw")}</span>${T(o.kind, "span", "pmk")}${T(o.name, "span", "pmn")}</a></li>`;
     const bracelet = p.cat === "bracelets";
-    const schema = { "@context": "https://schema.org", "@graph": [
-      { "@type": "Product", "@id": url + "#product", "name": name, "url": url, "sku": (p.specs || []).map(s => s[1].en).find(v => /^SLV/.test(v)) || undefined,
-        "image": p.shots.map(s => base + "/img/" + s.img + "-" + W(p).slice(-1)[0] + ".jpg"), "description": plain(p.line.en), "category": p.cat, "brand": { "@type": "Brand", "name": "SILAVU" } },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "SILAVU", "item": base + "/" },
-        { "@type": "ListItem", "position": 2, "name": "Jewellery", "item": base + "/collection/" },
-        { "@type": "ListItem", "position": 3, "name": name, "item": url } ] } ] };
-    const title = (p.title && p.title.en) || name + " | SILAVU";
-    const desc = plain(p.line.en);
+    const ref = spec(p, /^Reference$/);
+    const title = PIECE_TITLE[p.id] || name + " · SILAVU";
+    const desc = plain(p.line.en) + " Price on request.";
+    /* no offer: the house states no price, so none is marked up (the page is not eligible for price rich results) */
+    const schema = ld([
+      { "@type": "Product", "@id": url + "#product", "name": name, "url": url, "sku": ref, "mpn": ref,
+        "image": p.shots.map(s => base + "/img/" + s.img + "-" + W(p).slice(-1)[0] + ".jpg"), "description": plain(p.line.en),
+        "category": p.kind ? p.kind.en : p.cat, "material": spec(p, /^Metal$/), "brand": brand },
+      { "@type": "WebPage", "@id": url, "url": url, "name": title, "inLanguage": "en-GB", "isPartOf": { "@id": SITE_ID }, "publisher": { "@id": ORG_ID },
+        "mainEntity": { "@id": url + "#product" }, "breadcrumb": { "@id": url + "#breadcrumb" } },
+      Object.assign(crumbs([["SILAVU", "/"], ["Jewellery", "/jewellery/"], [name, path0]]), { "@id": url + "#breadcrumb" }) ]);
     const og = base + "/img/" + p.shots[0].img + "-1254.jpg";
     const head = `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${q(title)}</title>
 <meta name="description" content="${q(desc)}">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="${ROBOTS}">
 <link rel="canonical" href="${q(url)}">
-<meta property="og:type" content="product"><meta property="og:site_name" content="SILAVU"><meta property="og:title" content="${q(name)} · SILAVU"><meta property="og:description" content="${q(desc)}"><meta property="og:url" content="${q(url)}"><meta property="og:image" content="${q(og)}"><meta property="og:image:width" content="1254"><meta property="og:image:height" content="1254"><meta property="og:image:alt" content="${q(p.shots[0].alt.en)}">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="product"><meta property="og:site_name" content="SILAVU"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${q(title)}"><meta property="og:description" content="${q(desc)}"><meta property="og:url" content="${q(url)}"><meta property="og:image" content="${q(og)}"><meta property="og:image:width" content="1254"><meta property="og:image:height" content="1254"><meta property="og:image:alt" content="${q(p.shots[0].alt.en)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${q(title)}"><meta name="twitter:description" content="${q(desc)}"><meta name="twitter:image" content="${q(og)}">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="${R}favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="${R}fonts/${jost}">
-<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>
+${schema}
 <script>document.documentElement.classList.add("js");try{var l=localStorage.getItem("silavu-lang");if(l==="he"||l==="ar"){document.documentElement.lang=l;document.documentElement.dir="rtl";document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("data-ns","")}}catch(e){}</script>
 <style>${FONTS(R, jost, jostx, urb, heb)}
 ${css}</style>`;

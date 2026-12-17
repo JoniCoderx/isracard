@@ -6,6 +6,7 @@
      one row that scrolls sideways on a phone.
    Only the house's own pieces, words and photographs; no price, no review. */
 import fs from "node:fs";
+import { CANON, ROBOTS, ORG_ID, SITE_ID, PAGE, PIECE_TITLE, slug, crumbs, ld } from "./seo69.mjs";
 import path from "node:path";
 import { routes, COLLECTIONS, CATEGORIES, shownPieces } from "./routes69.mjs";
 import { wrap } from "./chrome69.mjs";
@@ -52,18 +53,15 @@ export function cataloguePage({ c, PIECES, markDefs, markUse, root, base }) {
   /* a collection's own opening, shown when the page is opened on it */
   const colHead = k => `<div class="col69" data-col="${k.id}" hidden><p class="col69k" ${E("Signature collection", "קולקציית חתימה")}>Signature collection</p><h1 class="col69n">${q(k.name)}</h1><p class="col69l" ${EX(k.line)}>${q(k.line.en)}</p></div>`;
 
-  const title = "Diamond Jewellery · Bracelets, Rings, Necklaces & Earrings | SILAVU";
-  const desc = "Diamond bracelets, rings, necklaces and earrings in 18K gold, signed by SILAVU and made to order by hand in Dubai. Seen in private, by appointment.";
-  const url = base + "/collection/";
-  const items = shown.map((p, i) => ({ "@type": "ListItem", "position": i + 1, "url": base + "/pieces/" + p.id + "/",
-    "item": { "@type": "Product", "name": pname(p), "url": base + "/pieces/" + p.id + "/", "image": base + "/img/" + p.shots[0].img + "-" + W(p).slice(-1)[0] + ".jpg",
-      "description": plain(p.line.en), "category": p.cat, "brand": { "@type": "Brand", "name": "SILAVU" } } }));
-  const schema = { "@context": "https://schema.org", "@graph": [
-    { "@type": "CollectionPage", "@id": url + "#page", "url": url, "name": "The SILAVU collection", "description": desc, "inLanguage": "en",
-      "isPartOf": { "@type": "WebSite", "name": "SILAVU", "url": base + "/" }, "mainEntity": { "@type": "ItemList", "numberOfItems": shown.length, "itemListElement": items } },
-    { "@type": "BreadcrumbList", "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "SILAVU", "item": base + "/" },
-      { "@type": "ListItem", "position": 2, "name": "The collection", "item": url } ] } ] };
+  const title = PAGE.jewellery.title, desc = PAGE.jewellery.desc, url = CANON + PAGE.jewellery.path;
+  /* the list names each piece's own page; the pieces themselves are described there, once */
+  const items = shown.map((p, i) => ({ "@type": "ListItem", "position": i + 1, "url": CANON + "/jewellery/" + slug(p.id) + "/", "name": PIECE_TITLE[p.id] || pname(p) }));
+  /* every view of this page (a kind, a collection) is the same list filtered, so all of them name this one address */
+  const schema = ld([
+    { "@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": "en-GB",
+      "isPartOf": { "@id": SITE_ID }, "publisher": { "@id": ORG_ID }, "breadcrumb": { "@id": url + "#breadcrumb" },
+      "mainEntity": { "@type": "ItemList", "numberOfItems": shown.length, "itemListElement": items } },
+    Object.assign(crumbs([["SILAVU", "/"], ["Jewellery", "/jewellery/"]]), { "@id": url + "#breadcrumb" }) ]);
   const css = fs.readFileSync(path.join(root, "src", "t14", "collection14.css"), "utf8") + fs.readFileSync(path.join(root, "src", "t14", "header14.css"), "utf8") + fs.readFileSync(path.join(root, "src", "t15", "clasp.css"), "utf8") + fs.readFileSync(new URL("./catalogue69.css", import.meta.url), "utf8");
   const js = fs.readFileSync(path.join(root, "src", "t14", "collection14.js"), "utf8").replace(/^[\s\S]*?var reduce =/, "(function () {\n  var reduce =") + fs.readFileSync(path.join(root, "src", "t15", "clasp.js"), "utf8") + '\nwindow.__clasp(document.getElementById("ch"));\n' + fs.readFileSync(new URL("./catalogue69.js", import.meta.url), "utf8") + SEL_JS(shown);
   const og = base + "/img/" + worn(sig[0]).img + "-1254.jpg";
@@ -71,14 +69,14 @@ export function cataloguePage({ c, PIECES, markDefs, markUse, root, base }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${q(title)}</title>
 <meta name="description" content="${q(desc)}">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="${ROBOTS}">
 <link rel="canonical" href="${q(url)}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="SILAVU"><meta property="og:title" content="${q(title)}"><meta property="og:description" content="${q(desc)}"><meta property="og:url" content="${q(url)}"><meta property="og:image" content="${q(og)}">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SILAVU"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${q(title)}"><meta property="og:description" content="${q(desc)}"><meta property="og:url" content="${q(url)}"><meta property="og:image" content="${q(og)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${q(title)}"><meta name="twitter:description" content="${q(desc)}"><meta name="twitter:image" content="${q(og)}">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="${R}favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="${R}fonts/${jost}">
-<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>
+${schema}
 <script>document.documentElement.classList.add("js");try{var l=localStorage.getItem("silavu-lang");if(l==="he"||l==="ar"){document.documentElement.lang=l;document.documentElement.dir="rtl";document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("data-ns","")}}catch(e){}</script>
 <style>${FONTS(R, jost, jostx, urb, heb)}
 ${css}</style>`;

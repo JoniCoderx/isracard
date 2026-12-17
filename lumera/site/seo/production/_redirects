@@ -1,0 +1,11 @@
+# Cloudflare Pages redirects for silavu.com (DRAFT, not active until the owner's GO)
+# Old piece addresses -> permanent addresses (301, one to one; never everything to the home page)
+/pieces/knot/      /jewellery/moment-white-gold-bracelet/        301
+/pieces/ring/      /jewellery/icon-diamond-ring/                 301
+/pieces/pave/      /jewellery/soul-diamond-necklace/             301
+/pieces/aura/      /jewellery/aura-diamond-earrings/             301
+/pieces/promise/   /jewellery/promise-baguette-engagement-ring/  301
+/pieces/blush/     /jewellery/blush-pink-sapphire-eternity-ring/ 301
+/pieces/cadence/   /jewellery/cadence-diamond-tennis-bracelet/   301
+/collection/       /jewellery/                                   301
+/guide02/*         /guide/:splat                                 301
