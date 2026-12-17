@@ -348,9 +348,9 @@ html[data-ns] body section#build.d21.acc32s .d21head small { letter-spacing: 0 !
    phone already showed; the desktop had Urbanist) and the same proportion (the knot about 1.6 times the name's height,
    where the desktop's was 2.4) */
 @media (min-width: 900px) {
-  html body header#header.sh a.mark .lk { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 14px !important; direction: ltr !important; }
-  html body header#header.sh a.mark .lk svg.sy { display: block !important; height: 30px !important; width: auto !important; margin: 0 !important; flex: none; }
-  html body header#header.sh a.mark .lk .lg { font-family: "Silavu Name", "Jost", sans-serif !important; font-weight: 500 !important; font-size: 17px !important; line-height: 1 !important; letter-spacing: .36em !important; margin: 0 -.36em 0 0 !important; padding: 0 !important; }
+  html body header#header.sh a.mark .lk { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 16px !important; direction: ltr !important; }
+  html body header#header.sh a.mark .lk svg.sy { display: block !important; height: 38px !important; width: auto !important; margin: 0 !important; flex: none; }
+  html body header#header.sh a.mark .lk .lg { font-family: "Silavu Name", "Jost", sans-serif !important; font-weight: 500 !important; font-size: 22px !important; line-height: 1 !important; letter-spacing: .36em !important; margin: 0 -.36em 0 0 !important; padding: 0 !important; }
 }
 html body header#header.sh a.mark .lk svg.sy { shape-rendering: geometricPrecision; }
 html body header#header.sh a.mark .lk .lg { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: geometricPrecision; transform: translateY(.04em); }
@@ -374,3 +374,15 @@ html body section#build.d21.acc32s.v44b.play33 .b32l > .b32stage, html body sect
   position: fixed !important; inset: 0 !important; width: 100vw !important; max-width: none !important; height: 100vh !important; height: 100dvh !important;
   margin: 0 !important; border-radius: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
 html body section#build.d21.acc32s.acc32s.play33 .b32l nav.views, html body section#build.d21.acc32s.acc32s.play33 .b32l .b32hint { display: none !important; }
+
+/* the mark a size up (owner: "why is it small? larger, like Cartier"): desktop knot 38px and name 22px (was 30/17);
+   phone knot 31px and name 19px (was 24/15) */
+@media (max-width: 899px) {
+  html body header#header.sh a.mark .lk { gap: 12px !important; }
+  html body header#header.sh a.mark .lk svg.sy { height: 31px !important; }
+  html body header#header.sh a.mark .lk .lg { font-size: 19px !important; letter-spacing: .32em !important; margin-right: -.32em !important; font-weight: 500 !important; }
+}
+@media (max-width: 370px) {
+  html body header#header.sh a.mark .lk svg.sy { height: 27px !important; }
+  html body header#header.sh a.mark .lk .lg { font-size: 16px !important; letter-spacing: .28em !important; }
+}

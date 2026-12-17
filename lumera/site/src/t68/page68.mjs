@@ -77,6 +77,22 @@ export function preview68(outDir) {
   /* the box's words stay bright to the end of the opening (its own copy of the box script, public/t68/s6.js) */
   if (h.split('src="t55/s6.js"').length !== 2) { console.warn("test68: s6"); return; }
   h = h.replace('src="t55/s6.js"', 'src="t68/s6.js"');
+  /* the collection's sky (owner, 17 Dec 2026: "sometimes the background stops; it feels heavy; make it smooth for
+     everyone"):
+     - after the tab or the app was left and come back to, the sky stayed frozen (it marked itself hidden and nothing
+       woke it): now it wakes on return when it is on screen;
+     - each of its ~900 stars built a new colour string every frame: the stars are now grouped by colour, the colour is
+       set once per group, and the smallest are drawn as squares (no path); the same picture for less work. */
+  { const R = [
+      ['      S.push({ x: Math.random() * W, y: Math.random() * H, z: z, r: .4 + z * .9, a: .1 + z * .26 + Math.random() * .06, tw: .4 + Math.random() * 1.4, ph: Math.random() * 6.28, tint: TINT[(Math.random() * TINT.length) | 0], lit: 0 }); }',
+       '      var tn = TINT[(Math.random() * TINT.length) | 0]; S.push({ x: Math.random() * W, y: Math.random() * H, z: z, r: .4 + z * .9, a: .1 + z * .26 + Math.random() * .06, tw: .4 + Math.random() * 1.4, ph: Math.random() * 6.28, tint: tn, fs: "rgb(" + tn + ")", lit: 0 }); }\n    S.sort(function (p, q) { return p.fs < q.fs ? -1 : p.fs > q.fs ? 1 : 0; });'],
+      ['    var R = 88, best = null, bd = 1e9;', '    var R = 88, best = null, bd = 1e9, lfs = "";'],
+      ['      g.globalAlpha = a; g.fillStyle = "rgb(" + s.tint + ")";\n      if (r < 1.05) g.fillRect',
+       '      g.globalAlpha = a; if (s.fs !== lfs) { g.fillStyle = s.fs; lfs = s.fs; }\n      if (r < 1.3) g.fillRect'],
+      ['  document.addEventListener("visibilitychange", function () { if (document.hidden) vis = false; });',
+       '  document.addEventListener("visibilitychange", function () { if (document.hidden) { vis = false; return; } var r = sec.getBoundingClientRect(); vis = r.bottom > -100 && r.top < innerHeight + 100; last = 0; kick(); });'],
+    ];
+    for (const [x, y] of R) { if (h.split(x).length !== 2) { console.warn("test68: sky " + x.slice(0, 50)); return; } h = h.replace(x, y); } }
   h = h.replace(/data-film-m="noir47\/([0-9a-z-]+)-640\.mp4"/g, 'data-film-m="noir47/$1-856.mp4"').replace(/v\/(moment|icon|soul)-film-720\.mp4/g, "v/$1-film.mp4");
   if (/-640\.mp4|-film-720\.mp4/.test(h)) console.warn("test68: a small phone film is still referenced");
   const dir = path.join(outDir, "test68"); fs.mkdirSync(dir, { recursive: true });
