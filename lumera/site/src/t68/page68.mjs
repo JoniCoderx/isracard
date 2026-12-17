@@ -125,6 +125,8 @@ export function preview68(outDir) {
   /* the stage's two pills on a computer: Save design stands just left of Explore in 3D, whatever the words' length
      (it had a fixed place and ran into it once the pills grew) */
   h = h.replace("</body>", '<script>(function(){function f(){if(innerWidth<761)return;var s=document.querySelector("#build .b32stage"),a=s&&s.querySelector(".b33save"),z=s&&s.querySelector(".b32fs");if(!a||!z||document.querySelector("#build.play33"))return;var sr=s.getBoundingClientRect(),zr=z.getBoundingClientRect();if(zr.left+zr.width/2>sr.left+sr.width/2){a.style.setProperty("right",(sr.right-zr.left+10)+"px","important");a.style.setProperty("left","auto","important")}else{a.style.setProperty("left",(zr.right-sr.left+10)+"px","important");a.style.setProperty("right","auto","important")}}addEventListener("load",f);addEventListener("resize",f);new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir","data-lang"]});setTimeout(f,1500);setTimeout(f,4000)})();</script></body>');
+  /* the house's Pinterest (17 Dec 2026): a real link now, in both footers */
+  h = h.split('<a class="soon" data-soc="pinterest" href="#" aria-label="Pinterest, coming soon" title="Pinterest">').join('<a data-soc="pinterest" href="https://www.pinterest.com/silavu/" target="_blank" rel="noopener" aria-label="SILAVU on Pinterest" title="Pinterest">');
   h = h.replace(/data-film-m="noir47\/([0-9a-z-]+)-640\.mp4"/g, 'data-film-m="noir47/$1-856.mp4"').replace(/v\/(moment|icon|soul)-film-720\.mp4/g, "v/$1-film.mp4");
   if (/-640\.mp4|-film-720\.mp4/.test(h)) console.warn("test68: a small phone film is still referenced");
   const dir = path.join(outDir, "test68"); fs.mkdirSync(dir, { recursive: true });
