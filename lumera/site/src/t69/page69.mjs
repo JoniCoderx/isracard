@@ -45,7 +45,11 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
      and the words, wider, one line less; the line from the stone still reaches it */
   must("cx = Math.max(sx + sw + 18, Math.min(lim - cw, ax + Math.max(90, sw * .9))); if (cx + cw > lim) cx = Math.max(sx + sw + 16, lim - cw);",
     "var pr = sx + sw * 2.85; cx = Math.max(sx + sw + 18, Math.min(lim - cw, (pr + lim) / 2 - cw / 2));");
-  must("cy = Math.max(geo.top + 12, sy - chh * .45); bx = cx; by = cy + chh - 22;", "cy = Math.max(geo.top + 12, sy + sh * .28 - chh / 2); bx = cx; by = cy + chh * .62;");
+  /* the house's drawing (17 Dec 2026): the card sits higher, in the dark beside the panther's head; the line leaves the
+     stone level, runs straight, then turns up into the card's lower corner */
+  must("cy = Math.max(geo.top + 12, sy - chh * .45); bx = cx; by = cy + chh - 22;", "ay = sy + sh * .2; cy = Math.max(geo.top + 16, ay - chh - 76); bx = cx + 18; by = cy + chh; window.__v69l = 1;");
+  must('path.setAttribute("d", "M" + ax.toFixed(1) + " " + ay.toFixed(1) + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + bx.toFixed(1) + " " + by.toFixed(1));',
+    'var dd = "M" + ax.toFixed(1) + " " + ay.toFixed(1) + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + bx.toFixed(1) + " " + by.toFixed(1); if (!phone && window.__v69l && bx - ax > 120 && by < ay) { var kx = bx - Math.min(60, (bx - ax) * .3); var dx = bx - ax, dy = ay - by; dd = "M" + ax.toFixed(1) + " " + ay.toFixed(1) + " C" + (ax + dx * .62).toFixed(1) + " " + (ay + dy * .06).toFixed(1) + " " + (bx - dx * .02).toFixed(1) + " " + (ay - dy * .12).toFixed(1) + " " + bx.toFixed(1) + " " + by.toFixed(1); } window.__v69l = 0; path.setAttribute("d", dd); var ce = line.querySelector(".v69end"); if (ce) { ce.setAttribute("cx", bx.toFixed(1)); ce.setAttribute("cy", by.toFixed(1)); }');
   /* the house's channels, in its order (17 Dec 2026): Instagram, Pinterest, Facebook, TikTok, WhatsApp. Pinterest is
      live; the others open when their accounts do. YouTube is gone. */
   { const FB = '<li><a class="soon" data-soc="facebook" href="#" aria-label="Facebook, coming soon" data-aria-he="פייסבוק, בקרוב" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21.5v-8h2.7l.4-3.2h-3.1V8.3c0-.9.3-1.5 1.6-1.5h1.7V4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.7v3.2h2.7v8h3.1z"/></svg></a></li>';
@@ -59,6 +63,10 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
   { const P = Object.fromEntries(PIECES.filter(p => p.id && !p.exceptional).map(p => [p.id, { p: p.plain || String(p.name.en).replace(/<[^>]+>/g, ""), ph: p.plainHe || String(p.name.he || p.name.en).replace(/<[^>]+>/g, ""), r: (p.specs || []).map(x => x[1].en).find(v => /^SLV/.test(v)) || "" }]));
     const pre = `<script>(function(){try{var q=new URLSearchParams(location.search),id=q.get("piece"),P=${JSON.stringify(P).replace(/</g, "\\u003c")};if(id&&P[id]){var x=P[id];sessionStorage.setItem("silavu-sel",JSON.stringify({k:"piece",a:q.get("act")==="reserve"?"reserve":"viewing",p:x.p,ph:x.ph,r:x.r}));}}catch(e){}})();</script>`;
     h = h.replace("<head>", "<head>" + pre); }
+  /* on a phone the builder's three choices start folded, so the whole builder and its enquiry fit the screen */
+  h = h.replace("</body>", '<script>(function(){if(!matchMedia("(max-width: 760px)").matches)return;var n=0;(function f(){var a=document.querySelector("#build .b32acc");if(!a){if(++n<80)setTimeout(f,150);return;}[].forEach.call(a.querySelectorAll(".b32i.open"),function(x){x.classList.remove("open");var h=x.querySelector(".b32h");if(h)h.setAttribute("aria-expanded","false");var b=x.querySelector(".b32b");if(b)b.setAttribute("inert","");});})();})();</script></body>');
+  /* the line itself (the house: "rounded, shaped, not just a stroke"): a soft champagne gradient, round ends, a faint glow */
+  must('<svg class="v68line" aria-hidden="true"><path pathLength="1"/></svg>', '<svg class="v68line" aria-hidden="true"><defs><linearGradient id="v69g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9cf98" stop-opacity=".25"/><stop offset=".55" stop-color="#e9cf98" stop-opacity=".85"/><stop offset="1" stop-color="#f6e6c4" stop-opacity="1"/></linearGradient></defs><path pathLength="1"/><circle class="v69end" r="2.6"/></svg>');
   /* the top bar: Collection opens the panel */
   must('<a href="#collection" data-en="Collection" data-he="הקולקציה">Collection</a>\n    <a href="#build"', collectionsButton + '\n    <a href="#build"');
   const groups = navData(PIECES, "");
