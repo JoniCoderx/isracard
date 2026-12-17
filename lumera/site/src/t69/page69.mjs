@@ -19,6 +19,7 @@ import { guide69 } from "./guide69.mjs";
 import { prune } from "./prune69.mjs";
 import { builder69 } from "./builder69.mjs";
 import { perf69 } from "./perf69.mjs";
+import { crit69 } from "./crit69.mjs";
 import { WM_CSS } from "./wm69.mjs";
 import { CANON, ROBOTS, PAGE, SLUG, slug, orgGraph, ld, forward, lpath } from "./seo69.mjs";
 import { heText, heHtmlTag, langScript, hreflang } from "./he69.mjs";
@@ -117,6 +118,9 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
   if (!process.env.T69_NOPERF) h = perf69(h);
   const hOut = process.env.T69_NOPRUNE ? h : await prune(h, { outDir, root });
   fs.writeFileSync(path.join(dir, "index.html"), hOut); console.log("preview written: test69");
+  /* measuring copies (not linked anywhere, noindex): the same home with its CSS split (crit69), body-linked and preloaded */
+  for (const [n, mode] of [["test69c", "body"], ["test69p", "preload"]]) { try { const d = path.join(outDir, n); fs.mkdirSync(d, { recursive: true });
+    const { h: hc } = await crit69(hOut.replace('window.__route="test69/"', `window.__route="${n}/"`), { outDir, root, dir, mode }); fs.writeFileSync(path.join(d, "index.html"), hc); } catch (e) { console.warn(n + " skipped: " + e.message); } }
 
   /* the Hebrew home (/test69/he/): the same page one folder down, its words written in, its links to Hebrew pages */
   { setLang("he"); const P = PAGE.home.he;
