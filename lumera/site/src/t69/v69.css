@@ -73,3 +73,18 @@ html[dir="rtl"] body #enquire #cform #csend::before, html[dir="rtl"] body #enqui
 #pan54 .v68line path { stroke: url(#v69g) !important; stroke-width: 1.25 !important; stroke-linecap: round; filter: drop-shadow(0 0 3px rgba(233,207,152,.35)); }
 #pan54 .v68line .v69end { fill: #f6e6c4; opacity: 0; transition: opacity .2s ease; filter: drop-shadow(0 0 4px rgba(246,230,196,.7)); }
 #pan54 .v68.open .v68line .v69end { opacity: 1; transition: opacity .3s ease .32s; }
+
+/* the clocks of Dubai and Tel Aviv, under the signature (src/t69/page69.mjs) */
+html body #enquire .clk69 { display: flex; justify-content: center; align-items: center; gap: clamp(26px, 3vw, 44px); margin-top: 18px; direction: ltr; }
+html body #enquire .clk69 p { margin: 0; display: grid; justify-items: center; gap: 6px; }
+html body #enquire .clk69 time { font: 300 clamp(1.15rem, 1.5vw, 1.45rem)/1 Jost, sans-serif; letter-spacing: .06em; color: #f4efe6; font-variant-numeric: tabular-nums; }
+html body #enquire .clk69 span { font: 400 .6rem/1 Jost, sans-serif; letter-spacing: .32em; text-transform: uppercase; color: #cdb68a; }
+html[data-ns] body #enquire .clk69 span { letter-spacing: .04em; font-size: .8rem; }
+html body #enquire .clk69 > i { width: 1px; height: 28px; background: rgba(217,195,154,.28); }
+@media (max-width: 899px) {
+  html body #enquire .clk69 { margin-top: 12px; gap: 14px; }
+  html body #enquire .clk69 p { display: flex; align-items: baseline; gap: 8px; }
+  html body #enquire .clk69 time { font-size: 1rem; }
+  html body #enquire .clk69 span { font-size: .56rem; letter-spacing: .26em; }
+  html body #enquire .clk69 > i { height: 12px; }
+}

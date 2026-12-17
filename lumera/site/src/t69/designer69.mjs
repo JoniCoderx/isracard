@@ -1,8 +1,10 @@
 /* /test69/design-your-tennis-bracelet/ (the house, 17 Dec 2026: "bring the dedicated tennis bracelet designer landing
    page forward to pre-launch. This is a major priority."). The designer itself stays where it lives, on the home page,
    untouched; this page is what search engines and new readers can read about it without WebGL: what can be chosen
-   (every option below is read from the designer as built: eight shapes, four stone sizes, four metals, six starting
-   designs, a rhythm of up to five stones, wrists of 15 to 20 cm, four views, save and enquire), the house's own
+   (only what a reader can reach in the designer as it is shown today, checked in a browser on a computer and a phone:
+   eight shapes, four stone sizes, four metals, 3D and Detail views, drag to turn, full screen, save as an image and
+   enquire; the engine's hidden extras, such as starting designs, a rhythm of stones and wrist sizes, are not
+   promised here), the house's own
    photographs of a finished line bracelet, and the way in. No price, no carat promise, no delivery time. */
 import fs from "node:fs";
 import path from "node:path";
@@ -69,7 +71,7 @@ ${css}</style>`;
       <div class="dzht">
         ${T("p", "The SILAVU designer", "המעצב של SILAVU", "dzk")}
         <h1 id="dzt" ${E("Design your <em>tennis bracelet</em>", "עצבו את <em>צמיד הטניס</em> שלכם")}>Design your <em>tennis bracelet</em></h1>
-        ${T("p", "Choose the diamond shape, the size of the stones and the metal, and watch your bracelet drawn in three dimensions as you choose. Turn it, look at it closely and on a wrist, save it as an image, and send it to us with an enquiry.", "בחרו את צורת היהלום, את מידת האבנים ואת המתכת, וראו את הצמיד שלכם מצויר בתלת־ממד בזמן שאתם בוחרים. סובבו אותו, התקרבו, ראו אותו על פרק היד, שמרו אותו כתמונה ושלחו לנו פנייה.", "dzl")}
+        ${T("p", "Choose the diamond shape, the size of the stones and the metal, and watch your bracelet drawn in three dimensions as you choose. Turn it, look closely at the stones, save it as an image, and send it to us with an enquiry.", "בחרו את צורת היהלום, את מידת האבנים ואת המתכת, וראו את הצמיד שלכם מצויר בתלת־ממד בזמן שאתם בוחרים. סובבו אותו, התקרבו לאבנים, שמרו אותו כתמונה ושלחו לנו פנייה.", "dzl")}
         <div class="mka"><a class="btn solid" href="${r.build}" ${E("Open the designer", "לפתיחת המעצב")}>Open the designer</a><a class="btn" href="${r.viewing}" ${E("Book a private viewing", "לתיאום פגישה פרטית")}>Book a private viewing</a></div>
       </div>
       <figure class="dzpic">${shot("cadence-worn", "The SILAVU CADENCE line bracelet of baguette and round diamonds, worn", "צמיד SILAVU CADENCE של יהלומי בגט ועגולים, על פרק היד", "(min-width: 900px) 40vw, 92vw", true)}
@@ -79,27 +81,24 @@ ${css}</style>`;
 
   <section class="dzs" aria-labelledby="dzs1">
     <h2 class="k14" id="dzs1" ${E("Eight diamond shapes", "שמונה צורות יהלום")}>Eight diamond shapes</h2>
-    ${T("p", "Every stone in the line can be one of eight shapes, alone or mixed in a rhythm of up to five stones.", "כל אבן בשורה יכולה להיות באחת משמונה צורות, לבד או בשילוב, במקצב של עד חמש אבנים.", "dzp")}
+    ${T("p", "Choose one of eight shapes for the line, and see every stone change at once.", "בחרו אחת משמונה צורות לשורה, וראו את כל האבנים מתחלפות בבת אחת.", "dzp")}
     <ul class="dzcuts">${SHAPES.map(([id, en, h, g]) => `<li><a href="${r.guidePage(g)}"><img src="${R}cuts13/${id}-240.webp" srcset="${R}cuts13/${id}-240.webp 240w, ${R}cuts13/${id}-600.webp 600w" sizes="120px" width="240" height="240" loading="lazy" decoding="async" alt="${q(en)} diamond" data-alt-he="${q("יהלום " + h)}">${T("span", en, h)}</a></li>`).join("")}</ul>
   </section>
 
   <section class="dzs dzg" aria-labelledby="dzs2">
     <h2 class="k14" id="dzs2" ${E("What you choose", "מה בוחרים")}>What you choose</h2>
     <dl class="dzspec">
-      <div>${T("dt", "Stone size", "מידת אבן")}${T("dd", "2.5, 3.0, 3.5 or 4.0 mm across, the same all the way round or graduated.", 'ארבע מידות, <bdi dir="ltr">2.5 · 3.0 · 3.5 · 4.0</bdi> מ״מ, אחידה לאורך כל הצמיד או מדורגת.')}</div>
+      <div>${T("dt", "Stone size", "מידת אבן")}${T("dd", "2.5, 3.0, 3.5 or 4.0 mm across, the same all the way round.", 'ארבע מידות, <bdi dir="ltr">2.5 · 3.0 · 3.5 · 4.0</bdi> מ״מ, אחידה לאורך כל הצמיד.')}</div>
       <div>${T("dt", "Metal", "מתכת")}${T("dd", "White gold, yellow gold, rose gold or platinum.", "זהב לבן, זהב צהוב, זהב ורוד או פלטינה.")}</div>
-      <div>${T("dt", "The rhythm", "המקצב")}${T("dd", "Up to five stones that repeat, each small, medium or large: a single shape, or shapes in turn.", "עד חמש אבנים שחוזרות, כל אחת קטנה, בינונית או גדולה: צורה אחת, או צורות לסירוגין.")}</div>
-      <div>${T("dt", "Starting designs", "עיצובים להתחלה")}${T("dd", "Classic, Round &amp; baguette, Marquise duet, Pear &amp; round, Graduated and Emerald line.", "קלאסי, עגול ובגט, צמד מרקיזה, טיפה ועגול, מדורג וקו אמרלד.")}</div>
-      <div>${T("dt", "Wrist", "פרק היד")}${T("dd", "Drawn on wrists of 15 to 20 cm, so the length is seen as it would be worn.", "מצויר על פרק יד של 15 עד 20 ס״מ, כך שהאורך נראה כפי שייענד.")}</div>
-      <div>${T("dt", "Views", "תצוגות")}${T("dd", "The whole bracelet in 3D, from the side, in detail and on the wrist.", "הצמיד כולו בתלת־ממד, מהצד, בפירוט ועל פרק היד.")}</div>
+      <div>${T("dt", "Views", "תצוגות")}${T("dd", "The whole bracelet in 3D, or the stones up close in Detail; drag to turn it, or open it full screen.", "הצמיד כולו בתלת־ממד, או האבנים מקרוב בתצוגת פירוט; גררו כדי לסובב, או פתחו במסך מלא.")}</div>
     </dl>
   </section>
 
   <section class="dzs" aria-labelledby="dzs3">
     <h2 class="k14" id="dzs3" ${E("How it works", "איך זה עובד")}>How it works</h2>
     <ol class="dzsteps">
-      ${step("01", "Choose", "בוחרים", "A shape, a size and a metal, or one of the six starting designs.", "צורה, מידה ומתכת, או אחד מששת העיצובים להתחלה.")}
-      ${step("02", "Look", "מסתכלים", "Turn the bracelet, zoom in on the stones, see it on a wrist.", "מסובבים את הצמיד, מתקרבים לאבנים, רואים אותו על פרק היד.")}
+      ${step("01", "Choose", "בוחרים", "A shape, a stone size and a metal.", "צורה, מידת אבן ומתכת.")}
+      ${step("02", "Look", "מסתכלים", "Turn the bracelet, look at the stones up close, or open it full screen.", "מסובבים את הצמיד, מתבוננים באבנים מקרוב, או פותחים במסך מלא.")}
       ${step("03", "Save", "שומרים", "Keep your design as an image with its specification.", "שומרים את העיצוב כתמונה, עם המפרט שלו.")}
       ${step("04", "Enquire", "פונים", "Send it to us, and a specialist answers about your design.", "שולחים אותו אלינו, ומומחה עונה לכם על העיצוב.")}
     </ol>
