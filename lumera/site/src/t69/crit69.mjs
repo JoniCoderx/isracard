@@ -14,7 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
-export async function crit69(h, { outDir, root, dir, mode = "body" }) {
+export async function crit69(h, { outDir, root, dir, mode = "body", rewrite = null }) {
   const postcss = (await import(path.join(root, "..", "node_modules", "postcss", "lib", "postcss.js"))).default;
   const needed = new Set(JSON.parse(fs.readFileSync(new URL("./crit69.json", import.meta.url), "utf8")));
   const i1 = h.indexOf("</head>"); let head = h.slice(0, i1); const rest = h.slice(i1);
@@ -24,7 +24,8 @@ export async function crit69(h, { outDir, root, dir, mode = "body" }) {
   if (!bundleFile) throw new Error("crit69: " + lm[1] + " not found");
   const styles = [...head.matchAll(/<style[^>]*>([\s\S]*?)<\/style>\n?/g)];
   if (styles.length < 5) throw new Error("crit69: head styles not found");
-  const parts = [fs.readFileSync(bundleFile, "utf8"), ...styles.map(m => m[1])];
+  /* rewrite: the home's own changes to its rules (has69), applied to every part before anything is read from it */
+  const parts = [fs.readFileSync(bundleFile, "utf8"), ...styles.map(m => m[1])].map(x => rewrite ? rewrite.css(x) : x);
   /* the file lives in test69/: every relative url() is re-pointed from where its rule used to be read (the bundle in
      assets/, the head rules from the site root, through the page's <base>) */
   const rebase = (css, from) => css.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, (m, q, u) => {
@@ -52,6 +53,7 @@ export async function crit69(h, { outDir, root, dir, mode = "body" }) {
   const crit = roots.map(r => { r.walkAtRules(/keyframes$/i, a => { if (!used.has(a.params.trim())) a.remove(); });
     r.walkAtRules(a => { if (a.nodes && !a.nodes.length && /media|supports|container|layer/i.test(a.name)) a.remove(); });
     r.walkComments(c => c.remove()); return r.toString(); }).join("\n");
+  if (rewrite) rewrite.done(full);
   const hash = crypto.createHash("sha256").update(full).digest("hex").slice(0, 10);
   const name = `site69.${hash}.css`; fs.writeFileSync(path.join(dir, name), full);
   head = head.replace(lm[0], "");

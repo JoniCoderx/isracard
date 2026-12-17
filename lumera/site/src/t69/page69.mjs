@@ -20,6 +20,7 @@ import { prune } from "./prune69.mjs";
 import { builder69 } from "./builder69.mjs";
 import { perf69 } from "./perf69.mjs";
 import { crit69 } from "./crit69.mjs";
+import { has69 } from "./has69.mjs";
 import { WM_CSS } from "./wm69.mjs";
 import { CANON, ROBOTS, PAGE, SLUG, slug, orgGraph, ld, forward, lpath } from "./seo69.mjs";
 import { heText, heHtmlTag, langScript, hreflang } from "./he69.mjs";
@@ -118,7 +119,10 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
   if (!process.env.T69_NOPERF) h = perf69(h);
   const hOut = process.env.T69_NOPRUNE ? h : await prune(h, { outDir, root });
   /* the CSS split (crit69): measured on the live preview, LCP 3.9 s to 3.4 s (median of 3), TBT unchanged */
-  const split = x => process.env.T69_NOCRIT ? x : crit69(x, { outDir, root, dir, mode: "body" }).then(r => r.h);
+  /* has69 (the :has() on the outer elements, rewritten in the home's own stylesheet): style work in the first 5 s of a
+     phone load 2.2–2.6 s to 0.7–1.1 s (local traces, 4x CPU) */
+  const split = x => { if (process.env.T69_NOCRIT) return x; const hx = process.env.T69_NOHAS ? { h: x, rewrite: null } : has69(x);
+    return crit69(hx.h, { outDir, root, dir, mode: "body", rewrite: hx.rewrite }).then(r => r.h); };
   fs.writeFileSync(path.join(dir, "index.html"), await split(hOut)); console.log("preview written: test69");
 
 
