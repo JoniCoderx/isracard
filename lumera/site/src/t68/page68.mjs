@@ -71,6 +71,12 @@ export function preview68(outDir) {
   { const n0 = h.length;
     h = h.replace(/<button class="n42c"[^>]*data-film="noir47\/02-monaco[^"]*"[\s\S]*?<\/button>/, "").replace(/<figure data-film="noir47\/02-monaco[^"]*"[\s\S]*?<\/figure>/, "");
     if (h.length === n0 || /noir42\/02-monaco|noir47\/02-monaco/.test(h)) { console.warn("test68: monaco"); return; } }
+  /* the enquiry's button runs the builder button's light (the same Halo: its thread of light round the edge, quicker
+     under the hand, the warm light following the pointer, only while on screen) */
+  h = h.replace("</body>", '<script>(function(){var b=document.getElementById("csend");if(!b||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var a=200,v=60,want=60,x=50,tx=50,last=0,raf=0,seen=false;function f(t){raf=0;if(!seen){last=0;return}var dt=last?Math.min(.05,(t-last)/1000):0;last=t;v+=(want-v)*(1-Math.exp(-dt/.35));a=(a+v*dt)%360;x+=(tx-x)*(1-Math.exp(-dt/.12));b.style.setProperty("--h57a",a.toFixed(1)+"deg");b.style.setProperty("--x",x.toFixed(1)+"%");raf=requestAnimationFrame(f)}new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen&&!raf)raf=requestAnimationFrame(f)}).observe(b);var on=function(){want=230},off=function(){want=60;tx=50};b.addEventListener("pointerenter",on);b.addEventListener("pointerleave",function(){off();b.classList.remove("h57on")});b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*100});b.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"){on();b.classList.remove("h57on");void b.offsetWidth;b.classList.add("h57on");setTimeout(function(){off();b.classList.remove("h57on")},1100)}})})();</script></body>');
+  /* the box's words stay bright to the end of the opening (its own copy of the box script, public/t68/s6.js) */
+  if (h.split('src="t55/s6.js"').length !== 2) { console.warn("test68: s6"); return; }
+  h = h.replace('src="t55/s6.js"', 'src="t68/s6.js"');
   h = h.replace(/data-film-m="noir47\/([0-9a-z-]+)-640\.mp4"/g, 'data-film-m="noir47/$1-856.mp4"').replace(/v\/(moment|icon|soul)-film-720\.mp4/g, "v/$1-film.mp4");
   if (/-640\.mp4|-film-720\.mp4/.test(h)) console.warn("test68: a small phone film is still referenced");
   const dir = path.join(outDir, "test68"); fs.mkdirSync(dir, { recursive: true });

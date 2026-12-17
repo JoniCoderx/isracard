@@ -251,3 +251,116 @@ html body div#menu.m14c.m14c .m14grid a[href="guide02/"] { grid-column: 1 / -1; 
 }
 @media (max-width: 899px) { html body div#menu.m14c.m14c .m14cta .btn.solid::after { flex: 0 0 44px !important; min-width: 44px !important; } html body div#menu.m14c.m14c .m14cta .btn.solid { gap: 10px; } }
 @media (max-width: 370px) { html body div#menu.m14c.m14c .m14cta .btn.solid { letter-spacing: .2em !important; font-size: .6rem !important; padding-inline-start: 20px !important; } }
+
+/* test68 (owner, 17 Dec 2026: "make Send enquiry the same as Enquire about my design"): the enquiry's button wears the
+   builder's "Halo": black glass, a gold edge along which a thread of light travels (quicker under the hand), a warm light
+   following the pointer, and the drawn arrow that leaves and returns. The brush effect it had stands down: two hover
+   effects on one button would fight. */
+html body #enquire #cform .br63 canvas { display: none !important; }
+html body #enquire #cform .br63 { overflow: visible !important; isolation: auto !important; }
+html body #enquire #cform #csend, html body #enquire #cform .br63 #csend, html body #enquire #cform #csend:hover, html body #enquire #cform .br63 #csend:hover {
+  --x: 50%; position: relative; display: inline-flex !important; align-items: center; justify-content: flex-start !important;
+  min-height: 64px !important; height: 64px !important; padding: 0 76px 0 40px !important; width: auto; mix-blend-mode: normal !important; box-sizing: border-box !important; line-height: 1 !important;
+  font-family: "Jost", "Heebo", system-ui, sans-serif !important; font-size: .74rem !important; font-weight: 400 !important; letter-spacing: .3em !important;
+  color: #f3ede2 !important; border: 1px solid transparent !important; border-radius: 999px !important;
+  background: radial-gradient(170px 62px at var(--x) 0%, rgba(217,189,143,.24), rgba(217,189,143,0) 70%) padding-box,
+    linear-gradient(180deg, rgba(42,36,28,.94), rgba(9,8,6,.97)) padding-box,
+    conic-gradient(from var(--h57a), rgba(217,189,143,.2) 0deg, rgba(217,189,143,.2) 245deg, #fff6df 298deg, #d9bd8f 318deg, rgba(217,189,143,.2) 360deg) border-box !important;
+  box-shadow: inset 0 1px 0 rgba(255,240,210,.12), 0 14px 34px -14px rgba(0,0,0,.95), 0 0 24px -10px rgba(217,189,143,.25) !important;
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .4s cubic-bezier(.2,.8,.2,1) !important;
+}
+html body #enquire #cform #csend .x-sheen, html body #enquire #cform #csend .x-ring { display: none !important; }
+html body #enquire #cform #csend::before, html body #enquire #cform .br63 #csend::before {
+  content: "" !important; display: block !important; position: absolute !important; top: 50% !important; left: auto !important; bottom: auto !important; inset-inline-end: 30px !important;
+  width: 8px !important; height: 8px !important; background: none !important; border: 0 !important; border-top: 1px solid currentColor !important; border-right: 1px solid currentColor !important;
+  border-radius: 0 !important; transform: translateY(-50%) rotate(45deg) !important; transition: none !important; opacity: 1 !important;
+}
+html body #enquire #cform #csend::after, html body #enquire #cform .br63 #csend::after {
+  content: "" !important; display: block !important; position: absolute !important; top: 50% !important; inset-inline-end: 30px !important;
+  width: 22px !important; height: 1px !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: currentColor !important; margin: 0 !important; transform: none !important;
+}
+html[dir="rtl"] body #enquire #cform #csend::before { border-right: 0 !important; border-left: 1px solid currentColor !important; transform: translateY(-50%) rotate(-45deg) !important; }
+html[dir="rtl"] body #enquire #cform #csend { padding: 0 40px 0 76px !important; }
+html body #enquire #cform #csend:hover, html body #enquire #cform #csend.h57on { box-shadow: inset 0 1px 0 rgba(255,240,210,.16), 0 18px 40px -14px rgba(0,0,0,.95), 0 0 34px -8px rgba(217,189,143,.38) !important; }
+html body #enquire #cform #csend:active { transform: scale(.975) !important; }
+html body #enquire #cform #csend:hover::before, html body #enquire #cform #csend:hover::after,
+html body #enquire #cform #csend.h57on::before, html body #enquire #cform #csend.h57on::after { animation: h57fly .7s cubic-bezier(.2,.8,.2,1); }
+html[dir="rtl"] body #enquire #cform #csend:hover::before, html[dir="rtl"] body #enquire #cform #csend:hover::after,
+html[dir="rtl"] body #enquire #cform #csend.h57on::before, html[dir="rtl"] body #enquire #cform #csend.h57on::after { animation-name: h57flyr; }
+html[data-ns] body #enquire #cform #csend { letter-spacing: .04em !important; font-size: 1rem !important; }
+@media (max-width: 760px) {
+  html body #enquire #cform #csend, html body #enquire #cform .br63 #csend { width: 100% !important; min-height: 58px !important; height: 58px !important; justify-content: center !important; padding: 0 64px !important; font-size: .68rem !important; letter-spacing: .26em !important; }
+  html[data-ns] body #enquire #cform #csend { font-size: 1rem !important; letter-spacing: .04em !important; }
+}
+@media (prefers-reduced-motion: reduce) { html body #enquire #cform #csend::before, html body #enquire #cform #csend::after { animation: none !important; } }
+
+/* test68 (owner, 17 Dec 2026): "Every piece begins with a conversation." on one line at every width: it may not wrap, and
+   on a narrow phone its size and spacing come down just enough to fit */
+html body .sg14tag { white-space: nowrap !important; }
+@media (max-width: 420px) { html body .sg14tag { font-size: min(15.2px, 3.95vw) !important; letter-spacing: .1em !important; } }
+html[data-ns] body .sg14tag { letter-spacing: 0 !important; }
+
+/* test68 (owner, 17 Dec 2026: "the social icons a bit bigger, and a colourful hover"): larger glyphs; under the pointer
+   (or the finger) each takes its own house colour, lifted a little with a soft glow of that colour */
+html body #end .f13soc a, html body #end .f13soc a.soon { width: 48px; height: 48px; transition: color .2s ease, transform .2s cubic-bezier(.2,.8,.2,1), filter .2s ease !important; }
+html body #end .f13soc a svg { width: 23px !important; height: 23px !important; }
+@media (max-width: 760px) { html body #end .f13soc a svg { width: 25px !important; height: 25px !important; } html body #end .f13soc a, html body #end .f13soc a.soon { width: 52px; height: 52px; } }
+html body #end .f13soc a[data-soc="instagram"] { --sc: #e4405f; }
+html body #end .f13soc a[data-soc="tiktok"] { --sc: #ffffff; }
+html body #end .f13soc a[data-soc="pinterest"] { --sc: #e60023; }
+html body #end .f13soc a[data-soc="youtube"] { --sc: #ff0000; }
+html body #end .f13soc a[data-soc="whatsapp"] { --sc: #25d366; }
+@media (hover: hover) {
+  html body #end .f13soc a:hover, html body #end .f13soc a.soon:hover { color: var(--sc) !important; transform: translateY(-2px); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--sc) 45%, transparent)); }
+  html body #end .f13soc a[data-soc="tiktok"]:hover { filter: drop-shadow(1.5px 1.5px 0 #fe2c55) drop-shadow(-1.5px -1.5px 0 #25f4ee); }
+}
+html body #end .f13soc a:active { color: var(--sc) !important; transform: scale(.9); }
+html body #end .f13soc a[data-soc="tiktok"]:active { filter: drop-shadow(1.5px 1.5px 0 #fe2c55) drop-shadow(-1.5px -1.5px 0 #25f4ee); }
+
+/* test68 (owner, 17 Dec 2026: "Design yours like Private concierge: the same size and the same small mark"): the builder's
+   eyebrow takes the enquiry's form: the knot, the words at the same size and spacing, a fading line after them */
+html body section#build.d21.acc32s .d21head small.d21head, html body section#build.d21.acc32s .d21head small {
+  gap: 22px !important; font-size: .64rem !important; letter-spacing: .5em !important; color: #efe5d2 !important; }
+html body section#build.d21.acc32s .d21head small::before {
+  content: "" !important; width: 15px !important; height: 17px !important; flex: 0 0 auto !important; opacity: .95 !important;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20886%201000%22%3E%3Cpath%20fill%3D%22%23d9c9a3%22%20d%3D%22M%20427%200%20C%20390%203%2C%20354%2015%2C%20319%2037%20C%20269%2069%2C%20234%20119%2C%20228%20171%20C%20223%20204%2C%20231%20238%2C%20248%20268%20C%20261%20289%2C%20277%20308%2C%20306%20334%20C%20321%20348%2C%20358%20378%2C%20383%20396%20C%20386%20399%2C%20396%20405%2C%20404%20412%20C%20423%20426%2C%20446%20443%2C%20466%20457%20C%20544%20515%2C%20591%20553%2C%20606%20570%20C%20622%20590%2C%20628%20613%2C%20623%20646%20C%20622%20655%2C%20622%20658%2C%20624%20659%20C%20627%20661%2C%20631%20660%2C%20636%20655%20C%20652%20639%2C%20661%20621%2C%20664%20600%20C%20668%20569%2C%20658%20537%2C%20638%20513%20C%20626%20500%2C%20615%20490%2C%20568%20453%20C%20557%20445%2C%20546%20436%2C%20543%20434%20C%20527%20421%2C%20515%20412%2C%20489%20392%20C%20483%20388%2C%20458%20369%2C%20432%20350%20C%20364%20299%2C%20355%20291%2C%20338%20276%20C%20311%20253%2C%20297%20234%2C%20290%20212%20C%20279%20177%2C%20288%20129%2C%20313%2090%20C%20324%2073%2C%20341%2056%2C%20358%2043%20C%20388%2021%2C%20427%207%2C%20453%2010%20C%20461%2011%2C%20474%2014%2C%20483%2017%20C%20548%2038%2C%20598%20104%2C%20602%20175%20C%20603%20205%2C%20597%20231%2C%20582%20255%20C%20569%20277%2C%20543%20306%2C%20504%20341%20C%20490%20354%2C%20487%20357%2C%20486%20359%20C%20485%20363%2C%20486%20366%2C%20489%20369%20C%20492%20372%2C%20506%20382%2C%20509%20384%20C%20513%20386%2C%20517%20386%2C%20522%20383%20C%20524%20381%2C%20523%20382%2C%20558%20350%20C%20612%20300%2C%20621%20291%2C%20634%20273%20C%20647%20254%2C%20656%20231%2C%20659%20206%20C%20659%20199%2C%20659%20181%2C%20659%20174%20C%20655%20139%2C%20640%20106%2C%20616%2078%20C%20580%2034%2C%20527%207%2C%20470%201%20C%20464%200%2C%20435%20-0%2C%20427%200%20M%20678%20289%20C%20667%20289%2C%20652%20292%2C%20645%20294%20C%20637%20296%2C%20631%20302%2C%20632%20307%20C%20633%20309%2C%20637%20310%2C%20645%20308%20C%20655%20306%2C%20658%20306%2C%20663%20306%20C%20699%20302%2C%20733%20311%2C%20762%20331%20C%20798%20356%2C%20825%20401%2C%20835%20452%20C%20841%20486%2C%20838%20521%2C%20826%20553%20C%20807%20601%2C%20764%20636%2C%20716%20643%20C%20706%20645%2C%20692%20645%2C%20682%20644%20C%20671%20643%2C%20667%20644%2C%20664%20647%20C%20660%20651%2C%20661%20655%2C%20666%20658%20C%20675%20661%2C%20712%20663%2C%20733%20660%20C%20767%20656%2C%20801%20641%2C%20826%20619%20C%20858%20591%2C%20879%20552%2C%20884%20511%20C%20888%20473%2C%20881%20435%2C%20864%20399%20C%20833%20336%2C%20777%20297%2C%20707%20289%20C%20702%20289%2C%20683%20288%2C%20678%20289%20M%20197%20289%20C%20151%20291%2C%20107%20309%2C%2070%20339%20C%2065%20344%2C%2052%20357%2C%2047%20362%20C%2014%20402%2C%20-4%20454%2C%201%20501%20C%207%20570%2C%2050%20627%2C%20113%20650%20C%20137%20659%2C%20161%20663%2C%20186%20661%20C%20204%20660%2C%20224%20656%2C%20238%20650%20C%20246%20647%2C%20252%20640%2C%20251%20636%20C%20250%20633%2C%20246%20633%2C%20235%20636%20C%20216%20642%2C%20204%20644%2C%20187%20644%20C%20160%20644%2C%20138%20638%2C%20116%20623%20C%2085%20602%2C%2061%20565%2C%2052%20525%20C%2047%20503%2C%2047%20473%2C%2052%20451%20C%2065%20390%2C%20103%20340%2C%20154%20318%20C%20171%20311%2C%20185%20307%2C%20205%20305%20C%20219%20304%2C%20224%20302%2C%20224%20296%20C%20225%20292%2C%20222%20290%2C%20213%20289%20C%20210%20289%2C%20202%20289%2C%20197%20289%20M%20242%20301%20C%20238%20302%2C%20236%20304%2C%20230%20309%20C%20215%20323%2C%20205%20343%2C%20203%20363%20C%20202%20369%2C%20202%20381%2C%20203%20386%20C%20206%20409%2C%20217%20430%2C%20236%20452%20C%20251%20470%2C%20282%20497%2C%20335%20538%20C%20377%20570%2C%20385%20576%2C%20442%20617%20C%20512%20668%2C%20531%20683%2C%20554%20706%20C%20577%20730%2C%20588%20747%2C%20592%20767%20C%20593%20772%2C%20593%20783%2C%20592%20789%20C%20590%20811%2C%20577%20834%2C%20553%20857%20C%20540%20871%2C%20532%20877%2C%20506%20895%20C%20484%20909%2C%20478%20914%2C%20469%20923%20C%20462%20930%2C%20457%20936%2C%20451%20945%20C%20445%20957%2C%20440%20957%2C%20433%20945%20C%20428%20937%2C%20424%20931%2C%20415%20923%20C%20407%20914%2C%20399%20908%2C%20383%20897%20C%20353%20877%2C%20338%20865%2C%20323%20848%20C%20304%20826%2C%20290%20797%2C%20286%20771%20C%20285%20761%2C%20284%20758%2C%20285%20747%20C%20285%20730%2C%20286%20720%2C%20292%20706%20C%20303%20679%2C%20324%20654%2C%20365%20619%20C%20369%20616%2C%20373%20612%2C%20375%20611%20C%20382%20605%2C%20383%20600%2C%20377%20595%20C%20375%20593%2C%20360%20581%2C%20357%20580%20C%20353%20578%2C%20349%20578%2C%20344%20580%20C%20339%20583%2C%20297%20620%2C%20279%20638%20C%20246%20669%2C%20232%20694%2C%20227%20726%20C%20221%20764%2C%20235%20812%2C%20261%20844%20C%20282%20871%2C%20308%20889%2C%20351%20909%20C%20370%20918%2C%20383%20926%2C%20393%20934%20C%20412%20949%2C%20424%20966%2C%20434%20989%20C%20438%20997%2C%20439%20999%2C%20442%201000%20C%20445%201001%2C%20447%20998%2C%20451%20989%20C%20459%20969%2C%20467%20956%2C%20480%20942%20C%20494%20928%2C%20504%20922%2C%20537%20906%20C%20560%20894%2C%20567%20890%2C%20579%20883%20C%20598%20870%2C%20615%20854%2C%20627%20838%20C%20646%20812%2C%20655%20779%2C%20651%20751%20C%20647%20726%2C%20637%20704%2C%20620%20681%20C%20618%20679%2C%20616%20677%2C%20615%20675%20C%20614%20673%2C%20599%20659%2C%20591%20651%20C%20569%20631%2C%20525%20596%2C%20480%20564%20C%20467%20554%2C%20436%20532%2C%20426%20525%20C%20376%20489%2C%20323%20447%2C%20299%20427%20C%20269%20401%2C%20255%20380%2C%20249%20355%20C%20247%20347%2C%20246%20342%2C%20246%20333%20C%20246%20324%2C%20246%20321%2C%20248%20313%20C%20249%20307%2C%20250%20304%2C%20249%20302%20C%20248%20300%2C%20245%20300%2C%20242%20301%20M%20610%20332%20C%20608%20333%2C%20605%20335%2C%20593%20346%20C%20586%20353%2C%20575%20363%2C%20569%20369%20C%20563%20375%2C%20556%20382%2C%20552%20386%20C%20543%20394%2C%20541%20397%2C%20541%20401%20C%20541%20403%2C%20542%20405%2C%20545%20408%20C%20550%20412%2C%20606%20457%2C%20608%20458%20C%20611%20459%2C%20614%20459%2C%20616%20456%20C%20618%20454%2C%20618%20456%2C%20618%20408%20C%20618%20352%2C%20618%20337%2C%20617%20335%20C%20616%20333%2C%20613%20331%2C%20610%20332%20M%20272%20517%20C%20269%20518%2C%20268%20520%2C%20267%20524%20C%20267%20528%2C%20267%20607%2C%20268%20609%20C%20270%20615%2C%20275%20615%2C%20281%20609%20C%20283%20608%2C%20289%20602%2C%20295%20596%20C%20301%20590%2C%20310%20583%2C%20315%20579%20C%20327%20567%2C%20328%20566%2C%20328%20562%20C%20328%20557%2C%20327%20556%2C%20308%20541%20C%20299%20534%2C%20289%20526%2C%20285%20523%20C%20281%20521%2C%20278%20518%2C%20277%20518%20C%20275%20517%2C%20273%20517%2C%20272%20517%22%2F%3E%3C%2Fsvg%3E") 50% 50% / contain no-repeat !important; }
+html body section#build.d21.acc32s .d21head small::after {
+  content: "" !important; display: block !important; width: 96px !important; height: 1px !important; opacity: 1 !important; background: linear-gradient(90deg, rgba(239,229,210,.6), rgba(239,229,210,0)) !important; }
+html[dir="rtl"] body section#build.d21.acc32s .d21head small::after { background: linear-gradient(270deg, rgba(239,229,210,.6), rgba(239,229,210,0)) !important; }
+html[data-ns] body section#build.d21.acc32s .d21head small { letter-spacing: 0 !important; font-size: .86rem !important; }
+@media (max-width: 760px) { html body section#build.d21.acc32s .d21head small::after { display: none !important; } }
+
+/* test68 (owner, 17 Dec 2026: "arrange this better", the collections' panel beside the three pieces): the words were set
+   to the left while the emblem stood in the middle of the column, and the panel hung from the cards' top. Now it is
+   one centred column, centred on the cards' height: the path, the title, a short rule, the emblem, the three lines,
+   and "Discover the collection" under them, on the same axis. */
+@media (min-width: 900px) {
+  html body #collection .c14wrap > .c14intro { align-self: center !important; align-items: center !important; text-align: center !important; }
+  html body #collection .c14intro > .c14eyb, html body #collection .c14intro > .c14h, html body #collection .c14intro > .c14lead { text-align: center !important; margin-inline: auto !important; }
+  html body #collection .c14intro > .c14rule { margin-inline: auto !important; }
+  html body #collection .c14intro > .c14sym { margin-block: 6px 0 !important; }
+  html body #collection .c14intro > .c14lead { margin-top: 4px !important; max-width: 30ch; }
+  html body #collection .c14wrap > .c15all { justify-self: center !important; }
+}
+
+/* test68 (owner, 17 Dec 2026: "the main logo: all aligned straight, very high quality"): the header's mark is one
+   lock-up on every screen: the knot and the name side by side, centred on each other, in the same letter (Jost, as the
+   phone already showed; the desktop had Urbanist) and the same proportion (the knot about 1.6 times the name's height,
+   where the desktop's was 2.4) */
+@media (min-width: 900px) {
+  html body header#header.sh a.mark .lk { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 14px !important; direction: ltr !important; }
+  html body header#header.sh a.mark .lk svg.sy { display: block !important; height: 30px !important; width: auto !important; margin: 0 !important; flex: none; }
+  html body header#header.sh a.mark .lk .lg { font-family: "Silavu Name", "Jost", sans-serif !important; font-weight: 500 !important; font-size: 17px !important; line-height: 1 !important; letter-spacing: .36em !important; margin: 0 -.36em 0 0 !important; padding: 0 !important; }
+}
+html body header#header.sh a.mark .lk svg.sy { shape-rendering: geometricPrecision; }
+html body header#header.sh a.mark .lk .lg { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: geometricPrecision; transform: translateY(.04em); }
+
+/* "Back to the top": a hover that answers. The words fill with a moving champagne light and the chevron rises */
+html body #end .f13bot a { position: relative; transition: color .2s ease !important; }
+@media (hover: hover) {
+  html body #end .f13bot a:hover { color: transparent !important; background: linear-gradient(100deg, #cdb284 0%, #fff4dc 35%, #d9bd8f 55%, #fff4dc 75%, #cdb284 100%) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; animation: f68sh 1.6s linear infinite; }
+  html body #end .f13bot a:hover::after { color: #f1dcae; border-color: #f1dcae !important; transform: translateY(-1px) rotate(45deg) !important; }
+}
+html body #end .f13bot a:active { color: #f1dcae !important; }
+@keyframes f68sh { to { background-position: -220% 0; } }
+@media (prefers-reduced-motion: reduce) { html body #end .f13bot a:hover { animation: none; } }
