@@ -38,7 +38,7 @@ export const CATEGORIES = [
   { id: "bracelets", en: "Bracelets", he: "צמידים", test: p => p.cat === "bracelets" },
   { id: "earrings", en: "Earrings", he: "עגילים", test: p => p.cat === "earrings" },
   { id: "necklaces", en: "Necklaces", he: "שרשראות", test: p => p.cat === "necklaces" },
-  { id: "tennis", en: "Tennis", he: "טניס", test: p => p.id === "cadence" },
+  { id: "tennis", en: "Tennis", he: "צמידי טניס", test: p => p.id === "cadence" },
   { id: "engagement", en: "Engagement", he: "אירוסין", test: p => /engagement/i.test((p.kind && p.kind.en) || "") },
 ];
 
@@ -65,7 +65,7 @@ export function navData(PIECES, R) {
   ].filter(Boolean);
   return [
     { k: { en: "Signature collections", he: "קולקציות החתימה" }, items: cols, big: true },
-    { k: { en: "Shop by category", he: "לפי סוג" }, items: cats },
+    { k: { en: "Shop by category", he: "לפי קטגוריה" }, items: cats },
     { k: { en: "Discover", he: "לגלות" }, items: disc },
   ];
 }

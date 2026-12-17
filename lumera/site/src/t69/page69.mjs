@@ -40,7 +40,7 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
     if (parts.some(x => !x)) throw new Error("test69: a kind is missing from the collection's list");
     const open = nav.slice(0, nav.indexOf(">") + 1);
     const nav2 = open + "\n" + parts.join("\n") + "\n</nav>";
-    h = h.replace(nav, '<p class="c69cat" aria-hidden="true"><span data-en="Shop by category" data-he="לפי סוג">Shop by category</span></p>\n' + nav2); }
+    h = h.replace(nav, '<p class="c69cat" aria-hidden="true"><span data-en="Shop by category" data-he="לפי קטגוריה">Shop by category</span></p>\n' + nav2); }
   /* VOW's card on a computer (the house, 17 Dec 2026, on a 34-inch screen): centred in the dark between the panther
      and the words, wider, one line less; the line from the stone still reaches it */
   must("cx = Math.max(sx + sw + 18, Math.min(lim - cw, ax + Math.max(90, sw * .9))); if (cx + cw > lim) cx = Math.max(sx + sw + 16, lim - cw);",
