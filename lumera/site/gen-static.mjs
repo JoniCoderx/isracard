@@ -85,7 +85,7 @@ const SHARE = (() => {
   const k = Math.min(1, 1254 / Math.max(im.w, im.h));
   return { url: `${base}/img/m-${m[1]}-1254.jpg`, w: Math.round(im.w * k), h: Math.round(im.h * k), alt: String((im.alt && im.alt.en) || "SILAVU").replace(/"/g, "&quot;").replace(/</g, "&lt;") };
 })();
-const OG_IMG = SHARE ? SHARE.url : `${base}/og.jpg?v=7`;
+const OG_IMG = SHARE ? SHARE.url : `${base}/og.jpg?v=8`;
 const DESC = SEO.home.description;
 const head = `<!doctype html>
 <html lang="en">
@@ -121,13 +121,13 @@ const head = `<!doctype html>
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="${SHARE ? SHARE.w : 1200}">
 <meta property="og:image:height" content="${SHARE ? SHARE.h : 630}">
-<meta property="og:image:alt" content="${SHARE ? SHARE.alt : "The SILAVU mark in white on black, above the words Private high jewellery, Dubai and Tel Aviv"}">
+<meta property="og:image:alt" content="${SHARE ? SHARE.alt : "The SILAVU knot and name in white on black"}">
 <meta property="og:url" content="${base}/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SILAVU | The Line of Desire">
 <meta name="twitter:description" content="${DESC.en}">
 <meta name="twitter:image" content="${OG_IMG}">
-<meta name="twitter:image:alt" content="${SHARE ? SHARE.alt : "The SILAVU mark in white on black, above the words Private high jewellery, Dubai and Tel Aviv"}">
+<meta name="twitter:image:alt" content="${SHARE ? SHARE.alt : "The SILAVU knot and name in white on black"}">
 <link rel="icon" href="favicon.ico?v=6" sizes="48x48 32x32 16x16">
 <link rel="icon" href="icon-32.png?v=6" type="image/png" sizes="32x32">
 <link rel="icon" href="icon-16.png?v=6" type="image/png" sizes="16x16">

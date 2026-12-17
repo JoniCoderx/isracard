@@ -55,6 +55,10 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
       if (!li.instagram || !li.pinterest || !li.tiktok || !li.whatsapp) return m;
       n++; return '<ul class="f13soc">' + [li.instagram, li.pinterest, FB, li.tiktok, li.whatsapp].join("") + "</ul>"; });
     if (!n) throw new Error("test69: the footer's channels were not found"); }
+  /* a link straight to the form for one piece (?piece=ring) names the piece, as a click from its page does */
+  { const P = Object.fromEntries(PIECES.filter(p => p.id && !p.exceptional).map(p => [p.id, { p: p.plain || String(p.name.en).replace(/<[^>]+>/g, ""), ph: p.plainHe || String(p.name.he || p.name.en).replace(/<[^>]+>/g, ""), r: (p.specs || []).map(x => x[1].en).find(v => /^SLV/.test(v)) || "" }]));
+    const pre = `<script>(function(){try{var q=new URLSearchParams(location.search),id=q.get("piece"),P=${JSON.stringify(P).replace(/</g, "\\u003c")};if(id&&P[id]){var x=P[id];sessionStorage.setItem("silavu-sel",JSON.stringify({k:"piece",a:q.get("act")==="reserve"?"reserve":"viewing",p:x.p,ph:x.ph,r:x.r}));}}catch(e){}})();</script>`;
+    h = h.replace("<head>", "<head>" + pre); }
   /* the top bar: Collection opens the panel */
   must('<a href="#collection" data-en="Collection" data-he="הקולקציה">Collection</a>\n    <a href="#build"', collectionsButton + '\n    <a href="#build"');
   const groups = navData(PIECES, "");

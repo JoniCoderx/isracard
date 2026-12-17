@@ -58,3 +58,10 @@ html body #collection .c16nav a.c16it:hover .c16w, html body #collection .c16nav
 #pan54 .v68s { display: none; }
 @media (min-width: 2200px) { #pan54 .v68card { width: 340px !important; } }
 html body #end .f13soc a[data-soc="facebook"] { --sc: #1877f2; }
+/* the builder's "Enquire about my design" stays in reach (QA, 17 Dec 2026: it ended 30–71px below the screen on a
+   phone and below the fold at 1280×800): it rides the bottom of the screen while the builder is in view */
+html body #build:not(.play33) .b32r .cta { position: sticky; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 6; }
+html body #build:not(.play33) .b32r .cta #d21-enq { box-shadow: 0 14px 34px -10px rgba(0,0,0,.95), 0 0 0 1px rgba(217,189,143,.28) inset; }
+/* the Hebrew send arrow: shaft and head drawn together on the left, pointing left */
+html[dir="rtl"] body #enquire #cform #csend::after, html[dir="rtl"] body #enquire #cform #csend:hover::after { left: 30px !important; right: auto !important; }
+html[dir="rtl"] body #enquire #cform #csend::before, html[dir="rtl"] body #enquire #cform #csend:hover::before { left: 30px !important; right: auto !important; width: 8px !important; height: 8px !important; border: 0 !important; border-left: 1px solid currentColor !important; border-bottom: 1px solid currentColor !important; transform: rotate(45deg) !important; top: calc(50% - 4.5px) !important; }
