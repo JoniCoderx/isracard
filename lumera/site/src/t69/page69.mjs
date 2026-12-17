@@ -16,6 +16,7 @@ import { piecePages } from "./piece69.mjs";
 import { aboutPage } from "./about69.mjs";
 import { designerPage } from "./designer69.mjs";
 import { guide69 } from "./guide69.mjs";
+import { prune } from "./prune69.mjs";
 import { WM_CSS } from "./wm69.mjs";
 import { CANON, ROBOTS, PAGE, SLUG, slug, orgGraph, ld, forward, lpath } from "./seo69.mjs";
 import { heText, heHtmlTag, langScript, hreflang } from "./he69.mjs";
@@ -101,11 +102,12 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
     if (hd === was) throw new Error("test69 seo: nothing changed");
     h = h.slice(0, i0) + hd + h.slice(i1); }
   const dir = path.join(outDir, "test69"); fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), h); console.log("preview written: test69");
+  const hOut = process.env.T69_NOPRUNE ? h : await prune(h, { outDir, root });
+  fs.writeFileSync(path.join(dir, "index.html"), hOut); console.log("preview written: test69");
 
   /* the Hebrew home (/test69/he/): the same page one folder down, its words written in, its links to Hebrew pages */
   { setLang("he"); const P = PAGE.home.he;
-    let x = h.replace('<base href="../">', '<base href="../../">').replace('window.__route="test69/"', 'window.__route="test69/he/"')
+    let x = hOut.replace('<base href="../">', '<base href="../../">').replace('window.__route="test69/"', 'window.__route="test69/he/"')
       .replace(/(href|data-href)="test69\//g, '$1="test69/he/').replace(/(["'])test69\/(?!he\/)/g, "$1test69/he/");
     const i0 = x.indexOf("<head>"), i1 = x.indexOf("</head>"); let hd = x.slice(i0, i1);
     const set = (re, val, what) => { if (!re.test(hd)) throw new Error("test69 he: " + what); hd = hd.replace(re, val); };
