@@ -8,13 +8,14 @@
    Only the house's own words, facts and photographs; no price, no review. */
 import fs from "node:fs";
 import path from "node:path";
-import { routes, shownPieces, COLLECTIONS } from "./routes69.mjs";
-import { CANON, ROBOTS, ORG_ID, SITE_ID, PIECE_TITLE, slug, brand, crumbs, ld, spec } from "./seo69.mjs";
+import { routes, shownPieces, COLLECTIONS, UP, HOME } from "./routes69.mjs";
+import { heText, heHtmlTag, langScript, hreflang } from "./he69.mjs";
+import { CANON, ROBOTS, ORG_ID, SITE_ID, slug, brand, crumbs, ld, spec, isHe, lpath, pieceTitle, ON_REQUEST, inLang, ogLocale } from "./seo69.mjs";
 import { wrap } from "./chrome69.mjs";
 import { FONTS, SEL_JS } from "./catalogue69.mjs";
 
 export function piecePages({ c, PIECES, markDefs, markUse, root, base }) {
-  const R = "../../../", r = routes(R);
+  const R = "../../../" + UP(), r = routes(R), he = isHe();
   const fontsDir = path.join(root, "public/fonts");
   const ff = re => fs.readdirSync(fontsDir).find(x => re.test(x));
   const jost = ff(/^jost-normal-latin-[0-9a-f]{6}\.woff2$/), jostx = ff(/^jost-normal-latin-ext-[0-9a-f]{6}\.woff2$/), urb = ff(/^urbanist-normal-all-[0-9a-f]{6}\.woff2$/);
@@ -31,7 +32,7 @@ export function piecePages({ c, PIECES, markDefs, markUse, root, base }) {
   const js = fs.readFileSync(path.join(root, "src", "t14", "piece14.js"), "utf8").replace("seen && cur === 0 &&", 'seen && slides[cur] && slides[cur].classList.contains("film") &&') + fs.readFileSync(new URL("./piece69.js", import.meta.url), "utf8") + SEL_JS(shown);
 
   return shown.map(p => {
-    const path0 = "/jewellery/" + slug(p.id) + "/", url = CANON + path0;
+    const path0 = "/jewellery/" + slug(p.id) + "/", url = CANON + lpath(path0);
     const name = p.plain || plain(p.name.en);
     const others = shown.filter(o => o !== p);
     const col = COLLECTIONS.find(k => k.pieces.includes(p.id));
@@ -46,24 +47,26 @@ export function piecePages({ c, PIECES, markDefs, markUse, root, base }) {
     const card = o => `<li><a href="${r.piece(o.id)}"><span class="pmpic">${img(o.shots[0], o, "(min-width: 900px) 22vw, 60vw")}</span>${T(o.kind, "span", "pmk")}${T(o.name, "span", "pmn")}</a></li>`;
     const bracelet = p.cat === "bracelets";
     const ref = spec(p, /^Reference$/);
-    const title = PIECE_TITLE[p.id] || name + " · SILAVU";
-    const desc = plain(p.line.en) + " Price on request.";
+    const title = pieceTitle(p.id) || name + " · SILAVU", nameL = he ? (p.plainHe || name) : name;
+    const desc = plain(he ? (p.line.he || p.line.en) : p.line.en) + " " + ON_REQUEST();
     /* no offer: the house states no price, so none is marked up (the page is not eligible for price rich results) */
     const schema = ld([
       { "@type": "Product", "@id": url + "#product", "name": name, "url": url, "sku": ref, "mpn": ref,
-        "image": p.shots.map(s => base + "/img/" + s.img + "-" + W(p).slice(-1)[0] + ".jpg"), "description": plain(p.line.en),
-        "category": p.kind ? p.kind.en : p.cat, "material": spec(p, /^Metal$/), "brand": brand },
-      { "@type": "WebPage", "@id": url, "url": url, "name": title, "inLanguage": "en-GB", "isPartOf": { "@id": SITE_ID }, "publisher": { "@id": ORG_ID },
+        "image": p.shots.map(s => base + "/img/" + s.img + "-" + W(p).slice(-1)[0] + ".jpg"), "description": plain(he ? (p.line.he || p.line.en) : p.line.en),
+        "category": p.kind ? (he ? p.kind.he || p.kind.en : p.kind.en) : p.cat, "material": spec(p, /^Metal$/), "brand": brand },
+      { "@type": "WebPage", "@id": url, "url": url, "name": title, "inLanguage": inLang(), "isPartOf": { "@id": SITE_ID }, "publisher": { "@id": ORG_ID },
         "mainEntity": { "@id": url + "#product" }, "breadcrumb": { "@id": url + "#breadcrumb" } },
-      Object.assign(crumbs([["SILAVU", "/"], ["Jewellery", "/jewellery/"], [name, path0]]), { "@id": url + "#breadcrumb" }) ]);
+      Object.assign(crumbs([["SILAVU", "/"], [["Jewellery", "תכשיטים"], "/jewellery/"], [nameL, path0]]), { "@id": url + "#breadcrumb" }) ]);
     const og = base + "/img/" + p.shots[0].img + "-1254.jpg";
     const head = `<meta charset="utf-8">
+${langScript(he ? "he" : "en", HOME + "jewellery/" + slug(p.id) + "/", HOME + "he/jewellery/" + slug(p.id) + "/", R)}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${q(title)}</title>
 <meta name="description" content="${q(desc)}">
 <meta name="robots" content="${ROBOTS}">
 <link rel="canonical" href="${q(url)}">
-<meta property="og:type" content="product"><meta property="og:site_name" content="SILAVU"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${q(title)}"><meta property="og:description" content="${q(desc)}"><meta property="og:url" content="${q(url)}"><meta property="og:image" content="${q(og)}"><meta property="og:image:width" content="1254"><meta property="og:image:height" content="1254"><meta property="og:image:alt" content="${q(p.shots[0].alt.en)}">
+${hreflang(CANON, path0)}
+<meta property="og:type" content="product"><meta property="og:site_name" content="SILAVU">${ogLocale()}<meta property="og:title" content="${q(title)}"><meta property="og:description" content="${q(desc)}"><meta property="og:url" content="${q(url)}"><meta property="og:image" content="${q(og)}"><meta property="og:image:width" content="1254"><meta property="og:image:height" content="1254"><meta property="og:image:alt" content="${q(he ? p.shots[0].alt.he || p.shots[0].alt.en : p.shots[0].alt.en)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${q(title)}"><meta name="twitter:description" content="${q(desc)}"><meta name="twitter:image" content="${q(og)}">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="${R}favicon.svg" type="image/svg+xml">
@@ -122,6 +125,7 @@ ${css}</style>`;
 </main>
 <div class="ppbox" role="dialog" aria-modal="true" aria-label="Enlarged" hidden><img alt=""><button class="ppx" type="button" aria-label="Close" data-he-label="סגירה"></button><button class="ppar prev" type="button" aria-label="Previous"></button><button class="ppar next" type="button" aria-label="Next"></button></div>
 <div class="pp69bar" aria-hidden="true"><span class="pp69bn">${T(p.name)}</span><a class="btn solid" href="${r.enquire(p.id)}" data-sel="${q(p.id)}" tabindex="-1" data-en="Enquire" data-he="פנייה">Enquire</a></div>`;
-    return { id: p.id, html: wrap({ c, R, head, main, extraJs: js, PIECES }) };
+    const page = wrap({ c, R, head, main, extraJs: js, PIECES });
+    return { id: p.id, html: he ? heHtmlTag(heText(page)) : page };
   });
 }

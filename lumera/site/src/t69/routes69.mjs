@@ -16,8 +16,15 @@ export const SLUG = {
 };
 export const slug = id => SLUG[id] || id;
 
+/* the language being written: "en" at the address itself, "he" one folder down (/he/). The Hebrew pages sit one step
+   deeper, so their way back to the root gains a "../" (UP), and every link they write stays in Hebrew. */
+export let LANG = "en";
+export function setLang(l) { LANG = l === "he" ? "he" : "en"; }
+export const UP = () => LANG === "he" ? "../" : "";
+export const LP = () => LANG === "he" ? "he/" : "";
+
 export function routes(R) {
-  const H = R + HOME;
+  const H = R + HOME + LP();
   return {
     home: H,
     section: id => H + "#" + id,

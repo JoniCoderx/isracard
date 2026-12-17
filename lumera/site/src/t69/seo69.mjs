@@ -6,7 +6,10 @@
      says index, and it is not published without the owner's GO.
    - Only the house's own facts: the names, references, metals and stones of pieces.mjs. No price, review,
      address or availability is stated, so no offer is marked up ("Price on request"). */
-import { HOME, SLUG, slug } from "./routes69.mjs";
+import { HOME, SLUG, slug, LANG } from "./routes69.mjs";
+export const isHe = () => LANG === "he";
+/* the same path in the language being written: "/jewellery/" or "/he/jewellery/" */
+export const lpath = p => (LANG === "he" ? "/he" : "") + p;
 export { SLUG, slug };
 
 export const CANON = "https://silavu.com";
@@ -26,13 +29,29 @@ export const PIECE_TITLE = {
   cadence: "SILAVU CADENCE · Diamond Tennis Bracelet",
 };
 
+export const PIECE_TITLE_HE = {
+  knot: "SILAVU MOMENT · צמיד זהב לבן",
+  ring: "SILAVU ICON · טבעת יהלומים",
+  pave: "SILAVU SOUL · שרשרת תליון יהלומים",
+  aura: "SILAVU AURA · עגילי יהלומים צמודים",
+  promise: "SILAVU PROMISE · טבעת אירוסין עם יהלום בגט",
+  blush: "SILAVU BLUSH · טבעת נצח עם ספירים ורודים",
+  cadence: "SILAVU CADENCE · צמיד טניס יהלומים",
+};
+export const pieceTitle = id => (isHe() ? PIECE_TITLE_HE : PIECE_TITLE)[id];
+export const ON_REQUEST = () => isHe() ? "המחיר לפי בקשה." : "Price on request.";
+
 export const PAGE = {
   home: { path: "/", title: "SILAVU · Fine Jewellery", titleHe: "SILAVU · תכשיטי יוקרה",
     desc: "Discover SILAVU fine jewellery. Diamond rings, necklaces, bracelets and earrings, crafted for everyday elegance.",
-    ogTitle: "SILAVU · Fine Jewellery", ogDesc: "Fine jewellery, timeless by design." },
+    ogTitle: "SILAVU · Fine Jewellery", ogDesc: "Fine jewellery, timeless by design.",
+    he: { title: "SILAVU · תכשיטי יוקרה", desc: "גלו את תכשיטי היוקרה של SILAVU: טבעות, שרשראות, צמידים ועגילי יהלומים, לאלגנטיות של כל יום.",
+      ogTitle: "SILAVU · תכשיטי יוקרה", ogDesc: "תכשיטי יוקרה, על־זמניים בעיצובם." } },
   jewellery: { path: "/jewellery/", title: "Fine Jewellery · Rings, Bracelets, Necklaces & Earrings · SILAVU",
-    desc: "SILAVU fine jewellery in 18K gold: diamond rings, bracelets, a pendant necklace and stud earrings from the MOMENT, ICON and SOUL collections." },
-  about: { path: "/about/", title: "About SILAVU · Fine Jewellery" },
+    desc: "SILAVU fine jewellery in 18K gold: diamond rings, bracelets, a pendant necklace and stud earrings from the MOMENT, ICON and SOUL collections.",
+    he: { title: "תכשיטי יוקרה · טבעות, צמידים, שרשראות ועגילים · SILAVU", desc: "תכשיטי SILAVU מזהב 18K: טבעות יהלומים, צמידים, שרשרת תליון ועגילים צמודים מהקולקציות MOMENT, ICON ו־SOUL." } },
+  about: { path: "/about/", title: "About SILAVU · Fine Jewellery",
+    he: { title: "אודות SILAVU · תכשיטי יוקרה", desc: "הקשר של SILAVU, החתימה המשותפת ל־MOMENT, ICON ו־SOUL, והבית שמאחוריו." } },
 };
 
 /* one house, named the same way on every page; the home carries it in full, other pages point at it */
@@ -43,11 +62,15 @@ export function orgGraph(img) {
       "image": img, "slogan": "The Line of Desire", "description": "Fine jewellery, timeless by design.",
       "sameAs": ["https://www.pinterest.com/silavu/"] },
     { "@type": "WebSite", "@id": SITE_ID, "url": CANON + "/", "name": "SILAVU", "alternateName": "SILAVU Fine Jewellery",
-      "inLanguage": "en-GB", "publisher": { "@id": ORG_ID } },
+      "inLanguage": ["en-GB", "he"], "publisher": { "@id": ORG_ID } },
   ];
 }
 export const brand = { "@type": "Brand", "name": "SILAVU" };
-export const crumbs = list => ({ "@type": "BreadcrumbList", "itemListElement": list.map(([name, p], i) => ({ "@type": "ListItem", "position": i + 1, "name": name, "item": CANON + p })) });
+/* breadcrumbs in the language being written: paths are given without /he/, names as [en, he] or one name */
+export const crumbs = list => ({ "@type": "BreadcrumbList", "itemListElement": list.map(([name, p], i) => ({ "@type": "ListItem", "position": i + 1,
+  "name": Array.isArray(name) ? name[isHe() ? 1 : 0] : name, "item": CANON + lpath(p) })) });
+export const inLang = () => isHe() ? "he" : "en-GB";
+export const ogLocale = () => isHe() ? '<meta property="og:locale" content="he_IL"><meta property="og:locale:alternate" content="en_GB">' : '<meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="he_IL">';
 export const ld = graph => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
 
 /* the specification rows a piece states, read for structured data */

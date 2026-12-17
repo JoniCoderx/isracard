@@ -15,7 +15,9 @@ import { cataloguePage } from "./catalogue69.mjs";
 import { piecePages } from "./piece69.mjs";
 import { aboutPage } from "./about69.mjs";
 import { WM_CSS } from "./wm69.mjs";
-import { CANON, ROBOTS, PAGE, SLUG, slug, orgGraph, ld, forward } from "./seo69.mjs";
+import { CANON, ROBOTS, PAGE, SLUG, slug, orgGraph, ld, forward, lpath } from "./seo69.mjs";
+import { heText, heHtmlTag, langScript, hreflang } from "./he69.mjs";
+import { setLang } from "./routes69.mjs";
 
 export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root, base }) {
   const src = path.join(outDir, "test68/index.html");
@@ -79,9 +81,10 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
     set(/<title[^>]*>[^<]*<\/title>/, `<title data-en="${P.title}" data-he="${P.titleHe}">${P.title}</title>`, "title");
     set(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${P.desc}">`, "description");
     set(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${CANON}/">`, "canonical");
+    set(/<base href="\.\.\/">/, m => m + "\n" + langScript("en", "test69/", "test69/he/", ""), "base");
     set(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${ROBOTS}">`, "robots");
     /* one language per address is not built yet: no hreflang until /he/ exists (it pointed at a page that does not) */
-    hd = hd.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\s*/g, "");
+    hd = hd.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\s*/g, "").replace(/<link rel="canonical"[^>]*>/, m => m + "\n" + hreflang(CANON, "/"));
     hd = hd.replace(/<meta property="og:locale(?::alternate)?" content="[^"]*">\s*/g, "");
     set(/<meta property="og:type"/, `<meta property="og:locale" content="en_GB">\n<meta property="og:type"`, "og:type");
     set(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${P.ogTitle}">`, "og:title");
@@ -98,19 +101,47 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
   const dir = path.join(outDir, "test69"); fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), h); console.log("preview written: test69");
 
+  /* the Hebrew home (/test69/he/): the same page one folder down, its words written in, its links to Hebrew pages */
+  { setLang("he"); const P = PAGE.home.he;
+    let x = h.replace('<base href="../">', '<base href="../../">').replace('window.__route="test69/"', 'window.__route="test69/he/"')
+      .replace(/(href|data-href)="test69\//g, '$1="test69/he/').replace(/(["'])test69\/(?!he\/)/g, "$1test69/he/");
+    const i0 = x.indexOf("<head>"), i1 = x.indexOf("</head>"); let hd = x.slice(i0, i1);
+    const set = (re, val, what) => { if (!re.test(hd)) throw new Error("test69 he: " + what); hd = hd.replace(re, val); };
+    set(/<script>window.__alt69=[\s\S]*?<\/script>/, langScript("he", "test69/", "test69/he/", ""), "lang");
+    set(/(<title[^>]*>)[^<]*(<\/title>)/, `$1${P.title}$2`, "title");
+    set(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${P.desc}">`, "description");
+    set(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${CANON}/he/">`, "canonical");
+    set(/<meta property="og:locale" content="[^"]*">/, '<meta property="og:locale" content="he_IL"><meta property="og:locale:alternate" content="en_GB">', "locale");
+    set(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${P.ogTitle}">`, "og:title");
+    set(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${P.ogDesc}">`, "og:description");
+    set(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${CANON}/he/">`, "og:url");
+    set(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${P.ogTitle}">`, "twitter:title");
+    set(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${P.ogDesc}">`, "twitter:description");
+    const img = (hd.match(/<meta property="og:image" content="([^"]*)"/) || [])[1];
+    const list = { "@type": "ItemList", "@id": CANON + "/he/#jewellery", "name": "התכשיטים של SILAVU", "itemListElement":
+      Object.keys(SLUG).map((id, i) => ({ "@type": "ListItem", "position": i + 1, "url": CANON + lpath("/jewellery/" + slug(id) + "/") })) };
+    set(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ld([...orgGraph(img), list]), "json-ld");
+    x = heHtmlTag(x.slice(0, i0) + hd + heText(x.slice(i1)));
+    fs.mkdirSync(path.join(dir, "he"), { recursive: true }); fs.writeFileSync(path.join(dir, "he", "index.html"), x); setLang("en"); }
+
   /* the shared chrome, then the inner pages */
   const c = buildChrome(h, PIECES); if (!c) throw new Error("test69: the chrome could not be cut from the home page");
   const bundle = h.match(/assets\/silavu\.[0-9a-f]+\.css/); const bundleCss = bundle ? fs.readFileSync(path.join(outDir, bundle[0]), "utf8") : "";
   const { css } = chromeFiles(c, bundleCss);
   fs.writeFileSync(path.join(dir, "chrome69.css"), css + WM_CSS("../"));
   const lang14 = fs.readFileSync(path.join(root, "src/t14/lang14.js"), "utf8");
-  for (const depth of [2, 3]) fs.writeFileSync(path.join(dir, `chrome69${depth}.js`), innerJs(c, "../".repeat(depth), lang14));
   const ctx = { c, PIECES, ABOUT, markDefs, markUse, root, base, outDir };
-  const cat = cataloguePage(ctx); fs.mkdirSync(path.join(dir, "jewellery"), { recursive: true }); fs.writeFileSync(path.join(dir, "jewellery/index.html"), cat);
-  for (const pg of piecePages(ctx)) { const d = path.join(dir, "jewellery", slug(pg.id)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, "index.html"), pg.html);
+  /* every inner page twice: English at its address, Hebrew under he/ (one folder deeper, its own chrome script) */
+  for (const L of ["en", "he"]) { setLang(L); const sub = L === "he" ? "he" : "", D = path.join(dir, sub), up = L === "he" ? 1 : 0;
+  for (const depth of [2, 3]) fs.writeFileSync(path.join(dir, `chrome69${depth + up}${sub}.js`), innerJs(c, "../".repeat(depth + up), lang14));
+  const cat = cataloguePage(ctx); fs.mkdirSync(path.join(D, "jewellery"), { recursive: true }); fs.writeFileSync(path.join(D, "jewellery/index.html"), cat);
+  for (const pg of piecePages(ctx)) { const d = path.join(D, "jewellery", slug(pg.id)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, "index.html"), pg.html);
+    if (L === "he") continue;
     /* the old address forwards (links already shared keep working) */
     const o = path.join(dir, "pieces", pg.id); fs.mkdirSync(o, { recursive: true });
     fs.writeFileSync(path.join(o, "index.html"), forward("../../jewellery/" + slug(pg.id) + "/", CANON + "/jewellery/" + slug(pg.id) + "/")); }
-  const ab = await aboutPage(ctx); if (ab) { fs.mkdirSync(path.join(dir, "about"), { recursive: true }); fs.writeFileSync(path.join(dir, "about/index.html"), ab); }
+  const ab = await aboutPage(ctx); if (ab) { fs.mkdirSync(path.join(D, "about"), { recursive: true }); fs.writeFileSync(path.join(D, "about/index.html"), ab); }
+  }
+  setLang("en");
   console.log("preview written: test69 jewellery, pieces, about (" + (css.length / 1024 | 0) + " KB of shared chrome)");
 }

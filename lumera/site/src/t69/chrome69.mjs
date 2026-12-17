@@ -3,7 +3,7 @@
    it is built, with their own CSS (extract69.mjs), and written once to test69/chrome69.css and chrome69.js, which
    every inner page links. Change the home page's header and every page follows on the next build. */
 import { chromeCss, cut } from "./extract69.mjs";
-import { routes, navData } from "./routes69.mjs";
+import { routes, navData, LANG, HOME, LP } from "./routes69.mjs";
 import { megaHtml, sheetHtml, NAV_CSS, NAV_JS } from "./nav69.mjs";
 
 /* a link written for the home page ("#build", "about14/", "privacy/") made right for a page R away from the root */
@@ -18,6 +18,7 @@ export function relink(html, R) {
     else if (h.startsWith("#")) to = r.section(h.slice(1));
     else if (/^about1[34]\/$/.test(h)) to = r.about;
     else if (/^collection1[46]\/$/.test(h)) to = r.jewellery;
+    else if (HOME && h.startsWith(HOME) && !h.startsWith(HOME + "he/")) to = R + HOME + LP() + h.slice(HOME.length);
     else to = R + h;
     return `${a}="${to}"`;
   });
@@ -65,6 +66,14 @@ body.c69 header#header.sh { position: fixed; top: 0; left: 0; right: 0; }
 body.c69 main { padding-top: var(--hh, 64px); }
 body.c69 #end { position: relative; }
 .c69share { position: relative; }
+/* EN / HE in the phone sheet: the home page's own rules (test32) */
+#menu .lang32 { display: flex; align-items: center; direction: ltr; }
+#menu .lang32 button { min-width: 44px; height: 44px; padding: 0 4px; border: 0; background: none; font: 500 11px/1 "Jost", sans-serif; letter-spacing: .16em; color: rgba(244, 239, 230, .42); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .15s ease; }
+#menu .lang32 button[aria-pressed="true"] { color: #f4efe6; }
+#menu .lang32 i { width: 1px; height: 10px; background: rgba(244, 239, 230, .25); transform: skewX(-16deg); }
+#menu .lang32 button:last-child { margin-right: -8px; }
+#menu .lang32 button:first-child { margin-left: -8px; }
+@media (min-width: 900px) { #menu .lang32 { display: none !important; } }
 `;
 
 export function innerJs(c, R, lang14) {
@@ -93,6 +102,15 @@ export function innerJs(c, R, lang14) {
   [].forEach.call(document.querySelectorAll('#end a[href="#top"]'), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }); });
   /* the language button in the sheet opens the same choice */
   var b3 = document.getElementById("langBtn3"), b1 = document.getElementById("langBtn"); if (b3 && b1) b3.addEventListener("click", function (e) { e.stopPropagation(); set(false); setTimeout(function () { b1.click(); }, 60); });
+  /* EN / HE in the phone sheet, as on the home page: each opens the page in that language (he69.mjs) */
+  (function () {
+    function make() { var g = document.createElement("div"); g.className = "lang32"; g.setAttribute("role", "group"); g.setAttribute("aria-label", "Language");
+      g.innerHTML = '<button type="button" data-l="en" lang="en" aria-label="English">EN</button><i aria-hidden="true"></i><button type="button" data-l="he" lang="he" aria-label="עברית">HE</button>';
+      return g; }
+    function sync() { var he = html.lang === "he"; [].forEach.call(document.querySelectorAll(".lang32 button"), function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-l") === "he") === he)); }); }
+    var n = 0; (function inMenu() { var top = menu && menu.querySelector(".m14top"); if (!top) { if (++n < 40) setTimeout(inMenu, 150); return; } if (!top.querySelector(".lang32")) top.appendChild(make()); sync(); })();
+    sync(); new MutationObserver(sync).observe(html, { attributes: true, attributeFilter: ["lang"] });
+  })();
 })();
 ${langFix}
 ${sheet}
@@ -121,7 +139,7 @@ ${menu}
 <template id="n69mt">${sheetHtml(groups)}</template>
 ${main}
 ${footer}
-<script src="${R}test69/chrome69${R.length / 3 | 0}.js"></script>
+<script src="${R}test69/chrome69${R.length / 3 | 0}${LANG === "he" ? "he" : ""}.js"></script>
 ${extraJs ? `<script>${extraJs}</script>` : ""}
 </body>
 </html>

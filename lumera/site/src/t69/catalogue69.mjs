@@ -6,13 +6,14 @@
      one row that scrolls sideways on a phone.
    Only the house's own pieces, words and photographs; no price, no review. */
 import fs from "node:fs";
-import { CANON, ROBOTS, ORG_ID, SITE_ID, PAGE, PIECE_TITLE, slug, crumbs, ld } from "./seo69.mjs";
+import { CANON, ROBOTS, ORG_ID, SITE_ID, PAGE, slug, crumbs, ld, isHe, lpath, pieceTitle, inLang, ogLocale } from "./seo69.mjs";
+import { heText, heHtmlTag, langScript, hreflang } from "./he69.mjs";
 import path from "node:path";
-import { routes, COLLECTIONS, CATEGORIES, shownPieces } from "./routes69.mjs";
+import { routes, COLLECTIONS, CATEGORIES, shownPieces, UP, HOME } from "./routes69.mjs";
 import { wrap } from "./chrome69.mjs";
 
 export function cataloguePage({ c, PIECES, markDefs, markUse, root, base }) {
-  const R = "../../", r = routes(R);
+  const R = "../../" + UP(), r = routes(R), he = isHe();
   const fontsDir = path.join(root, "public/fonts");
   const ff = re => fs.readdirSync(fontsDir).find(x => re.test(x));
   const heb = ff(/^(assistant|rubik)-normal-hebrew-[0-9a-f]{6}\.woff2$/);
@@ -53,25 +54,27 @@ export function cataloguePage({ c, PIECES, markDefs, markUse, root, base }) {
   /* a collection's own opening, shown when the page is opened on it */
   const colHead = k => `<div class="col69" data-col="${k.id}" hidden><p class="col69k" ${E("Signature collection", "קולקציית חתימה")}>Signature collection</p><h1 class="col69n">${q(k.name)}</h1><p class="col69l" ${EX(k.line)}>${q(k.line.en)}</p></div>`;
 
-  const title = PAGE.jewellery.title, desc = PAGE.jewellery.desc, url = CANON + PAGE.jewellery.path;
+  const PJ = he ? PAGE.jewellery.he : PAGE.jewellery, title = PJ.title, desc = PJ.desc, url = CANON + lpath(PAGE.jewellery.path);
   /* the list names each piece's own page; the pieces themselves are described there, once */
-  const items = shown.map((p, i) => ({ "@type": "ListItem", "position": i + 1, "url": CANON + "/jewellery/" + slug(p.id) + "/", "name": PIECE_TITLE[p.id] || pname(p) }));
+  const items = shown.map((p, i) => ({ "@type": "ListItem", "position": i + 1, "url": CANON + lpath("/jewellery/" + slug(p.id) + "/"), "name": pieceTitle(p.id) || pname(p) }));
   /* every view of this page (a kind, a collection) is the same list filtered, so all of them name this one address */
   const schema = ld([
-    { "@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": "en-GB",
+    { "@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": inLang(),
       "isPartOf": { "@id": SITE_ID }, "publisher": { "@id": ORG_ID }, "breadcrumb": { "@id": url + "#breadcrumb" },
       "mainEntity": { "@type": "ItemList", "numberOfItems": shown.length, "itemListElement": items } },
-    Object.assign(crumbs([["SILAVU", "/"], ["Jewellery", "/jewellery/"]]), { "@id": url + "#breadcrumb" }) ]);
+    Object.assign(crumbs([["SILAVU", "/"], [["Jewellery", "תכשיטים"], "/jewellery/"]]), { "@id": url + "#breadcrumb" }) ]);
   const css = fs.readFileSync(path.join(root, "src", "t14", "collection14.css"), "utf8") + fs.readFileSync(path.join(root, "src", "t14", "header14.css"), "utf8") + fs.readFileSync(path.join(root, "src", "t15", "clasp.css"), "utf8") + fs.readFileSync(new URL("./catalogue69.css", import.meta.url), "utf8");
   const js = fs.readFileSync(path.join(root, "src", "t14", "collection14.js"), "utf8").replace(/^[\s\S]*?var reduce =/, "(function () {\n  var reduce =") + fs.readFileSync(path.join(root, "src", "t15", "clasp.js"), "utf8") + '\nwindow.__clasp(document.getElementById("ch"));\n' + fs.readFileSync(new URL("./catalogue69.js", import.meta.url), "utf8") + SEL_JS(shown);
   const og = base + "/img/" + worn(sig[0]).img + "-1254.jpg";
   const head = `<meta charset="utf-8">
+${langScript(he ? "he" : "en", HOME + "jewellery/", HOME + "he/jewellery/", R)}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${q(title)}</title>
 <meta name="description" content="${q(desc)}">
 <meta name="robots" content="${ROBOTS}">
 <link rel="canonical" href="${q(url)}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="SILAVU"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${q(title)}"><meta property="og:description" content="${q(desc)}"><meta property="og:url" content="${q(url)}"><meta property="og:image" content="${q(og)}">
+${hreflang(CANON, PAGE.jewellery.path)}
+<meta property="og:type" content="website"><meta property="og:site_name" content="SILAVU">${ogLocale()}<meta property="og:title" content="${q(title)}"><meta property="og:description" content="${q(desc)}"><meta property="og:url" content="${q(url)}"><meta property="og:image" content="${q(og)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${q(title)}"><meta name="twitter:description" content="${q(desc)}"><meta name="twitter:image" content="${q(og)}">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="${R}favicon.svg" type="image/svg+xml">
@@ -108,7 +111,8 @@ ${css}</style>`;
     <div class="mka"><a class="btn solid" href="${r.build}" ${E("Design your bracelet", "עצבו צמיד")}>Design your bracelet</a><a class="btn" href="${r.viewing}" ${E("Book a private viewing", "לתיאום פגישה פרטית")}>Book a private viewing</a></div>
   </section>
 </main>`;
-  return wrap({ c, R, head, main, extraJs: js, PIECES });
+  const page = wrap({ c, R, head, main, extraJs: js, PIECES });
+  return he ? heHtmlTag(heText(page)) : page;
 }
 
 export const FONTS = (R, jost, jostx, urb, heb) => `@font-face{font-family:'Jost';font-style:normal;font-weight:300 600;font-display:swap;src:url(${R}fonts/${jost}) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
