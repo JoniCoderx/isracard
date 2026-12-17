@@ -66,6 +66,8 @@ body.c69 header#header.sh { position: fixed; top: 0; left: 0; right: 0; }
 body.c69 main { padding-top: var(--hh, 64px); }
 body.c69 #end { position: relative; }
 .c69share { position: relative; }
+/* the builder's shape card (t14.js, carried in with the home page's scripts) is not used on these pages: hidden, as on the home page */
+.dd14 { display: none !important; }
 /* EN / HE in the phone sheet: the home page's own rules (test32) */
 #menu .lang32 { display: flex; align-items: center; direction: ltr; }
 #menu .lang32 button { min-width: 44px; height: 44px; padding: 0 4px; border: 0; background: none; font: 500 11px/1 "Jost", sans-serif; letter-spacing: .16em; color: rgba(244, 239, 230, .42); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .15s ease; }

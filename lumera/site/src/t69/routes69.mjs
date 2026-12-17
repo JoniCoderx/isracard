@@ -37,7 +37,10 @@ export function routes(R) {
     collection: c => H + "jewellery/?collection=" + encodeURIComponent(c),
     piece: id => H + "jewellery/" + slug(id) + "/",
     about: H + "about/",
-    guide: R + "guide02/",
+    guide: R + "guide/" + LP(),
+    /* a page of the guide, in the language being written ("ring-size/") */
+    guidePage: p => R + "guide/" + LP() + p,
+    designer: H + "design-your-tennis-bracelet/",
     doc: name => R + name + "/",
   };
 }

@@ -14,6 +14,8 @@ import { buildChrome, chromeFiles, innerJs, collectionsButton } from "./chrome69
 import { cataloguePage } from "./catalogue69.mjs";
 import { piecePages } from "./piece69.mjs";
 import { aboutPage } from "./about69.mjs";
+import { designerPage } from "./designer69.mjs";
+import { guide69 } from "./guide69.mjs";
 import { WM_CSS } from "./wm69.mjs";
 import { CANON, ROBOTS, PAGE, SLUG, slug, orgGraph, ld, forward, lpath } from "./seo69.mjs";
 import { heText, heHtmlTag, langScript, hreflang } from "./he69.mjs";
@@ -140,8 +142,10 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
     /* the old address forwards (links already shared keep working) */
     const o = path.join(dir, "pieces", pg.id); fs.mkdirSync(o, { recursive: true });
     fs.writeFileSync(path.join(o, "index.html"), forward("../../jewellery/" + slug(pg.id) + "/", CANON + "/jewellery/" + slug(pg.id) + "/")); }
+  { const d = path.join(D, "design-your-tennis-bracelet"); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, "index.html"), designerPage(ctx)); }
   const ab = await aboutPage(ctx); if (ab) { fs.mkdirSync(path.join(D, "about"), { recursive: true }); fs.writeFileSync(path.join(D, "about/index.html"), ab); }
   }
   setLang("en");
+  await guide69({ root, outDir, PIECES });
   console.log("preview written: test69 jewellery, pieces, about (" + (css.length / 1024 | 0) + " KB of shared chrome)");
 }

@@ -27,8 +27,10 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const OUT = path.join(HERE, "../../public/guide02");
-const ORIGIN = "https://jonicoderx.github.io/isracard/guide02/";
+let OUT = path.join(HERE, "../../public/guide02");
+let ORIGIN = "https://jonicoderx.github.io/isracard/guide02/";
+/* test69 builds the same guide a second time, at /guide/ with the house's permanent addresses (src/t69/guide69.mjs) */
+let POST = null, NAME = "guide02";
 const SYMB = fs.readFileSync(path.join(HERE, "symb.svg"), "utf8");
 
 export const CHAPTERS = [
@@ -120,13 +122,17 @@ export async function build() {
   for (const p of all) {
     if (seen.has(p.path)) throw new Error("duplicate path " + p.path); seen.add(p.path);
     if (p.path == null) throw new Error("page without path"); for (const k of ["lang", "title", "description", "body"]) if (!p[k]) throw new Error(`page ${p.path || "?"}: missing ${k}`);
-    const d = path.join(OUT, p.path); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, "index.html"), render(p));
+    const d = path.join(OUT, p.path); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, "index.html"), POST ? POST(render(p), p) : render(p));
   }
   for (const p of all) if (p.alt != null && !seen.has(p.alt)) console.warn("missing alternate " + p.alt + " for " + p.path);
   const sm = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
     all.map((p) => `  <url><loc>${ORIGIN}${p.path}</loc>${p.alt != null ? `<xhtml:link rel="alternate" hreflang="${p.lang === "he" ? "en" : "he"}" href="${ORIGIN}${p.alt}"/><xhtml:link rel="alternate" hreflang="${p.lang}" href="${ORIGIN}${p.path}"/>` : ""}</url>`).join("\n") + "\n</urlset>\n";
   fs.writeFileSync(path.join(OUT, "sitemap.xml"), sm);
-  console.log(`guide02: ${all.length} pages written`);
+  console.log(`${NAME}: ${all.length} pages written`);
   return all;
+}
+export async function buildAs({ out, origin, post, name }) {
+  const was = [OUT, ORIGIN, POST, NAME]; OUT = out; ORIGIN = origin; POST = post || null; NAME = name || "guide";
+  try { return await build(); } finally { [OUT, ORIGIN, POST, NAME] = was; }
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) build();

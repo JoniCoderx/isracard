@@ -18,7 +18,7 @@ body.c69 main.pp14 { padding-top: calc(var(--hh, 64px) + 18px); }
 .pp69a { gap: 12px; align-items: center; }
 .pp69a .btn, .pp69all .btn { text-decoration: none; }
 .pp69alt { display: flex; flex-wrap: wrap; gap: 14px 26px; margin: 22px 0 0; }
-.pp69all { text-align: center; margin: clamp(30px, 4vw, 50px) 0 0; }
+.pp69all { text-align: center; margin: clamp(30px, 4vw, 50px) 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 /* share */
 .sh69 { position: relative; display: inline-flex; }
 .sh69b { display: inline-flex; align-items: center; gap: 10px; }

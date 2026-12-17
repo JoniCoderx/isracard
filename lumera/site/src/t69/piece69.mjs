@@ -120,7 +120,7 @@ ${css}</style>`;
   <section class="ppmore" aria-labelledby="mh">
     <h2 class="k14" id="mh" data-en="Also in the collection" data-he="עוד בקולקציה">Also in the collection</h2>
     <ul style="--n:${others.length}">${others.map(card).join("")}</ul>
-    <p class="pp69all"><a class="btn" href="${r.jewellery}" data-en="All the jewellery" data-he="לכל התכשיטים">All the jewellery</a></p>
+    <p class="pp69all"><a class="btn" href="${r.jewellery}" data-en="All the jewellery" data-he="לכל התכשיטים">All the jewellery</a>${p.id === "cadence" ? `<a class="btn" href="${r.designer}" data-en="Design your own tennis bracelet" data-he="עצבו צמיד טניס משלכם">Design your own tennis bracelet</a>` : ""}</p>
   </section>
 </main>
 <div class="ppbox" role="dialog" aria-modal="true" aria-label="Enlarged" hidden><img alt=""><button class="ppx" type="button" aria-label="Close" data-he-label="סגירה"></button><button class="ppar prev" type="button" aria-label="Previous"></button><button class="ppar next" type="button" aria-label="Next"></button></div>
