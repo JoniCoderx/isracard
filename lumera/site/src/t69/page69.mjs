@@ -126,6 +126,7 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
   fs.writeFileSync(path.join(dir, "index.html"), await split(hOut)); console.log("preview written: test69");
 
 
+  let hHe70 = null;
   /* the Hebrew home (/test69/he/): the same page one folder down, its words written in, its links to Hebrew pages */
   { setLang("he"); const P = PAGE.home.he;
     let x = hOut.replace('<base href="../">', '<base href="../../">').replace('window.__route="test69/"', 'window.__route="test69/he/"')
@@ -147,7 +148,10 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
       Object.keys(SLUG).map((id, i) => ({ "@type": "ListItem", "position": i + 1, "url": CANON + lpath("/jewellery/" + slug(id) + "/") })) };
     set(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ld([...orgGraph(img), list]), "json-ld");
     x = heHtmlTag(x.slice(0, i0) + hd + heText(x.slice(i1)));
-    fs.mkdirSync(path.join(dir, "he"), { recursive: true }); fs.writeFileSync(path.join(dir, "he", "index.html"), await split(x)); setLang("en"); }
+    fs.mkdirSync(path.join(dir, "he"), { recursive: true }); fs.writeFileSync(path.join(dir, "he", "index.html"), await split(x)); setLang("en"); hHe70 = x; }
+  /* /test70/ (src/t70): the same two home pages before their split, built on separately; test69's files are not touched */
+  if (!process.env.T70_SKIP) try { const { preview70 } = await import("../t70/page70.mjs"); await preview70({ hEn: hOut, hHe: hHe70, outDir, root }); }
+  catch (e) { console.warn("test70 skipped: " + e.message); }
 
   /* the shared chrome, then the inner pages */
   const c = buildChrome(h, PIECES); if (!c) throw new Error("test69: the chrome could not be cut from the home page");
