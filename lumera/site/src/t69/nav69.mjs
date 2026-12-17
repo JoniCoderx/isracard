@@ -49,12 +49,14 @@ export const NAV_CSS = `
   .n69veil { display: block; position: fixed; inset: var(--hh, 60px) 0 0 0; z-index: 58; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
   html.n69open .n69veil { opacity: 1; pointer-events: auto; }
   html.n69open header#header.sh, html.n69open header.sh { background: #000 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  .n69in { max-width: 1440px; margin: 0 auto; padding: 46px max(4vw, 48px) 52px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr) minmax(220px, 300px); gap: clamp(28px, 4vw, 72px); align-items: start; }
+  .n69in { --g69: clamp(28px, 4vw, 72px); max-width: clamp(1440px, 90vw, 1760px); margin: 0 auto; padding: 46px max(4vw, 48px) 52px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr) minmax(250px, 345px); gap: var(--g69); align-items: start; }
+  .n69g { position: relative; align-self: stretch; }
+  .n69g + .n69g::before { content: ""; position: absolute; top: 2px; bottom: 0; inset-inline-start: calc(var(--g69) / -2); width: 1px; background: rgba(217,195,154,.12); pointer-events: none; }
   .n69k { margin: 0 0 22px; font: 400 .64rem/1 Jost, sans-serif; letter-spacing: .34em; text-transform: uppercase; color: #cdb68a; }
   html[data-ns] .n69k { letter-spacing: .06em; font-size: .8rem; }
   .n69g ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .n69g a { display: block; padding: 7px 0; color: rgba(244,239,230,.8); text-decoration: none; outline-offset: 4px; }
-  .n69n { position: relative; display: inline-block; font: 300 1.02rem/1.25 Jost, sans-serif; letter-spacing: .06em; transition: color .15s ease; }
+  .n69n { position: relative; display: inline-block; font: 300 1.12rem/1.25 Jost, sans-serif; letter-spacing: .06em; transition: color .15s ease; }
   .n69n::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: #cdb68a; transform: scaleX(0); transform-origin: left; transition: transform .22s cubic-bezier(.2,.8,.2,1); }
   html[dir="rtl"] .n69n::after { transform-origin: right; }
   .n69g a:hover .n69n, .n69g a:focus-visible .n69n, .n69g a.cur .n69n { color: #fff; }
@@ -63,16 +65,21 @@ export const NAV_CSS = `
   .n69g.big .n69n { font: 300 1.7rem/1.1 "Silavu Name", Jost, sans-serif; letter-spacing: .2em; color: #f4efe6; }
   .n69s { display: block; margin-top: 6px; font: 300 .78rem/1.3 Jost, sans-serif; letter-spacing: .04em; color: rgba(244,239,230,.52); }
   .n69g a.all .n69n { font-size: .74rem; letter-spacing: .26em; text-transform: uppercase; color: #e5d3ad; }
-  .n69g a.all { margin-top: 10px; }
+  .n69g a.all { margin-top: 10px; display: inline-flex; align-items: center; gap: 14px; }
+  .n69g a.all::after { content: ""; width: 22px; height: 7px; flex: none; background: no-repeat center / 22px 7px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='7' viewBox='0 0 22 7'%3E%3Cpath d='M0 3.5h21M18 .5l3 3-3 3' fill='none' stroke='%23e5d3ad' stroke-width='.9'/%3E%3C/svg%3E"); opacity: .8; transition: transform .15s ease, opacity .15s ease; }
+  .n69g a.all:hover::after, .n69g a.all:focus-visible::after { transform: translateX(4px); opacity: 1; }
+  html[dir="rtl"] .n69g a.all::after { transform: scaleX(-1); }
+  html[dir="rtl"] .n69g a.all:hover::after, html[dir="rtl"] .n69g a.all:focus-visible::after { transform: scaleX(-1) translateX(4px); }
   html[data-ns] .n69g a.all .n69n, html[data-ns] .n69g.big .n69n { letter-spacing: .04em; }
   .n69pic { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; background: #0b0b0b; }
-  .n69pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity .42s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .n69pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity .35s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
   .n69pic img.on { opacity: 1; transform: none; }
   .n69pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 62%, rgba(0,0,0,.7)); pointer-events: none; }
   .n69pic figcaption { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1; font: 400 .62rem/1 Jost, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: rgba(244,239,230,.85); }
   html[data-ns] .n69pic figcaption { letter-spacing: .04em; font-size: .8rem; }
 }
-@media (min-width: 900px) and (max-width: 1180px) { .n69in { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(200px, 250px); } .n69g.big .n69n { font-size: 1.4rem; } }
+@media (min-width: 3000px) { .n69in { max-width: 1880px; } }
+@media (min-width: 900px) and (max-width: 1180px) { .n69in { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(220px, 290px); } .n69g.big .n69n { font-size: 1.4rem; } }
 @media (prefers-reduced-motion: reduce) { .n69, .n69pic img, .n69veil { transition: none !important; } }
 
 /* the phone sheet: one row that opens in place */
@@ -115,7 +122,12 @@ export const NAV_JS = `
     (window.requestIdleCallback || setTimeout)(function () { links.forEach(function (a) { var s = a.getAttribute("data-img"); if (s) { var i = new Image(); i.decoding = "async"; i.src = s; } }); }, { timeout: 4000 });
     trig.addEventListener("pointerenter", function (e) { if (e.pointerType !== "mouse") return; clearTimeout(closeT); openT = setTimeout(function () { open(false); }, 90); });
     trig.addEventListener("pointerleave", function (e) { if (e.pointerType !== "mouse") return; clearTimeout(openT); later(); });
-    panel.addEventListener("pointerenter", function () { clearTimeout(closeT); });
+    /* the header's empty band between the button and the panel counts as the menu, so a slow move down never closes it */
+    var hdr = trig.closest("header");
+    if (hdr) { hdr.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse" || !isOpen()) return; var c = e.target.closest("a,button");
+        if (c && c !== trig) { if (!closeT) later(); } else { clearTimeout(closeT); closeT = 0; } });
+      hdr.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && isOpen()) later(); }); }
+    panel.addEventListener("pointerenter", function () { clearTimeout(closeT); closeT = 0; });
     panel.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") later(); });
     trig.addEventListener("click", function (e) { e.preventDefault(); clearTimeout(openT); isOpen() ? close(false) : open(false); });
     trig.addEventListener("keydown", function (e) { if (e.key === "ArrowDown" || ((e.key === "Enter" || e.key === " ") && !isOpen())) { e.preventDefault(); open(true); } });
