@@ -33,6 +33,10 @@ export async function crit69(h, { outDir, root, dir, mode = "body" }) {
   const full = [rebase(parts[0], path.posix.dirname(lm[1])), ...parts.slice(1).map(p => rebase(p, "."))].join("\n");
   const parse = css => { for (let t = 0; t < 30; t++) { try { return postcss.parse(css); } catch (e) { if (!e.line) throw e; const L = css.split("\n"); L[e.line - 1] = L[e.line - 1].slice(0, e.column - 1) + " " + L[e.line - 1].slice(e.column); css = L.join("\n"); } } throw new Error("crit69: unparsable CSS"); };
   const used = new Set();
+  /* the inline rules are read through the page's <base> (the site root): the bundle's own relative urls (written from
+     assets/) are re-pointed from there too */
+  const toRoot = (css, from) => css.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, (m, q, u) => /^(data:|https?:|\/\/|\/|#|about:|blob:)/i.test(u) ? m : "url(" + q + path.posix.normalize(path.posix.join(from, u)) + q + ")");
+  parts[0] = toRoot(parts[0], path.posix.dirname(lm[1]));
   const roots = parts.map(css => { const r = parse(css);
     r.walkRules(x => { if (x.parent && x.parent.type === "atrule" && /keyframes/i.test(x.parent.name)) return; const keep = x.selectors.filter(s => needed.has(s.trim()));
       if (!keep.length) { x.remove(); return; } if (keep.length < x.selectors.length) x.selectors = keep;
