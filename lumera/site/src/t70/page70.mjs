@@ -22,6 +22,15 @@ export async function preview70({ hEn, hHe, outDir, root }) {
      shows the same fallback (design21.js sets d21fail, which build31.js watches), so the probe is left out; the
      check that WebGL exists at all stays. (It is not the cause of the ~400 ms "Commit" Lighthouse counts: that one
      stays without the probe, without canvases, video, images or CSS filters; see the report.) */
+  /* 3: the hero film (6.4 MB on a phone) was asked for while the page was still being read, before the first frame
+     was painted, so it shared the first moments' bandwidth with the page itself and the poster; in Lighthouse's
+     slow-4G estimate every request started before the largest paint counts against it. The film is now asked for one
+     frame after the first paint (the poster and the headline are on screen by then, and the film fades in on
+     canplay exactly as before); which film, and whether at all (save-data, 2G, reduced motion), is decided as before.
+     A computer already asked for its film only after the page had loaded. */
+  if (!process.env.T70_FILMNOW) steps.push(x => { const a = 'v.preload="auto";v.src=d?s:', b = 'var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script>';
+    const i = x.indexOf(a), j = x.indexOf(b, i); if (i < 0 || j < 0 || x.split(a).length !== 2) throw new Error("test70: the hero film's start was not found");
+    return x.slice(0, i) + 'var go=function(){' + x.slice(i, j) + 'var p=v.play();if(p&&p.catch)p.catch(function(){});};requestAnimationFrame(function(){setTimeout(go,0)});})();</script>' + x.slice(j + b.length); });
   if (!process.env.T70_PROBE) steps.push(x => { const a = 'else { var tc = document.createElement("canvas"); if (!(tc.getContext("webgl2") || tc.getContext("webgl"))) fallback(); }';
     const k = x.split(a).length - 1; if (k !== 1) throw new Error("test70: the WebGL probe was not found (" + k + ")"); return x.replace(a, ""); });
   /* 2: the consolidation (cascade70), on all the home's rules in their order */
