@@ -4,7 +4,7 @@
 @media (max-width: 760px) {
   /* second pass (owner: "put the 3D / Detail switch on the piece's stage itself, not on a black strip, so more of the
      screen is the piece"): the stage takes the whole block, and the hint and the switch float on its lower edge */
-  html body section#build.d21.acc32s.acc32s:not(.wearing) .b32l > .b32stage { height: clamp(258px, 35svh, 300px) !important; }
+  html body section#build.d21.acc32s.acc32s:not(.wearing):not(.play33) .b32l > .b32stage { height: clamp(258px, 35svh, 300px) !important; }
   html body section#build.d21.acc32s.acc32s .b32l.b32l { background: none !important; box-shadow: none !important; border: 0 !important; padding-bottom: 0 !important; }
   html body section#build.d21.acc32s.acc32s .b32l.b32l::before, html body section#build.d21.acc32s.acc32s .b32l.b32l::after { display: none !important; }
   html body section#build.d21.acc32s.acc32s .b32l nav.views.views {
@@ -364,3 +364,13 @@ html body #end .f13bot a { position: relative; transition: color .2s ease !impor
 html body #end .f13bot a:active { color: #f1dcae !important; }
 @keyframes f68sh { to { background-position: -220% 0; } }
 @media (prefers-reduced-motion: reduce) { html body #end .f13bot a:hover { animation: none; } }
+
+/* test68 (owner, 17 Dec 2026: "Explore in 3D: something freezes, you can't play with it, the builder goes crazy"):
+   "Explore in 3D" opened a strip, not the screen: the desktop layout's stage height (46svh) and, on a phone, this
+   page's taller stage both outranked the full view's size, so the piece sat in a band with the page's choices and the
+   gallery still showing (and moving) beneath it. In the full view the stage is the whole screen, whatever the layout. */
+html body section#build.d21.acc32s.acc32s.play33 .b32l > .b32stage, html body section#build.d21.acc32s.v44a.play33 .b32l > .b32stage,
+html body section#build.d21.acc32s.v44b.play33 .b32l > .b32stage, html body section#build.d21.acc32s.v44c.play33 .b32l > .b32stage {
+  position: fixed !important; inset: 0 !important; width: 100vw !important; max-width: none !important; height: 100vh !important; height: 100dvh !important;
+  margin: 0 !important; border-radius: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+html body section#build.d21.acc32s.acc32s.play33 .b32l nav.views, html body section#build.d21.acc32s.acc32s.play33 .b32l .b32hint { display: none !important; }
