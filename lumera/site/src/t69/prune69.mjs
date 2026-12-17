@@ -20,8 +20,12 @@ export async function prune(h, { outDir, root }) {
   let js = [...h.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n");
   const seen = new Set(), add = f => { if (seen.has(f) || !fs.existsSync(f)) return; seen.add(f); const t = fs.readFileSync(f, "utf8"); js += "\n" + t;
     for (const m of t.matchAll(/(?:import\s*(?:[^'"]*from\s*)?|import\()\s*["']([^"']+\.m?js)["']/g)) add(path.resolve(path.dirname(f), m[1])); };
-  for (const m of h.matchAll(/<script[^>]*src="([^"]+)"/g)) add(path.join(outDir, m[1].replace(/^\//, "")));
-  for (const d of ["assets", "d68", "t68"]) { const D = path.join(outDir, d); if (fs.existsSync(D)) for (const f of fs.readdirSync(D)) if (/\.m?js$/.test(f)) add(path.join(D, f)); }
+  /* every script the page links must be read, from the build or from public/ (on the build server public/ is copied
+     after the previews); one that cannot be found stops the trimming rather than guessing */
+  const pub = path.join(root, "public");
+  for (const m of h.matchAll(/<script[^>]*src="([^"]+)"/g)) { const rel = m[1].replace(/^\//, "").split("?")[0]; if (/^https?:/.test(rel)) continue;
+    const f = [path.join(outDir, rel), path.join(pub, rel)].find(x => fs.existsSync(x)); if (!f) { console.warn("test69: not trimmed, script not found: " + rel); return h; } add(f); }
+  for (const d of ["assets", "d68", "d69", "t68"]) for (const base of [outDir, pub]) { const D = path.join(base, d); if (fs.existsSync(D)) for (const f of fs.readdirSync(D)) if (/\.m?js$/.test(f)) add(path.join(D, f)); }
   const markup = h.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "");
   const HAND = new Set(["v44a", "v44b", "v44sw"]);
   const used = tok => { if (HAND.has(tok)) return false; if (markup.includes(tok) || js.includes(tok)) return true;

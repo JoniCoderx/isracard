@@ -16,14 +16,17 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export function builder69(h, outDir) {
+export function builder69(h, outDir, root) {
   const must = (x, y) => { const k = h.split(x).length - 1; if (k !== 1) throw new Error("builder69: expected 1 of " + x.slice(0, 60) + ", found " + k); h = h.split(x).join(y); };
   for (const re of [/<script src="assets\/s2\.test21\.[0-9a-f]+\.js"><\/script>\n?/, /<script src="assets\/s4\.test21\.[0-9a-f]+\.js"><\/script>\n?/]) {
     if (!re.test(h)) throw new Error("builder69: " + re); h = h.replace(re, ""); }
   must('<script type="module" src="d68/design21.js"></script>', '<script type="module" src="d69/design21.js"></script>');
   must('"d68/engine.js", "d68/ui.js", "d68/design21.js"]', '"d68/engine.js", "d68/ui.js", "d69/design21.js"]');
   /* the builder's own file, its waking replaced */
-  let d = fs.readFileSync(path.join(outDir, "d68", "design21.js"), "utf8");
+  /* read from the source (public/d68), not the build: on the build server public/ is copied after the previews */
+  const src = [path.join(root || "", "public", "d68", "design21.js"), path.join(outDir, "d68", "design21.js")].find(f => fs.existsSync(f));
+  if (!src) throw new Error("builder69: d68/design21.js not found");
+  let d = fs.readFileSync(src, "utf8");
   const dm = (x, y) => { const k = d.split(x).length - 1; if (k !== 1) throw new Error("builder69 design21: expected 1 of " + x.slice(0, 60) + ", found " + k); d = d.split(x).join(y); };
   dm('from "./engine.js";', 'from "../d68/engine.js";');
   dm('from "./ui.js";', 'from "../d68/ui.js";');

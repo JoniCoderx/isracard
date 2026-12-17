@@ -112,7 +112,7 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
     if (hd === was) throw new Error("test69 seo: nothing changed");
     h = h.slice(0, i0) + hd + h.slice(i1); }
   const dir = path.join(outDir, "test69"); fs.mkdirSync(dir, { recursive: true });
-  if (!process.env.T69_OLDBUILDER) h = builder69(h, outDir);
+  if (!process.env.T69_OLDBUILDER) h = builder69(h, outDir, root);
   const hOut = process.env.T69_NOPRUNE ? h : await prune(h, { outDir, root });
   fs.writeFileSync(path.join(dir, "index.html"), hOut); console.log("preview written: test69");
 
