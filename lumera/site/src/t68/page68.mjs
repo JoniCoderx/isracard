@@ -93,6 +93,35 @@ export function preview68(outDir) {
        '  document.addEventListener("visibilitychange", function () { if (document.hidden) { vis = false; return; } var r = sec.getBoundingClientRect(); vis = r.bottom > -100 && r.top < innerHeight + 100; last = 0; kick(); });'],
     ];
     for (const [x, y] of R) { if (h.split(x).length !== 2) { console.warn("test68: sky " + x.slice(0, 50)); return; } h = h.replace(x, y); } }
+  /* the panther's ring (owner, 17 Dec 2026: "on hover over the ring, an arrow opens with a floating animation, only with
+     the ring's information"; its name, "something nice for a wedding": VOW). The panther script tells this page where
+     it drew the frame; a hotspot sits on the stone. On a computer the pointer over the stone draws a fine gold line out
+     to a small glass card; on a phone a quiet pulsing point on the stone opens it with a tap. It appears only once the
+     panther has settled and the words are in. */
+  { const x1 = 'if (capped) y = ch - h; return { x: x, y: y, w: w, h: h, capped: capped, hb: hb };';
+    if (h.split(x1).length !== 2) { console.warn("test68: pan place"); return; }
+    h = h.replace(x1, 'if (capped) y = ch - h; var G68 = { x: x, y: y, w: w, h: h, capped: capped, hb: hb }; if (window.__v68) window.__v68(G68, cw, cv); return G68;');
+    h = h.split('aria-label="ICON, and a panther" data-aria-he="ICON, ופנתר"').join('aria-label="VOW, and a panther" data-aria-he="VOW, ופנתר"');
+    h = h.split('aria-label="A black panther walks past the ICON ring." data-aria-he="פנתר שחור חולף ליד טבעת ICON."').join('aria-label="A black panther lies behind VOW, an oval diamond solitaire in yellow gold." data-aria-he="פנתר שחור שוכב מאחורי VOW, סוליטר יהלום אובלי בזהב צהוב."');
+    const ov = '<div class="v68" aria-hidden="false"><button type="button" class="v68hot" aria-expanded="false" aria-controls="v68card" aria-label="VOW, the ring" data-aria-he="VOW, הטבעת"><i class="v68dot"></i></button>' +
+      '<svg class="v68line" aria-hidden="true"><path pathLength="1"/></svg>' +
+      '<div class="v68card" id="v68card" role="dialog" aria-label="VOW">' +
+      '<p class="v68k" data-en="Bridal · Made to order" data-he="כלות · לפי הזמנה">Bridal · Made to order</p>' +
+      '<h3 class="v68n">VOW</h3>' +
+      '<p class="v68d" data-en="An oval diamond solitaire, set in yellow gold." data-he="סוליטר יהלום אובלי, משובץ בזהב צהוב.">An oval diamond solitaire, set in yellow gold.</p>' +
+      '<p class="v68s" data-en="Every stone, metal and size, made to your choice." data-he="כל אבן, מתכת ומידה, לפי בחירתכם.">Every stone, metal and size, made to your choice.</p>' +
+      '<p class="v68p" data-en="Price on request" data-he="מחיר לפי פנייה">Price on request</p>' +
+      '<a class="v68go" href="#concierge"><span data-en="Book a private viewing" data-he="קביעת פגישה פרטית">Book a private viewing</span><i aria-hidden="true"></i></a></div></div>';
+    const x2 = '<div class="q54pin"><canvas role="img"';
+    if (h.split(x2).length !== 2) { console.warn("test68: q54pin"); return; }
+    h = h.replace(x2, '<div class="q54pin">' + ov + '<canvas role="img"');
+    h = h.replace("</body>", '<script>' + fs.readFileSync(new URL("./v68.js", import.meta.url), "utf8") + '</script></body>'); }
+  /* the enquiry's title (owner, 17 Dec 2026: "Request a private viewing" as the title "is not professional"): the title
+     stays ENQUIRE whatever brought the reader here; the purpose is named in the small line above it. Rewriting the
+     title also broke its drawn letters (fine lines through them). */
+  { const x = 'viewing: { k: ["Private concierge", "קונסיירז׳ פרטי"], h: ["Request a private viewing", "בקשה לפגישה פרטית"] },\n    design: { k: ["Your design", "העיצוב שלכם"], h: ["Enquire about your bracelet", "פנייה על הצמיד שלכם"] },';
+    if (h.split(x).length !== 2) { console.warn("test68: enquiry modes"); return; }
+    h = h.replace(x, 'viewing: { k: ["Private viewing", "פגישה פרטית"], h: ["Enquire", "פנייה"] },\n    design: { k: ["Your design", "העיצוב שלכם"], h: ["Enquire", "פנייה"] },'); }
   h = h.replace(/data-film-m="noir47\/([0-9a-z-]+)-640\.mp4"/g, 'data-film-m="noir47/$1-856.mp4"').replace(/v\/(moment|icon|soul)-film-720\.mp4/g, "v/$1-film.mp4");
   if (/-640\.mp4|-film-720\.mp4/.test(h)) console.warn("test68: a small phone film is still referenced");
   const dir = path.join(outDir, "test68"); fs.mkdirSync(dir, { recursive: true });

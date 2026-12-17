@@ -386,3 +386,110 @@ html body section#build.d21.acc32s.acc32s.play33 .b32l nav.views, html body sect
   html body header#header.sh a.mark .lk svg.sy { height: 27px !important; }
   html body header#header.sh a.mark .lk .lg { font-size: 16px !important; letter-spacing: .28em !important; }
 }
+
+/* VOW, the panther's ring: the hotspot, the line and the card */
+#pan54 .v68 { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+#pan54 .v68hot { position: absolute; pointer-events: none; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+#pan54 .v68.ready .v68hot { pointer-events: auto; }
+#pan54 .v68dot { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff7e6; box-shadow: 0 0 0 1px rgba(255,247,230,.5), 0 0 14px rgba(255,240,210,.8); opacity: 0; transform: scale(.6); transition: opacity .4s ease, transform .4s cubic-bezier(.2,.8,.2,1); }
+#pan54 .v68dot::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid rgba(255,247,230,.7); animation: v68ping 2.4s cubic-bezier(.2,.8,.2,1) infinite; }
+@keyframes v68ping { 0% { transform: scale(.4); opacity: .9; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
+#pan54 .v68.ready .v68dot { opacity: 1; transform: none; }
+#pan54 .v68.open .v68dot { opacity: 0; }
+#pan54 .v68hot:focus-visible { outline: 1px solid #d9bd8f; outline-offset: 4px; }
+#pan54 .v68line { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+#pan54 .v68line path { fill: none; stroke: url(#v68g); stroke: rgba(233,207,152,.85); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .26s ease-in; }
+#pan54 .v68.open .v68line path { stroke-dashoffset: 0; transition: stroke-dashoffset .42s cubic-bezier(.2,.8,.2,1); }
+#pan54 .v68card {
+  position: absolute; width: 248px; box-sizing: border-box; padding: 18px 20px 16px; border-radius: 18px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(24,23,22,.78), rgba(8,8,8,.86)) padding-box, linear-gradient(140deg, rgba(233,207,152,.7), rgba(120,96,60,.25) 45%, rgba(246,227,184,.6)) border-box;
+  border: 1px solid transparent; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 24px 60px rgba(0,0,0,.55);
+  color: #f3ede2; opacity: 0; transform: translateY(8px) scale(.97); transform-origin: 0 100%; transition: opacity .16s ease-in, transform .2s ease-in; }
+#pan54 .v68.open .v68card { opacity: 1; transform: none; pointer-events: auto; transition: opacity .26s cubic-bezier(.2,.8,.2,1) .14s, transform .34s cubic-bezier(.2,.8,.2,1) .14s; animation: v68float 5s ease-in-out .5s infinite; }
+@keyframes v68float { 50% { translate: 0 -4px; } }
+#pan54 .v68k { margin: 0 0 8px; font: 400 .56rem/1.3 "Jost", "Heebo", sans-serif; letter-spacing: .3em; text-transform: uppercase; color: #d9bd8f; }
+#pan54 .v68n { margin: 0 0 8px; font: 300 1.9rem/1 "Jost", "Heebo", sans-serif; letter-spacing: .34em; color: #fff9ee; }
+#pan54 .v68d { margin: 0 0 4px; font: 300 .9rem/1.45 "Jost", "Heebo", sans-serif; color: #f3ede2; }
+#pan54 .v68s { margin: 0 0 12px; font: 300 .8rem/1.45 "Jost", "Heebo", sans-serif; color: rgba(243,237,226,.62); }
+#pan54 .v68p { margin: 0 0 14px; padding-top: 12px; border-top: 1px solid rgba(233,207,152,.22); font: 400 .62rem/1 "Jost", "Heebo", sans-serif; letter-spacing: .24em; text-transform: uppercase; color: rgba(243,237,226,.75); }
+#pan54 .v68go { display: inline-flex; align-items: center; gap: 12px; min-height: 36px; color: #f3ede2; text-decoration: none; font: 400 .6rem/1 "Jost", "Heebo", sans-serif; letter-spacing: .26em; text-transform: uppercase; }
+#pan54 .v68go i { position: relative; width: 22px; height: 1px; background: currentColor; transition: width .2s cubic-bezier(.2,.8,.2,1); }
+#pan54 .v68go i::after { content: ""; position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+@media (hover: hover) { #pan54 .v68go:hover { color: #f1dcae; } #pan54 .v68go:hover i { width: 32px; } }
+html[data-ns] #pan54 .v68k, html[data-ns] #pan54 .v68p, html[data-ns] #pan54 .v68go { letter-spacing: 0; text-transform: none; font-size: .8rem; }
+html[dir="rtl"] #pan54 .v68card { text-align: right; }
+html[dir="rtl"] #pan54 .v68go i { transform: scaleX(-1); }
+@media (max-width: 760px) { #pan54 .v68card { width: min(300px, calc(100vw - 32px)); transform-origin: 50% 100%; } }
+@media (prefers-reduced-motion: reduce) { #pan54 .v68dot::after { animation: none; } #pan54 .v68.open .v68card { animation: none; } #pan54 .v68line path, #pan54 .v68card { transition-duration: .01s !important; } }
+
+/* Send enquiry, second pass (owner: "bug: a dark circle under the arrow; and the hover isn't amazing"): the old round
+   arrow disc can no longer come back under any rule (every state, every width); the drawn arrow is pinned on the
+   button's middle line (the head no longer sits lower than its shaft); and the hover warms the whole button to gold:
+   the words turn champagne, the edge glows, the arrow's shaft lengthens toward the next step. */
+html body #enquire #cform #csend::after, html body #enquire #cform #csend:hover::after, html body #enquire #cform .br63 #csend::after, html body #enquire #cform .br63 #csend:hover::after {
+  content: "" !important; top: calc(50% - .5px) !important; width: 22px !important; height: 1px !important; border: 0 !important; border-radius: 0 !important; background: currentColor !important; box-shadow: none !important; display: block !important; translate: none; transition: width .3s cubic-bezier(.2,.8,.2,1) !important; }
+html body #enquire #cform #csend::before, html body #enquire #cform #csend:hover::before, html body #enquire #cform .br63 #csend::before, html body #enquire #cform .br63 #csend:hover::before {
+  top: calc(50% - 4px) !important; transform: rotate(45deg) !important; margin: 0 !important; box-shadow: none !important; }
+html[dir="rtl"] body #enquire #cform #csend::before, html[dir="rtl"] body #enquire #cform #csend:hover::before { transform: rotate(-45deg) !important; }
+@media (hover: hover) {
+  html body #enquire #cform #csend:hover, html body #enquire #cform .br63 #csend:hover { color: #f6e2b6 !important;
+    box-shadow: inset 0 1px 0 rgba(255,240,210,.22), 0 18px 44px -14px rgba(0,0,0,.95), 0 0 42px -6px rgba(217,189,143,.55) !important; }
+  html body #enquire #cform #csend:hover::after { width: 34px !important; }
+  html body #enquire #cform #csend:hover::before, html body #enquire #cform #csend:hover::after { animation: none !important; }
+}
+
+/* Back to the top, a richer gold (owner: "more gold, more unique"): deep-to-bright gold travelling through the words,
+   a soft gold glow, and a fine gold rule drawn out beneath from the middle */
+@media (hover: hover) {
+  html body #end .f13bot a:hover { background: linear-gradient(100deg, #a8823f 0%, #e9c77f 22%, #fff1cc 40%, #d6ac5c 58%, #fff1cc 76%, #a8823f 100%) 0 0 / 240% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; filter: drop-shadow(0 0 10px rgba(217,172,92,.45)); }
+  html body #end .f13bot a::before { content: none; display: none; position: absolute; left: 50%; right: 50%; bottom: 8px; height: 1px; background: linear-gradient(90deg, rgba(214,172,92,0), #e9c77f, rgba(214,172,92,0)); transition: left .35s cubic-bezier(.2,.8,.2,1), right .35s cubic-bezier(.2,.8,.2,1); }
+  html body #end .f13bot a:hover::before { left: 0; right: 24px; }
+  html body #end .f13bot a:hover::after { color: #e9c77f !important; border-color: #e9c77f !important; filter: drop-shadow(0 0 6px rgba(217,172,92,.6)); }
+}
+
+/* test68 (owner, 17 Dec 2026: "Save design and Explore in 3D as buttons, with a hover, so people know they can"):
+   two small glass pills on the stage, the same size and the same letter, each with its gold icon; under the pointer
+   the rim turns gold, a warm light fills them and they rise a little; a press sinks them. (The full view's close
+   button is the same element: it keeps its own round look there.) */
+html body section#build.d21.acc32s:not(.play33) .b32stage .b33save, html body section#build.d21.acc32s:not(.play33) .b32stage .b32fs {
+  display: inline-flex !important; align-items: center !important; gap: 9px !important; height: 40px !important; min-height: 40px !important; width: auto !important;
+  padding: 0 16px 0 14px !important; border-radius: 999px !important; box-sizing: border-box;
+  border: 1px solid transparent !important; color: #f3ede2 !important;
+  background: linear-gradient(180deg, rgba(26,25,24,.62), rgba(8,8,8,.72)) padding-box, linear-gradient(140deg, rgba(233,207,152,.55), rgba(120,96,60,.18) 45%, rgba(246,227,184,.45)) border-box !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 8px 22px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,240,210,.08) !important;
+  font: 400 .62rem/1 "Jost", "Heebo", sans-serif !important; letter-spacing: .2em !important; text-transform: uppercase !important;
+  transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, color .2s ease !important; -webkit-tap-highlight-color: transparent; }
+html body section#build.d21.acc32s:not(.play33) .b32stage .b33save span, html body section#build.d21.acc32s:not(.play33) .b32stage .b32fs span {
+  font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; margin: 0 !important; }
+html body section#build.d21.acc32s:not(.play33) .b32stage .b33save svg, html body section#build.d21.acc32s:not(.play33) .b32stage .b32fs svg {
+  width: 14px !important; height: 14px !important; color: #e3c78f !important; stroke: currentColor; flex: none; margin: 0 !important; }
+html body section#build.d21.acc32s:not(.play33) .b32stage .b32fs { padding: 0 14px 0 16px !important; }
+@media (hover: hover) {
+  html body section#build.d21.acc32s:not(.play33) .b32stage .b33save:hover, html body section#build.d21.acc32s:not(.play33) .b32stage .b32fs:hover {
+    transform: translateY(-1px); color: #f8e7c2 !important;
+    background: radial-gradient(120px 40px at 50% 0%, rgba(217,189,143,.22), rgba(217,189,143,0) 70%) padding-box, linear-gradient(180deg, rgba(40,34,26,.75), rgba(10,9,7,.8)) padding-box, linear-gradient(140deg, #f3dcaa, rgba(150,120,74,.5) 45%, #fff1cc) border-box !important;
+    box-shadow: 0 12px 28px rgba(0,0,0,.5), 0 0 22px -4px rgba(217,189,143,.45), inset 0 1px 0 rgba(255,240,210,.14) !important; }
+}
+html body section#build.d21.acc32s:not(.play33) .b32stage .b33save:active, html body section#build.d21.acc32s:not(.play33) .b32stage .b32fs:active { transform: scale(.95) !important; }
+html body section#build.d21.acc32s:not(.play33) .b32stage .b33save:focus-visible, html body section#build.d21.acc32s:not(.play33) .b32stage .b32fs:focus-visible { outline: 1px solid #d9bd8f; outline-offset: 3px; }
+html[data-ns] body section#build.d21.acc32s:not(.play33) .b32stage .b33save, html[data-ns] body section#build.d21.acc32s:not(.play33) .b32stage .b32fs { letter-spacing: 0 !important; font-size: .82rem !important; text-transform: none !important; }
+@media (max-width: 760px) {
+  html body section#build.d21.acc32s:not(.play33) .b32stage .b33save { top: 10px !important; left: 12px !important; right: auto !important; }
+  html body section#build.d21.acc32s:not(.play33) .b32stage .b32fs { top: 10px !important; right: 12px !important; left: auto !important; }
+  html[dir="rtl"] body section#build.d21.acc32s:not(.play33) .b32stage .b33save { left: auto !important; right: 12px !important; }
+  html[dir="rtl"] body section#build.d21.acc32s:not(.play33) .b32stage .b32fs { right: auto !important; left: 12px !important; }
+}
+@media (max-width: 370px) {
+  html body section#build.d21.acc32s:not(.play33) .b32stage .b33save, html body section#build.d21.acc32s:not(.play33) .b32stage .b32fs { padding: 0 11px !important; gap: 7px !important; letter-spacing: .12em !important; font-size: .58rem !important; }
+  html body section#build.d21.acc32s:not(.play33) .b32stage .b33save { left: 8px !important; } html body section#build.d21.acc32s:not(.play33) .b32stage .b32fs { right: 8px !important; }
+}
+@media (max-width: 760px) {
+  #pan54 .v68card { width: min(250px, calc(100vw - 48px)); padding: 13px 16px 12px; border-radius: 14px; }
+  #pan54 .v68k { font-size: .5rem; margin-bottom: 5px; }
+  #pan54 .v68n { font-size: 1.3rem; margin-bottom: 5px; }
+  #pan54 .v68d { font-size: .78rem; margin-bottom: 2px; }
+  #pan54 .v68s { font-size: .7rem; margin-bottom: 8px; }
+  #pan54 .v68p { padding-top: 8px; margin-bottom: 6px; font-size: .54rem; }
+  #pan54 .v68go { min-height: 32px; font-size: .54rem; }
+}
+#pan54 .v68go { white-space: nowrap; letter-spacing: .18em; } #pan54 .v68go span { white-space: nowrap; }
