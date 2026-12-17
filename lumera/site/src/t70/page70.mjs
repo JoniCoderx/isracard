@@ -16,6 +16,14 @@ export async function preview70({ hEn, hHe, outDir, root }) {
   /* the page's links to itself */
   const self = x => x.replace(/window\.__route="test69\//, 'window.__route="test70/').replace(/(["'])test69\/((?:he\/)?(?:#[^"']*)?)\1/g, "$1test70/$2$1");
   const steps = [];
+  /* 1: the WebGL probe (src/t31/build31.js) made a whole WebGL context at DOMContentLoaded only to see that one could
+     be made, and never released it: 9–17 ms inside the page's longest DOMContentLoaded task (phone, 4x CPU), and a
+     GPU context held for nothing. The builder makes its own context when it wakes, and when that fails it already
+     shows the same fallback (design21.js sets d21fail, which build31.js watches), so the probe is left out; the
+     check that WebGL exists at all stays. (It is not the cause of the ~400 ms "Commit" Lighthouse counts: that one
+     stays without the probe, without canvases, video, images or CSS filters; see the report.) */
+  if (!process.env.T70_PROBE) steps.push(x => { const a = 'else { var tc = document.createElement("canvas"); if (!(tc.getContext("webgl2") || tc.getContext("webgl"))) fallback(); }';
+    const k = x.split(a).length - 1; if (k !== 1) throw new Error("test70: the WebGL probe was not found (" + k + ")"); return x.replace(a, ""); });
   /* 2: the consolidation (cascade70), on all the home's rules in their order */
   const postcss = (await import(path.join(root, "..", "node_modules", "postcss", "lib", "postcss.js"))).default;
   const validFile = new URL("./valid70.json", import.meta.url).pathname;
