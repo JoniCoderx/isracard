@@ -5,7 +5,6 @@ html body .c14card .c14t b { font-size: clamp(1.25rem, 2.1vw, 1.95rem) !importan
 html body .c14card .c14t span { color: rgba(246,241,232,.92) !important; text-shadow: 0 1px 12px rgba(0,0,0,.55); }
 html body .c14card .c14pic::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 46%, rgba(0,0,0,.34) 72%, rgba(0,0,0,.72) 100%); }
 html body .c14card .c14t, html body .c14card .c14go { z-index: 2; }
-html body .c14card[href*="collection=soul"] .c14pic img { object-position: 50% 100% !important; }
 @media (max-width: 899px) {
   html body .c14card .c14t b { font-size: 1.32rem !important; letter-spacing: .2em !important; }
   html body .c14card .c14t span { font-size: .86rem !important; }
@@ -18,8 +17,8 @@ html body .c16nav .c16w { background: none !important; -webkit-text-fill-color: 
 html body .c16nav a.c16it:hover .c16w, html body .c16nav a.c16it:focus-visible .c16w { -webkit-text-fill-color: #e5d3ad !important; color: #e5d3ad !important; }
 html body .c16nav .c16soon .c16w { -webkit-text-fill-color: rgba(246,241,232,.45) !important; }
 @media (min-width: 900px) {
-  /* SOUL on a computer: the photograph a little closer and higher, so the pendant sits above its name */
-  html body .c14card[href*="collection=soul"] .c14pic img { object-position: 50% 50% !important; transform: translate3d(0, -15%, 0) scale(1.36) !important; }
+  /* SOUL on a computer: the same photograph (her face kept), moved a little to the right so the pendant clears its name */
+  html body .c14card[href*="collection=soul"] .c14pic img { object-position: 18% 50% !important; }
 }
 /* the collections' frame (the house's reference, 17 Dec 2026): hairlines above and below, one between the photographs
    and the words, "Shop by category" between two lines, the kinds and Discover on one line. Nothing else moves. */
@@ -55,3 +54,7 @@ html body #collection .c16nav a.c16it:hover .c16w, html body #collection .c16nav
   html body #collection .c69cat { order: 5; margin-top: 28px; letter-spacing: .4em; font-size: .6rem; }
   html body #collection .c16nav { margin-top: 14px !important; }
 }
+/* VOW's card: wider on a computer, one line less everywhere */
+#pan54 .v68s { display: none; }
+@media (min-width: 2200px) { #pan54 .v68card { width: 340px !important; } }
+html body #end .f13soc a[data-soc="facebook"] { --sc: #1877f2; }

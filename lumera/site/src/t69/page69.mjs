@@ -41,6 +41,20 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
     const open = nav.slice(0, nav.indexOf(">") + 1);
     const nav2 = open + "\n" + parts.join("\n") + "\n</nav>";
     h = h.replace(nav, '<p class="c69cat" aria-hidden="true"><span data-en="Shop by category" data-he="לפי סוג">Shop by category</span></p>\n' + nav2); }
+  /* VOW's card on a computer (the house, 17 Dec 2026, on a 34-inch screen): centred in the dark between the panther
+     and the words, wider, one line less; the line from the stone still reaches it */
+  must("cx = Math.max(sx + sw + 18, Math.min(lim - cw, ax + Math.max(90, sw * .9))); if (cx + cw > lim) cx = Math.max(sx + sw + 16, lim - cw);",
+    "var pr = sx + sw * 2.85; cx = Math.max(sx + sw + 18, Math.min(lim - cw, (pr + lim) / 2 - cw / 2));");
+  must("cy = Math.max(geo.top + 12, sy - chh * .45); bx = cx; by = cy + chh - 22;", "cy = Math.max(geo.top + 12, sy + sh * .28 - chh / 2); bx = cx; by = cy + chh * .62;");
+  /* the house's channels, in its order (17 Dec 2026): Instagram, Pinterest, Facebook, TikTok, WhatsApp. Pinterest is
+     live; the others open when their accounts do. YouTube is gone. */
+  { const FB = '<li><a class="soon" data-soc="facebook" href="#" aria-label="Facebook, coming soon" data-aria-he="פייסבוק, בקרוב" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21.5v-8h2.7l.4-3.2h-3.1V8.3c0-.9.3-1.5 1.6-1.5h1.7V4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.7v3.2h2.7v8h3.1z"/></svg></a></li>';
+    let n = 0;
+    h = h.replace(/<ul class="f13soc">([\s\S]*?)<\/ul>/g, (m, body) => {
+      const li = {}; for (const x of body.split(/(?=<li>)/)) { const k = (x.match(/data-soc="([a-z]+)"/) || [])[1]; if (k) li[k] = x; }
+      if (!li.instagram || !li.pinterest || !li.tiktok || !li.whatsapp) return m;
+      n++; return '<ul class="f13soc">' + [li.instagram, li.pinterest, FB, li.tiktok, li.whatsapp].join("") + "</ul>"; });
+    if (!n) throw new Error("test69: the footer's channels were not found"); }
   /* the top bar: Collection opens the panel */
   must('<a href="#collection" data-en="Collection" data-he="הקולקציה">Collection</a>\n    <a href="#build"', collectionsButton + '\n    <a href="#build"');
   const groups = navData(PIECES, "");
