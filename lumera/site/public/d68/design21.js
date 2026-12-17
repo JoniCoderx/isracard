@@ -232,6 +232,10 @@ async function saveDesign(btn) {
 }
 $("#save").onclick = () => saveDesign($("#save"));
 $("#shotClose").onclick = () => $("#shot").close();
+/* test68 (owner, 17 Dec 2026: "let people leave it by clicking outside"): a press outside the card closes it */
+$("#shot").addEventListener("click", (e) => { const d = $("#shot"); if (e.target !== d) return; const r = d.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); });
+$("#shotClose").setAttribute("aria-label", T("Close", "סגירה"));
 /* on the wrist: the house's own photographs of a bare arm, a woman's and a man's, five skin tones; the wrist's centre,
    half width and axes were measured off each photograph */
 /* test34: the house's own photograph of a bare hand on black velvet (the arm comes in from the left); the wrist measured off it */
