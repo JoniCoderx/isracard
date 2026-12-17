@@ -1299,7 +1299,7 @@ function shapePage(k, lang) {
   </nav>
   <section class="g-wrap dl-toolsec"><h2 class="g-h2">${U.toolsH}</h2>${toolsList(lang, base)}</section>
   <div class="g-wrap"><div class="g-next">
-    <div class="g-acts"><a class="g-btn solid" href="@/${base}diamonds/find-your-diamond/">${U.find} ${ARROW}</a><a class="g-btn" href="@@/test68/#concierge">${U.cta}</a></div>
+    <div class="g-acts"><a class="g-btn solid" href="@/${base}diamonds/find-your-diamond/">${U.find} ${ARROW}</a><a class="g-btn" href="@@/test69/#concierge">${U.cta}</a></div>
     ${sources(lang)}
   </div></div>
 </article>`;
@@ -1408,7 +1408,7 @@ function mainPage(lang) {
   <section class="g-sec g-wrap dl-row"><h2 class="g-h2">${U.faqH}</h2>${faqBlock(M.faq)}</section>
   <div class="g-wrap"><div class="g-next">
     <p class="g-lede">${M.next}</p>
-    <div class="g-acts"><a class="g-btn solid" href="@/${base}diamonds/find-your-diamond/">${U.find} ${ARROW}</a><a class="g-btn" href="@@/test68/#concierge">${U.cta2}</a></div>
+    <div class="g-acts"><a class="g-btn solid" href="@/${base}diamonds/find-your-diamond/">${U.find} ${ARROW}</a><a class="g-btn" href="@@/test69/#concierge">${U.cta2}</a></div>
     ${sources(lang)}
   </div></div>
 </article>`;

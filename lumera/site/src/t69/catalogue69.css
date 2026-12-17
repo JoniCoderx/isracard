@@ -1,0 +1,37 @@
+/* /test69/jewellery/ (src/t69/catalogue69.mjs): a shorter opening, the kinds on one row */
+.ch14 { gap: 14px; padding: calc(var(--hh, 64px) + clamp(22px, 4vh, 54px)) var(--pad) clamp(22px, 3vw, 44px); }
+body.c69 main { padding-top: 0; }
+.ch14 h1 { font-size: clamp(1.7rem, 3.8vw, 3.4rem); }
+.chl { font-size: .95rem; line-height: 1.65; max-width: 46ch; }
+.all69 { display: grid; gap: 12px; justify-items: center; }
+.all69[hidden] { display: none; }
+.col69 { display: grid; gap: 10px; justify-items: center; }
+.col69k { margin: 0; font-size: .62rem; letter-spacing: .4em; text-transform: uppercase; color: #cdb68a; }
+.col69n { margin: 0; font-family: "Silavu Name", Jost, sans-serif; font-weight: 500; font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: .3em; margin-right: -.3em; }
+.col69l { margin: 0; color: var(--ink2); font-weight: 300; letter-spacing: .04em; }
+.chf { margin-top: 6px; }
+.chip { height: 38px; padding: 0 18px; font-size: .62rem; color: rgba(236,232,223,.82); border-color: rgba(236,232,223,.26); }
+.cnt69 { margin: 0; font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: var(--ink3); min-height: 1em; }
+html[data-ns] .cnt69, html[data-ns] .col69k { letter-spacing: .04em; font-size: .8rem; }
+.crumbs { flex-wrap: wrap; justify-content: center; }
+.crumbs .crx { display: inline-flex; gap: 10px; }
+.crumbs .crx[hidden] { display: none; }
+.sig14 { padding-top: clamp(16px, 3vw, 40px); }
+.hid { display: none !important; }
+.none69 { text-align: center; color: var(--ink2); padding: 40px var(--pad); }
+.cca .btn { text-decoration: none; }
+.mka { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.mka .btn { text-decoration: none; }
+@media (max-width: 899px) {
+  .ch14 { gap: 10px; padding-top: calc(var(--hh, 60px) + 18px); padding-bottom: 14px; }
+  .ch14 h1 { font-size: 1.6rem; letter-spacing: .12em; }
+  .chl { font-size: .9rem; line-height: 1.55; }
+  /* the kinds: one row, sideways, edge to edge */
+  .chf { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; width: calc(100% + 2 * var(--pad)); margin: 4px calc(-1 * var(--pad)) 0; padding: 2px var(--pad); scroll-padding: 0 var(--pad); }
+  .chf::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+  .sig14 { padding-top: 8px; }
+  .cc14 { margin-bottom: 56px; gap: 22px; }
+  .ccn { font-size: 1.5rem; }
+}
+.col69[hidden] { display: none; }

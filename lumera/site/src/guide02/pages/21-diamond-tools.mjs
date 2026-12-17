@@ -43,7 +43,7 @@ function closing(he, extra = "") {
   return `<section class="dt-close g-wrap"><div class="g-next"><p class="g-k">${he ? "הצעד הבא" : "When you are ready"}</p>
   <h2 class="g-h2">${he ? "יהלום נבחר בעיניים, לא בטבלה." : "A diamond is chosen with the eyes, not the spreadsheet."}</h2>
   <p class="g-lede">${he ? "הכלים כאן נותנים שפה ופרופורציה. ההחלטה עצמה נעשית מול אבנים אמיתיות, באור אמיתי, עם מי שיודע להראות את ההבדלים." : "These tools give you the vocabulary and the proportions. The decision itself is made in front of real stones, in real light, with someone who can show you the differences."}</p>
-  <div class="g-acts"><a class="g-btn solid" href="@@/test68/#concierge">${he ? "קביעת פגישה פרטית" : "Book a private viewing"} ${ARROW}</a>${extra}</div></div></section>`;
+  <div class="g-acts"><a class="g-btn solid" href="@@/test69/#concierge">${he ? "קביעת פגישה פרטית" : "Book a private viewing"} ${ARROW}</a>${extra}</div></div></section>`;
 }
 const css = `<link rel="stylesheet" href="@/assets/dtools.css">`;
 const SRC = {
@@ -803,7 +803,7 @@ function bodyFind(he) {
     </div>
     <div class="dt-res-alt"><p class="g-k">${L("Also worth seeing", "שווה לראות גם")}</p><ol class="dt-res-more"></ol></div>
     <div class="dt-res-ans"><p class="g-k">${L("Your answers", "התשובות שלכם")}</p><ul></ul></div>
-    <div class="g-acts"><a class="g-btn solid" href="@@/test68/#concierge">${L("Book a private viewing", "קביעת פגישה פרטית")} ${ARROW}</a><button type="button" class="g-btn dt-share">${L("Copy link to my result", "העתקת קישור לתוצאה")}</button><button type="button" class="g-btn dt-again">${L("Start again", "להתחיל מחדש")}</button></div>
+    <div class="g-acts"><a class="g-btn solid" href="@@/test69/#concierge">${L("Book a private viewing", "קביעת פגישה פרטית")} ${ARROW}</a><button type="button" class="g-btn dt-share">${L("Copy link to my result", "העתקת קישור לתוצאה")}</button><button type="button" class="g-btn dt-again">${L("Start again", "להתחיל מחדש")}</button></div>
     <p class="g-small dt-share-o" aria-live="polite"></p>
   </div>
   <noscript><p class="g-prose">${L("This questionnaire needs JavaScript. Every shape is described on its own page: ", "השאלון דורש JavaScript. כל צורה מתוארת בעמוד משלה: ")}${shapeLinks(he)}.</p></noscript>

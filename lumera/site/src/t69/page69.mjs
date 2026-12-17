@@ -1,0 +1,52 @@
+import fs from "node:fs";
+import path from "node:path";
+/* /test69/ (17 Dec 2026): /test68/ with one set of routes and one chrome for every page (the house's review: the
+   product pages and the collection still sent readers to /test14/, in an older header and menu).
+   - Every link comes from routes69.mjs. The signature collections, the kinds and the pieces are three different
+     destinations: MOMENT opens the MOMENT collection, Bracelets opens every bracelet, a piece opens its own page.
+   - The inner pages (the jewellery, each piece, About) wear the home page's own header, phone menu and footer,
+     cut from this page at build time (chrome69.mjs), so they cannot drift again.
+   - A Collections panel on a computer and a Jewellery row in the phone menu (nav69.mjs).
+   /test68/ untouched. */
+import { routes, navData, COLLECTIONS } from "./routes69.mjs";
+import { megaHtml, sheetHtml, NAV_CSS, NAV_JS } from "./nav69.mjs";
+import { buildChrome, chromeFiles, innerJs, collectionsButton } from "./chrome69.mjs";
+import { cataloguePage } from "./catalogue69.mjs";
+import { piecePages } from "./piece69.mjs";
+import { aboutPage } from "./about69.mjs";
+
+export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root, base }) {
+  const src = path.join(outDir, "test68/index.html");
+  if (!fs.existsSync(src)) return;
+  let h = fs.readFileSync(src, "utf8");
+  const r = routes("");
+  const must = (x, y, n = 1) => { const k = h.split(x).length - 1; if (k !== n) throw new Error("test69: expected " + n + " of " + x.slice(0, 70) + ", found " + k); h = h.split(x).join(y); };
+  must('window.__route="test68/"', 'window.__route="test69/"');
+  /* the kinds under the collections: each to its own list, not to one piece */
+  for (const [id, cat, en] of [["ring", "rings", "Rings"], ["aura", "earrings", "Earrings"], ["knot", "bracelets", "Bracelets"], ["pave", "necklaces", "Necklaces"], ["cadence", "tennis", "Tennis"]])
+    must(`<a class="c16it" href="pieces14/${id}/"><span class="c16w" data-en="${en}"`, `<a class="c16it" href="${r.category(cat)}"><span class="c16w" data-en="${en}"`);
+  /* the three signature photographs (and the phone sheet's three cards, and the CSS that frames them): the collection */
+  for (const c of COLLECTIONS) { const id = c.pieces[0]; if (!h.includes(`pieces14/${id}/`)) throw new Error("test69: " + id); h = h.split(`pieces14/${id}/`).join(r.collection(c.id)); }
+  h = h.split('href="collection14/"').join(`href="${r.jewellery}"`).split('"about14/"').join(`"${r.about}"`);
+  { const L = /["'](?:\.\.\/)*(?:pieces1[46]|collection1[46]|about1[34]|test1[3-9])\//; const m = h.match(L); if (m) throw new Error("test69: a legacy address is left: " + h.slice(h.indexOf(m[0]) - 60, h.indexOf(m[0]) + 30)); }
+  /* the top bar: Collection opens the panel */
+  must('<a href="#collection" data-en="Collection" data-he="הקולקציה">Collection</a>\n    <a href="#build"', collectionsButton + '\n    <a href="#build"');
+  const groups = navData(PIECES, "");
+  h = h.replace("</head>", "<style>" + NAV_CSS + fs.readFileSync(new URL("./v69.css", import.meta.url), "utf8") + "</style></head>");
+  h = h.replace("</body>", megaHtml(groups) + `<template id="n69mt">${sheetHtml(groups)}</template><script>${NAV_JS}</script></body>`);
+  const dir = path.join(outDir, "test69"); fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), h); console.log("preview written: test69");
+
+  /* the shared chrome, then the inner pages */
+  const c = buildChrome(h, PIECES); if (!c) throw new Error("test69: the chrome could not be cut from the home page");
+  const bundle = h.match(/assets\/silavu\.[0-9a-f]+\.css/); const bundleCss = bundle ? fs.readFileSync(path.join(outDir, bundle[0]), "utf8") : "";
+  const { css } = chromeFiles(c, bundleCss);
+  fs.writeFileSync(path.join(dir, "chrome69.css"), css);
+  const lang14 = fs.readFileSync(path.join(root, "src/t14/lang14.js"), "utf8");
+  for (const depth of [2, 3]) fs.writeFileSync(path.join(dir, `chrome69${depth}.js`), innerJs(c, "../".repeat(depth), lang14));
+  const ctx = { c, PIECES, ABOUT, markDefs, markUse, root, base, outDir };
+  const cat = cataloguePage(ctx); fs.mkdirSync(path.join(dir, "jewellery"), { recursive: true }); fs.writeFileSync(path.join(dir, "jewellery/index.html"), cat);
+  for (const pg of piecePages(ctx)) { fs.mkdirSync(path.join(dir, "pieces", pg.id), { recursive: true }); fs.writeFileSync(path.join(dir, "pieces", pg.id, "index.html"), pg.html); }
+  const ab = await aboutPage(ctx); if (ab) { fs.mkdirSync(path.join(dir, "about"), { recursive: true }); fs.writeFileSync(path.join(dir, "about/index.html"), ab); }
+  console.log("preview written: test69 jewellery, pieces, about (" + (css.length / 1024 | 0) + " KB of shared chrome)");
+}

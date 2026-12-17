@@ -221,7 +221,7 @@ ${F.html}
 <div class="g-wrap"><section class="g-next">
   <p class="g-k">המשך</p>
   <p class="gd-next-links"><a href="@/he/gold-price/">מחיר הזהב לגרם היום ${arrow}</a><a href="@/he/gold-calculator/">חשבו כמה שווה הזהב בתכשיט ${arrow}</a></p>
-  <div class="g-acts"><a class="g-btn solid" href="@@/test68/#concierge">קבעו פגישה פרטית</a><a class="g-btn" href="@@/test68/#collection">גלו את הקולקציה</a></div>
+  <div class="g-acts"><a class="g-btn solid" href="@@/test69/#concierge">קבעו פגישה פרטית</a><a class="g-btn" href="@@/test69/#collection">גלו את הקולקציה</a></div>
 </section></div>
 <p class="g-wrap g-small gd-src">מקורות: <a href="https://www.gold.org/about-gold/gold-jewellery/gold-hallmarks" rel="noopener">World Gold Council — Gold hallmarks</a>; <a href="https://www.gov.uk/government/publications/hallmarking-guidance-notes" rel="noopener">UK Government — Hallmarking guidance</a>; <a href="https://hallmarkingconvention.org/en/country-profile/israel" rel="noopener">Hallmarking Convention — Israel</a>; <a href="https://uaelegislation.gov.ae/en/legislations/1056" rel="noopener">UAE Legislation — hallmarking of precious metals</a>. נבדק בדצמבר 2026.</p>
 </article>` : `${CSS}
@@ -331,7 +331,7 @@ ${F.html}
 <div class="g-wrap"><section class="g-next">
   <p class="g-k">Continue</p>
   <p class="gd-next-links"><a href="@/gold-price/">Today’s gold price per gram ${arrow}</a><a href="@/gold-calculator/">Calculate what your piece is worth ${arrow}</a></p>
-  <div class="g-acts"><a class="g-btn solid" href="@@/test68/#concierge">Book a Private Viewing</a><a class="g-btn" href="@@/test68/#collection">Discover the Collection</a></div>
+  <div class="g-acts"><a class="g-btn solid" href="@@/test69/#concierge">Book a Private Viewing</a><a class="g-btn" href="@@/test69/#collection">Discover the Collection</a></div>
 </section></div>
 <p class="g-wrap g-small gd-src">Sources: <a href="https://www.gold.org/about-gold/gold-jewellery/gold-hallmarks" rel="noopener">World Gold Council — Gold hallmarks</a>; <a href="https://www.gov.uk/government/publications/hallmarking-guidance-notes" rel="noopener">UK Government — Hallmarking guidance</a>; <a href="https://hallmarkingconvention.org/en/country-profile/israel" rel="noopener">Hallmarking Convention — Israel</a>; <a href="https://uaelegislation.gov.ae/en/legislations/1056" rel="noopener">UAE Legislation — hallmarking of precious metals</a>. Reviewed December 2026.</p>
 </article>`;
@@ -455,7 +455,7 @@ ${F.html}
 <div class="g-wrap"><section class="g-next">
   <p class="g-k">המשך</p>
   <p class="gd-next-links"><a href="@/he/gold-calculator/">מחשבון שווי הזהב ${arrow}</a><a href="@/he/gold/">מה זה 18 קראט? ${arrow}</a></p>
-  <div class="g-acts"><a class="g-btn solid" href="@@/test68/#concierge">שיחה עם מומחה תכשיטים</a></div>
+  <div class="g-acts"><a class="g-btn solid" href="@@/test69/#concierge">שיחה עם מומחה תכשיטים</a></div>
 </section></div>
 <p class="g-wrap g-small gd-src">המידע כללי ואינו ייעוץ פיננסי. מקורות: <a href="https://gold-api.com/terms" rel="noopener">gold-api.com — תנאי שימוש</a>; <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener">ECB — שערי ייחוס</a>; <a href="https://www.centralbank.ae/" rel="noopener">הבנק המרכזי של איחוד האמירויות</a>.</p>
 </article>` : `${CSS}
@@ -504,7 +504,7 @@ ${F.html}
 <div class="g-wrap"><section class="g-next">
   <p class="g-k">Continue</p>
   <p class="gd-next-links"><a href="@/gold-calculator/">The gold value calculator ${arrow}</a><a href="@/gold/">What does 18K mean? ${arrow}</a></p>
-  <div class="g-acts"><a class="g-btn solid" href="@@/test68/#concierge">Speak to a Jewellery Specialist</a></div>
+  <div class="g-acts"><a class="g-btn solid" href="@@/test69/#concierge">Speak to a Jewellery Specialist</a></div>
 </section></div>
 <p class="g-wrap g-small gd-src">General information, not financial advice. Sources: <a href="https://gold-api.com/terms" rel="noopener">gold-api.com — terms</a>; <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener">ECB — euro reference rates</a>; <a href="https://www.centralbank.ae/" rel="noopener">Central Bank of the UAE</a>.</p>
 </article>`;
@@ -596,7 +596,7 @@ function calcPage(L) {
     <div class="g-prose gd-aside">
       <h3 class="g-h3">ולפעמים לא כדאי למכור</h3>
       <p>לתכשיט יש ערך מעבר למתכת — עבודה, עיצוב, זיכרון. לפעמים אפשר להתאים את המידה, לחדש ציפוי או לעצב מחדש במקום להתיך. <a href="@/he/gold/">על קראטים, צבעים וטיפול</a>.</p>
-      <p><a href="@@/test68/#concierge">שיחה עם מומחה תכשיטים ${arrow}</a></p>
+      <p><a href="@@/test69/#concierge">שיחה עם מומחה תכשיטים ${arrow}</a></p>
     </div>
   </div>
 </section>
@@ -637,7 +637,7 @@ ${F.html}
     <div class="g-prose gd-aside">
       <h3 class="g-h3">And sometimes, don’t sell</h3>
       <p>A piece holds value beyond its metal — craft, design, memory. Sometimes it can be resized, re-plated or remodelled rather than melted. <a href="@/gold/">On karats, colours and care</a>.</p>
-      <p><a href="@@/test68/#concierge">Speak to a Jewellery Specialist ${arrow}</a></p>
+      <p><a href="@@/test69/#concierge">Speak to a Jewellery Specialist ${arrow}</a></p>
     </div>
   </div>
 </section>

@@ -1,0 +1,23 @@
+/* /test69/ home (src/t69/page69.mjs) */
+/* the three collections (the house's review, 17 Dec 2026): the names a little smaller, a deeper shade under them so
+   they read over any photograph, and SOUL's pendant lifted clear of its words */
+html body .c14card .c14t b { font-size: clamp(1.25rem, 2.1vw, 1.95rem) !important; letter-spacing: .18em !important; text-shadow: 0 1px 18px rgba(0,0,0,.45); }
+html body .c14card .c14t span { color: rgba(246,241,232,.92) !important; text-shadow: 0 1px 12px rgba(0,0,0,.55); }
+html body .c14card .c14pic::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 46%, rgba(0,0,0,.34) 72%, rgba(0,0,0,.72) 100%); }
+html body .c14card .c14t, html body .c14card .c14go { z-index: 2; }
+html body .c14card[href*="collection=soul"] .c14pic img { object-position: 50% 100% !important; }
+@media (max-width: 899px) {
+  html body .c14card .c14t b { font-size: 1.32rem !important; letter-spacing: .2em !important; }
+  html body .c14card .c14t span { font-size: .86rem !important; }
+  html body .c14card .c14pic::after { background: linear-gradient(90deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.28) 42%, rgba(0,0,0,0) 62%), linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.4) 100%); }
+  /* SOUL: the pendant sits to the right of the words on a phone */
+  html body .c14card[href*="collection=soul"] .c14pic img { object-position: 50% 96% !important; transform-origin: 30% 80% !important; }
+}
+/* the kinds beneath: plain, brighter, a little larger */
+html body .c16nav .c16w { background: none !important; -webkit-text-fill-color: rgba(246,241,232,.9) !important; color: rgba(246,241,232,.9) !important; font-size: .78rem !important; }
+html body .c16nav a.c16it:hover .c16w, html body .c16nav a.c16it:focus-visible .c16w { -webkit-text-fill-color: #e5d3ad !important; color: #e5d3ad !important; }
+html body .c16nav .c16soon .c16w { -webkit-text-fill-color: rgba(246,241,232,.45) !important; }
+@media (min-width: 900px) {
+  /* SOUL on a computer: the photograph a little closer and higher, so the pendant sits above its name */
+  html body .c14card[href*="collection=soul"] .c14pic img { object-position: 50% 50% !important; transform: translate3d(0, -15%, 0) scale(1.36) !important; }
+}

@@ -1011,6 +1011,11 @@ heroTest("test14", "hero-desire", LEFT + "\n" + DUNES, false, [EMB3D, T2, LAYOUT
   preview67(outDir);
   const { preview68 } = await import("./src/t68/page68.mjs");
   preview68(outDir);
+  /* /test69/: one set of routes and the home page's chrome on every inner page (src/t69) */
+  { const { markDefs } = await import("./src/body.mjs");
+    const { preview69 } = await import("./src/t69/page69.mjs");
+    try { await preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root: path.dirname(path.resolve(src)), base }); }
+    catch (e) { console.warn("test69 skipped: " + e.message); } }
   /* /test22/ (the house, 1 Dec 2026: "something that has never been"): test15 with the box first, then "Design yours" as
      the house's own photographs of the tennis bracelet (public/line, every shape in every metal; src/t22). The old
      builder stays in the page, hidden and inert, as on /test21/. */

@@ -20,7 +20,7 @@
      body:  `<article>...</article>`   // the page's content (everything inside <main>), see the link tokens below
    }
    LINK TOKENS inside body (and og): "@/" → the /guide01/ root (relative, so it works on any host), "@@/" → the site root.
-     e.g. href="@/diamonds/oval/"  src="@@/cuts13/oval-600.webp"  href="@@/test68/#concierge"
+     e.g. href="@/diamonds/oval/"  src="@@/cuts13/oval-600.webp"  href="@@/test69/#concierge"
 */
 import fs from "node:fs";
 import path from "node:path";
@@ -86,7 +86,7 @@ ${he ? `<link rel="preload" as="font" type="font/woff2" href="${site}fonts/heebo
   <nav class="g-ch" aria-label="${he ? "פרקים" : "Chapters"}">${nav}</nav>
   <div class="g-tools">
     ${p.alt != null ? `<a class="g-lang" href="${rel}${p.alt}" hreflang="${he ? "en" : "he"}" lang="${he ? "en" : "he"}" data-alt>${he ? "EN" : "עב"}</a>` : ""}
-    <a class="g-cta" href="${site}test68/#concierge">${he ? "פגישה פרטית" : "Private viewing"}</a>
+    <a class="g-cta" href="${site}test69/#concierge">${he ? "פגישה פרטית" : "Private viewing"}</a>
   </div>
 </header>
 <nav class="g-crumbs" aria-label="${he ? "מיקום" : "Breadcrumb"}"><ol>${crumbs.map((c, i) => `<li>${i === crumbs.length - 1 ? `<span aria-current="page">${esc(c[0])}</span>` : `<a href="${rel}${c[1]}">${esc(c[0])}</a>`}</li>`).join("")}</ol></nav>
@@ -95,12 +95,12 @@ ${tok(p.body)}
 </main>
 <footer class="g-foot">
   <div class="g-foot-in">
-    <a class="g-brand g-brand-f" href="${site}test68/"><svg class="g-mk" viewBox="0 0 875 1000" aria-hidden="true"><use href="#symb"/></svg><span class="g-wm">SILAVU</span></a>
+    <a class="g-brand g-brand-f" href="${site}test69/"><svg class="g-mk" viewBox="0 0 875 1000" aria-hidden="true"><use href="#symb"/></svg><span class="g-wm">SILAVU</span></a>
     <nav aria-label="${he ? "קישורים" : "Links"}">
-      <a href="${site}test68/#collection">${he ? "גלו את הקולקציה" : "Discover the Collection"}</a>
-      <a href="${site}test68/#build">${he ? "עצבו את הצמיד שלכם" : "Design Your Bracelet"}</a>
+      <a href="${site}test69/#collection">${he ? "גלו את הקולקציה" : "Discover the Collection"}</a>
+      <a href="${site}test69/#build">${he ? "עצבו את הצמיד שלכם" : "Design Your Bracelet"}</a>
       <a href="${rel}${pre}diamonds/find-your-diamond/">${he ? "מצאו את היהלום שלכם" : "Find Your Diamond"}</a>
-      <a href="${site}test68/#concierge">${he ? "שיחה עם מומחה תכשיטים" : "Speak to a Jewellery Specialist"}</a>
+      <a href="${site}test69/#concierge">${he ? "שיחה עם מומחה תכשיטים" : "Speak to a Jewellery Specialist"}</a>
     </nav>
     <p class="g-note">${he ? "המדריך נכתב לצורכי מידע כללי בלבד. מידות, מחירים ונתונים גמולוגיים יש לאמת מול איש מקצוע." : "This guide is general information. Sizes, prices and gemmological details should be confirmed with a professional."}</p>
     <p class="g-copy">© SILAVU 2026</p>
