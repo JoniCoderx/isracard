@@ -14,6 +14,7 @@ import { buildChrome, chromeFiles, innerJs, collectionsButton } from "./chrome69
 import { cataloguePage } from "./catalogue69.mjs";
 import { piecePages } from "./piece69.mjs";
 import { aboutPage } from "./about69.mjs";
+import { WM_CSS } from "./wm69.mjs";
 
 export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root, base }) {
   const src = path.join(outDir, "test68/index.html");
@@ -43,7 +44,7 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
   /* the top bar: Collection opens the panel */
   must('<a href="#collection" data-en="Collection" data-he="הקולקציה">Collection</a>\n    <a href="#build"', collectionsButton + '\n    <a href="#build"');
   const groups = navData(PIECES, "");
-  h = h.replace("</head>", "<style>" + NAV_CSS + fs.readFileSync(new URL("./v69.css", import.meta.url), "utf8") + "</style></head>");
+  h = h.replace("</head>", "<style>" + NAV_CSS + fs.readFileSync(new URL("./v69.css", import.meta.url), "utf8") + WM_CSS("") + "</style></head>");
   h = h.replace("</body>", megaHtml(groups) + `<template id="n69mt">${sheetHtml(groups)}</template><script>${NAV_JS}</script></body>`);
   const dir = path.join(outDir, "test69"); fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), h); console.log("preview written: test69");
@@ -52,7 +53,7 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
   const c = buildChrome(h, PIECES); if (!c) throw new Error("test69: the chrome could not be cut from the home page");
   const bundle = h.match(/assets\/silavu\.[0-9a-f]+\.css/); const bundleCss = bundle ? fs.readFileSync(path.join(outDir, bundle[0]), "utf8") : "";
   const { css } = chromeFiles(c, bundleCss);
-  fs.writeFileSync(path.join(dir, "chrome69.css"), css);
+  fs.writeFileSync(path.join(dir, "chrome69.css"), css + WM_CSS("../"));
   const lang14 = fs.readFileSync(path.join(root, "src/t14/lang14.js"), "utf8");
   for (const depth of [2, 3]) fs.writeFileSync(path.join(dir, `chrome69${depth}.js`), innerJs(c, "../".repeat(depth), lang14));
   const ctx = { c, PIECES, ABOUT, markDefs, markUse, root, base, outDir };
