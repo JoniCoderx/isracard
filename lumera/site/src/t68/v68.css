@@ -249,3 +249,5 @@ html body div#menu.m14c.m14c .m14grid a[href="guide02/"] { grid-column: 1 / -1; 
 @media (max-width: 760px) {
   html body section#build.d21.acc32s.acc32s .b32r .cta { margin-top: 34px !important; margin-bottom: 10px !important; }
 }
+@media (max-width: 899px) { html body div#menu.m14c.m14c .m14cta .btn.solid::after { flex: 0 0 44px !important; min-width: 44px !important; } html body div#menu.m14c.m14c .m14cta .btn.solid { gap: 10px; } }
+@media (max-width: 370px) { html body div#menu.m14c.m14c .m14cta .btn.solid { letter-spacing: .2em !important; font-size: .6rem !important; padding-inline-start: 20px !important; } }

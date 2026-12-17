@@ -39,7 +39,10 @@ export function preview68(outDir) {
   /* the menu: the new guide, as its own row */
   { const x = '["#concierge", "Enquire", "פנייה"]];';
     if (h.split(x).length !== 2) { console.warn("test68: menu list"); return; }
-    h = h.replace(x, '["#concierge", "Enquire", "פנייה"], ["guide02/", "The guide", "המדריך"]];'); }
+    h = h.replace(x, '["#concierge", "Enquire", "פנייה"], ["guide02/", "The guide", "המדריך"]];');
+    /* "Up close" pointed at #details, a section the page no longer has (a tap did nothing): it is now the campaign */
+    const y = '["#details", "Up close", "מקרוב"]'; if (h.split(y).length !== 2) { console.warn("test68: up close"); return; }
+    h = h.replace(y, '["#noir42", "The campaign", "הקמפיין"]'); }
   /* the gallery (owner, 16 Dec 2026: "the carousel pauses when you scroll, even on a computer; make it super smooth"):
      - a mouse wheel over the row stopped it for 1.8s even when it only scrolled the page down: now only a sideways
        wheel (a trackpad swipe along the row) rests it;
