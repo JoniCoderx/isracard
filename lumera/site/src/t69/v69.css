@@ -21,3 +21,37 @@ html body .c16nav .c16soon .c16w { -webkit-text-fill-color: rgba(246,241,232,.45
   /* SOUL on a computer: the photograph a little closer and higher, so the pendant sits above its name */
   html body .c14card[href*="collection=soul"] .c14pic img { object-position: 50% 50% !important; transform: translate3d(0, -15%, 0) scale(1.36) !important; }
 }
+/* the collections' frame (the house's reference, 17 Dec 2026): hairlines above and below, one between the photographs
+   and the words, "Shop by category" between two lines, the kinds and Discover on one line. Nothing else moves. */
+html body #collection .c14wrap { position: relative; }
+html body #collection .c14wrap::before, html body #collection .c14wrap::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(217,195,154,0) 0%, rgba(217,195,154,.26) 14%, rgba(217,195,154,.26) 86%, rgba(217,195,154,0) 100%); }
+html body #collection .c14wrap::before { top: calc(-1 * clamp(18px, 2.2vw, 34px)); }
+html body #collection .c14wrap::after { bottom: calc(-1 * clamp(14px, 1.6vw, 26px)); }
+html body #collection .c69cat { grid-column: 1 / -1; display: flex; align-items: center; gap: clamp(18px, 2.4vw, 40px); margin: 0; font: 400 .66rem/1 Jost, sans-serif; letter-spacing: .46em; text-transform: uppercase; color: #d9c39a; }
+html body #collection .c69cat span { margin-right: -.46em; white-space: nowrap; }
+html body #collection .c69cat::before, html body #collection .c69cat::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(217,195,154,0), rgba(217,195,154,.24) 30%, rgba(217,195,154,.24)); }
+html body #collection .c69cat::after { background: linear-gradient(270deg, rgba(217,195,154,0), rgba(217,195,154,.24) 30%, rgba(217,195,154,.24)); }
+html[data-ns] body #collection .c69cat { letter-spacing: .06em; font-size: .84rem; }
+html[data-ns] body #collection .c69cat span { margin-right: 0; }
+/* the kinds: hover is champagne words and a hairline that opens from the centre */
+html body #collection .c16nav a.c16it { position: relative; }
+html body #collection .c16nav .c16ln { transform-origin: 50% 50% !important; background: #d9c39a !important; }
+html body #collection .c16nav a.c16it:hover .c16w, html body #collection .c16nav a.c16it:focus-visible .c16w { -webkit-text-fill-color: #d9c39a !important; color: #d9c39a !important; }
+@media (min-width: 900px) {
+  html body #collection .c69cat { grid-row: 2; }
+  html body #collection .c16nav, html body #collection .c15all { grid-row: 3 !important; }
+  html body #collection .c14wrap { row-gap: clamp(20px, 2.2vw, 34px) !important; }
+  /* the line between the photographs and the words */
+  html body #collection .c14cards { position: relative; }
+  html body #collection .c14cards::after { content: ""; position: absolute; top: 4%; bottom: 4%; right: -2vw; width: 1px; pointer-events: none;
+    background: linear-gradient(180deg, rgba(217,195,154,0), rgba(217,195,154,.26) 22%, rgba(217,195,154,.26) 78%, rgba(217,195,154,0)); }
+  html[dir="rtl"] body #collection .c14cards::after { right: auto; left: -2vw; }
+  /* the kinds and Discover share one line: both sit at the top of their row */
+  html body #collection .c16nav { align-items: start !important; align-self: start !important; }
+  html body #collection .c15all { align-self: start !important; margin-top: 12px !important; }
+}
+@media (max-width: 899px) {
+  html body #collection .c69cat { order: 5; margin-top: 28px; letter-spacing: .4em; font-size: .6rem; }
+  html body #collection .c16nav { margin-top: 14px !important; }
+}

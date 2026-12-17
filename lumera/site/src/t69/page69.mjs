@@ -29,6 +29,17 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
   for (const c of COLLECTIONS) { const id = c.pieces[0]; if (!h.includes(`pieces14/${id}/`)) throw new Error("test69: " + id); h = h.split(`pieces14/${id}/`).join(r.collection(c.id)); }
   h = h.split('href="collection14/"').join(`href="${r.jewellery}"`).split('"about14/"').join(`"${r.about}"`);
   { const L = /["'](?:\.\.\/)*(?:pieces1[46]|collection1[46]|about1[34]|test1[3-9])\//; const m = h.match(L); if (m) throw new Error("test69: a legacy address is left: " + h.slice(h.indexOf(m[0]) - 60, h.indexOf(m[0]) + 30)); }
+  /* the kinds (the house, 17 Dec 2026): Rings, Earrings, Necklaces, Bracelets, Tennis, then Bangles (coming soon) last,
+     under a "Shop by category" line */
+  { const nav = h.slice(h.indexOf('<nav class="c16nav"'), h.indexOf("</nav>", h.indexOf('<nav class="c16nav"')) + 6);
+    const body = nav.slice(nav.indexOf(">") + 1, nav.lastIndexOf("</nav>"));
+    const items = body.split(/(?=<(?:a|span) class="c16it)/).map(x => x.trim()).filter(x => x.startsWith("<"));
+    const it = k => items.find(x => x.includes(`data-en="${k}"`));
+    const parts = ["Rings", "Earrings", "Necklaces", "Bracelets", "Tennis", "Bangles"].map(it);
+    if (parts.some(x => !x)) throw new Error("test69: a kind is missing from the collection's list");
+    const open = nav.slice(0, nav.indexOf(">") + 1);
+    const nav2 = open + "\n" + parts.join("\n") + "\n</nav>";
+    h = h.replace(nav, '<p class="c69cat" aria-hidden="true"><span data-en="Shop by category" data-he="לפי סוג">Shop by category</span></p>\n' + nav2); }
   /* the top bar: Collection opens the panel */
   must('<a href="#collection" data-en="Collection" data-he="הקולקציה">Collection</a>\n    <a href="#build"', collectionsButton + '\n    <a href="#build"');
   const groups = navData(PIECES, "");
