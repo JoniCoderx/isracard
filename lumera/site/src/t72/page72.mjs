@@ -22,6 +22,10 @@ export async function preview72({ hEn, hHe, outDir, root }) {
     must('window.__build={origin:"lab",ct:6,', 'window.__build={ct:6,');
     must('function Ve(e){return Se(Fe[e].en)||Fe[e].he}', 'function Ve(e){return Fe[e]?Se(Fe[e].en)||Fe[e].he:""}');
     must('+" · "+Ve(e.origin)+" · "+Ne(e.metal)', '+(e.origin?" · "+Ve(e.origin):"")+" · "+Ne(e.metal)');
+    /* the try-on's line names a wrist only when the reader chose one in the builder (never the old 17 cm default) */
+    must('function ft(){var e=window.__build||{};return{cut:e.cut,origin:e.origin,ct:e.ct,metal:e.metal,wrist:e.wrist}}', 'function ft(){var e=window.__build||{},d=window.__d21&&window.__d21.D;return{cut:e.cut,origin:e.origin,ct:e.ct,metal:e.metal,wrist:d&&d.wristSet?d.wrist:void 0}}');
+    must('i((t.wrist||17)+" cm")', '(t.wrist?i(t.wrist+" cm"):"")');
+    must('+" · "+n(e.wrist+" cm")+', '+(function(){var d=window.__d21&&window.__d21.D;return d&&d.wristSet?" · "+n(d.wrist+" cm"):""})()+');
     return s; };
   /* the builder's own file, with the wrist chosen or not */
   const builder = () => {
@@ -30,11 +34,17 @@ export async function preview72({ hEn, hHe, outDir, root }) {
     let s = fs.readFileSync(src, "utf8"); const must = (a, b) => { if (s.split(a).length !== 2) throw new Error("test72: design21: " + a.slice(0, 60)); s = s.replace(a, b); };
     must('metal: "white", wrist: 17, preset: "classic" };', 'metal: "white", wrist: 17, wristSet: false, preset: "classic" };');
     must('if (qw >= 15 && qw <= 20) D.wrist = qw;', 'if (qw >= 15 && qw <= 20) { D.wrist = qw; D.wristSet = true; }');
+    /* the design the reader had when they opened the sizing guide, handed back with the wrist it measured:
+       ?d=<cut-size.cut-size…>_<stone mm>_<graduation>_<metal>_<preset>, every part checked */
+    must('let L = null, timer = 0;', 'try { const qd = new URLSearchParams(location.search).get("d"); if (qd && /^[\\w.\\-]{1,200}$/.test(qd)) { const [pat = "", base, grad, metal, preset = ""] = qd.split("_");\n  const P = pat.split(".").map((x) => { const [cut, size] = x.split("-"); return { cut, size }; }).filter((x) => CUTS.includes(x.cut) && /^[SML]$/.test(x.size));\n  if (P.length && P.length <= 24) D.pattern = P; if ([2.5, 3, 3.5, 4].includes(+base)) D.base = +base; if (+grad >= 0 && +grad <= 100) D.grad = +grad;\n  if (METALS[metal]) { D.metal = metal; st.setMetal(metal); } D.preset = PRESETS.some((x) => x.id === preset) ? preset : ""; D.sel = 0; const g = $("#grad"); if (g) g.value = D.grad; } } catch (e) {}\nlet L = null, timer = 0;');
     must('seg($("#wrist"), [15, 16, 17, 18, 19, 20], D.wrist, (v) => v, (v) => { D.wrist = v; rebuild(); });',
       'seg($("#wrist"), [15, 16, 17, 18, 19, 20], D.wristSet ? D.wrist : null, (v) => v, (v) => { D.wrist = v; D.wristSet = true; rebuild(); });');
     /* the enquiry: the wrist as measured, or that it is not known yet */
     must('[T("Metal", "מתכת"), metalName(D.metal)]]); };',
       '[T("Metal", "מתכת"), metalName(D.metal)], [T("Wrist size", "מידת פרק היד"), D.wristSet ? T(`${D.wrist} cm (wrist circumference)`, `${D.wrist} ס״מ (היקף פרק היד)`) : T("Not sure yet, happy to be guided", "עדיין לא ידועה, אשמח להכוונה")]]); };');
+    /* a design summary kept from an earlier visit (the form keeps its draft) is replaced, not stacked under the new one,
+       so the enquiry never carries an old wrist or stone; the reader's own words after it are kept */
+    must('own = own.slice(lastSum.length).replace(/^\\n+/, "");', 'own = own.slice(lastSum.length).replace(/^\\n+/, ""); own = own.replace(/^(?:I would like to talk about this design:|אשמח לדבר על העיצוב הזה:)\\n(?:[^\\n]*: [^\\n]*(?:\\n|$))*/, "").replace(/^\\n+/, "");');
     /* the saved card: a fourth column only when a size was chosen */
     must('[T("METAL", "מתכת"), UP(metalName(D.metal))]];\n  if (he) cols.reverse();\n  cols.forEach(([k, v], i) => { const cx = W0 / 2 + (i - 1) * 480;',
       '[T("METAL", "מתכת"), UP(metalName(D.metal))]]; if (D.wristSet) cols.push([T("WRIST", "פרק יד"), UP(`${D.wrist} ${T("cm", "ס״מ")}`)]); const GAP = cols.length === 4 ? 360 : 480, MID = (cols.length - 1) / 2; if (he) cols.reverse(); cols.forEach(([k, v], i) => { const cx = W0 / 2 + (i - MID) * GAP;');
@@ -59,6 +69,16 @@ export async function preview72({ hEn, hHe, outDir, root }) {
     must('var sv = document.getElementById("b32-shape-v"), zv = document.getElementById("b32-size-v"), mv = document.getElementById("b32-metal-v");',
       'var sv = document.getElementById("b32-shape-v"), zv = document.getElementById("b32-size-v"), mv = document.getElementById("b32-metal-v"), wv = document.getElementById("b32-wrist-v"), wb = q("#d21-wrist [aria-pressed=true]");\n    var wt = wb ? (wb.firstChild ? wb.firstChild.textContent : "").trim() + " " + T("cm", "ס״מ") : T("Optional", "לא חובה"); if (wv && wv.textContent !== wt) wv.textContent = wt;\n    [].forEach.call(sec.querySelectorAll("#d21-wrist button"), function (b) { var m = b.querySelector("em.mm"), t = " " + T("cm", "ס״מ"); if (!m) { m = document.createElement("em"); m.className = "mm"; b.appendChild(m); } if (m.textContent !== t) m.textContent = t; });');
     must('if (e.target.closest("#d21-cuts button, #d21-base button, #d21-metals button, nav.views button")) tick();', 'if (e.target.closest("#d21-cuts button, #d21-base button, #d21-metals button, #d21-wrist button, nav.views button")) tick();');
+    /* the sizing guide is handed this page (language kept) and the design as it stands; its "Design your bracelet"
+       comes back here with the same design and the wrist it measured. Set just before the link is followed. */
+    must('</body>', `<script>(function () { var ret = "${sub}/${he ? "he/" : ""}";
+  function code() { var d = window.__d21 && window.__d21.D; if (!d) return ""; return d.pattern.map(function (p) { return p.cut + "-" + p.size; }).join(".") + "_" + d.base + "_" + d.grad + "_" + d.metal + "_" + (d.preset || ""); }
+  function set(e) { var a = e.target.closest && e.target.closest(".w72a"); if (!a) return; var c = code(), d = window.__d21 && window.__d21.D;
+    a.href = "${guide}?ret=" + encodeURIComponent(ret) + (c ? "&d=" + encodeURIComponent(c) : "") + (d && d.wristSet ? "&w=" + d.wrist : ""); }
+  ["pointerdown", "focusin", "click", "auxclick", "contextmenu"].forEach(function (t) { document.addEventListener(t, set, true); }); })();</script>\n</body>`);
+    /* the enquiry's "Your design" card names the wrist when one was chosen */
+    must('size: sb && sb.firstChild ? sb.firstChild.textContent.trim() : "" };', 'size: sb && sb.firstChild ? sb.firstChild.textContent.trim() : "", wrist: d && d.D && d.D.wristSet ? d.D.wrist : 0 };');
+    must('T.apply(null, MET[design.metal] || [design.metal, design.metal])].join(" · ");', 'T.apply(null, MET[design.metal] || [design.metal, design.metal])].concat(design.wrist ? [T(design.wrist + " cm wrist", "פרק יד " + design.wrist + " ס״מ")] : []).join(" · ");');
     return h; };
   /* the sizes look as the stone sizes do (same type, colour, hover and mark), without the stone pictures; six in a row */
   const cssExtra = parts => parts.map((css, pi) => {
@@ -75,6 +95,9 @@ html body section#build.d21.acc32s .w72a{color:var(--o60-ink,#f3ede2);text-decor
 html body section#build.d21.acc32s .w72a:hover{border-bottom-color:rgba(201,168,120,.95)}
 html body section#build.d21.acc32s .w72a i{font-style:normal;color:#c9a878;margin-inline-start:2px}
 html body section#build.d21.acc32s .w72a:focus-visible{outline:1px solid #c9a878;outline-offset:3px}
+@media (min-width:900px){
+html[dir="rtl"] body section#build.d21.acc32s #d21-base button{column-gap:4px!important}
+}
 @media (min-width:761px) and (max-width:899px){
 html:not([dir="rtl"]) body section#build.d21.acc32s .cta .go{padding:0 64px 0 22px!important}
 }

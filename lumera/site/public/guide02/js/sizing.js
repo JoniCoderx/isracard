@@ -478,6 +478,8 @@ function braceletPage(K, root, lang, ctx) {
   const ruler = root.querySelector("[data-ruler]"), rcv = ruler.querySelector("canvas"), rgrip = ruler.querySelector("[data-rgrip]"), rread = root.querySelector("[data-rread]");
   const sv = store.get(KEY_WRIST) || {};
   let w = sv.w >= 12 && sv.w <= 24 ? sv.w : 16, fit = EASE.chain[sv.fit] ? sv.fit : "comfort", piece = sv.piece === "tennis" || sv.piece === "bangle" ? sv.piece : "chain", fold = 2, mm = 40, mode = "type";
+  /* sent from the bracelet builder: start on the tennis bracelet, at the wrist already chosen there */
+  { const q0 = new URLSearchParams(location.search); if (/^test\d{2,3}\/(he\/)?$/.test(q0.get("ret") || "")) { piece = "tennis"; const w0 = +q0.get("w"); if (w0 >= 15 && w0 <= 20) w = w0; } }
   const cal = calibration(K, root, T, () => { drawRuler(); update(); }, { autoOpen: false });
 
   const res = () => { const e = EASE[piece === "tennis" ? "tennis" : "chain"][fit]; return { len: w + e[0], ease: e[0], lo: w + e[1], hi: w + e[2] }; };
@@ -499,7 +501,12 @@ function braceletPage(K, root, lang, ctx) {
     out("wr").textContent = f1(w); out("ease").textContent = bangle ? "—" : "+" + f1(r.ease);
     const bw = clamp(Math.round(w), 15, 20), inB = w >= 14.5 && w < 20.5;
     out("bw").textContent = inB ? String(bw) : "—";
-    buildA.href = new URL(`test69/?wrist=${bw}#build`, ctx.site).href;
+    /* a builder that sent the reader here (?ret=testNN/ or testNN/he/, and its design as ?d=) gets them back with the
+       wrist measured; without it the button keeps its usual address */
+    const q = new URLSearchParams(location.search), ret = q.get("ret") || "", dsg = q.get("d") || "";
+    buildA.href = /^test\d{2,3}\/(he\/)?$/.test(ret)
+      ? new URL(`${ret}?${/^[\w.\-]{1,200}$/.test(dsg) ? "d=" + dsg + "&" : ""}wrist=${bw}#build`, ctx.site).href
+      : new URL(`test69/?wrist=${bw}#build`, ctx.site).href;
     buildNote.textContent = inB ? T.build(bw) : T.buildOut(w);
     advice.textContent = bangle ? T.bangle : piece === "tennis" ? T.tennis : T.chain;
     if (!fromInput && document.activeElement !== wIn) wIn.value = f1(w);
