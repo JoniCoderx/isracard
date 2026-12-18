@@ -57,6 +57,10 @@ export async function preview72({ hEn, hHe, outDir, root }) {
   const htmlExtra = (h, out) => {
     const he = /\/he\/index\.html$/.test(out), must = (a, b) => { if (h.split(a).length !== 2) throw new Error("test72: page: " + a.slice(0, 60)); h = h.replace(a, b); };
     must('<script type="module" src="d69/design21.js">', '<script type="module" src="d72/design21.js">');
+    /* the tab icons: the SVG's rounded black square (18.75%) on every PNG/ICO size, drawn from the vector (src/t72/fav72-gen.cjs) */
+    must('<link rel="icon" href="favicon.ico?v=6" sizes="48x48 32x32 16x16">', '<link rel="icon" href="f72/favicon.ico?v=72" sizes="48x48 32x32 16x16">');
+    must('<link rel="icon" href="icon-32.png?v=6" type="image/png" sizes="32x32">', '<link rel="icon" href="f72/icon-32.png?v=72" type="image/png" sizes="32x32">');
+    must('<link rel="icon" href="icon-16.png?v=6" type="image/png" sizes="16x16">', '<link rel="icon" href="f72/icon-16.png?v=72" type="image/png" sizes="16x16">');
     /* the fourth row of the design panel, after Metal, built from the same group the builder already fills */
     must('["metal", "Metal", "מתכת", "#d21-metals"]];', '["metal", "Metal", "מתכת", "#d21-metals"], ["wrist", "Wrist size", "מידת פרק היד", "#d21-wrist"]];');
     /* on a wide screen the wrist joins the enquiry's row ([sizes] [Enquire] [note]), so the three columns above and the
