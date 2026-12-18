@@ -25,7 +25,14 @@ const VOW = {
 };
 
 export async function preview73({ hEn, hHe, outDir, root }) {
-  const p = parts72({ outDir, root, sub: SUB, dir: "d73", guide: he => he ? GUIDE + "/he/bracelet-size/" : GUIDE + "/bracelet-size/" });
+  /* the exact wrist the sizing guide measured (?wx=, e.g. 18.5 or 22) travels with the enquiry as it is; the builder
+     previews whole centimetres 15–20 only when the reader chose one (?wrist=), nothing is rounded for them */
+  const builderExtra = must => {
+    must('let L = null, timer = 0;', 'try { const qx = Math.round(+new URLSearchParams(location.search).get("wx") * 10) / 10; if (qx >= 10 && qx <= 30) D.wristExact = qx; } catch (e) {}\nlet L = null, timer = 0;');
+    must('[T("Wrist size", "מידת פרק היד"), D.wristSet ? T(`${D.wrist} cm (wrist circumference)`, `${D.wrist} ס״מ (היקף פרק היד)`) : T("Not sure yet, happy to be guided", "עדיין לא ידועה, אשמח להכוונה")]',
+      '[T("Wrist size", "מידת פרק היד"), D.wristExact && (!D.wristSet || D.wristExact !== D.wrist) ? T(`${D.wristExact} cm (wrist circumference, measured)` + (D.wristSet ? ` · previewed at ${D.wrist} cm` : (D.wristExact < 15 || D.wristExact > 20 ? " · made to measure" : "")), `${D.wristExact} ס״מ (היקף פרק היד, נמדד)` + (D.wristSet ? ` · מוצג בבונה ב־${D.wrist} ס״מ` : (D.wristExact < 15 || D.wristExact > 20 ? " · בהתאמה אישית" : ""))) : D.wristSet ? T(`${D.wrist} cm (wrist circumference)`, `${D.wrist} ס״מ (היקף פרק היד)`) : T("Not sure yet, happy to be guided", "עדיין לא ידועה, אשמח להכוונה")]');
+  };
+  const p = parts72({ outDir, root, sub: SUB, dir: "d73", builderExtra, guide: he => he ? GUIDE + "/he/bracelet-size/" : GUIDE + "/bracelet-size/" });
   const htmlExtra = (h0, out) => {
     let h = p.htmlExtra(h0, out);
     const he = /\/he\/index\.html$/.test(out), must = (a, b) => { if (h.split(a).length !== 2) throw new Error("test73: page: " + a.slice(0, 60)); h = h.replace(a, b); };
@@ -47,6 +54,14 @@ export async function preview73({ hEn, hHe, outDir, root }) {
     must('  if (fine) {\n    var enter = function ()', '  if (false) {\n    var enter = function ()');
     must('hot.addEventListener("click", function (e) { e.preventDefault(); set(!open); });', 'hot.addEventListener("click", function (e) { e.preventDefault(); if (window.__vow73) window.__vow73.toggle(); });');
     must('</body>', `<script>${vowJs()}</script>\n</body>`);
+    /* the exact measurement in the wrist row, the "Your design" card and the link back to the guide */
+    must('wb ? (wb.firstChild ? wb.firstChild.textContent : "").trim() + " " + T("cm", "ס״מ") : T("Optional", "לא חובה");',
+      'wb ? (wb.firstChild ? wb.firstChild.textContent : "").trim() + " " + T("cm", "ס״מ") : (window.__d21 && window.__d21.D && window.__d21.D.wristExact ? window.__d21.D.wristExact + " " + T("cm", "ס״מ") + " · " + T("made to measure", "בהתאמה אישית") : T("Optional", "לא חובה"));');
+    must('wrist: d && d.D && d.D.wristSet ? d.D.wrist : 0 };', 'wrist: d && d.D ? (d.D.wristExact || (d.D.wristSet ? d.D.wrist : 0)) : 0 };');
+    must('(d && d.wristSet ? "&w=" + d.wrist : "")', '(d && (d.wristExact || d.wristSet) ? "&w=" + (d.wristExact || d.wrist) : "")');
+    /* a size the builder does not preview (custom=1): straight to the enquiry, the exact measurement in it */
+    must('</body>', `<script>(function () { var q = new URLSearchParams(location.search); if (q.get("custom") !== "1" || !q.get("wx")) return; var n = 0;
+  (function go() { var d = window.__d21, b = document.getElementById("d21-enq"), r = document.getElementById("d21-r1"); if (d && d.D && b && r && /\\d/.test(r.textContent)) { setTimeout(function () { b.click(); }, 300); return; } if (++n < 120) setTimeout(go, 250); })(); })();</script>\n</body>`);
     return h; };
   const cssExtra = parts => { const out = p.cssExtra(parts).map(c => c.split('href="test69/').join('href="' + SUB + '/'));
     out[out.length - 1] += CSS73; return out; };
@@ -104,7 +119,7 @@ const CSS73 = `
 @media (max-width:899px){html body section#build.d21.acc32s{scroll-margin-top:28px!important}}
 @media (min-width:761px) and (max-width:899px){html body section#build.d21.acc32s #d21-wrist{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:4px}}
 @media (max-width:380px){html body section#build.d21.acc32s #d21-wrist button{column-gap:2px!important;letter-spacing:.06em!important}}
-@media (min-width:761px) and (max-width:1439px){
+@media (max-width:1599px){
 html body section#build.d21.acc32s #d21-metals button{grid-template-columns:minmax(0,1fr)!important;align-content:start}
 html body section#build.d21.acc32s #d21-metals button span{white-space:normal!important;text-wrap:balance;line-height:1.4!important;max-width:100%;text-align:center}
 }

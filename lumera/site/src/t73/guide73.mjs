@@ -23,15 +23,39 @@ export function buildGuide73({ outDir, root }) {
   const media = root && path.join(root, "public", "guide02", "media");
   if (media && fs.existsSync(media)) fs.cpSync(media, path.join(to, "media"), { recursive: true });
   fs.writeFileSync(path.join(to, "assets", "g73.css"), CSS);
-  /* without a builder that sent the reader, "Design your bracelet" opens test73's builder in the page's language */
-  { const sj = path.join(to, "js", "sizing.js"), x = "new URL(`test73/?wrist=${bw}#build`, ctx.site)"; let t = fs.readFileSync(sj, "utf8");
-    if (t.split(x).length !== 2) throw new Error("guide73: sizing.js default link"); fs.writeFileSync(sj, t.replace(x, "new URL(`test73/${document.documentElement.lang === \"he\" ? \"he/\" : \"\"}?wrist=${bw}#build`, ctx.site)")); }
+  /* the guide's editorial photographs (public/guide73/img, made for it), one per destination */
+  const gi = root && path.join(root, "public", "guide73", "img"); if (gi && fs.existsSync(gi)) fs.cpSync(gi, path.join(to, "img"), { recursive: true });
+  const hasGold = !!(gi && fs.existsSync(path.join(gi, "gold-896.jpg")));
+  sizing(path.join(to, "js", "sizing.js"));
   for (const he of [false, true]) {
-    page(path.join(to, he ? "he/index.html" : "index.html"), (h, R) => home(h, R, he));
+    page(path.join(to, he ? "he/index.html" : "index.html"), (h, R, A) => home(h, R, he, A, hasGold));
     page(path.join(to, he ? "he/bracelet-size/index.html" : "bracelet-size/index.html"), (h, R) => bracelet(h, R, he));
-    page(path.join(to, he ? "he/diamonds/index.html" : "diamonds/index.html"), (h, R) => diamonds(h, R, he));
+    page(path.join(to, he ? "he/diamonds/index.html" : "diamonds/index.html"), (h, R, A) => diamonds(h, R, he, A));
   }
   console.log(`guide73: ${n} files of the guide, the home, bracelet size and diamond shapes redesigned`);
+}
+
+/* the bracelet sizer's way to the builder (guide73's copy of sizing.js only): a measurement is never replaced. A whole
+   centimetre from 15 to 20 opens the builder at it; between two (18.5) the reader chooses which one the builder shows;
+   outside 15–20 (14, 22) it is a made-to-measure enquiry. The exact measurement always goes along (?wx=). */
+function sizing(sj) {
+  let t = fs.readFileSync(sj, "utf8"); const must = (a, b) => { if (t.split(a).length !== 2) throw new Error("guide73: sizing.js: " + a.slice(0, 50)); t = t.replace(a, b); };
+  must('if (w0 >= 15 && w0 <= 20) w = w0;', 'if (w0 >= 12 && w0 <= 24) w = Math.round(w0 * 10) / 10;');
+  must('const buildA = root.querySelector("[data-build]"), buildNote = root.querySelector("[data-buildnote]"), saveMsg = root.querySelector("[data-savemsg]");\n  const rows',
+    'const buildA = root.querySelector("[data-build]"), buildNote = root.querySelector("[data-buildnote]"), saveMsg = root.querySelector("[data-savemsg]");\n  const g73r = document.createElement("div"); g73r.className = "g73-round"; g73r.hidden = true; g73r.innerHTML = \'<a class="g-btn solid" data-g73lo></a><a class="g-btn solid" data-g73hi></a>\'; buildA.insertAdjacentElement("afterend", g73r);\n  const g73lo = g73r.querySelector("[data-g73lo]"), g73hi = g73r.querySelector("[data-g73hi]");\n  const rows');
+  const a = t.slice(t.indexOf('    const q = new URLSearchParams(location.search), ret = q.get("ret")'), t.indexOf('    buildNote.textContent = inB ? T.build(bw) : T.buildOut(w);') + '    buildNote.textContent = inB ? T.build(bw) : T.buildOut(w);'.length);
+  if (!a.includes("buildA.href")) throw new Error("guide73: sizing.js builder block");
+  t = t.replace(a, `    const q = new URLSearchParams(location.search), ret0 = q.get("ret") || "", dsg = q.get("d") || "";
+    const home = /^test\\d{2,3}\\/(he\\/)?$/.test(ret0) ? ret0 : "test73/" + (he ? "he/" : ""), dp = /^[\\w.\\-]{1,200}$/.test(dsg) ? "d=" + dsg + "&" : "";
+    const wx = f1(w), whole = Math.abs(w - Math.round(w)) < 0.05, inR = w >= 15 && w <= 20;
+    const L73 = (sz) => new URL(home + "?" + dp + (sz ? "wrist=" + sz + "&wx=" + wx : "wx=" + wx + "&custom=1") + "#build", ctx.site).href;
+    const M = he ? { design: "עצבו את הצמיד שלכם", exact: (v) => "פרק היד שלכם, " + v + " ס״מ, יוצג כך בבונה הצמידים.", at: (n) => "עיצוב ב־" + n + " ס״מ", round: (v) => "הבונה מציג סנטימטרים שלמים: בחרו את המידה שתוצג בו. המידה המדויקת שלכם, " + v + " ס״מ, תצורף לפנייה.", custom: "בקשה למידה מותאמת", out: (v) => "הבונה מציג פרקי יד של 15–20 ס״מ. אנו מכינים צמידים לכל מידה: שלחו את ה־" + v + " ס״מ שלכם והאטלייה יתאים את הצמיד." }
+      : { design: "Design your bracelet", exact: (v) => "Your wrist, " + v + " cm, is shown as it is in the bracelet builder.", at: (n) => "Design at " + n + " cm", round: (v) => "The builder shows whole centimetres: choose the one it shows. Your exact " + v + " cm goes with your enquiry.", custom: "Request a custom size", out: (v) => "The builder shows wrists of 15–20 cm. We make bracelets to any wrist: send your " + v + " cm and the atelier will size it." };
+    g73r.hidden = true; buildA.hidden = false;
+    if (inR && whole) { buildA.href = L73(Math.round(w)); buildA.textContent = M.design; buildNote.textContent = M.exact(wx); }
+    else if (inR) { buildA.hidden = true; g73r.hidden = false; g73lo.href = L73(Math.floor(w)); g73lo.textContent = M.at(Math.floor(w)); g73hi.href = L73(Math.ceil(w)); g73hi.textContent = M.at(Math.ceil(w)); buildNote.textContent = M.round(wx); }
+    else { buildA.href = L73(0); buildA.textContent = M.custom; buildNote.textContent = M.out(wx); }`);
+  fs.writeFileSync(sj, t);
 }
 
 function page(file, fn) {
@@ -45,29 +69,23 @@ const cut = (h, a, b, by, f) => { const i = h.indexOf(a); const j = b ? h.indexO
 const arrow = '<svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h21M16.5 .8 21 5l-4.5 4.2"/></svg>';
 
 /* ---------- the home ---------- */
-function home(h, R, he) {
+function home(h, R, he, A, hasGold) {
   const T = (e, x) => he ? x : e;
   const img = (src, w, ht, alt, pos = "50% 50%") => `<img src="${R}${src}" width="${w}" height="${ht}" alt="${alt}" loading="lazy" decoding="async" style="object-position:${pos}">`;
-  const care = `<svg class="g73-ill" viewBox="0 0 400 500" role="img" aria-label="${T("A ring resting on a soft cloth beside a small bowl of water and a soft brush", "טבעת על בד רך, ליד קערית מים ומברשת רכה")}"><defs><linearGradient id="g73c" x1="0" x2="1"><stop offset="0" stop-color="#e9cf98"/><stop offset="1" stop-color="#b8925a"/></linearGradient><radialGradient id="g73v" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#1c1813"/><stop offset="1" stop-color="#050505"/></radialGradient></defs>
-<rect width="400" height="500" fill="url(#g73v)"/>
-<g fill="none" stroke="url(#g73c)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-<path d="M58 352c40-22 92-30 146-24 52 6 98 22 140 18l-16 52c-46 6-92-10-140-14-50-4-98 2-140 22z" opacity=".55"/>
-<path d="M74 374c44-14 92-18 140-12M90 392c40-10 84-12 126-6" opacity=".35"/>
-<ellipse cx="270" cy="300" rx="62" ry="16"/><path d="M208 300c4 34 28 52 62 52s58-18 62-52"/><path d="M226 300c10 6 26 9 44 9s34-3 44-9" opacity=".5"/>
-<path d="M250 292c6-3 14-4 20-4" opacity=".6"/>
-<ellipse cx="150" cy="318" rx="34" ry="11"/><path d="M118 316c2-14 14-24 32-24s30 10 32 24"/><path d="M142 292l8-18 8 18"/><path d="M146 285h8"/>
-<path d="M96 244l92-62M188 182l14-10c6-4 14-2 16 4l2 4c2 6-2 12-8 14l-16 6" /><path d="M100 250l-12 8M108 254l-10 10M116 256l-6 12" opacity=".7"/>
-</g></svg>`;
+  /* six frames of one size and treatment, each holding the guide's own photograph for its destination
+     (public/guide73/img/<slot>-560|896.jpg; the gold frame shows PROMISE until its photograph exists) */
+  const ph = (slot, alt, pos = "50% 50%") => `<img src="${A}img/${slot}-896.jpg" srcset="${A}img/${slot}-560.jpg 560w, ${A}img/${slot}-896.jpg 896w" sizes="(max-width: 760px) 46vw, 30vw" width="896" height="1120" alt="${alt}" loading="lazy" decoding="async" style="object-position:${pos}">`;
   const D = [
-    ["ring-size/", T("Ring Size", "מידת טבעת"), T("Find your size at home.", "מוצאים את המידה בבית."), img("models/ring-900.jpg", 900, 1125, T("A hand resting against a cheek, a fine diamond ring on one finger", "יד על הלחי, טבעת יהלום עדינה על האצבע"), "62% 58%")],
-    ["bracelet-size/", T("Bracelet Size", "מידת צמיד"), T("Measure your wrist, get the length.", "מודדים את פרק היד, מקבלים את האורך."), img("img/cadence-worn-900.jpg", 900, 900, T("A hand at the collar, a diamond tennis bracelet on the wrist", "יד ליד הצווארון, צמיד טניס יהלומים על פרק היד"), "72% 78%")],
-    ["diamonds/", T("Diamonds", "יהלומים"), T("Shapes, carats and the 4Cs, simply.", "צורות, קראטים וארבעת ה־C, בפשטות."), img("cuts13/round-600.webp", 600, 600, T("A round brilliant diamond seen from above", "יהלום עגול מלוטש, במבט מלמעלה")).replace("<img ", '<img class="g73-whole" ')],
-    ["gemstones/", T("Gemstones", "אבני חן"), T("Colour, hardness and care, stone by stone.", "צבע, קשיות וטיפול, אבן אחר אבן."), img("img/blush-macro-900.jpg", 900, 900, T("Pink emerald-cut gemstones set around a rose-gold band", "אבני חן ורודות בחיתוך אמרלד סביב טבעת זהב אדום"))],
-    ["gold/", T("Gold", "זהב"), T("Karats and colours, side by side.", "קראטים וצבעים, זה לצד זה."), img("img/promise-macro-900.jpg", 900, 900, T("A sculpted yellow-gold ring", "טבעת זהב צהוב מפוסלת"))],
-    ["jewellery-care/", T("Jewellery Care", "טיפול בתכשיטים"), T("Short steps for every material.", "צעדים קצרים לכל חומר."), care],
+    ["ring-size", T("Ring Size", "מידת טבעת"), T("Find your size at home.", "מוצאים את המידה בבית."), ph("ring-size", T("A hand on black silk, a paper sizing strip around one finger", "יד על משי שחור, רצועת מדידה מנייר סביב האצבע"), "50% 52%")],
+    ["bracelet-size", T("Bracelet Size", "מידת צמיד"), T("Measure your wrist, get the length.", "מודדים את פרק היד, מקבלים את האורך."), ph("bracelet-size", T("A wrist on black velvet with a soft measuring tape around it", "פרק יד על קטיפה שחורה, סרט מדידה רך סביבו"), "50% 48%")],
+    ["diamonds", T("Diamonds", "יהלומים"), T("Shapes, carats and the 4Cs, simply.", "צורות, קראטים וארבעת ה־C, בפשטות."), ph("diamonds", T("A round brilliant diamond on black stone", "יהלום עגול מלוטש על אבן שחורה"), "50% 50%")],
+    ["gemstones", T("Gemstones", "אבני חן"), T("Colour, hardness and care, stone by stone.", "צבע, קשיות וטיפול, אבן אחר אבן."), ph("gemstones", T("Loose sapphire, ruby, emerald and other coloured stones on black velvet", "ספיר, רובי, אמרלד ואבנים צבעוניות נוספות על קטיפה שחורה"), "50% 55%")],
+    ["gold", T("Gold", "זהב"), T("Karats and colours, side by side.", "קראטים וצבעים, זה לצד זה."), hasGold ? ph("gold", T("Yellow, rose and white gold bands side by side", "טבעות זהב צהוב, אדום ולבן זו לצד זו")) : `<img src="${R}img/promise-macro-900.jpg" width="900" height="900" alt="${T("A sculpted yellow-gold ring", "טבעת זהב צהוב מפוסלת")}" loading="lazy" decoding="async">`],
+    ["jewellery-care", T("Jewellery Care", "טיפול בתכשיטים"), T("Short steps for every material.", "צעדים קצרים לכל חומר."), ph("care", T("A ring on a soft cloth beside a bowl of water and a soft brush", "טבעת על בד רך, ליד קערית מים ומברשת רכה"), "50% 60%")],
   ];
-  const cards = D.map(([href, t, d, fig], i) => `<li><a class="g73-card" href="./${href}"><span class="g73-fig">${fig}</span><span class="g73-meta"><span class="g73-n g-num">0${i + 1}</span><span class="g73-t">${t}</span></span><span class="g73-d">${d}</span></a></li>`).join("\n");
-  const intro = `<section class="g73-intro g-wrap" aria-labelledby="g73-h"><p class="g-k">SILAVU</p><h1 class="g73-h1" id="g73-h">${T("The Jewellery Guide", "המדריך לתכשיטים")}</h1><p class="g73-q">${T("What would you like to discover?", "מה תרצו לגלות?")}</p></section>
+  /* no numbers on the cards: the guide's five numbered chapters (01 Sizing … 05 Care) stay the only numbering */
+  const cards = D.map(([slot, t, d, fig]) => `<li><a class="g73-card" href="./${slot}/" data-slot="${slot}"><span class="g73-fig">${fig}</span><span class="g73-t">${t}</span><span class="g73-d">${d}</span></a></li>`).join("\n");
+  const intro = `<section class="g73-intro g-wrap" aria-labelledby="g73-h"><h1 class="g73-h1" id="g73-h">${T("The Jewellery Guide", "המדריך לתכשיטים")}</h1><p class="g73-q">${T("What would you like to discover?", "מה תרצו לגלות?")}</p></section>
 <section class="g73-dest g-wrap" aria-label="${T("Guide destinations", "נושאי המדריך")}"><ul class="g73-grid" role="list">
 ${cards}
 </ul></section>
@@ -79,7 +97,7 @@ ${cards}
 function bracelet(h, R, he) {
   const T = (e, x) => he ? x : e;
   /* wrist + ease = bracelet: the guide's own example (a 16 cm wrist, comfortable ease 1.5–2 cm, 17.5–18 cm) */
-  const eq = `<figure class="g73-eq" aria-label="${T("Your wrist, plus a little ease, gives the bracelet length", "פרק היד, ועוד מעט מרווח, נותנים את אורך הצמיד")}">
+  const eq = `<figure class="g73-eq" aria-label="${T("Your wrist circumference, plus ease, gives the finished bracelet length", "היקף פרק היד, ועוד מרווח, נותנים את אורך הצמיד המוגמר")}">
 <div class="g73-eqi"><svg viewBox="0 0 200 120" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M0 41C30 40 62 41 88 45C104 41 122 35 140 35C156 35 170 39 182 45C192 50 198 56 196 61C194 66 186 66 178 63C168 60 160 60 152 62C158 66 166 72 170 79C173 85 168 89 162 86C152 80 142 74 130 72C120 76 108 79 96 79C64 81 32 84 0 86" stroke="rgba(243,237,226,.62)" stroke-width="1.5"/>
 <path d="M140 50C150 51 160 54 170 58M128 44C134 46 140 48 146 52" stroke="rgba(243,237,226,.28)" stroke-width="1.1"/>
@@ -89,25 +107,32 @@ function bracelet(h, R, he) {
 <path d="M88 80C90 90 86 102 80 112" stroke="#e9cf98" stroke-width="6" opacity=".95"/>
 <g stroke="#14110c" stroke-width="1">${[0,1,2,3,4,5,6].map(k=>`<path d="M${(83+k*0.2).toFixed(1)} ${(50+k*4.4).toFixed(1)}h5"/>`).join("")}<path d="M87 88h4M85 96h4M83 104h4"/></g>
 </g></svg>
-<p class="g73-eqk">${T("Your wrist", "פרק היד שלכם")}</p><p class="g73-eqv g-num" dir="ltr">16 <em>cm</em></p><p class="g73-eqs">${T("Measured around the wrist, just above the bone", "נמדד סביב פרק היד, ממש מעל העצם")}</p></div>
+<p class="g73-eqk">${T("Wrist circumference", "היקף פרק היד")}</p><p class="g73-eqv g-num" dir="ltr"><span data-g73="w">16.0</span> <em>cm</em></p><p class="g73-eqs">${T("Around the wrist, just above the bone", "סביב פרק היד, ממש מעל העצם")}</p></div>
 <div class="g73-eqo" aria-hidden="true">+</div>
 <div class="g73-eqi"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="#e9cf98" stroke-linecap="round" stroke-width="1.4"><path d="M44 60h72" stroke-dasharray="3 5" opacity=".8"/><path d="M44 50v20M116 50v20"/><path d="M52 60l-8-6M52 60l-8 6M108 60l8-6M108 60l8 6" opacity=".7"/></g></svg>
-<p class="g73-eqk">${T("A little ease", "מעט מרווח")}</p><p class="g73-eqv g-num" dir="ltr">1.5–2 <em>cm</em></p><p class="g73-eqs">${T("For a comfortable fit. Snug or loose changes it.", "להתאמה נוחה. צמוד או רפוי משנים אותו.")}</p></div>
+<p class="g73-eqk">${T("Ease", "מרווח")}</p><p class="g73-eqv g-num" dir="ltr"><span data-g73="e">+1.8</span> <em>cm</em></p><p class="g73-eqs" data-g73="fit">${T("Comfortable fit", "התאמה נוחה")}</p></div>
 <div class="g73-eqo" aria-hidden="true">=</div>
 <div class="g73-eqi g73-eqr"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M18 66h124" stroke="rgba(243,237,226,.18)" stroke-width="10"/>${Array.from({ length: 14 }, (_, i) => `<circle cx="${(24 + i * 8.6).toFixed(1)}" cy="66" r="3.4" fill="#f3ede2" opacity=".92"/>`).join("")}<rect x="134" y="61" width="12" height="10" rx="2" stroke="#e9cf98" stroke-width="1.3"/><path d="M18 46h128M18 40v12M146 40v12" stroke="#e9cf98" stroke-width="1.3"/></g></svg>
-<p class="g73-eqk">${T("Bracelet length", "אורך הצמיד")}</p><p class="g73-eqv g-num" dir="ltr">17.5–18 <em>cm</em></p><p class="g73-eqs">${T("The finished piece, end to end", "התכשיט המוגמר, מקצה לקצה")}</p></div>
+<p class="g73-eqk">${T("Finished bracelet length", "אורך הצמיד המוגמר")}</p><p class="g73-eqv g-num" dir="ltr"><span data-g73="l">17.8</span> <em>cm</em></p><p class="g73-eqs">${T("The piece itself, end to end", "התכשיט עצמו, מקצה לקצה")}</p></div>
 </figure>`;
   const head = h.match(/<header class="g-wrap sz-hero">([\s\S]*?)<\/header>/); if (!head) throw new Error("guide73: bracelet hero");
   const h1 = head[1].match(/<h1[\s\S]*?<\/h1>/)[0];
-  const hero = `<header class="g-wrap sz-hero g73-szhero"><p class="g-k">${T("Bracelet size", "מידת צמיד")}</p>${h1}<p class="g73-lede">${T("Measure around your wrist. We add the right ease for the bracelet.", "מודדים את ההיקף של פרק היד, ואנחנו מוסיפים את המרווח הנכון לצמיד.")}</p>${eq}<a class="g73-start" href="#studio">${T("Enter your wrist size", "הזינו את מידת פרק היד")}${arrow}</a></header>`;
+  const hero = `<header class="g-wrap sz-hero g73-szhero"><p class="g-k">${T("Bracelet size", "מידת צמיד")}</p>${h1}<p class="g73-lede">${T("Measure around your wrist. We add the right ease and show the finished bracelet length.", "מודדים את ההיקף של פרק היד. אנחנו מוסיפים את המרווח הנכון ומראים את אורך הצמיד המוגמר.")}</p><a class="g73-start" href="#studio">${T("Enter your wrist size", "הזינו את מידת פרק היד")}${arrow}</a></header>`;
   h = h.replace(head[0], hero);
+  /* the result: the drawing, live (the wrist typed, the ease of the chosen fit, the length); the dial and the small
+     table that repeated the same numbers are hidden (still filled by sizing.js) */
+  h = h.replace('<div class="sz-read">', '<div class="sz-read">' + eq);
+  h = h.replace("</body>", `<script>(function(){var r=document.querySelector(".sz-read");if(!r)return;function g(k){return (document.querySelector('[data-o="'+k+'"]')||{}).textContent||""}
+function u(){var w=g("wr"),e=g("ease"),l=g("len"),f=document.querySelector('[data-fitp][aria-checked="true"]'),p=document.querySelector('[data-piece][aria-checked="true"]');var set=function(k,v){var x=r.querySelector('[data-g73="'+k+'"]');if(x&&x.textContent!==v)x.textContent=v};set("w",w);set("e",e.replace(/^\\+?/,"+"));set("l",l);if(f)set("fit",(p&&p.getAttribute("data-piece")==="bangle")?"—":f.textContent.trim())}
+new MutationObserver(u).observe(document.querySelector(".sz-studio")||document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["aria-checked"]});u()})();</script>
+</body>`);
   /* the instrument: typing the wrist comes first; measuring on screen (and its calibration) is the second way */
   h = h.replace('<div class="sz-seg sz-modes" role="tablist"', `<p class="g73-alt">${T("No tape measure?", "אין סרט מדידה?")}</p><div class="sz-seg sz-modes" role="tablist"`);
   return h;
 }
 
 /* ---------- diamond shapes ---------- */
-function diamonds(h, R, he) {
+function diamonds(h, R, he, A) {
   const T = (e, x) => he ? x : e;
   const head = h.match(/<header class="g-wrap dl-head dl-head-main">([\s\S]*?)<\/header>/); if (!head) throw new Error("guide73: diamonds head");
   const h1 = head[1].match(/<h1[\s\S]*?<\/h1>/)[0];
@@ -131,12 +156,16 @@ function diamonds(h, R, he) {
 <p class="g-small g73-sznote">${T("Approximate face-up area, compared with a round brilliant of the same weight, from typical proportions. Real stones vary.", "שטח נראה בקירוב, בהשוואה ליהלום עגול באותו משקל, לפי פרופורציות טיפוסיות. אבנים אמיתיות משתנות.")}</p></section>`;
   const dvEnd = h.indexOf('<div class="g-wrap dl-more">'); if (dvEnd < 0) throw new Error("guide73: dl-more");
   h = h.slice(0, dvEnd) + facts + h.slice(dvEnd);
-  const famSec = h.indexOf('<section class="g-sec g-wrap"><p class="g-k">The twelve shapes</p>') >= 0 ? h.indexOf('<section class="g-sec g-wrap"><p class="g-k">The twelve shapes</p>') : h.search(/<section class="g-sec g-wrap"><p class="g-k">[^<]*<\/p><h2 class="g-h2">[^<]*<\/h2><ul class="dl-index">/);
-  if (famSec < 0) throw new Error("guide73: shape index");
-  h = h.slice(0, famSec) + strip + h.slice(famSec);
-  /* the full table: kept, one tap away */
-  const tw = h.match(/<div class="g-table-wrap"><table class="g-table dl-ctable">[\s\S]*?<\/table><\/div>/)[0];
-  h = h.replace(tw, `<details class="g73-more"><summary>${T("All twelve shapes, side by side", "כל שתים־עשרה הצורות, זו לצד זו")}</summary>${tw}</details>`);
+  /* the size comparison right after the viewer; then the long chapters folded (their text stays in the page) */
+  const hs = h.indexOf('<section class="dl-view'), he2 = h.indexOf("</section>", hs) + "</section>".length; if (hs < 0) throw new Error("guide73: viewer section");
+  h = h.slice(0, he2) + strip + h.slice(he2);
+  let k = 0; h = h.replace(/<section class="g-sec g-wrap( dl-row)?">([\s\S]*?)<\/section>/g, (m, row, inner) => { const i = k++; if (i > 3) return m;
+    const x = inner.match(/^(<p class="g-k">[\s\S]*?<\/p>)?(<h2[^>]*>[\s\S]*?<\/h2>)([\s\S]*)$/); if (!x) return m;
+    return `<section class="g-sec g-wrap g73-foldsec${row || ""}"><details class="g73-fold"><summary>${x[1] || ""}${x[2]}</summary><div class="g73-foldb">${x[3]}</div></details></section>`; });
+  if (k < 6) throw new Error("guide73: diamond chapters " + k);
+  /* a still of the stone while the 3D viewer starts, and the shapes first */
+  h = h.replace('<div class="dv-stage">', `<div class="dv-stage"><img class="g73-poster" src="${A}media/diamonds/round-600.webp" width="600" height="600" alt="" decoding="async" fetchpriority="high">`);
+  h = h.replace('<div class="dv-shapes" role="radiogroup"', `<p class="g73-pick">${T("Choose a shape", "בחרו צורה")}</p><div class="dv-shapes" role="radiogroup"`);
   h = h.replace("</body>", `<script>(function(){var D=${JSON.stringify(data).replace(/</g, "\\u003c")};
 var f=document.querySelector(".g73-facts");if(!f)return;function show(k){var d=D[k];if(!d)return;[].forEach.call(f.querySelectorAll("[data-f]"),function(e){var v=d[e.getAttribute("data-f")];if(v!=null)e.textContent=v});[].forEach.call(document.querySelectorAll("[data-g73-shape]"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-g73-shape")===k))})}
 var g=document.querySelector(".dv-shapes");if(g){new MutationObserver(function(){var c=g.querySelector('[aria-checked="true"]');if(c)show(c.getAttribute("data-dv-shape"))}).observe(g,{attributes:true,subtree:true,attributeFilter:["aria-checked"]});var c0=g.querySelector('[aria-checked="true"]');if(c0)show(c0.getAttribute("data-dv-shape"))}
@@ -146,25 +175,51 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 }
 
 const CSS = `/* guide73: the first redesigned pages (home, bracelet size, diamond shapes) */
-.g73-intro{padding-top:clamp(18px,3.4vw,44px);padding-bottom:clamp(16px,2.4vw,28px)}
+.g73-t{margin-top:2px}
+/* bracelet: the live drawing as the result */
+.sz-read>h3.sz-label,.sz-read>.sz-big,.sz-read>.sz-sys,.sz-wdial{display:none!important}
+.sz-read .g73-eq{margin:0 0 10px;grid-template-columns:minmax(0,1.15fr) 12px minmax(0,.85fr) 12px minmax(0,1.1fr);gap:4px}
+.sz-read .g73-eqi{padding:12px 4px 14px;gap:2px}.sz-read .g73-eqi svg{width:100%}.sz-read .g73-eqo{font-size:20px;margin-top:-10px}
+.sz-read .g73-eqk{font-size:9.5px;letter-spacing:.14em}.sz-read .g73-eqv{font-size:clamp(18px,2vw,24px)}.sz-read .g73-eqs{font-size:11.5px;line-height:1.35}
+[lang="he"] .sz-read .g73-eqk{font-size:11.5px;letter-spacing:.02em}
+.sz-read .g73-eq>.g73-eqo:nth-child(4){display:block}.sz-read .g73-eqr{grid-column:auto}
+.g73-round{display:flex;flex-wrap:wrap;gap:10px}
+.g73-round[hidden],[data-build][hidden]{display:none!important}
+.g73-round .g-btn{flex:1 1 0;min-width:0;justify-content:center}
+/* diamonds: a still while 3D starts, shapes first, chapters folded */
+.dv-stage{position:relative}
+.g73-poster{position:absolute;left:50%;top:50%;width:min(46%,340px);height:auto;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .45s ease .35s;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.dv.dv-live .g73-poster,.dv.dv-still .g73-poster,.dv-live .g73-poster,.dv-still .g73-poster{opacity:0}
+.dv{display:flex!important;flex-direction:column}
+.dv>.g73-pick{order:-2;margin:0 0 6px;text-align:center;font:400 10.5px/1.3 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#c9a878}
+[lang="he"] .dv>.g73-pick{letter-spacing:.04em;font-size:12.5px;font-family:Heebo,Jost,sans-serif}
+.dv>.dv-shapes{order:-1}
+.g73-fold>summary{cursor:pointer;list-style:none;display:block;position:relative;padding-inline-end:36px}
+.g73-fold>summary::-webkit-details-marker{display:none}
+.g73-fold>summary .g-h2{margin-bottom:0}
+.g73-fold>summary::after{content:"+";position:absolute;inset-inline-end:0;bottom:4px;font:200 28px/1 Jost,sans-serif;color:#c9a878}
+.g73-fold[open]>summary::after{content:"\\2212"}
+.g73-fold>summary:focus-visible{outline:1px solid #e9cf98;outline-offset:6px}
+.g73-foldsec{padding-top:clamp(18px,2.4vw,28px)!important;padding-bottom:clamp(18px,2.4vw,28px)!important;border-top:1px solid rgba(243,237,226,.1)}
+.g73-foldb{padding-top:18px}
+
+.g73-intro{padding-top:clamp(6px,2vw,28px);padding-bottom:clamp(14px,2vw,24px)}
 .g73-h1{margin:8px 0 0;font:300 clamp(34px,4.6vw,60px)/1.04 var(--g-serif,Jost),Jost,sans-serif;letter-spacing:.01em;color:var(--g-ink,#f3ede2)}
 .g73-q{margin:12px 0 0;font:300 clamp(17px,1.6vw,21px)/1.45 Jost,sans-serif;color:rgba(243,237,226,.72)}
 [lang="he"] .g73-q,[lang="he"] .g73-h1{font-family:Heebo,Jost,sans-serif}
 .g73-dest{padding-bottom:clamp(48px,7vw,96px)}
 .g73-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
-@media (max-width:760px){.g73-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.g73-fig{aspect-ratio:1/1}}
+@media (max-width:760px){.g73-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}}
 .g73-fig img.g73-whole{object-fit:contain;padding:9%;background:#050505}
 .g73-card{display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none;border-radius:2px;outline-offset:6px}
 .g73-card:focus-visible{outline:1px solid #e9cf98}
-.g73-fig{position:relative;display:block;aspect-ratio:5/4;overflow:hidden;background:#0b0a09;border:1px solid rgba(243,237,226,.08)}
+.g73-fig{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#0b0a09;border:1px solid rgba(243,237,226,.08)}
 .g73-fig img,.g73-fig svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){.g73-card:hover .g73-fig img,.g73-card:hover .g73-fig svg{transform:scale(1.035)}.g73-card:hover .g73-t{color:#e9cf98}}
-.g73-meta{display:flex;align-items:baseline;gap:10px}
-.g73-n{font:400 11px/1 Jost,sans-serif;letter-spacing:.18em;color:#c9a878}
 .g73-t{font:300 clamp(17px,1.7vw,22px)/1.2 Jost,sans-serif;color:#f3ede2;transition:color .15s ease}
-.g73-d{font:300 14px/1.45 Jost,sans-serif;color:rgba(243,237,226,.62)}
+.g73-d{font:300 14.5px/1.45 Jost,sans-serif;color:rgba(243,237,226,.8)}
 [lang="he"] .g73-t,[lang="he"] .g73-d{font-family:Heebo,Jost,sans-serif}
-@media (max-width:760px){.g73-t{font-size:16px}.g73-d{font-size:13px}.g73-meta{gap:8px}}
+@media (max-width:760px){.g73-t{font-size:18px}.g73-d{font-size:14.5px;line-height:1.4}.g73-intro{padding-top:6px;padding-bottom:14px}.g73-q{margin-top:6px;font-size:17px;color:rgba(243,237,226,.85)}}
 .g73-ill{display:block}
 @media (prefers-reduced-motion:reduce){.g73-fig img,.g73-fig svg{transition:none}}
 /* bracelet size */

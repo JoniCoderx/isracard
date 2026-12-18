@@ -16,7 +16,7 @@ import crypto from "node:crypto";
 import { buildHome } from "../t71/page71.mjs";
 
 /* test72's changes as parts, so a later preview can start from them (test73); test72 itself uses them unchanged */
-export function parts72({ outDir, root, sub = "test72", dir = "d72", guide: guideOf = null }) {
+export function parts72({ outDir, root, sub = "test72", dir = "d72", guide: guideOf = null, builderExtra = null }) {
   /* the origin: the old builder's default line said "Lab-grown" for everyone; no origin unless one is chosen */
   const s1Extra = s => { const must = (a, b) => { if (s.split(a).length !== 2) throw new Error("test72: s1: " + a.slice(0, 50)); s = s.replace(a, b); };
     must('window.__build={origin:"lab",ct:6,', 'window.__build={ct:6,');
@@ -51,6 +51,7 @@ export function parts72({ outDir, root, sub = "test72", dir = "d72", guide: guid
     must('x.fillText(k, cx, 1772);\n    x.fillStyle = ink; x.font = `300 38px ${F}, sans-serif`;', 'x.fillText(k, cx, 1772);\n    x.fillStyle = ink; x.font = `300 ${cols.length === 4 ? 32 : 38}px ${F}, sans-serif`;');
     must('[-240, 240].forEach((o) => x.fillRect(W0 / 2 + o - .75, 1746, 1.5, 92));', '(cols.length === 4 ? [-360, 0, 360] : [-240, 240]).forEach((o) => x.fillRect(W0 / 2 + o - .75, 1746, 1.5, 92));');
     must('name = `silavu-${D.pattern[0].cut}-${String(D.base).replace(".", "-")}mm-${D.metal}.jpg`', 'name = `silavu-${D.pattern[0].cut}-${String(D.base).replace(".", "-")}mm-${D.metal}${D.wristSet ? "-wrist" + D.wrist + "cm" : ""}.jpg`');
+    if (builderExtra) builderExtra(must); /* a later preview's own replacements, on the same text */
     const out = path.join(outDir, dir); fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, "design21.js"), s);
   };
   builder();
