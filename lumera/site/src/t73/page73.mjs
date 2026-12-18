@@ -155,7 +155,7 @@ html[data-ns] #pan54 .vow73mk,html[data-ns] #pan54 .vow73p,html[data-ns] #pan54 
 
 /* the pages around the home, as test73's own: test69's collection, pieces, designer and about pages, copied with
    their links pointing here (their own files are untouched), so a reader never falls back into test69 */
-export async function post73({ outDir }) {
+export async function post73({ outDir, root }) {
   const from = path.join(outDir, "test69"), to = path.join(outDir, SUB);
   const skip = new Set([path.join(from, "index.html"), path.join(from, "he", "index.html")]);
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
@@ -166,4 +166,5 @@ export async function post73({ outDir }) {
     if (/\.(html|js|css|json)$/.test(f)) fs.writeFileSync(dst, fs.readFileSync(f, "utf8").split("test69/").join(SUB + "/").replace(/(href="(?:\.\.\/)+)guide\//g, "$1" + GUIDE + "/"));
     else fs.copyFileSync(f, dst); n++; }
   console.log(`test73: ${n} files of the pages around the home, as test73's own`);
+  const { buildGuide73 } = await import("./guide73.mjs"); buildGuide73({ outDir, root });
 }
