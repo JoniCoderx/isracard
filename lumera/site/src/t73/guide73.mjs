@@ -60,7 +60,7 @@ function home(h, R, he) {
 </g></svg>`;
   const D = [
     ["ring-size/", T("Ring Size", "מידת טבעת"), T("Find your size at home.", "מוצאים את המידה בבית."), img("models/ring-900.jpg", 900, 1125, T("A hand resting against a cheek, a fine diamond ring on one finger", "יד על הלחי, טבעת יהלום עדינה על האצבע"), "62% 58%")],
-    ["bracelet-size/", T("Bracelet Size", "מידת צמיד"), T("Measure your wrist, get the length.", "מודדים את פרק היד, מקבלים את האורך."), img("img/t34-wrist-1376.webp", 1376, 768, T("A wrist wearing a diamond tennis bracelet", "פרק יד עם צמיד טניס יהלומים"), "60% 50%")],
+    ["bracelet-size/", T("Bracelet Size", "מידת צמיד"), T("Measure your wrist, get the length.", "מודדים את פרק היד, מקבלים את האורך."), img("img/cadence-worn-900.jpg", 900, 900, T("A hand at the collar, a diamond tennis bracelet on the wrist", "יד ליד הצווארון, צמיד טניס יהלומים על פרק היד"), "72% 78%")],
     ["diamonds/", T("Diamonds", "יהלומים"), T("Shapes, carats and the 4Cs, simply.", "צורות, קראטים וארבעת ה־C, בפשטות."), img("cuts13/round-600.webp", 600, 600, T("A round brilliant diamond seen from above", "יהלום עגול מלוטש, במבט מלמעלה")).replace("<img ", '<img class="g73-whole" ')],
     ["gemstones/", T("Gemstones", "אבני חן"), T("Colour, hardness and care, stone by stone.", "צבע, קשיות וטיפול, אבן אחר אבן."), img("img/blush-macro-900.jpg", 900, 900, T("Pink emerald-cut gemstones set around a rose-gold band", "אבני חן ורודות בחיתוך אמרלד סביב טבעת זהב אדום"))],
     ["gold/", T("Gold", "זהב"), T("Karats and colours, side by side.", "קראטים וצבעים, זה לצד זה."), img("img/promise-macro-900.jpg", 900, 900, T("A sculpted yellow-gold ring", "טבעת זהב צהוב מפוסלת"))],
