@@ -95,8 +95,11 @@ html body section#build.d21.acc32s .w72a{color:var(--o60-ink,#f3ede2);text-decor
 html body section#build.d21.acc32s .w72a:hover{border-bottom-color:rgba(201,168,120,.95)}
 html body section#build.d21.acc32s .w72a i{font-style:normal;color:#c9a878;margin-inline-start:2px}
 html body section#build.d21.acc32s .w72a:focus-visible{outline:1px solid #c9a878;outline-offset:3px}
-@media (min-width:900px){
+@media (min-width:900px) and (max-width:1279px){
 html[dir="rtl"] body section#build.d21.acc32s #d21-base button{column-gap:4px!important}
+}
+@media (min-width:1280px) and (max-width:1365px){
+html[dir="rtl"] body section#build.d21.acc32s #d21-base button{column-gap:9px!important}
 }
 @media (min-width:761px) and (max-width:899px){
 html:not([dir="rtl"]) body section#build.d21.acc32s .cta .go{padding:0 64px 0 22px!important}
