@@ -156,6 +156,8 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
   catch (e) { console.warn("test71 skipped: " + e.message); }
   if (!process.env.T72_SKIP) try { const { preview72 } = await import("../t72/page72.mjs"); await preview72({ hEn: hOut, hHe: hHe70, outDir, root }); }
   catch (e) { console.warn("test72 skipped: " + e.message); }
+  if (!process.env.T73_SKIP) try { const { preview73 } = await import("../t73/page73.mjs"); await preview73({ hEn: hOut, hHe: hHe70, outDir, root }); }
+  catch (e) { console.warn("test73 skipped: " + e.message); }
 
   /* the shared chrome, then the inner pages */
   const c = buildChrome(h, PIECES); if (!c) throw new Error("test69: the chrome could not be cut from the home page");
@@ -178,5 +180,8 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
   }
   setLang("en");
   await guide69({ root, outDir, PIECES });
+  /* test73: the pages around its home, and its guide preview, from what was just written (test69's files untouched) */
+  if (!process.env.T73_SKIP) try { const { post73 } = await import("../t73/page73.mjs"); await post73({ outDir, root }); }
+  catch (e) { console.warn("test73 pages skipped: " + e.message); }
   console.log("preview written: test69 jewellery, pieces, about (" + (css.length / 1024 | 0) + " KB of shared chrome)");
 }

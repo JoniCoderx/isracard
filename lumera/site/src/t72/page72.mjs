@@ -15,8 +15,8 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { buildHome } from "../t71/page71.mjs";
 
-export async function preview72({ hEn, hHe, outDir, root }) {
-  const sub = "test72";
+/* test72's changes as parts, so a later preview can start from them (test73); test72 itself uses them unchanged */
+export function parts72({ outDir, root, sub = "test72", dir = "d72", guide: guideOf = null }) {
   /* the origin: the old builder's default line said "Lab-grown" for everyone; no origin unless one is chosen */
   const s1Extra = s => { const must = (a, b) => { if (s.split(a).length !== 2) throw new Error("test72: s1: " + a.slice(0, 50)); s = s.replace(a, b); };
     must('window.__build={origin:"lab",ct:6,', 'window.__build={ct:6,');
@@ -51,12 +51,12 @@ export async function preview72({ hEn, hHe, outDir, root }) {
     must('x.fillText(k, cx, 1772);\n    x.fillStyle = ink; x.font = `300 38px ${F}, sans-serif`;', 'x.fillText(k, cx, 1772);\n    x.fillStyle = ink; x.font = `300 ${cols.length === 4 ? 32 : 38}px ${F}, sans-serif`;');
     must('[-240, 240].forEach((o) => x.fillRect(W0 / 2 + o - .75, 1746, 1.5, 92));', '(cols.length === 4 ? [-360, 0, 360] : [-240, 240]).forEach((o) => x.fillRect(W0 / 2 + o - .75, 1746, 1.5, 92));');
     must('name = `silavu-${D.pattern[0].cut}-${String(D.base).replace(".", "-")}mm-${D.metal}.jpg`', 'name = `silavu-${D.pattern[0].cut}-${String(D.base).replace(".", "-")}mm-${D.metal}${D.wristSet ? "-wrist" + D.wrist + "cm" : ""}.jpg`');
-    const out = path.join(outDir, "d72"); fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, "design21.js"), s);
+    const out = path.join(outDir, dir); fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, "design21.js"), s);
   };
   builder();
   const htmlExtra = (h, out) => {
     const he = /\/he\/index\.html$/.test(out), must = (a, b) => { if (h.split(a).length !== 2) throw new Error("test72: page: " + a.slice(0, 60)); h = h.replace(a, b); };
-    must('<script type="module" src="d69/design21.js">', '<script type="module" src="d72/design21.js">');
+    must('<script type="module" src="d69/design21.js">', `<script type="module" src="${dir}/design21.js">`);
     /* the tab icons: the SVG's rounded black square (18.75%) on every PNG/ICO size, drawn from the vector (src/t72/fav72-gen.cjs) */
     must('<link rel="icon" href="favicon.ico?v=6" sizes="48x48 32x32 16x16">', '<link rel="icon" href="f72/favicon.ico?v=72" sizes="48x48 32x32 16x16">');
     must('<link rel="icon" href="icon-32.png?v=6" type="image/png" sizes="32x32">', '<link rel="icon" href="f72/icon-32.png?v=72" type="image/png" sizes="32x32">');
@@ -66,7 +66,7 @@ export async function preview72({ hEn, hHe, outDir, root }) {
     /* on a wide screen the wrist joins the enquiry's row ([sizes] [Enquire] [note]), so the three columns above and the
        button's place stay as they were; below that width it is the panel's fourth row */
     must('right.appendChild(acc); if (cta) right.appendChild(cta);', 'right.appendChild(acc); if (cta) right.appendChild(cta);\n  (function () { var wi = acc.querySelector(\'.b32i[data-k="wrist"]\'), wide = matchMedia("(min-width: 1280px)"), row = el("div", "w72row"), side = el("div", "w72side"); if (!wi || !cta) return;\n    var place = function () { var n = wi.querySelector(".w72n"); if (wide.matches) { if (!row.parentNode) cta.parentNode.insertBefore(row, cta); row.appendChild(wi); row.appendChild(cta); row.appendChild(side); if (n) side.appendChild(n); wi.classList.add("open"); var b = wi.querySelector(".b32b"); if (b) b.removeAttribute("inert"); } else if (row.parentNode) { var bi = wi.querySelector(".b32in"); if (n && bi) bi.appendChild(n); acc.appendChild(wi); row.parentNode.insertBefore(cta, row); row.remove(); } };\n    place(); if (wide.addEventListener) wide.addEventListener("change", place); })();');
-    const guide = he ? "guide/he/bracelet-size/" : "guide/bracelet-size/";
+    const guide = guideOf ? guideOf(he) : he ? "guide/he/bracelet-size/" : "guide/bracelet-size/";
     must('var src = q(it[3]); if (src) inner.appendChild(src);',
       `var src = q(it[3]); if (src) inner.appendChild(src); if (it[0] === "wrist") inner.insertAdjacentHTML("beforeend", '<p class="w72n"><span data-en="Measured around the wrist, not the bracelet\\u2019s length. Not sure? Enquire without it." data-he="ההיקף של פרק היד, לא אורך הצמיד. לא בטוחים? אפשר לפנות גם בלי.">' + T("Measured around the wrist, not the bracelet\\u2019s length. Not sure? Enquire without it.", "ההיקף של פרק היד, לא אורך הצמיד. לא בטוחים? אפשר לפנות גם בלי.") + '</span> <a class="w72a" href="${guide}" target="_blank" rel="noopener"><span data-en="Find your wrist size" data-he="מצאו את מידת פרק היד">' + T("Find your wrist size", "מצאו את מידת פרק היד") + '</span> <i aria-hidden="true">\\u2197</i></a></p>');`);
     /* the row's value, and the unit on each size, as the stone sizes have theirs */
@@ -131,5 +131,9 @@ html body section#build.d21.acc32s.v44c .w72side .w72n{margin:0;max-width:30ch;f
 html[dir="rtl"] body section#build.d21.acc32s.v44c .w72row .b32i[data-k="wrist"]{align-items:flex-start}
 }`;
     return out; });
-  return buildHome({ hEn, hHe, outDir, root, sub, prefix: "site72", s1Extra, htmlExtra, cssExtra });
+  return { s1Extra, htmlExtra, cssExtra };
+}
+
+export async function preview72({ hEn, hHe, outDir, root }) {
+  return buildHome({ hEn, hHe, outDir, root, sub: "test72", prefix: "site72", ...parts72({ outDir, root }) });
 }
