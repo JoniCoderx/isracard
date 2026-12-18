@@ -75,6 +75,9 @@ html body section#build.d21.acc32s .w72a{color:var(--o60-ink,#f3ede2);text-decor
 html body section#build.d21.acc32s .w72a:hover{border-bottom-color:rgba(201,168,120,.95)}
 html body section#build.d21.acc32s .w72a i{font-style:normal;color:#c9a878;margin-inline-start:2px}
 html body section#build.d21.acc32s .w72a:focus-visible{outline:1px solid #c9a878;outline-offset:3px}
+@media (min-width:761px) and (max-width:899px){
+html:not([dir="rtl"]) body section#build.d21.acc32s .cta .go{padding:0 64px 0 22px!important}
+}
 @media (min-width:900px){
 html[dir="rtl"] body section#build.d21.acc32s.v44c .b32r .cta .go{padding:0 40px 0 76px!important}
 html body section#build.d21.acc32s.v44c .b32i[data-k="wrist"]{grid-column:1/-1;flex-direction:row!important;justify-content:center;align-items:center;gap:30px;margin-top:20px;padding:16px 30px 0!important;border-left:0!important;border-top:1px solid rgba(243,237,226,.12)!important}
