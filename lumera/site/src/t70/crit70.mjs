@@ -16,7 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
-export async function crit70(h, { outDir, root, dir, sub = "test70", mode = "body", rewrite = null, css = null }) {
+export async function crit70(h, { outDir, root, dir, sub = "test70", mode = "body", rewrite = null, css = null, prefix = "site70" }) {
   const postcss = (await import(path.join(root, "..", "node_modules", "postcss", "lib", "postcss.js"))).default;
   const needed = new Set(JSON.parse(fs.readFileSync(new URL("../t69/crit69.json", import.meta.url), "utf8")));
   const i1 = h.indexOf("</head>"); let head = h.slice(0, i1); const rest = h.slice(i1);
@@ -58,7 +58,7 @@ export async function crit70(h, { outDir, root, dir, sub = "test70", mode = "bod
     r.walkComments(c => c.remove()); return r.toString(); }).join("\n");
   if (rewrite) rewrite.done(full);
   const hash = crypto.createHash("sha256").update(full).digest("hex").slice(0, 10);
-  const name = `site70.${hash}.css`; fs.writeFileSync(path.join(dir, name), full);
+  const name = `${prefix}.${hash}.css`; fs.writeFileSync(path.join(dir, name), full);
   head = head.replace(lm[0], "");
   let first = true; head = head.replace(/<style[^>]*>[\s\S]*?<\/style>\n?/g, () => { if (!first) return ""; first = false; return "<style>" + crit + "</style>\n"; });
   const href = (/<base href="(\.\.\/)+">/.test(h) ? sub + "/" : "") + name;

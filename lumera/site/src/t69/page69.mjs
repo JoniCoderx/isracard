@@ -152,6 +152,8 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
   /* /test70/ (src/t70): the same two home pages before their split, built on separately; test69's files are not touched */
   if (!process.env.T70_SKIP) try { const { preview70 } = await import("../t70/page70.mjs"); await preview70({ hEn: hOut, hHe: hHe70, outDir, root }); }
   catch (e) { console.warn("test70 skipped: " + e.message); }
+  if (!process.env.T71_SKIP) try { const { preview71 } = await import("../t71/page71.mjs"); await preview71({ hEn: hOut, hHe: hHe70, outDir, root }); }
+  catch (e) { console.warn("test71 skipped: " + e.message); }
 
   /* the shared chrome, then the inner pages */
   const c = buildChrome(h, PIECES); if (!c) throw new Error("test69: the chrome could not be cut from the home page");
