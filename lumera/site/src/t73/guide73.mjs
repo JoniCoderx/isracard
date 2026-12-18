@@ -23,6 +23,9 @@ export function buildGuide73({ outDir, root }) {
   const media = root && path.join(root, "public", "guide02", "media");
   if (media && fs.existsSync(media)) fs.cpSync(media, path.join(to, "media"), { recursive: true });
   fs.writeFileSync(path.join(to, "assets", "g73.css"), CSS);
+  /* without a builder that sent the reader, "Design your bracelet" opens test73's builder in the page's language */
+  { const sj = path.join(to, "js", "sizing.js"), x = "new URL(`test73/?wrist=${bw}#build`, ctx.site)"; let t = fs.readFileSync(sj, "utf8");
+    if (t.split(x).length !== 2) throw new Error("guide73: sizing.js default link"); fs.writeFileSync(sj, t.replace(x, "new URL(`test73/${document.documentElement.lang === \"he\" ? \"he/\" : \"\"}?wrist=${bw}#build`, ctx.site)")); }
   for (const he of [false, true]) {
     page(path.join(to, he ? "he/index.html" : "index.html"), (h, R) => home(h, R, he));
     page(path.join(to, he ? "he/bracelet-size/index.html" : "bracelet-size/index.html"), (h, R) => bracelet(h, R, he));
