@@ -56,7 +56,7 @@ export async function preview73({ hEn, hHe, outDir, root }) {
     must('</body>', `<script>${vowJs()}</script>\n</body>`);
     /* the exact measurement in the wrist row, the "Your design" card and the link back to the guide */
     must('wb ? (wb.firstChild ? wb.firstChild.textContent : "").trim() + " " + T("cm", "ס״מ") : T("Optional", "לא חובה");',
-      'wb ? (wb.firstChild ? wb.firstChild.textContent : "").trim() + " " + T("cm", "ס״מ") : (window.__d21 && window.__d21.D && window.__d21.D.wristExact ? window.__d21.D.wristExact + " " + T("cm", "ס״מ") + " · " + T("made to measure", "בהתאמה אישית") : T("Optional", "לא חובה"));');
+      'wb ? (function (v, x) { return x && String(x) !== v ? x + " " + T("cm", "ס״מ") + " · " + T("shown at ", "מוצג ב־") + v : v + " " + T("cm", "ס״מ"); })((wb.firstChild ? wb.firstChild.textContent : "").trim(), window.__d21 && window.__d21.D && window.__d21.D.wristExact) : (window.__d21 && window.__d21.D && window.__d21.D.wristExact ? window.__d21.D.wristExact + " " + T("cm", "ס״מ") + " · " + T("made to measure", "בהתאמה אישית") : T("Optional", "לא חובה"));');
     must('wrist: d && d.D && d.D.wristSet ? d.D.wrist : 0 };', 'wrist: d && d.D ? (d.D.wristExact || (d.D.wristSet ? d.D.wrist : 0)) : 0 };');
     must('(d && d.wristSet ? "&w=" + d.wrist : "")', '(d && (d.wristExact || d.wristSet) ? "&w=" + (d.wristExact || d.wrist) : "")');
     /* a size the builder does not preview (custom=1): straight to the enquiry, the exact measurement in it */
