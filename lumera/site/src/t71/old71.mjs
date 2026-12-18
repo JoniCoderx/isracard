@@ -44,7 +44,7 @@ export function chipLabels(h) {
 }
 
 /* test71's s1.js */
-export function s1copy(h, { outDir, root, sub, labels }) {
+export function s1copy(h, { outDir, root, sub, labels, extra = null }) {
   const m = h.match(/<script src="(assets\/s1\.[0-9a-f]+\.js)">/); if (!m) throw new Error("old71: s1.js not linked");
   const f = [path.join(outDir, m[1]), path.join(root, "public", m[1])].find(x => fs.existsSync(x)); if (!f) throw new Error("old71: " + m[1] + " not found");
   let s = fs.readFileSync(f, "utf8");
@@ -69,6 +69,7 @@ export function s1copy(h, { outDir, root, sub, labels }) {
   /* the old "Reserve" button */
   const b = cutParts('i("reserve").addEventListener("click"', t => !t.startsWith('i("reserve").addEventListener("click"'));
   if (b !== 1) throw new Error("old71: the Reserve wiring was not cut");
+  if (extra) s = extra(s);
   const name = `s1.${crypto.createHash("sha256").update(s).digest("hex").slice(0, 10)}.js`;
   fs.writeFileSync(path.join(outDir, sub, name), s);
   return h.replace(m[0], `<script src="${sub}/${name}">`);
