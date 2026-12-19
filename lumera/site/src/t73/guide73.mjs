@@ -9,6 +9,7 @@
    links are kept. No measurement or figure is new: they are the guide's own (sizing.js, the comparison table). */
 import fs from "node:fs";
 import path from "node:path";
+import { shell73 } from "./shell73.mjs";
 
 const SUB = "test73", G = "guide73";
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
@@ -32,6 +33,7 @@ export function buildGuide73({ outDir, root }) {
     page(path.join(to, he ? "he/bracelet-size/index.html" : "bracelet-size/index.html"), (h, R) => bracelet(h, R, he));
     page(path.join(to, he ? "he/diamonds/index.html" : "diamonds/index.html"), (h, R, A) => diamonds(h, R, he, A));
   }
+  shell73(to);
   console.log(`guide73: ${n} files of the guide, the home, bracelet size and diamond shapes redesigned`);
 }
 

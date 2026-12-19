@@ -31,6 +31,10 @@ export async function preview73({ hEn, hHe, outDir, root }) {
     must('let L = null, timer = 0;', 'try { const qx = Math.round(+new URLSearchParams(location.search).get("wx") * 10) / 10; if (qx >= 10 && qx <= 30) D.wristExact = qx; } catch (e) {}\nlet L = null, timer = 0;');
     must('[T("Wrist size", "מידת פרק היד"), D.wristSet ? T(`${D.wrist} cm (wrist circumference)`, `${D.wrist} ס״מ (היקף פרק היד)`) : T("Not sure yet, happy to be guided", "עדיין לא ידועה, אשמח להכוונה")]',
       '[T("Wrist size", "מידת פרק היד"), D.wristExact && (!D.wristSet || D.wristExact !== D.wrist) ? T(`${D.wristExact} cm (wrist circumference, measured)` + (D.wristSet ? ` · previewed at ${D.wrist} cm` : (D.wristExact < 15 || D.wristExact > 20 ? " · made to measure" : "")), `${D.wristExact} ס״מ (היקף פרק היד, נמדד)` + (D.wristSet ? ` · מוצג בבונה ב־${D.wrist} ס״מ` : (D.wristExact < 15 || D.wristExact > 20 ? " · בהתאמה אישית" : ""))) : D.wristSet ? T(`${D.wrist} cm (wrist circumference)`, `${D.wrist} ס״מ (היקף פרק היד)`) : T("Not sure yet, happy to be guided", "עדיין לא ידועה, אשמח להכוונה")]');
+    /* the saved design card and its file name carry the exact measurement, never the size the builder previews */
+    must('if (D.wristSet) cols.push([T("WRIST", "פרק יד"), UP(`${D.wrist} ${T("cm", "ס״מ")}`)]);',
+      'if (D.wristExact || D.wristSet) cols.push([T("WRIST", "פרק יד"), UP(`${D.wristExact || D.wrist} ${T("cm", "ס״מ")}`)]);');
+    must('${D.wristSet ? "-wrist" + D.wrist + "cm" : ""}.jpg`', '${D.wristExact || D.wristSet ? "-wrist" + String(D.wristExact || D.wrist).replace(".", "-") + "cm" : ""}.jpg`');
   };
   const p = parts72({ outDir, root, sub: SUB, dir: "d73", builderExtra, guide: he => he ? GUIDE + "/he/bracelet-size/" : GUIDE + "/bracelet-size/" });
   const htmlExtra = (h0, out) => {
