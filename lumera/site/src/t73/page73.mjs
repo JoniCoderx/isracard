@@ -11,6 +11,7 @@
    3. The builder: see FIX73 below. */
 import fs from "node:fs";
 import path from "node:path";
+import { menu73 } from "./menu73.mjs";
 import { buildHome } from "../t71/page71.mjs";
 import { parts72 } from "../t72/page72.mjs";
 
@@ -66,6 +67,7 @@ export async function preview73({ hEn, hHe, outDir, root }) {
     /* a size the builder does not preview (custom=1): straight to the enquiry, the exact measurement in it */
     must('</body>', `<script>(function () { var q = new URLSearchParams(location.search); if (q.get("custom") !== "1" || !q.get("wx")) return; var n = 0;
   (function go() { var d = window.__d21, b = document.getElementById("d21-enq"), r = document.getElementById("d21-r1"); if (d && d.D && b && r && /\\d/.test(r.textContent)) { setTimeout(function () { b.click(); }, 300); return; } if (++n < 120) setTimeout(go, 250); })(); })();</script>\n</body>`);
+    h = menu73(h, he);
     return h; };
   const cssExtra = parts => { const out = p.cssExtra(parts).map(c => c.split('href="test69/').join('href="' + SUB + '/'));
     out[out.length - 1] += CSS73; return out; };
@@ -182,7 +184,8 @@ export async function post73({ outDir, root }) {
   for (const f of walk(from)) { if (skip.has(f)) continue; const rel = path.relative(from, f), dst = path.join(to, rel);
     if (/^(?:he[\\/])?(?:site7\d|x71|s1)\.[^\\/]+$/.test(rel)) continue; /* test73's own home files are never replaced */
     fs.mkdirSync(path.dirname(dst), { recursive: true });
-    if (/\.(html|js|css|json)$/.test(f)) fs.writeFileSync(dst, fs.readFileSync(f, "utf8").split("test69/").join(SUB + "/").replace(/(href="(?:\.\.\/)+)guide\//g, "$1" + GUIDE + "/"));
+    if (/\.(html|js|css|json)$/.test(f)) { let x = fs.readFileSync(f, "utf8").split("test69/").join(SUB + "/").replace(/(href="(?:\.\.\/)+)guide\//g, "$1" + GUIDE + "/");
+      if (f.endsWith(".html")) x = menu73(x, /^he[\\/]/.test(rel)); fs.writeFileSync(dst, x); }
     else fs.copyFileSync(f, dst); n++; }
   console.log(`test73: ${n} files of the pages around the home, as test73's own`);
   const { buildGuide73 } = await import("./guide73.mjs"); buildGuide73({ outDir, root });

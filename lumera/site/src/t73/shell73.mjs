@@ -10,7 +10,8 @@ export function shell73(to, root) {
   /* SILAVU Satin Color: the six home illustrations (public/guide73/satin), inlined; css and deferred js on the two home pages only */
   const sd = root && path.join(root, "public", "guide73", "satin"), SAT = {};
   if (sd && fs.existsSync(sd)) { for (const k of ["ring-size", "bracelet-size", "diamonds", "gemstones", "gold", "care"]) SAT[k] = fs.readFileSync(path.join(sd, k + ".svg"), "utf8").trim();
-    fs.copyFileSync(path.join(sd, "satin.css"), path.join(to, "assets", "satin.css")); fs.copyFileSync(path.join(sd, "satin.js"), path.join(to, "assets", "satin.js")); }
+    fs.copyFileSync(path.join(sd, "satin.css"), path.join(to, "assets", "satin.css")); fs.copyFileSync(path.join(sd, "satin.js"), path.join(to, "assets", "satin.js"));
+    fs.mkdirSync(path.join(to, "satin"), { recursive: true }); for (const k of Object.keys(SAT)) fs.copyFileSync(path.join(sd, k + ".svg"), path.join(to, "satin", k + ".svg")); }
   let n = 0;
   for (const f of walk(to)) {
     if (!f.endsWith(".html")) continue;
