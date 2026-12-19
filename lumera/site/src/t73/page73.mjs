@@ -89,6 +89,19 @@ export async function preview73({ hEn, hHe, outDir, root }) {
     must('v = function (k) { var x = document.getElementById("b32-" + k + "-v"); return x ? x.textContent.trim() : ""; };',
       'v = function (k) { var x = document.getElementById("b32-" + k + "-v"), t = x ? x.textContent.trim() : ""; if (t) return t; var y = document.querySelector({ shape: "#d21-cuts [aria-pressed=true] span", size: "#d21-base [aria-pressed=true]", metal: "#d21-metalName" }[k]); return y ? y.textContent.trim() + (k === "size" ? " " + T("mm", "מ״מ") : "") : ""; };\n    var F = (window.__d21 && window.__d21.D) || (window.__d21f && window.__d21f.D) || {}, wl = F.wristExact && (!F.wristSet || F.wristExact !== F.wrist) ? T(F.wristExact + " cm (wrist circumference, measured)" + (F.wristSet ? " · previewed at " + F.wrist + " cm" : (F.wristExact < 15 || F.wristExact > 20 ? " · made to measure" : "")), F.wristExact + " ס״מ (היקף פרק היד, נמדד)" + (F.wristSet ? " · מוצג בבונה ב־" + F.wrist + " ס״מ" : (F.wristExact < 15 || F.wristExact > 20 ? " · בהתאמה אישית" : ""))) : F.wristSet ? T(F.wrist + " cm (wrist circumference)", F.wrist + " ס״מ (היקף פרק היד)") : T("Not sure yet, happy to be guided", "עדיין לא ידועה, אשמח להכוונה");');
     must('[T("Metal", "מתכת"), v("metal")]].map(function (r) {', '[T("Metal", "מתכת"), v("metal")], [T("Wrist size", "מידת פרק היד"), wl]].map(function (r) {');
+    /* performance (PSI 20 Dec, measured): the status-bar colour sampler read a video frame back every 300 ms from the
+       first moment (about 580 ms of main thread in the first 6 s on a throttled phone); it starts 2.5 s after load and
+       samples every second. The full-screen gallery's own pictures load when it first opens, not with the page. */
+    must('timer = setTimeout(sample, 300);', 'timer = setTimeout(sample, 1000);');
+    must('function check() { var t = atTop();', 'function check() { if (!window.__ready73) return; var t = atTop();');
+    must('v.addEventListener("playing", check); check();', 'v.addEventListener("playing", check); var go73 = function () { setTimeout(function () { window.__ready73 = 1; check(); }, 2500); }; if (document.readyState === "complete") go73(); else addEventListener("load", go73);');
+    { const a = h.indexOf('<div class="n42fs"'), ft = h.indexOf('<div class="n42ft"', a), b = h.indexOf("</div>", ft); if (a < 0 || ft < 0 || b < 0) throw new Error("test73: n42fs");
+      h = h.slice(0, ft) + h.slice(ft, b).replace(/<img src="/g, '<img data-s73="').replace(/ srcset="/g, ' data-ss73="') + h.slice(b);
+      must('</body>', `<script>(function(){var f=document.querySelector(".n42fs");if(!f)return;var done=0;function on(){if(done||(f.hidden&&!f.classList.contains("open")))return;done=1;[].forEach.call(f.querySelectorAll("img[data-s73]"),function(i){if(i.getAttribute("data-ss73"))i.setAttribute("srcset",i.getAttribute("data-ss73"));i.setAttribute("src",i.getAttribute("data-s73"))})}new MutationObserver(on).observe(f,{attributes:true,attributeFilter:["class","hidden"]});document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".n42c"))on()},true)})();</script>\n</body>`); }
+    /* the gallery's pictures are buttons, and stay buttons for assistive technology (no list roles over them) */
+    h = h.replace(/(<button class="n42c[^"]*"[^>]*?) role="listitem"/g, "$1").replace('<div class="n42t" role="list">', '<div class="n42t">');
+    /* no font is fetched from fonts.gstatic.com on this page: its preconnect goes */
+    h = h.replace('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n', "").replace('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', "");
     /* P0: one active selection in the enquiry */
     must('</body>', `<script>${selJs(he)}</script>\n</body>`);
     h = menu73(h, he);
