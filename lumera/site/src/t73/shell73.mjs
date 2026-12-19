@@ -22,6 +22,7 @@ export function shell73(to, root) {
     if (!h.includes("assets/g73.css")) h = h.replace(m[0], m[0] + `\n<link rel="stylesheet" href="${A}assets/g73.css">`);
     h = chrome(h, A, R, he);
     h = h.replace(/(<p class="g-k[^"]*">)\s*(?:Chapter|פרק)\s*\d+\s*·\s*/g, "$1"); /* chapter numbers go with the numbered row */
+    if (rel === "bracelet-size/") h = h.replace(/(<nav class="g-crumbs"[\s\S]*?)<li><a href="[^"]*ring-size\/">[^<]*<\/a><\/li>([\s\S]*?<\/nav>)/, "$1$2");
     h = how(h, rel, he);
     h = fold(h, rel);
     if (rel === "") h = satin(homeTidy(h, he), SAT, A);

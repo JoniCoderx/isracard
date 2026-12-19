@@ -3,7 +3,10 @@
      editorial tennis and engagement photographs);
    - every guide link opens guide73 in the page's language (the phone menu pointed at guide02/);
    - "Design your bracelet" closes the panel before the jump to #build; reopening the panel shows MOMENT again. */
+const HE_LABELS = {"Language": "שפה", "English": "אנגלית", "Main": "ראשי", "To the collections": "לקולקציות", "The SILAVU emblem in white gold. Drag to turn it.": "סמל SILAVU בזהב לבן. גררו כדי לסובב.", "SILAVU MOMENT, the signature bracelet, worn": "SILAVU MOMENT, צמיד החתימה, ענוד", "SILAVU ICON, the signature ring, worn": "SILAVU ICON, טבעת החתימה, ענודה", "SILAVU SOUL, the signature pendant, worn": "SILAVU SOUL, תליון החתימה, ענוד", "The house's jewellery, by kind": "התכשיטים של הבית, לפי סוג", "Your bracelet in 3D. Drag to turn it, pinch or scroll to come closer.": "הצמיד שלכם בתלת־ממד. גררו כדי לסובב, צבטו או גללו כדי להתקרב.", "Zoom out": "הקטנה", "Zoom in": "הגדלה", "Spin it": "סיבוב", "Full screen": "מסך מלא", "Design": "עיצוב", "Remove this stone from the rhythm": "הסרת האבן מהרצף", "SILAVU, the campaign": "SILAVU, הקמפיין", "Dubai at sunset: a SILAVU bag carried along the water": "דובאי בשקיעה: שקית SILAVU לאורך המים", "MOMENT, the signature bracelet, on black": "MOMENT, צמיד החתימה, על רקע שחור", "The SILAVU signature drawn in desert sand": "חתימת SILAVU מצוירת בחול המדבר", "London in the rain: a SILAVU bag at a hotel door": "לונדון בגשם: שקית SILAVU בפתח מלון", "ICON, the signature ring, on black": "ICON, טבעת החתימה, על רקע שחור", "The atelier: the ICON ring drawn on paper, a loupe beside it": "הסטודיו: טבעת ICON משורטטת על נייר, זכוכית מגדלת לצידה", "Collections": "קולקציות", "Menu": "תפריט", "Breadcrumb": "מיקום", "Show": "הצגה", "The Signature": "החתימה", "The vision": "החזון", "SILAVU in brief": "SILAVU בקצרה", "Footer": "כותרת תחתונה", "SILAVU, back to the top": "SILAVU, חזרה למעלה", "Explore": "גלו", "Client care": "שירות לקוחות", "Copy the email address": "העתקת כתובת האימייל", "Instagram, coming soon": "Instagram, בקרוב", "Facebook, coming soon": "Facebook, בקרוב", "TikTok, coming soon": "TikTok, בקרוב", "WhatsApp, coming soon": "WhatsApp, בקרוב", "SILAVU on Pinterest": "SILAVU ב־Pinterest", "Language: עברית": "שפה: עברית", "Enlarge": "הגדלה"};
 export function menu73(h, he) {
+  /* Hebrew pages: their labels for assistive technology in Hebrew (attributes only, never CSS selectors) */
+  if (he) h = h.replace(/ (aria-label|alt|title)="([^"]+)"/g, (m, a, v) => HE_LABELS[v] ? ` ${a}="${HE_LABELS[v]}"` : m);
   const g = he ? "guide73/he/" : "guide73/";
   /* guide links: CSS selectors and hrefs alike, so the phone menu's styling follows */
   h = h.split("guide02/").join(g);
@@ -13,7 +16,7 @@ export function menu73(h, he) {
     [/(href="[^"]*guide73\/(?:he\/)?" data-img=")([^"]*?)img\/ring-macro-900\.jpg"/g, "$2guide73/satin/diamonds.svg\""],
     [/(\?c=necklaces" data-img=")([^"]*?)img\/necklace-front-900\.jpg"/g, "$2models/necklace-900.jpg\""],
     [/(\?c=tennis" data-img=")([^"]*?)img\/cadence-side-900\.jpg"/g, "$2img/tennis-1200.jpg\""],
-    [/(\?c=engagement" data-img=")([^"]*?)img\/promise-front-900\.jpg"/g, "$2models/ring-900.jpg\""],
+    [/(\?c=engagement" data-img=")([^"]*?)img\/promise-front-900\.jpg"/g, "$2img/promise-front-900.jpg\""],
     [/(jewellery\/" data-img=")([^"]*?)models\/necklace-900\.jpg(" class="all")/g, "$2img/m73-all-900.jpg$3"],
   ];
   for (const [re, by] of R) h = h.replace(re, "$1" + by);

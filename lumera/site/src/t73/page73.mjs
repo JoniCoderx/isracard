@@ -67,6 +67,30 @@ export async function preview73({ hEn, hHe, outDir, root }) {
     /* a size the builder does not preview (custom=1): straight to the enquiry, the exact measurement in it */
     must('</body>', `<script>(function () { var q = new URLSearchParams(location.search); if (q.get("custom") !== "1" || !q.get("wx")) return; var n = 0;
   (function go() { var d = window.__d21, b = document.getElementById("d21-enq"), r = document.getElementById("d21-r1"); if (d && d.D && b && r && /\\d/.test(r.textContent)) { setTimeout(function () { b.click(); }, 300); return; } if (++n < 120) setTimeout(go, 250); })(); })();</script>\n</body>`);
+    /* P0 (QA 20 Dec): the builder without WebGL (its picture fallback) keeps the design and the wrist like the 3D one:
+       the poster no longer covers the chosen picture, the design and wrist arrive from the URL, the wrist row is there,
+       and the enquiry names the exact measurement */
+    must('if (sec.classList.contains("ph31on")) return; sec.classList.add("ph31on");',
+      'if (sec.classList.contains("ph31on")) return; sec.classList.add("ph31on"); var css73 = document.createElement("style"); css73.textContent = ".ph31on .p48{display:none!important}"; document.head.appendChild(css73);');
+    must('var last = "", S = { cut: "round", base: 3, metal: "white" }, img',
+      'var last = "", S = { cut: "round", base: 3, metal: "white" }, FD = { pattern: [{ cut: "round", size: "M" }], base: 3, grad: 0, metal: "white", preset: "", wrist: 17, wristSet: false, wristExact: 0 };\n    try { var q73 = new URLSearchParams(location.search), d73 = (q73.get("d") || "").split("_"); if (d73.length >= 4) { var c73 = d73[0].split(".")[0].split("-")[0]; if (CUTS.some(function (c) { return c[0] === c73; })) S.cut = c73; var b73 = +d73[1]; if ([2.5, 3, 3.5, 4].indexOf(b73) >= 0) S.base = b73; if (MET.some(function (m) { return m[0] === d73[3]; })) S.metal = d73[3]; }\n      var w73 = Math.round(+q73.get("wrist")); if (w73 >= 15 && w73 <= 20) { FD.wrist = w73; FD.wristSet = true; } var x73 = Math.round(+q73.get("wx") * 10) / 10; if (x73 >= 10 && x73 <= 30) FD.wristExact = x73; } catch (e) {}\n    window.__d21f = { D: FD };\n    var img');
+    must('var mn = document.getElementById("d21-metalName");',
+      'FD.pattern = [{ cut: S.cut, size: "M" }]; FD.base = S.base; FD.metal = S.metal; var wr73 = document.getElementById("d21-wrist"); if (wr73) wr73.innerHTML = [15, 16, 17, 18, 19, 20].map(function (v) { return \'<button type="button" data-w="\' + v + \'" aria-pressed="\' + (FD.wristSet && FD.wrist === v) + \'">\' + v + "</button>"; }).join("");\n      var mn = document.getElementById("d21-metalName");');
+    must('var b = e.target.closest("#d21-cuts button, #d21-base button, #d21-metals button"); if (!b) return;',
+      'var b = e.target.closest("#d21-cuts button, #d21-base button, #d21-metals button, #d21-wrist button"); if (!b) return; if (b.hasAttribute("data-w")) { FD.wrist = +b.getAttribute("data-w"); FD.wristSet = true; draw(); return; }');
+    must('last = T("I would like to talk about this design:", "אשמח לדבר על העיצוב הזה:") + "\\n" + sum.textContent;',
+      'var wx73 = FD.wristExact && (!FD.wristSet || FD.wristExact !== FD.wrist) ? T(FD.wristExact + " cm (wrist circumference, measured)" + (FD.wristSet ? " · previewed at " + FD.wrist + " cm" : (FD.wristExact < 15 || FD.wristExact > 20 ? " · made to measure" : "")), FD.wristExact + " ס״מ (היקף פרק היד, נמדד)" + (FD.wristSet ? " · מוצג בבונה ב־" + FD.wrist + " ס״מ" : (FD.wristExact < 15 || FD.wristExact > 20 ? " · בהתאמה אישית" : ""))) : FD.wristSet ? T(FD.wrist + " cm (wrist circumference)", FD.wrist + " ס״מ (היקף פרק היד)") : T("Not sure yet, happy to be guided", "עדיין לא ידועה, אשמח להכוונה");\n        last = T("I would like to talk about this design:", "אשמח לדבר על העיצוב הזה:") + "\\n" + sum.textContent + "\\n" + T("Wrist size", "מידת פרק היד") + ": " + wx73;');
+    /* the guide link and the "Your design" card read the fallback's design too */
+    h = h.split('var d = window.__d21 && window.__d21.D; if (!d) return "";').join('var d = (window.__d21 || window.__d21f) && (window.__d21 || window.__d21f).D; if (!d) return "";')
+      .split("var c = code(), d = window.__d21 && window.__d21.D;").join("var c = code(), d = (window.__d21 || window.__d21f) && (window.__d21 || window.__d21f).D;")
+      .split("window.__d21 && window.__d21.D && window.__d21.D.wristExact ? window.__d21.D.wristExact").join("(window.__d21 || window.__d21f) && (window.__d21 || window.__d21f).D && (window.__d21 || window.__d21f).D.wristExact ? (window.__d21 || window.__d21f).D.wristExact");
+    must('ph33 = sec && sec.classList.contains("b33fb") && sec.querySelector("img.ph31");', 'ph33 = sec && (sec.classList.contains("b33fb") || sec.classList.contains("ph31on")) && sec.querySelector("img.ph31");');
+    must('wrist: d && d.D ? (d.D.wristExact || (d.D.wristSet ? d.D.wrist : 0)) : 0 };', 'wrist: (function (x) { return x ? (x.wristExact || (x.wristSet ? x.wrist : 0)) : 0; })((d && d.D) || (window.__d21f && window.__d21f.D)) };');
+    must('v = function (k) { var x = document.getElementById("b32-" + k + "-v"); return x ? x.textContent.trim() : ""; };',
+      'v = function (k) { var x = document.getElementById("b32-" + k + "-v"), t = x ? x.textContent.trim() : ""; if (t) return t; var y = document.querySelector({ shape: "#d21-cuts [aria-pressed=true] span", size: "#d21-base [aria-pressed=true]", metal: "#d21-metalName" }[k]); return y ? y.textContent.trim() + (k === "size" ? " " + T("mm", "מ״מ") : "") : ""; };\n    var F = (window.__d21 && window.__d21.D) || (window.__d21f && window.__d21f.D) || {}, wl = F.wristExact && (!F.wristSet || F.wristExact !== F.wrist) ? T(F.wristExact + " cm (wrist circumference, measured)" + (F.wristSet ? " · previewed at " + F.wrist + " cm" : (F.wristExact < 15 || F.wristExact > 20 ? " · made to measure" : "")), F.wristExact + " ס״מ (היקף פרק היד, נמדד)" + (F.wristSet ? " · מוצג בבונה ב־" + F.wrist + " ס״מ" : (F.wristExact < 15 || F.wristExact > 20 ? " · בהתאמה אישית" : ""))) : F.wristSet ? T(F.wrist + " cm (wrist circumference)", F.wrist + " ס״מ (היקף פרק היד)") : T("Not sure yet, happy to be guided", "עדיין לא ידועה, אשמח להכוונה");');
+    must('[T("Metal", "מתכת"), v("metal")]].map(function (r) {', '[T("Metal", "מתכת"), v("metal")], [T("Wrist size", "מידת פרק היד"), wl]].map(function (r) {');
+    /* P0: one active selection in the enquiry */
+    must('</body>', `<script>${selJs(he)}</script>\n</body>`);
     h = menu73(h, he);
     return h; };
   const cssExtra = parts => { const out = p.cssExtra(parts).map(c => c.split('href="test69/').join('href="' + SUB + '/'));
@@ -102,10 +126,10 @@ function vowJs() { return `(function () {
       o.width = 320; o.height = Math.round(320 * hh / w); o.getContext("2d").drawImage(cv, Math.max(0, sx), Math.max(0, sy), w * k, hh * k, 0, 0, o.width, o.height); return o.toDataURL("image/jpeg", .86); } catch (e) { return ""; } }
   function paintSel() { var cs = document.getElementById("csel"), ci = document.getElementById("cselImg"), ct = document.getElementById("cselTxt"); if (!cs || !ct) return;
     ct.textContent = LINE(); if (ci && shot) { ci.src = shot; ci.alt = "VOW"; ci.hidden = false; } cs.hidden = false; }
-  function choose() { window.__vow73sel = 1; shot = shot || crop();
+  function choose() { window.__vow73sel = 1; window.__piece33 = 1; try { sessionStorage.removeItem("silavu-sel"); } catch (e) {} shot = shot || crop();
     var chip = document.querySelector('#cform .want [data-en="A piece from the collection"]'); if (chip && chip.getAttribute("aria-checked") !== "true") chip.click();
     paintSel();
-    var m = document.getElementById("fMsg"); if (m) { var own = m.value.replace(HEAD, "").replace(/^\\n+/, ""), head = T("I would like to enquire about VOW:", "אשמח לפנות לגבי VOW:") + "\\n" + T("An oval diamond solitaire, in yellow gold.", "סוליטר יהלום אובלי, בזהב צהוב.");
+    var m = document.getElementById("fMsg"); if (m) { var own = m.value.replace(HEAD, "").replace(/(?:^|\\n)(?:I would like to talk about this design:|אשמח לדבר על העיצוב הזה:)\\n(?:[^\\n]+(?:\\n|$))*/, "\\n").replace(/^\\n+/, "").replace(/\\n{3,}/g, "\\n\\n"), head = T("I would like to enquire about VOW:", "אשמח לפנות לגבי VOW:") + "\\n" + T("An oval diamond solitaire, in yellow gold.", "סוליטר יהלום אובלי, בזהב צהוב.");
       m.value = head + (own ? "\\n\\n" + own : ""); m.dispatchEvent(new Event("input", { bubbles: true })); } }
   go.addEventListener("click", choose);
   /* the selection follows the language; "Edit selection" brings the reader back to VOW; "Remove" forgets it */
@@ -185,8 +209,48 @@ export async function post73({ outDir, root }) {
     if (/^(?:he[\\/])?(?:site7\d|x71|s1)\.[^\\/]+$/.test(rel)) continue; /* test73's own home files are never replaced */
     fs.mkdirSync(path.dirname(dst), { recursive: true });
     if (/\.(html|js|css|json)$/.test(f)) { let x = fs.readFileSync(f, "utf8").split("test69/").join(SUB + "/").replace(/(href="(?:\.\.\/)+)guide\//g, "$1" + GUIDE + "/");
-      if (f.endsWith(".html")) x = menu73(x, /^he[\\/]/.test(rel)); fs.writeFileSync(dst, x); }
+      if (f.endsWith(".html")) { x = menu73(x, /^he[\\/]/.test(rel)); x = x.split("?for=viewing&piece=").join("?for=piece&piece=").split("?for=viewing&amp;piece=").join("?for=piece&amp;piece="); x = shop73(x, rel.replace(/\\/g, "/"), /^he[\\/]/.test(rel)); } fs.writeFileSync(dst, x); }
     else fs.copyFileSync(f, dst); n++; }
   console.log(`test73: ${n} files of the pages around the home, as test73's own`);
   const { buildGuide73 } = await import("./guide73.mjs"); buildGuide73({ outDir, root });
+}
+
+/* one active selection: the bracelet, VOW or a piece from the collection, never two at once; the customer's own words stay */
+function selJs(he) { return `(function () {
+  var VH = /^(?:I would like to enquire about VOW:|אשמח לפנות לגבי VOW:)\\n(?:[^\\n]+(?:\\n|$))?/, he = function () { return document.documentElement.getAttribute("data-lang") === "he"; };
+  var PIECES = ["aura", "blush", "cadence", "knot", "pave", "promise", "ring"];
+  function kept() { try { return JSON.parse(sessionStorage.getItem("silavu-sel") || "null"); } catch (e) { return null; } }
+  window.addEventListener("click", function (e) { if (!e.target.closest) return;
+    if (e.target.closest("#d21-enq")) { var cs = document.getElementById("csel"), ci = document.getElementById("cselImg"), m = document.getElementById("fMsg"), k = kept();
+      if (window.__vow73sel || (k && k.k === "piece")) { window.__vow73sel = 0; try { sessionStorage.removeItem("silavu-sel"); } catch (x) {} if (cs) cs.hidden = true; if (ci) { ci.hidden = true; ci.removeAttribute("src"); } }
+      if (m && VH.test(m.value)) { m.value = m.value.replace(VH, "").replace(/^\\n+/, ""); m.dispatchEvent(new Event("input", { bubbles: true })); } return; }
+    var ed = e.target.closest("#cselEdit") || (e.target.closest(".ctx32e") && document.querySelector(".ctx32.prod"));
+    if (ed && !window.__vow73sel) { var k2 = kept(); if (!k2 || k2.k !== "piece") return; var mm = /SILAVU\\s+(\\w+)/.exec(k2.p || ""), id = mm && mm[1].toLowerCase();
+      e.preventDefault(); e.stopImmediatePropagation(); location.href = "test73/" + (he() ? "he/" : "") + (id && PIECES.indexOf(id) >= 0 ? "pieces/" + id + "/" : "jewellery/"); } }, true);
+  /* a piece's own enquiry is an enquiry, not a private viewing */
+  if (/[?&]for=bespoke/.test(location.search)) setTimeout(function () { var c = document.querySelector('#cform .want [data-en="Bespoke commission"]'); if (c && c.getAttribute("aria-checked") !== "true") c.click(); }, 700);
+  if (/[?&]for=piece/.test(location.search)) setTimeout(function () { var c = document.querySelector('#cform .want [data-en="A piece from the collection"]'); if (c && c.getAttribute("aria-checked") !== "true") c.click(); }, 700);
+})();`; }
+
+/* the catalogue and the ring pages (QA 20 Dec): a single or double result sits centred; the closing invitation fits the
+   category (the bracelet designer for bracelets, a made-to-order piece otherwise); ring pages offer "Find my ring size" */
+function shop73(x, rel, he) {
+  const T = (e, h) => he ? h : e;
+  if (/(?:^|\/)jewellery\/(?:icon|blush|promise)[^/]*\/index\.html$/.test(rel)) {
+    x = x.replace(/(<a [^>]*href="((?:\.\.\/)*)test73\/(?:he\/)?\?for=piece&(?:amp;)?piece=[^"]*"[^>]*>[\s\S]*?<\/a>)/, (m, a, pre) =>
+      `${a}<a class="rs73" href="${pre}guide73/${he ? "he/" : ""}ring-size/" data-en="Find my ring size" data-he="מצאו את מידת הטבעת">${T("Find my ring size", "מצאו את מידת הטבעת")}</a>`);
+    x = x.replace("</head>", `<style>.rs73{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:18px;color:#e3c993;font-size:.8rem;letter-spacing:.08em;text-underline-offset:4px}</style></head>`);
+  }
+  if (/(?:^|\/)jewellery\/index\.html$/.test(rel)) {
+    x = x.replace("</head>", `<style>.spgrid[data-n="1"]{grid-template-columns:minmax(0,440px)!important;justify-content:center}@media (min-width:900px){.spgrid[data-n="2"]{grid-template-columns:repeat(2,minmax(0,420px))!important;justify-content:center}}</style></head>`);
+    x = x.replace("</body>", `<script>(function(){var g=document.querySelector(".spgrid"),mk=document.querySelector(".mk14");if(!g&&!mk)return;
+var he=function(){return document.documentElement.getAttribute("data-lang")==="he"||document.documentElement.lang==="he"};
+var p=mk&&mk.querySelector("p"),a=mk&&mk.querySelector(".mka .btn.solid"),P0=p&&[p.getAttribute("data-en"),p.getAttribute("data-he")],A0=a&&[a.getAttribute("data-en"),a.getAttribute("data-he"),a.getAttribute("href")];
+var P1=["Tell us the stone, the metal and the size, and we will make it for you by hand.","ספרו לנו על האבן, המתכת והמידה, ואנחנו ניצור אותו בשבילכם בעבודת יד."],A1=["Request a bespoke piece","בקשה לתכשיט בהתאמה אישית"];
+function run(){if(g){var n=[].filter.call(g.children,function(k){return getComputedStyle(k).display!=="none"}).length;g.setAttribute("data-n",String(n))}
+ if(!p||!a)return;var c=new URLSearchParams(location.search).get("c")||"",br=!c||c==="bracelets"||c==="tennis",P=br?P0:P1,A=br?A0:A1.concat([A0[2].replace(/#build$/,"?for=bespoke#concierge")]);
+ p.setAttribute("data-en",P[0]);p.setAttribute("data-he",P[1]);p.textContent=he()?P[1]:P[0];a.setAttribute("data-en",A[0]);a.setAttribute("data-he",A[1]);a.textContent=he()?A[1]:A[0];a.setAttribute("href",A[2])}
+run();if(g)new MutationObserver(run).observe(g,{subtree:true,attributes:true,attributeFilter:["style","class","hidden"]});addEventListener("popstate",run);document.addEventListener("click",function(){setTimeout(run,60)});})();</script>\n</body>`);
+  }
+  return x;
 }
