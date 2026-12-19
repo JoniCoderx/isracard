@@ -85,19 +85,21 @@ const HOW = {
 };
 function how(h, rel, he) {
   const x = HOW[rel]; if (!x) return h;
-  const i = h.indexOf("<main"); const j = h.indexOf("</section>", i); if (i < 0 || j < 0) return h;
-  const blk = `\n<section class="g73-how g-wrap" aria-label="${he ? "איך עושים" : "How to"}"><figure>${ART[x[0]]}<figcaption><p class="g73-how-a">${x[1][he ? 1 : 0]}</p><p class="g73-how-b">${x[2][he ? 1 : 0]}</p></figcaption></figure></section>`;
-  return h.slice(0, j + 10) + blk + h.slice(j + 10);
+  const i = h.indexOf("<h1", h.indexOf("<main")); const j = h.indexOf("</p>", i); if (i < 0 || j < 0) return h;
+  const blk = `\n<div class="g73-how" role="group" aria-label="${he ? "איך עושים" : "How to"}"><figure>${ART[x[0]]}<figcaption><p class="g73-how-a">${x[1][he ? 1 : 0]}</p><p class="g73-how-b">${x[2][he ? 1 : 0]}</p></figcaption></figure></div>`;
+  return h.slice(0, j + 4) + blk + h.slice(j + 4);
 }
 
 /* ---------- long reading folded on the topic pages (tools, tables of answers and questions stay open) ---------- */
-const FOLD = new Set(["ring-size/", "gold/", "gemstones/", "jewellery-care/", "ring-resizing/"]);
+const FOLD = new Set(["ring-size/", "gold/", "gemstones/", "jewellery-care/", "ring-resizing/", "diamonds/4cs/"]);
+const FOLD_TOOLS = new Set(["diamonds/4cs/"]);
 function fold(h, rel) {
   if (!FOLD.has(rel)) return h;
   let k = 0;
-  return h.replace(/<section class="(g-sec[^"]*)"([^>]*)>([\s\S]*?)<\/section>/g, (m, cls, attrs, inner) => {
+  return h.replace(/<section class="((?:g|gm)-sec[^"]*)"([^>]*)>([\s\S]*?)<\/section>/g, (m, cls, attrs, inner) => {
     const i = k++; if (i < 1) return m;
-    if (/<(input|select|button|canvas|form|details)\b|faq|role="radiogroup"|data-tool/i.test(inner + cls + attrs)) return m;
+    if (/<details\b|faq/i.test(inner + cls + attrs)) return m;
+    if (!FOLD_TOOLS.has(rel) && /<(input|select|button|canvas|form)\b|role="radiogroup"|data-tool/i.test(inner + cls + attrs)) return m;
     const hm = inner.match(/(<p class="g-k">[^<]*<\/p>\s*)?(<h2\b[^>]*>[\s\S]*?<\/h2>)/); if (!hm) return m;
     const body = inner.replace(hm[0], "");
     return `<section class="${cls} g73-foldsec"${attrs}><details class="g73-fold"><summary class="g-wrap">${hm[1] || ""}${hm[2]}</summary>${body}</details></section>`;
@@ -111,6 +113,7 @@ function homeTidy(h, he) {
   const titles = { "ring-size": T("Find my ring size", "מצאו את מידת הטבעת"), "bracelet-size": T("Find my bracelet size", "מצאו את מידת הצמיד"), diamonds: T("Explore diamonds", "גלו יהלומים"), gemstones: T("Discover gemstones", "הכירו אבני חן"), gold: T("Compare gold", "השוו סוגי זהב"), "jewellery-care": T("Care for my jewellery", "טפלו בתכשיטים שלכם") };
   h = h.replace(/(data-slot="([\w-]+)">[\s\S]*?<span class="g73-t">)[^<]*(<\/span>)/g, (m, a, slot, b) => titles[slot] ? a + titles[slot] + b : m);
   h = h.replace(/<p class="g73-q">[^<]*<\/p>/, "");
+  h = h.replace(/<nav class="g-crumbs"[\s\S]*?<\/nav>\s*/, "");
   h = h.replace(/<div class="hq-h">[\s\S]*?<\/div>/, `<h2 class="g-h2 g73-qh" id="hq-h">${T("Common questions", "שאלות נפוצות")}</h2>`);
   h = h.replace(/\s*<section class="hm-end"[\s\S]*?<\/section>/, "");
   return h;
@@ -139,7 +142,7 @@ html[lang="he"] .g73-navk{letter-spacing:0}
 /* home */
 .g73-qh{margin-bottom:18px}
 /* one illustration, one action */
-.g73-how{padding-block:clamp(18px,3vw,32px)}
+.g73-how{margin-block:clamp(16px,2.4vw,24px)}
 .g73-how figure{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(16px,2.4vw,28px);border:1px solid rgba(201,168,120,.28);border-radius:16px;background:rgba(243,237,226,.025)}
 .g73-art{width:100%;height:auto;max-height:200px;overflow:visible}
 .g73-art *{fill:none;stroke:#d8b676;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
