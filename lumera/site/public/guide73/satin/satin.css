@@ -1,0 +1,16 @@
+.sat-card .sat-art{display:block;width:100%;height:auto;aspect-ratio:1;direction:ltr}
+.sat-art .sat-light,.sat-art .sat-subject{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+.sat-card:is(:focus-visible,.sat-enter) .sat-light{animation:satFlash 1.35s ease-in-out both}
+.sat-card:is(:focus-visible,.sat-enter) .sat-ink{animation:satLine 1.15s ease-out both}
+.sat-card:is(:focus-visible,.sat-enter) .sat-subject{animation:satSettle 1.25s ease-out both}
+@media(hover:hover){
+.sat-card .sat-subject{transition:transform .85s cubic-bezier(.2,.65,.25,1)}
+.sat-card:hover .sat-subject{transform:scale(1.035)}
+.sat-card:hover .sat-light{animation:satFlash 1.35s ease-in-out both}
+.sat-card:hover .sat-ink{animation:satLine 1.15s ease-out both}
+}}
+@keyframes satFlash{0%{opacity:.25;transform:scale(.42)}47%{opacity:1;transform:scale(1.32)}100%{opacity:1;transform:scale(1)}}
+@keyframes satLine{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes satSettle{from{transform:translateY(4px) scale(.978)}to{transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.sat-card .sat-art :is(.sat-subject,.sat-light,.sat-ink){animation:none!important;transition:none!important}}

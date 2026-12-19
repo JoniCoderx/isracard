@@ -33,7 +33,7 @@ export function buildGuide73({ outDir, root }) {
     page(path.join(to, he ? "he/bracelet-size/index.html" : "bracelet-size/index.html"), (h, R) => bracelet(h, R, he));
     page(path.join(to, he ? "he/diamonds/index.html" : "diamonds/index.html"), (h, R, A) => diamonds(h, R, he, A));
   }
-  shell73(to);
+  shell73(to, root);
   console.log(`guide73: ${n} files of the guide, the home, bracelet size and diamond shapes redesigned`);
 }
 

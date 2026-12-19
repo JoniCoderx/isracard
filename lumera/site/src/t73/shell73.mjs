@@ -6,7 +6,11 @@ import path from "node:path";
 
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 
-export function shell73(to) {
+export function shell73(to, root) {
+  /* SILAVU Satin Color: the six home illustrations (public/guide73/satin), inlined; css and deferred js on the two home pages only */
+  const sd = root && path.join(root, "public", "guide73", "satin"), SAT = {};
+  if (sd && fs.existsSync(sd)) { for (const k of ["ring-size", "bracelet-size", "diamonds", "gemstones", "gold", "care"]) SAT[k] = fs.readFileSync(path.join(sd, k + ".svg"), "utf8").trim();
+    fs.copyFileSync(path.join(sd, "satin.css"), path.join(to, "assets", "satin.css")); fs.copyFileSync(path.join(sd, "satin.js"), path.join(to, "assets", "satin.js")); }
   let n = 0;
   for (const f of walk(to)) {
     if (!f.endsWith(".html")) continue;
@@ -19,7 +23,7 @@ export function shell73(to) {
     h = h.replace(/(<p class="g-k[^"]*">)\s*(?:Chapter|פרק)\s*\d+\s*·\s*/g, "$1"); /* chapter numbers go with the numbered row */
     h = how(h, rel, he);
     h = fold(h, rel);
-    if (rel === "") h = homeTidy(h, he);
+    if (rel === "") h = satin(homeTidy(h, he), SAT, A);
     fs.writeFileSync(f, h); n++;
   }
   fs.appendFileSync(path.join(to, "assets", "g73.css"), CSS);
@@ -107,6 +111,16 @@ function fold(h, rel) {
 }
 
 /* ---------- the home: six plain destinations, no filler ---------- */
+function satin(h, SAT, A) {
+  if (!SAT.gold) return h;
+  let k = 0;
+  h = h.replace(/<a class="g73-card" href="([^"]*)" data-slot="([\w-]+)"><span class="g73-fig">[\s\S]*?<\/span>(?=<span class="g73-t">)/g, (m, href, slot) => {
+    const svg = SAT[slot === "jewellery-care" ? "care" : slot]; if (!svg) return m; k++;
+    return `<a class="g73-card sat-card" href="${href}" data-slot="${slot}"><span class="g73-fig">${svg}</span>`; });
+  if (k !== 6) throw new Error("guide73: satin cards " + k);
+  h = h.replace(/(<link rel="stylesheet" href="[^"]*assets\/g73\.css">)/, `$1\n<link rel="stylesheet" href="${A}assets/satin.css">`);
+  return h.replace("</body>", `<script src="${A}assets/satin.js" defer></script>\n</body>`);
+}
 function homeTidy(h, he) {
   const T = (e, x) => he ? x : e;
   h = h.replace(/(data-slot="ring-size">[\s\S]*?<span class="g73-d">)[^<]*/, "$1" + T("With a paper strip or a ring you own.", "עם רצועת נייר או טבעת שכבר יש לכם."));
