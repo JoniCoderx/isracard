@@ -42,6 +42,12 @@ html body #menu .n69ml a[href*="guide73"]{display:none!important}
 html body #menu .n69mp .n69ml:last-child{grid-template-columns:1fr!important}
 html body #menu .n69ml a:focus-visible{outline:1px solid #e9cf98;outline-offset:3px}}</style></head>`);
   }
+  /* the reading-progress line (owner, 20 Dec: "laggy, not smooth"): it followed the main script's scroll handler, late
+     during momentum scrolling; where the browser can, the line is driven by the scroll itself (drawn every frame by the
+     browser), elsewhere by a light per-frame update of its own. Same line, same colours. */
+  if (h.includes('id="pbar"') && !h.includes("pb73")) h = h.replace("</body>", `<style id="pb73">@supports (animation-timeline: scroll()){html body #pbar{animation:pb73 linear both;animation-timeline:scroll(root block)}@keyframes pb73{from{transform:scaleX(0)}to{transform:scaleX(1)}}}</style>
+<script>(function(){if(window.CSS&&CSS.supports&&CSS.supports("animation-timeline: scroll()"))return;var b=document.getElementById("pbar");if(!b)return;var raf=0,last="";function f(){raf=0;var d=document.documentElement,m=Math.max(1,d.scrollHeight-innerHeight),v=Math.min(1,Math.max(0,scrollY/m)).toFixed(4);if(v!==last){last=v;b.style.transform="scaleX("+v+")";b.__f=(+v).toFixed(3)}}addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(f)},{passive:true});f()})();</script>
+</body>`);
   if (h.includes('id="n69"') && !h.includes("m73js")) h = h.replace("</body>", `<script id="m73js">(function(){var h=document.documentElement,p=document.getElementById("n69");if(!p)return;var t=document.querySelector(".n69t"),first=p.querySelector(".n69g a"),was=h.classList.contains("n69open");
 new MutationObserver(function(){var o=h.classList.contains("n69open");if(o&&!was&&first){var r=function(){var m=first.getAttribute("data-img");[].forEach.call(p.querySelectorAll(".n69pic img.on"),function(i){if(m&&i.getAttribute("src")!==m)i.setAttribute("src",m)});first.dispatchEvent(new FocusEvent("focus"));var c=p.querySelector(".n69pic figcaption span"),n=first.querySelector(".n69n");if(c&&n&&c.textContent!==n.textContent)c.textContent=n.textContent};r();setTimeout(r,120);setTimeout(r,400)}was=o}).observe(h,{attributes:true,attributeFilter:["class"]});
 p.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="#build"]');if(!a)return;h.classList.remove("n69open");if(t)t.setAttribute("aria-expanded","false")},true);
