@@ -138,6 +138,12 @@ function homeTidy(h, he) {
 const CSS = `
 /* shared header, menu, breadcrumbs (all guide pages) */
 .g-top{position:relative}
+/* the header kept a three-column grid from the old centre navigation, so the controls sat mid-page on tablets and
+   desktops and the menu opened off the left edge at 1024px; they now sit at the end of the row, in both directions */
+.g-top>.g-tools{grid-column-end:-1;justify-self:end}
+/* no word left alone on a last line where the browser can help it */
+#g-main :where(p,li,figcaption,dd){text-wrap:pretty}
+#g-main :where(h3,h4,.g-lede){text-wrap:balance}
 .g73-nav{position:relative}
 .g73-nav>summary{list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid rgba(243,237,226,.22);border-radius:999px;cursor:pointer;color:#f3ede2;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 html[lang="he"] .g73-nav>summary{letter-spacing:0}
