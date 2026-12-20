@@ -14,7 +14,7 @@ export function us(t) { if (!/[A-Za-z]/.test(t)) return t; for (const [re, to] o
 const lit = (s) => s.replace(/"((?:[^"\\\n]|\\.){2,400})"/g, (m, v) => (/[\s]/.test(v) || /^[A-Z]/.test(v)) && !/:\/\/|^[.\/]|\/\w/.test(v) ? '"' + us(v) + '"' : m);
 const ATTR = /\s(alt|title|aria-label|content|placeholder|data-en|data-alt|data-aria-en|data-label|data-he-label|label)="([^"]*)"/g;
 export function usHtml(h) {
-  return h.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)|(<style\b[^>]*>[\s\S]*?<\/style>)|(<[^>]+>)|([^<]+)/g, (m, so, sc, se, st, tag, txt) => {
+  return h.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)|(<style\b[^>]*>[\s\S]*?<\/style>)|(<(?:[^>"]|"[^"]*")+>)|([^<]+)/g, (m, so, sc, se, st, tag, txt) => {
     if (so) return so + (/application\/ld\+json/.test(so) ? sc.replace(/"((?:[^"\\]|\\.)*)"/g, (mm, v) => /:\/\/|^\//.test(v) ? mm : '"' + us(v) + '"') : lit(sc)) + se;
     if (st) return st;
     if (tag) return tag.replace(ATTR, (mm, a, v) => ` ${a}="${/:\/\/|^\//.test(v) ? v : us(v)}"`);
