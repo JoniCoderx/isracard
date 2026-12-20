@@ -156,7 +156,7 @@ function vowJs() { return `(function () {
   new MutationObserver(function () { if (on && !sec.classList.contains("lit")) set(false, false); }).observe(sec, { attributes: true, attributeFilter: ["class"] });
   /* the enquiry: VOW in "Your selection" (the box the form already has) and at the head of the message */
   var LINE = function () { return T("VOW · An oval diamond solitaire · Yellow gold", "VOW · סוליטר יהלום אובלי · זהב צהוב"); };
-  var HEAD = /^(?:I would like to enquire about VOW:|אשמח לפנות לגבי VOW:)\\n(?:[^\\n]+(?:\\n|$))?/;
+  var HEAD = /^(?:I would like to [ei]nquire about VOW:|אשמח לפנות לגבי VOW:)\\n(?:[^\\n]+(?:\\n|$))?/;
   var shot = "";
   function crop() { try { var cv = sec.querySelector("canvas"), r = hot.getBoundingClientRect(), c = cv.getBoundingClientRect(), k = cv.width / c.width;
       var w = r.width * 2.4, hh = r.height * 1.5, sx = (r.left - c.left + r.width / 2 - w / 2) * k, sy = (r.top - c.top + r.height / 2 - hh / 2) * k, o = document.createElement("canvas");
@@ -177,6 +177,11 @@ function vowJs() { return `(function () {
 })();`; }
 
 const CSS73 = `
+/* the enquiry's intro (owner, 20 Dec, on a real iPhone: "We'll take care / of the rest."): the block was shrink-wrapped
+   to its widest child, the letter-spaced "PRIVATE CONCIERGE" label (187px), which left the sentence 28px of slack; any
+   difference in how a phone sets the type wrapped it. The block now takes the whole column, so each sentence has its line. */
+@media (max-width:999px){html body #enquire #concierge .cbody > div:first-child{width:100%!important;max-width:none!important;justify-self:stretch!important}}
+
 /* FIX73, the builder at every width (measured 360–1920 px, EN/HE):
    - 900–1279 px: the three option columns were too narrow (metal cut off, wrist sizes on top of each other): the shape
      takes its own row, size and metal share the next;
@@ -254,12 +259,13 @@ export async function post73({ outDir, root }) {
   for (const f of ["index.html", "he/index.html"]) { const fp = path.join(outDir, SUB, f); if (fs.existsSync(fp)) { const a = fs.readFileSync(fp, "utf8"), cm = a.match(/href="test73\/(site73\.[0-9a-f]+\.css)"/), full = cm && fs.existsSync(path.join(outDir, SUB, cm[1])) ? fs.readFileSync(path.join(outDir, SUB, cm[1]), "utf8") : "", b = full ? lean73(a, full) : a; fs.writeFileSync(fp, b); console.log(`test73: ${f} first-screen CSS ${a.length} -> ${b.length} bytes`); } }
   const { buildGuide73 } = await import("./guide73.mjs"); buildGuide73({ outDir, root });
   /* American English across test73 and guide73 (words only; URLs and identifiers untouched) */
+  { const { editDir } = await import("./edit73.mjs"); console.log(`test73: editorial corrections in ${editDir(path.join(outDir, SUB))} files of test73, ${editDir(path.join(outDir, "guide73"))} of guide73`); }
   { const { usDir } = await import("./us73.mjs"); console.log(`test73: American English in ${usDir(path.join(outDir, SUB))} files of test73, ${usDir(path.join(outDir, "guide73"))} of guide73`); }
 }
 
 /* one active selection: the bracelet, VOW or a piece from the collection, never two at once; the customer's own words stay */
 function selJs(he) { return `(function () {
-  var VH = /^(?:I would like to enquire about VOW:|אשמח לפנות לגבי VOW:)\\n(?:[^\\n]+(?:\\n|$))?/, he = function () { return document.documentElement.getAttribute("data-lang") === "he"; };
+  var VH = /^(?:I would like to [ei]nquire about VOW:|אשמח לפנות לגבי VOW:)\\n(?:[^\\n]+(?:\\n|$))?/, he = function () { return document.documentElement.getAttribute("data-lang") === "he"; };
   var PIECES = ["aura", "blush", "cadence", "knot", "pave", "promise", "ring"];
   function kept() { try { return JSON.parse(sessionStorage.getItem("silavu-sel") || "null"); } catch (e) { return null; } }
   window.addEventListener("click", function (e) { if (!e.target.closest) return;
