@@ -71,7 +71,7 @@ export async function preview73({ hEn, hHe, outDir, root }) {
        the poster no longer covers the chosen picture, the design and wrist arrive from the URL, the wrist row is there,
        and the enquiry names the exact measurement */
     must('if (sec.classList.contains("ph31on")) return; sec.classList.add("ph31on");',
-      'if (sec.classList.contains("ph31on")) return; sec.classList.add("ph31on"); var css73 = document.createElement("style"); css73.textContent = ".ph31on .p48{display:none!important}"; document.head.appendChild(css73);');
+      'if (sec.classList.contains("ph31on")) return; sec.classList.add("ph31on"); var css73 = document.createElement("style"); css73.textContent = ".ph31on .p48{display:none!important}html body section#build.d21.acc32s.ph31on .b32stage .ph31{object-fit:contain!important;object-position:50% 55%!important;top:clamp(84px,9vw,118px)!important;bottom:auto!important;height:calc(100% - clamp(84px,9vw,118px))!important}"; document.head.appendChild(css73);');
     must('var last = "", S = { cut: "round", base: 3, metal: "white" }, img',
       'var last = "", S = { cut: "round", base: 3, metal: "white" }, FD = { pattern: [{ cut: "round", size: "M" }], base: 3, grad: 0, metal: "white", preset: "", wrist: 17, wristSet: false, wristExact: 0 };\n    try { var q73 = new URLSearchParams(location.search), d73 = (q73.get("d") || "").split("_"); if (d73.length >= 4) { var c73 = d73[0].split(".")[0].split("-")[0]; if (CUTS.some(function (c) { return c[0] === c73; })) S.cut = c73; var b73 = +d73[1]; if ([2.5, 3, 3.5, 4].indexOf(b73) >= 0) S.base = b73; if (MET.some(function (m) { return m[0] === d73[3]; })) S.metal = d73[3]; }\n      var w73 = Math.round(+q73.get("wrist")); if (w73 >= 15 && w73 <= 20) { FD.wrist = w73; FD.wristSet = true; } var x73 = Math.round(+q73.get("wx") * 10) / 10; if (x73 >= 10 && x73 <= 30) FD.wristExact = x73; } catch (e) {}\n    window.__d21f = { D: FD };\n    var img');
     must('var mn = document.getElementById("d21-metalName");',
@@ -102,6 +102,11 @@ export async function preview73({ hEn, hHe, outDir, root }) {
     h = h.replace(/(<button class="n42c[^"]*"[^>]*?) role="listitem"/g, "$1").replace('<div class="n42t" role="list">', '<div class="n42t">');
     /* no font is fetched from fonts.gstatic.com on this page: its preconnect goes */
     h = h.replace('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n', "").replace('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', "");
+    /* performance (trace, 20 Dec): the 3D emblem below the fold was built during page load (its geometry ~230 ms in a
+       microtask, its first render ~470 ms of GPU commit) because "near" reached 120% of a screen beyond the viewport;
+       it now starts as its section comes into view (the reader still pausing first), the flat emblem shown until then */
+    must('new IntersectionObserver(function (es) { nearK = es[0].isIntersecting; arm(); }, { rootMargin: "120% 0px" }).observe(host);',
+      'new IntersectionObserver(function (es) { nearK = es[0].isIntersecting; arm(); }, { rootMargin: "0px 0px 15% 0px" }).observe(host);');
     /* P0: one active selection in the enquiry */
     must('</body>', `<script>${selJs(he)}</script>\n</body>`);
     h = menu73(h, he);
