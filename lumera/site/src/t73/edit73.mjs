@@ -58,6 +58,19 @@ const HE = [
   ["סביב פרק היד, ממש מתחת לעצם", "סביב פרק היד, ממש מעל העצם, בצד כף היד"],
   /* face-up size: the two models in the guide disagreed; where they differ the prose no longer gives a figure */
   ["גדול בכ־8%", "גדול במעט"], ["אובל מציג כ־4% יותר שטח", "אובל מציג מעט יותר שטח"], ["בכ־15–20%", "במידה ניכרת"],
+  /* approved editorial round (Dec 2026) */
+  ["תכשיט צריך להרגיש טוב כמו שהוא נראה.", "תכשיט צריך להיות יפה למראה ונעים לענידה."],
+  ["שרשרת עדינה מזהב לבן 18K, עם חתימת SILAVU", "צמיד שרשרת עדין מזהב לבן 18K, עם חתימת SILAVU"],
+  ["טבעת נצח מזהב ורוד 18K של ספירים ורודים", "טבעת נצח מזהב ורוד 18K, משובצת ספירים ורודים"],
+  ["ועגילים של יהלומים בזהב 18K", "ועגילים משובצי יהלומים בזהב 18K"],
+  ["העיצוב שלכם נחתם בתוך קישור.", "העיצוב שלכם נשמר בקישור."], ["ויוכל לקבוע פגישה פרטית איתו.", "ויוכל לקבוע פגישה פרטית כדי לראות אותו."],
+  ["שריינו את התכשיט", "לפרטים על התכשיט"],
+  ["לגלות את הקולקציה", "גלו את הקולקציה"], ["לגלות את התכשיטים", "גלו את התכשיטים"],
+  ["צמיד השורה של הבית", "צמיד הטניס של הבית"], ["שיקול שכדאי לשקול", "עניין שכדאי לשקול"], ["באיזה תכשיט היהלום יחיה?", "באיזה תכשיט ישובץ היהלום?"],
+  ["יהלומי בגט, ושלושה יהלומים עגולים בין כל אחד.", "יהלומי בגט, ובין כל שניים מהם שלושה יהלומים עגולים."],
+  ["יהלומי בגט, שלושה יהלומי בריליאנט עגולים בין כל אחד", "יהלומי בגט, ובין כל שניים מהם שלושה יהלומי בריליאנט עגולים"],
+  ["תכשיטי יהלומים וצמידים בעיצוב אישי, מעוצבים סביבכם ומוגמרים בעבודת יד.", "תכשיטי יהלומים בעיצוב אישי ובגימור עבודת יד."],
+  ["אשמח לפנות לגבי VOW:", "אשמח לקבל פרטים על VOW:"], ["הסדנה: טבעת ICON", "הסטודיו: טבעת ICON"],
 ];
 const HE_RX = [
   [/(?<![א-ת])מרקיז(?![א-תה])/g, "מרקיזה"], [/(?<![א-ת])וודאו(?![א-ת])/g, "ודאו"],
@@ -93,6 +106,37 @@ export function editText(s, { he = false, html = false, cert = false } = {}) {
   if (html && cert) s = s.replace(CERT[0], CERT[1]);
   if (html) s = textNodes(s, (t) => { for (const [re, to] of UNIT) t = t.replace(re, to); return t; });
   return s;
+}
+/* approved English wording, applied after the American-English pass (so the strings are the ones a reader sees) */
+const EN_POST = [
+  ["The photograph is drawn on here, on your device. It is not uploaded.", "Your photo stays on your device. Nothing is uploaded."],
+  ["Double-tap a stone to go close", "Double-tap a stone for a closer look"],
+  ["and a specialist answers about your design.", "and a specialist will reply about your design."],
+  ["watch your bracelet drawn in three dimensions as you choose", "watch your bracelet take shape in 3D as you choose"],
+  ["A line of diamonds designed to her wrist", "A line of diamonds made for her wrist"],
+  ["The knuckle decides the way on.", "Your ring should slide comfortably over your knuckle."],
+  ["Are fake GIA reports a thing?", "Do fake GIA reports exist?"],
+  ["in an ultrasonic?", "in an ultrasonic cleaner?"], ["avoid ultrasonic and steam.", "avoid ultrasonic and steam cleaners."],
+  ["Excellent cut makes middling color and clarity look good; poor cut dulls", "An excellent cut makes middling color and clarity look good; a poor cut dulls"],
+  ["away from the basin’s drain", "away from the sink drain"], ["by the bed or the basin, away from the drain", "by the bed or the sink, away from the drain"],
+  ["Made by hand by skilled craftsmen", "Handcrafted by skilled artisans"], ["skilled craftsmen in Dubai", "skilled artisans in Dubai"],
+  ["with three round diamonds between each.", "with three round diamonds between each pair."],
+  ["three round brilliants between each\"", "three round brilliants between each pair\""], ["three round brilliants between each<", "three round brilliants between each pair<"],
+  /* the button opens a general inquiry about the piece, nothing is reserved */
+  ["Reserve this piece", "Inquire about this piece"],
+  /* measurements are illustrative estimates, no unverified spread is quoted */
+  ["Real stones vary with their proportions, often by 5–10%.", "These are illustrative estimates; actual dimensions vary with each stone’s proportions and cut."],
+  ["real stones vary with their proportions, often by 5–10%.", "these are illustrative estimates, and actual dimensions vary with each stone’s proportions and cut."],
+];
+const RX_POST = [[/אבנים אמיתיות משתנות לפי הפרופורציות שלהן, לא פעם ב[־-](?:<bdi>)?5–10%(?:<\/bdi>)?\./g, "אלה הערכות להמחשה בלבד; המידות בפועל משתנות לפי הפרופורציות והליטוש של כל אבן."]];
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+export function postDir(dir) {
+  let n = 0; if (!fs.existsSync(dir)) return 0;
+  for (const f of walk(dir)) { if (!/\.(html|js)$/.test(f)) continue; const a = fs.readFileSync(f, "utf8"); let b = a;
+    for (const [x, y] of EN_POST) if (b.includes(x)) b = b.split(x).join(y);
+    for (const [re, to] of RX_POST) b = b.replace(re, to);
+    if (a !== b) { fs.writeFileSync(f, b); n++; } }
+  return n;
 }
 export function editDir(dir) {
   let n = 0; if (!fs.existsSync(dir)) return 0;
