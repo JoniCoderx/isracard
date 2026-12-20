@@ -60,7 +60,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
      - videos under the open panel are paused and resumed, so the blur never has to be redrawn every frame;
      - phone menu: the footer's own social icons as one quiet row under the button, when the screen is tall enough. */
   if (h.includes('id="n69"') && !h.includes("pol73")) h = h.replace("</body>", `<style id="pol73">html body :where(h2,h3,h4,figcaption,dd,.ppnote):not(:where(#hero *)){text-wrap:balance}
-html body :where(p:not(.ppnote),li):not(:where(#hero *)){text-wrap:pretty}
 @media (min-width:900px){
 html body .n69{background:#000;border-radius:0 0 16px 16px;border-bottom:0;box-shadow:none}
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){html body .n69{background:rgba(0,0,0,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}}
@@ -74,7 +73,7 @@ html body #menu .m73soc a.soon{color:rgba(244,239,230,.3)}
 html body #menu .m73soc a:active{color:#e5d3ad}
 html body #menu .m73soc a:focus-visible{outline:1px solid #e9cf98;outline-offset:-8px;border-radius:50%}
 html body #menu .m73soc svg{width:18px;height:18px;fill:currentColor}}
-@media (max-width:899px) and (min-height:700px){html body #menu .m73soc{display:flex}}</style>
+@media (max-width:899px) and (min-height:650px){html body #menu .m73soc{display:flex}}</style>
 <script id="pol73js">(function(){var h=document.documentElement,p=document.getElementById("n69"),hd=document.querySelector("header");
 function edge(){if(!hd||innerWidth<900)return;var b=Math.round(hd.getBoundingClientRect().bottom);if(b>40&&b<200)h.style.setProperty("--hh",b+"px")}
 var held=[],on=0;function under(v){var r=v.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
