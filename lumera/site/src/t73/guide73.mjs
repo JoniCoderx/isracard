@@ -145,8 +145,14 @@ function diamonds(h, R, he, A) {
   const rows = [...tbl[1].matchAll(/<tr><th scope="row"><a href="[^"]*diamonds\/([\w-]+)\/">([^<]+)<\/a><\/th>((?:<td>[\s\S]*?<\/td>)+)<\/tr>/g)].map(m => {
     const td = [...m[3].matchAll(/<td>([\s\S]*?)<\/td>/g)].map(x => x[1].replace(/<[^>]+>/g, "").trim());
     const key = m[1] === "emerald-cut" ? "emerald" : m[1]; const pct = +(td[2].match(/(\d+)%/) || [0, 0])[1];
-    return { key, slug: m[1], name: m[2], fam: td[0], lw: td[1], area: td[2], bow: td[3], pct }; });
+    return { key, slug: m[1], name: m[2], fam: td[0], lw: td[1], area: td[2], bow: td[3], pct, raw: m[0] }; });
   if (rows.length !== 12 || rows.some(r => !r.pct)) throw new Error("guide73: shape table rows " + rows.length);
+  /* one size model for the whole guide (owner, 20 Dec: the Library and the calculators gave different figures). These
+     are the calculators' own: typical one-carat length × width and each outline's fill, js/dtools-data.js dims(k, 1). */
+  const MODEL = { round: [33, 100], oval: [34, 104], emerald: [34, 101], radiant: [33, 100], cushion: [28, 85], princess: [30, 91], pear: [34, 101], marquise: [35, 105], asscher: [28, 84], heart: [30, 90], baguette: [36, 110], trillion: [32, 96] };
+  rows.forEach(r => { const m = MODEL[r.key]; if (!m) throw new Error("guide73: no size for " + r.key); r.pct = m[1]; const old = r.area; r.area = r.area.replace(/≈\s*\d+/, "≈ " + m[0]).replace(/\d+%/, m[1] + "%");
+    /* and in the table itself */
+    if (old !== r.area) { const row = r.raw.split(old).join(r.area); if (row === r.raw || h.split(r.raw).length !== 2) throw new Error("guide73: table row " + r.key); h = h.replace(r.raw, row); } });
   const ix = {}; for (const m of h.matchAll(/<a href="[^"]*diamonds\/([\w-]+)\/"><img[^>]*><span class="dl-ix-n">[^<]*<\/span><span class="dl-ix-d">([^<]*)<\/span>/g)) ix[m[1] === "emerald-cut" ? "emerald" : m[1]] = m[2];
   const data = Object.fromEntries(rows.map(r => [r.key, { n: r.name, f: r.fam, lw: r.lw, a: r.area, b: r.bow, d: ix[r.key] || "", u: r.slug }]));
   /* the chosen shape, in words (beside the viewer) */
