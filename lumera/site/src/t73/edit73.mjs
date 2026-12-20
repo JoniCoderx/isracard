@@ -37,7 +37,7 @@ const HE = [
   ["רומנטי ווינטג',", "רומנטי ובעל אופי וינטג׳,"], ["רומנטי ווינטג׳,", "רומנטי ובעל אופי וינטג׳,"],
   /* one name for one thing */
   ["טבעת חצי איטרניטי", "טבעת חצי נצח"], ["טבעות איטרניטי", "טבעות נצח"], ["טבעת איטרניטי", "טבעת נצח"], ["ספירים פנטזיה", "ספירי פנסי"], ["בצבעי פנטזיה", "בצבעי פנסי"], ["לתיאום צפייה פרטית", "לתיאום פגישה פרטית"],
-  ["בבונה הצמידים", "במעצב הצמידים"], ["מוצג בבונה", "מוצג במעצב"], ["לראות אותו בבונה", "לראות אותו במעצב"], ["זהב אדום", "זהב ורוד"], ["אובאלי", "אובל"], ["באגט", "בגט"], ["טריליאן", "טריליון"],
+  ["בבונה הצמידים", "במעצב הצמידים"], ["מוצג בבונה", "ההדמיה מוצגת"], ["לראות אותו בבונה", "לראות אותו במעצב"], ["זהב אדום", "זהב ורוד"], ["אובאלי", "אובל"], ["באגט", "בגט"], ["טריליאן", "טריליון"],
   ["עגול בריליאנט", "בריליאנט עגול"], ["מחיר לפי פנייה", "מחיר לפי בקשה"], ["פנייה על העיצוב שלי", "פנייה לגבי העיצוב שלי"], ["פנייה על התכשיט", "פנייה לגבי התכשיט"],
   ["השאירו אימייל ואישור יחזור אליכם מיד.", "השאירו אימייל, ואישור יישלח אליכם מיד."], ["חתימת SILAVU משורטטת בחול המדבר", "חתימת SILAVU מצוירת בחול המדבר"],
   ["יחס אורך-רוחב", "יחס אורך לרוחב"], ["בתלת-ממד", "בתלת־ממד"], ["משתים-עשרה", "משתים־עשרה"], ["מידות ב- 1.00", "מידות ב־1.00"],
@@ -45,6 +45,19 @@ const HE = [
   ["בחרו את האבנים, הקראט, המידה והמתכת", "בחרו את צורת האבנים, את גודלן ואת המתכת"], ["אתם בוחרים את החיתוך, את הקראטים ואת המתכת", "אתם בוחרים את צורת האבנים, את גודלן ואת המתכת"],
   /* SILAVU offers natural and lab-grown diamonds (owner): the note said it sells none */
   ["הערת שקיפות: <bdi>SILAVU</bdi> אינו מוכר יהלומי מעבדה. העמוד הוא מידע בלבד", "הערת שקיפות: העמוד הוא מידע בלבד"],
+  /* final consistency pass (owner, 20 Dec) */
+  /* ring resizing: one neutral line, no promise either way */
+  ["ניקוי, בדיקות ושינוי מידה", "ניקוי ובדיקות"],
+  ["העמוד מתאר נוהג מקובל, לשם מידע בלבד; <bdi>SILAVU</bdi> אינה מציעה שירות שינוי מידה.", "העמוד מתאר נוהג מקובל, לשם מידע בלבד. לבירור בנוגע למידות טבעות והתאמתן, ניתן לפנות לשירות האישי שלנו."],
+  ["העמוד מתאר נוהג מקובל, לשם מידע בלבד; <bdi>SILAVU</bdi> אינו מציע שירות שינוי מידה.", "העמוד מתאר נוהג מקובל, לשם מידע בלבד. לבירור בנוגע למידות טבעות והתאמתן, ניתן לפנות לשירות האישי שלנו."],
+  /* cut (ליטוש) is the stone's facet design and make; polish (פוליש) is the finish of its facet surfaces (GIA). "חיתוך" stays for cutting metal */
+  ["בחיתוך רדיאנט", "בליטוש רדיאנט"], ["חיתוך האמרלד", "ליטוש האמרלד"], ["חיתוך המדרגות", "ליטוש המדרגות"], ["בחיתוך אמרלד", "בליטוש אמרלד"], ["חיתוך אמרלד פותח", "ליטוש אמרלד פותח"],
+  ["ועל החיתוך כדי לזהור", "ועל הליטוש כדי לזהור"], ["ולכן החיתוך צריך לאזן", "ולכן הליטוש צריך לאזן"], ["בחיתוך מדרגות", "בליטוש מדרגות"], ["החיתוך עוסק בצבע", "הליטוש עוסק בצבע"],
+  ["ובחיתוך קבושון", "ובליטוש קבושון"], ["את החיתוך ואת הצבע", "את הליטוש ואת הצבע"], ["בחיתוך בגט", "בליטוש בגט"],
+  /* one way to measure the wrist, as the sizing guide defines it (the builder said "below the bone") */
+  ["סביב פרק היד, ממש מתחת לעצם", "סביב פרק היד, ממש מעל העצם, בצד כף היד"],
+  /* face-up size: the two models in the guide disagreed; where they differ the prose no longer gives a figure */
+  ["גדול בכ־8%", "גדול במעט"], ["אובל מציג כ־4% יותר שטח", "אובל מציג מעט יותר שטח"], ["בכ־15–20%", "במידה ניכרת"],
 ];
 const HE_RX = [
   [/(?<![א-ת])מרקיז(?![א-תה])/g, "מרקיזה"], [/(?<![א-ת])וודאו(?![א-ת])/g, "ודאו"],
@@ -52,6 +65,11 @@ const HE_RX = [
   [/([א-ת])\\?"([א-ת])(?![א-ת]*=)/g, "$1״$2"], [/([א-ת])&quot;([א-ת])/g, "$1״$2"], [/(?<![A-Za-z0-9])([בכלמהושׁ]{1,2})[-\u2011](?=[A-Za-z0-9]|<bdi)/g, "$1־"], [/„([^“”"<>]{1,80})[“”]/g, "״$1״"],
 ];
 const EN = [
+  ["Cleaning, checks and resizing", "Cleaning and checks"],
+  ["this page describes common practice for information only; SILAVU does not offer ring resizing.", "this page describes common practice, for information only. For ring sizing and adjustment inquiries, please contact our private concierge."],
+  ["around your wrist just below the wrist bone", "around your wrist just above the wrist bone, on the hand side"],
+  ["about 8% larger", "slightly larger"], ["roughly 8% larger", "slightly larger"], ["an oval shows about 4% more surface", "an oval shows slightly more surface"], ["the oval shows about 4% more surface", "the oval shows slightly more surface"],
+  ["roughly 15–20% smaller", "noticeably smaller"],
   ["A note of transparency: SILAVU does not sell lab-grown diamonds. This page is information only", "A note of transparency: this page is information only"],
   ["Choose the stones, the carat, the size and the metal", "Choose the diamond shape, the stone size and the metal"], ["you choose the cut, the carats and the metal", "you choose the diamond shape, the stone size and the metal"],
 ];
@@ -62,7 +80,7 @@ const HE_PAGE = [
   [/placeholder="\+971 · \+972 · email"/g, 'placeholder="+971 · +972 · אימייל"'],
 ];
 /* in running text only (never inside a tag or a script): straight quotes around a Hebrew word, a straight geresh after a Hebrew letter */
-const HE_TEXT = [[/"([א-ת][^"]{0,40})"/g, "״$1״"], [/([א-ת])'(?=[א-ת\s,.;:)?!]|$)/g, "$1׳"]];
+const HE_TEXT = [[/(\d)\s?mm(?![\w²³\/])/g, "$1 מ״מ"], [/(\d)\s?cm(?![\w²³\/])/g, "$1 ס״מ"], [/^(\s*)mm(\s*)$/, "$1מ״מ$2"], [/^(\s*)cm(\s*)$/, "$1ס״מ$2"], [/g\/cm³/g, "גרם/סמ״ק"], [/"([א-ת][^"]{0,40})"/g, "״$1״"], [/([א-ת])'(?=[א-ת\s,.;:)?!]|$)/g, "$1׳"]];
 const textNodes = (h, fn) => h.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<[^>]+>)/).map((x, i) => i % 2 ? x : fn(x)).join("");
 /* a number is never left at the end of a line without its unit (running text of every page) */
 const UNIT = [[/(\d) (mm²|mm|cm|ct|carats?|karat|grams?)(?![\w-])/g, "$1\u00a0$2"], [/(\d) (מ״מ|ס״מ|ק״מ|קראט|גרם)/g, "$1\u00a0$2"]];
