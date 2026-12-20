@@ -24,6 +24,24 @@ new MutationObserver(function(ms){if(busy)return;busy=1;ms.forEach(function(m){i
     [/(jewellery\/" data-img=")([^"]*?)models\/necklace-900\.jpg(" class="all")/g, "$2img/m73-all-900.jpg$3"],
   ];
   for (const [re, by] of R) h = h.replace(re, "$1" + by);
+  /* the phone menu's "Jewellery" list (owner, 20 Dec: the pill chips looked crowded): a calm two-column list in the
+     language of the rows beneath it; the guide keeps its one row below ("The Guide"), not a second link here */
+  if (h.includes('id="n69mp"') && !h.includes("m73mm")) {
+    h = h.replace(/(<div class="n69mp" id="n69mp">[\s\S]*?)<a href="[^"]*guide73\/(?:he\/)?"[^>]*>[^<]*<\/a>([\s\S]*?<\/div><\/div>)/, "$1$2");
+    h = h.replace("</head>", `<style id="m73mm">@media (max-width:899px){
+html body #menu .n69mp{padding:4px 0 18px!important}
+html body #menu .n69mk{margin:18px 0 4px!important;font-size:.6rem!important;letter-spacing:.3em!important;color:#cdb68a!important}
+html[data-ns] body #menu .n69mk{letter-spacing:0!important;font-size:.78rem!important}
+html body #menu .n69ml{display:grid!important;grid-template-columns:1fr 1fr!important;column-gap:28px!important;row-gap:0!important}
+html body #menu .n69ml a{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px;min-height:48px!important;height:auto!important;padding:0!important;margin:0!important;border:0!important;border-bottom:1px solid rgba(244,239,230,.1)!important;border-radius:0!important;background:none!important;box-shadow:none!important;width:auto!important;color:#f3ede2!important;font:400 .74rem/1.25 Jost,sans-serif!important;letter-spacing:.18em!important;text-transform:uppercase!important;white-space:normal!important;text-align:start!important}
+html[data-ns] body #menu .n69ml a{letter-spacing:0!important;font-size:.98rem!important;text-transform:none!important}
+html body #menu .n69ml a::after{flex:none;margin:0!important;opacity:.7}
+html body #menu .n69ml a.all{grid-column:1 / -1;color:#e5d3ad!important;border-bottom:0!important;margin-top:6px!important}
+html body #menu .n69ml a:active{transform:none!important;opacity:.7}
+html body #menu .n69ml a[href*="guide73"]{display:none!important}
+html body #menu .n69mp .n69ml:last-child{grid-template-columns:1fr!important}
+html body #menu .n69ml a:focus-visible{outline:1px solid #e9cf98;outline-offset:3px}}</style></head>`);
+  }
   if (h.includes('id="n69"') && !h.includes("m73js")) h = h.replace("</body>", `<script id="m73js">(function(){var h=document.documentElement,p=document.getElementById("n69");if(!p)return;var t=document.querySelector(".n69t"),first=p.querySelector(".n69g a"),was=h.classList.contains("n69open");
 new MutationObserver(function(){var o=h.classList.contains("n69open");if(o&&!was&&first){var r=function(){var m=first.getAttribute("data-img");[].forEach.call(p.querySelectorAll(".n69pic img.on"),function(i){if(m&&i.getAttribute("src")!==m)i.setAttribute("src",m)});first.dispatchEvent(new FocusEvent("focus"));var c=p.querySelector(".n69pic figcaption span"),n=first.querySelector(".n69n");if(c&&n&&c.textContent!==n.textContent)c.textContent=n.textContent};r();setTimeout(r,120);setTimeout(r,400)}was=o}).observe(h,{attributes:true,attributeFilter:["class"]});
 p.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="#build"]');if(!a)return;h.classList.remove("n69open");if(t)t.setAttribute("aria-expanded","false")},true);
