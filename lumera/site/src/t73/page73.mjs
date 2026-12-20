@@ -259,7 +259,7 @@ export async function post73({ outDir, root }) {
   for (const f of ["index.html", "he/index.html"]) { const fp = path.join(outDir, SUB, f); if (fs.existsSync(fp)) { const a = fs.readFileSync(fp, "utf8"), cm = a.match(/href="test73\/(site73\.[0-9a-f]+\.css)"/), full = cm && fs.existsSync(path.join(outDir, SUB, cm[1])) ? fs.readFileSync(path.join(outDir, SUB, cm[1]), "utf8") : "", b = full ? lean73(a, full) : a; fs.writeFileSync(fp, b); console.log(`test73: ${f} first-screen CSS ${a.length} -> ${b.length} bytes`); } }
   const { buildGuide73 } = await import("./guide73.mjs"); buildGuide73({ outDir, root });
   /* American English across test73 and guide73 (words only; URLs and identifiers untouched) */
-  { const { editDir } = await import("./edit73.mjs"); console.log(`test73: editorial corrections in ${editDir(path.join(outDir, SUB))} files of test73, ${editDir(path.join(outDir, "guide73"))} of guide73`); }
+  { const { editDir } = await import("./edit73.mjs"); console.log(`test73: editorial corrections in ${editDir(path.join(outDir, SUB))} files of test73, ${editDir(path.join(outDir, "guide73"))} of guide73, ${editDir(path.join(outDir, "d73"))} of the builder`); }
   { const { usDir } = await import("./us73.mjs"); console.log(`test73: American English in ${usDir(path.join(outDir, SUB))} files of test73, ${usDir(path.join(outDir, "guide73"))} of guide73`); }
 }
 
