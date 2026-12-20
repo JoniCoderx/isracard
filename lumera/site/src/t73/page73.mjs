@@ -107,6 +107,25 @@ export async function preview73({ hEn, hHe, outDir, root }) {
        it now starts as its section comes into view (the reader still pausing first), the flat emblem shown until then */
     must('new IntersectionObserver(function (es) { nearK = es[0].isIntersecting; arm(); }, { rootMargin: "120% 0px" }).observe(host);',
       'new IntersectionObserver(function (es) { nearK = es[0].isIntersecting; arm(); }, { rootMargin: "0px 0px 15% 0px" }).observe(host);');
+    /* smoothness (scroll profile, 20 Dec): the campaign carousel forced layout three times a frame (scrollLeft write,
+       then offsetLeft and 16 getBoundingClientRect reads) while on screen; positions only change on resize, so after its
+       entrance (2.5 s) they are measured once and reused. Same centres, same motion. */
+    must('function span() { return clones[0].offsetLeft - cards[0].offsetLeft; }',
+      'var span73 = 0, geo73 = null, on73 = 0, pos73 = -1; addEventListener("resize", function () { span73 = 0; geo73 = null; }); track.addEventListener("scroll", function () { pos73 = track.scrollLeft; }, { passive: true });\n  function span() { return span73 || (span73 = clones[0].offsetLeft - cards[0].offsetLeft); }');
+    must('if (px) { carry -= px; track.scrollLeft += px; } }', 'if (px) { carry -= px; if (pos73 < 0) pos73 = track.scrollLeft; pos73 += px; track.scrollLeft = pos73; } }');
+    must('var s = span(); if (s > 0 && track.scrollLeft >= s) track.scrollLeft -= s; else if (track.scrollLeft <= 0 && held) track.scrollLeft += s;',
+      'var s = span(), x73 = pos73 >= 0 ? pos73 : track.scrollLeft; if (s > 0 && x73 >= s) { pos73 = x73 - s; track.scrollLeft = pos73; } else if (x73 <= 0 && held) { pos73 = x73 + s; track.scrollLeft = pos73; }');
+    must('var rs = all.map(function (c) { return c.getBoundingClientRect(); });',
+      'var now73 = performance.now(); if (!on73) on73 = now73; var sl73 = pos73 >= 0 ? pos73 : track.scrollLeft, rs;\n    if (geo73 && now73 - on73 > 2500) rs = geo73.map(function (g) { var l = g[0] - sl73; return { left: l, right: l + g[1], width: g[1] }; });\n    else { rs = all.map(function (c) { return c.getBoundingClientRect(); }); if (now73 - on73 > 2500) geo73 = rs.map(function (r) { return [r.left + sl73, r.width]; }); }');
+    /* the 3D emblem's first appearance: built in three steps with breaks between them (geometry; renderer and light;
+       shaders compiled off the main thread where the browser can), its canvas shown only when it can draw at once */
+    must('geo.center(); var S = 1 / 1000; geo.scale(S, S, S); geo.computeVertexNormals();',
+      'geo.center(); var S = 1 / 1000; geo.scale(S, S, S); geo.computeVertexNormals();\n    setTimeout(function () {');
+    must('var pm = new T.PMREMGenerator(r); scene.environment = pm.fromScene(studio, .02).texture; pm.dispose();\n    var gold = new T.MeshStandardMaterial({ color: 0xebe7df',
+      'setTimeout(function () {\n    var pm = new T.PMREMGenerator(r); scene.environment = pm.fromScene(studio, .02).texture; pm.dispose();\n    var gold = new T.MeshStandardMaterial({ color: 0xebe7df');
+    must('host.classList.add("gl"); host.insertBefore(cv, host.firstChild);', 'var show73 = function () { host.classList.add("gl"); host.insertBefore(cv, host.firstChild); size(); go(); };');
+    must('new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { size(); last = 0; go(); } }).observe(host);\n    go();\n  }',
+      'new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis && cv.parentNode) { size(); last = 0; go(); } }).observe(host);\n    setTimeout(function () { if (r.compileAsync) r.compileAsync(scene, cam).then(show73, show73); else show73(); }, 0);\n    }, 0); }, 0);\n  }');
     /* P0: one active selection in the enquiry */
     must('</body>', `<script>${selJs(he)}</script>\n</body>`);
     h = menu73(h, he);
@@ -230,6 +249,9 @@ export async function post73({ outDir, root }) {
       if (f.endsWith(".html")) { x = menu73(x, /^he[\\/]/.test(rel)); x = x.split("?for=viewing&piece=").join("?for=piece&piece=").split("?for=viewing&amp;piece=").join("?for=piece&amp;piece="); x = shop73(x, rel.replace(/\\/g, "/"), /^he[\\/]/.test(rel)); } fs.writeFileSync(dst, x); }
     else fs.copyFileSync(f, dst); n++; }
   console.log(`test73: ${n} files of the pages around the home, as test73's own`);
+  /* first render (LCP investigation, 20 Dec): the home's inline first-screen CSS loses what cannot render before the full
+     stylesheet arrives, and the knot mask is written with only the escapes it needs; the picture is unchanged */
+  for (const f of ["index.html", "he/index.html"]) { const fp = path.join(outDir, SUB, f); if (fs.existsSync(fp)) { const a = fs.readFileSync(fp, "utf8"), cm = a.match(/href="test73\/(site73\.[0-9a-f]+\.css)"/), full = cm && fs.existsSync(path.join(outDir, SUB, cm[1])) ? fs.readFileSync(path.join(outDir, SUB, cm[1]), "utf8") : "", b = full ? lean73(a, full) : a; fs.writeFileSync(fp, b); console.log(`test73: ${f} first-screen CSS ${a.length} -> ${b.length} bytes`); } }
   const { buildGuide73 } = await import("./guide73.mjs"); buildGuide73({ outDir, root });
 }
 
@@ -271,4 +293,22 @@ function run(){if(g){var n=[].filter.call(g.children,function(k){return getCompu
 run();if(g)new MutationObserver(run).observe(g,{subtree:true,attributes:true,attributeFilter:["style","class","hidden"]});addEventListener("popstate",run);document.addEventListener("click",function(){setTimeout(run,60)});})();</script>\n</body>`);
   }
   return x;
+}
+
+/* the inline first-screen CSS: rules whose every selector names only elements placed after the full stylesheet's link
+   (those render only once it has loaded, and it holds every rule) go; data-URI SVGs keep only the escapes CSS needs */
+function lean73(h, full) {
+  const N = x => x.replace(/\s+/g, ""), F = N(full);
+  const b = h.indexOf("<body"), l = h.search(/<link rel="stylesheet" href="test73\/site73\.[0-9a-f]+\.css">/); if (b < 0 || l < 0) return h;
+  const before = new Set([...h.slice(0, l).matchAll(/\sid="([^"]+)"/g)].map(m => m[1])), after = new Set([...h.slice(l).matchAll(/\sid="([^"]+)"/g)].map(m => m[1]).filter(x => !before.has(x)));
+  const late = sel => sel.split(",").every(p => { const ids = [...p.matchAll(/#([A-Za-z][\w-]*)/g)].map(m => m[1]); return ids.length && ids.every(i => after.has(i)); });
+  const split = c => { const out = []; let d = 0, st = 0, q = ""; for (let i = 0; i < c.length; i++) { const ch = c[i];
+    if (q) { if (ch === q && c[i - 1] !== "\\") q = ""; continue; } if (ch === '"' || ch === "'") { q = ch; continue; }
+    if (ch === "{") d++; else if (ch === "}") { d--; if (!d) { out.push(c.slice(st, i + 1)); st = i + 1; } } } if (st < c.length) out.push(c.slice(st)); return out; };
+  const prune = c => split(c).map(r => { const k = r.indexOf("{"); if (k < 0) return r; const sel = r.slice(0, k).trim();
+    if (/^@media/.test(sel)) { const inner = prune(r.slice(k + 1, -1)); return inner.trim() ? r.slice(0, k + 1) + inner + "}" : ""; }
+    if (sel.startsWith("@")) return r; return late(sel) && F.includes(N(r)) ? "" : r; }).join("");
+  const svg = u => { let x; try { x = decodeURIComponent(u); } catch (e) { return null; } return x.replace(/%/g, "%25").replace(/#/g, "%23").replace(/</g, "%3C").replace(/>/g, "%3E").replace(/"/g, "'").replace(/\s+/g, " "); };
+  const head = h.slice(0, b).replace(/<style>([\s\S]*?)<\/style>/g, (m, c) => "<style>" + prune(c).replace(/url\("data:image\/svg\+xml;utf8,([^"]*)"\)/g, (mm, u) => { const v = svg(u); return v && v.length < u.length ? 'url("data:image/svg+xml;utf8,' + v + '")' : mm; }) + "</style>");
+  return head + h.slice(b);
 }
