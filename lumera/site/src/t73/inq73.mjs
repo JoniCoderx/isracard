@@ -44,10 +44,10 @@ export function inqS1(s) {
 }
 
 export const inqBody = () => `<script id="inq73js">(function(){
-var M=${J(MAP)},S=sessionStorage,he=function(){return document.documentElement.getAttribute("data-lang")==="he"},T=function(a){return a?(he()?a[1]:a[0]):""};
+var M=${J(MAP)},S=sessionStorage,he=function(){return document.documentElement.getAttribute("data-lang")==="he"},T=function(a){return a?(he()?a[1]:(window.__dict73&&window.__dict73[a[0]])||a[0]):""};
 function get(k){try{return JSON.parse(S.getItem(k)||"null")}catch(e){return null}}
 function ctx(){return get("silavu-ctx73")||{}}function setCtx(c){try{S.setItem("silavu-ctx73",JSON.stringify(c))}catch(e){}paint()}
-var root=location.origin+location.pathname.replace(/(test73\\/)(he\\/)?.*$/,"$1$2"),home=root;
+var root=location.origin+location.pathname.replace(/(test73\\/)(he\\/|ar\\/)?.*$/,"$1$2"),home=root;
 function shown(){var b=document.getElementById("csel");return !!b&&!b.hidden}
 function sel(){var t=document.getElementById("cselTxt");if(shown()&&t&&/^VOW/.test(t.textContent))return{k:"vow"};var s=get("silavu-sel");return s&&shown()?s:null}
 function idOf(s){for(var k in M)if((s.r&&M[k].r===s.r)||M[k].p===s.p)return k;return""}

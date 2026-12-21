@@ -1,0 +1,55 @@
+/* The last pass over the finished pages of test73 and guide73 (21 Dec 2026). Everything here is test73's own and is
+   applied to the written files, so nothing shared with earlier versions is touched:
+   - the language menu and its three addresses (lang73.mjs);
+   - the social channels from one configuration (social73.mjs);
+   - the Collections menu as smoked glass, and the guide's invitation in it (feat73.mjs);
+   - then the Arabic pages are made from the finished English ones (ar73.mjs). */
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { langHead, langCss, LANG_JS } from "./lang73.mjs";
+import { social73, CSS_SOCIAL } from "./social73.mjs";
+import { feat73, CSS_FEAT } from "./feat73.mjs";
+
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+const must = (x, re, to, what) => { if (!re.test(x)) throw new Error("test73 final: " + what); return x.replace(re, to); };
+const min = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n+/g, "");
+
+/* the way from a page's base to the root of the site */
+export const rootOf = (x, file, outDir) => /<base href="/.test(x) ? "" : "../".repeat(path.relative(outDir, path.dirname(file)).split(path.sep).filter(Boolean).length);
+
+/* one page of the site (not the guide): everything but the Arabic */
+export function sitePage(x, { lang, R, js }) {
+  if (/<body[^>]*>\s*<script>location\.replace/.test(x) || !/<header/.test(x)) return x; /* a forwarding page */
+  x = social73(x, lang);
+  x = feat73(x, lang === "he");
+  x = must(x, /<script>window\.__alt69=[\s\S]*?<\/script>/, () => langHead(lang), "language script");
+  x = must(x, /<\/head>/, () => langCss(R) + `<style id="x73css">${min(CSS_SOCIAL + CSS_FEAT)}</style></head>`, "head");
+  x = must(x, /<\/body>/, () => `<script src="${R}test73/${js}" defer></script></body>`, "body");
+  return x;
+}
+/* one page of the guide: the language menu only */
+export function guidePage(x, { lang, R, js }) {
+  if (!/class="g-lang"/.test(x)) return x;
+  x = must(x, /<meta charset="utf-8">/, (m) => m + "\n" + langHead(lang), "guide head");
+  x = must(x, /<\/head>/, () => langCss(R) + "</head>", "guide head end");
+  x = must(x, /<\/body>/, () => `<script src="${R}test73/${js}" defer></script></body>`, "guide body");
+  return x;
+}
+
+export async function final73({ outDir, root }) {
+  const site = path.join(outDir, "test73"), guide = path.join(outDir, "guide73");
+  const js = "lang73." + crypto.createHash("sha1").update(LANG_JS).digest("hex").slice(0, 10) + ".js";
+  fs.writeFileSync(path.join(site, js), LANG_JS);
+  let n = 0, g = 0;
+  for (const f of walk(site)) { if (!f.endsWith(".html") || path.basename(f) === "old.html") continue;
+    const rel = path.relative(site, f).replace(/\\/g, "/"), x = fs.readFileSync(f, "utf8");
+    if (x.includes('id="lg73h"')) continue;
+    const y = sitePage(x, { lang: /^he\//.test(rel) ? "he" : "en", R: rootOf(x, f, outDir), js }); if (y !== x) { fs.writeFileSync(f, y); n++; } }
+  for (const f of walk(guide)) { if (!f.endsWith(".html")) continue;
+    const rel = path.relative(guide, f).replace(/\\/g, "/"), x = fs.readFileSync(f, "utf8");
+    if (x.includes('id="lg73h"')) continue;
+    const y = guidePage(x, { lang: /^he\//.test(rel) ? "he" : "en", R: rootOf(x, f, outDir), js }); if (y !== x) { fs.writeFileSync(f, y); g++; } }
+  console.log(`test73: language menu, social channels and menu refinements in ${n} pages of test73, the language menu in ${g} of guide73`);
+  const { ar73 } = await import("./ar73.mjs"); await ar73({ outDir, root, js });
+}
