@@ -161,13 +161,19 @@ export async function preview73({ hEn, hHe, outDir, root }) {
       'target = reduce ? 1 : span > 0 ? Math.min(1, Math.max(0, (-r.top - off) / span)) : 1; if (phone && !reduce) target = target < .0324 ? target / .0324 * .164 : .164 + (target - .0324) * .836 / .9676;');
     /* the floating "Book a private viewing" steps aside while the same invitation is on screen in the page itself
        (the panther's and VOW's own buttons, the footer's), and returns a moment after it has left */
-    must('</body>', `<script id="fab73js">(function(){var fab=document.getElementById("fab");if(!fab)return;var S='#pan54 .q54go,#pan54 .v68go,#end .f13cta,#enquire .f13cta',off=false,t=0,raf=0;
+    must('</body>', `<script id="fab73js">(function(){var fab=document.getElementById("fab");if(!fab)return;var S='#pan54 .q54go,#pan54 .v68go,#end .f13cta,#enquire .f13cta,#collection .c73ctl',off=false,t=0,raf=0;
 function seen(e){var r=e.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<8||r.top>innerHeight-8)return false;for(var n=e;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){var c=getComputedStyle(n);if(c.display==="none"||c.visibility==="hidden"||+c.opacity<.35)return false}return true}
 function check(){raf=0;var on=[].some.call(document.querySelectorAll(S),seen);if(on){clearTimeout(t);t=0;if(!off){off=true;document.body.classList.add("fab73off")}}else if(off&&!t)t=setTimeout(function(){t=0;off=false;document.body.classList.remove("fab73off")},280)}
 function kick(){if(!raf)raf=requestAnimationFrame(check)}addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);document.addEventListener("transitionend",kick,true);setInterval(function(){if(fab.offsetParent!==null||off)kick()},500);kick()})();</script>\n</body>`);
     /* inquiry integrity: the entry's intent and product are kept and sent (inq73.mjs) */
     must('</head>', inqHead() + '</head>');
     must('</body>', inqBody() + '\n</body>');
+    /* the Collections sky (the house, 21 Dec 2026): half the stars, a smaller and fainter light under the pointer, and
+       no thread or motes drawn after it (less work each frame, not more) */
+    must('S = []; var n = Math.round(W * H / (hover ? 1100 : 1500));', 'S = []; var n = Math.round(W * H / (hover ? 2200 : 3000));');
+    must('var R = 88, best = null, bd = 1e9,', 'var R = 54, best = null, bd = 1e9,');
+    must('a = Math.min(1, s.a * tw + s.lit * .6), r = s.r * (1 + s.lit * .9);', 'a = Math.min(1, s.a * tw + s.lit * .22), r = s.r * (1 + s.lit * .3);');
+    must('if (best && (!tail || (tail.s !== best && Math.hypot(best.x - tail.s.x, best.y - tail.s.y) > 30))) chain.push(', 'if (false) chain.push(');
     h = col73(h, he);
     h = menu73(h, he);
     return h; };

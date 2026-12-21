@@ -19,12 +19,13 @@ const ICON = {
   tennis: ring(14, 12.4, 2.25),
   bangles: `<ellipse cx="22" cy="22" rx="15.500" ry="7.800" transform="rotate(-24 22 22)"/><ellipse cx="22" cy="23.400" rx="12.800" ry="5.400" transform="rotate(-24 22 23.400)"/>`,
 };
-const svg = (k) => `<svg class="c73ic" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" focusable="false">${ICON[k].replace(/(\d)00(?=[^\d.]|$)/g, "$1")}</svg>`;
+const draw = (k, c) => `<svg class="${c}" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" focusable="false">${ICON[k].replace(/(\d)00(?=[^\d.]|$)/g, "$1")}</svg>`;
+const svg = (k) => `<span class="c73iw">${draw(k, "c73ic")}${k === "bangles" ? "" : draw(k, "c73ic c73sh")}</span>`;
 
 const TXT = {
   hD: ["Our signature collections", "קולקציות החתימה שלנו"], hM: ["Collections", "הקולקציות"],
   lD: ["The SILAVU knot takes shape as a bracelet, a ring and a pendant.", "הקשר של <bdi>SILAVU</bdi> מקבל שלוש צורות. צמיד, טבעת ותליון."],
-  lM: ["One knot, reimagined as a bracelet, a ring and a pendant.", "הקשר של <bdi>SILAVU</bdi> מקבל שלוש צורות. צמיד, טבעת ותליון."],
+  lM: ["One signature. Three expressions.<br>Find the piece that feels like you.", "חתימה אחת. שלושה ביטויים.<br>מצאו את התכשיט שמרגיש כמוכם."],
   all: ["View all jewelry", "לכל התכשיטים"],
   prev: ["Previous collection", "הקולקציה הקודמת"], next: ["Next collection", "הקולקציה הבאה"],
   group: ["Collections", "הקולקציות"], of: ["of", "מתוך"],
@@ -77,25 +78,35 @@ paint()})();`;
 
 export const CSS_COL73 = `
 /* ---- test73: the Collections section (21 Dec 2026) ---- */
-@font-face{font-family:"Cormorant 73";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-italic-latin-6f2f5c.woff2) format("woff2");unicode-range:u+0000-00ff,u+2013-2014,u+2018-201d,u+2026}
 html body section#collection.c14col.c15 .c73m,html body section#collection.c14col.c15 .c73ar,html body section#collection.c14col.c15 .c73ctl{display:none}
-html body section#collection.c14col.c15 .c73ic{display:block;width:34px;height:34px;fill:none;stroke:#d9c39a;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;overflow:visible;transition:transform .25s cubic-bezier(.2,.8,.2,1),stroke .25s ease}
+html body section#collection.c14col.c15 .c73iw{position:relative;display:block;width:34px;height:34px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+html body section#collection.c14col.c15 .c73ic{display:block;width:100%;height:100%;fill:none;stroke:#d9c39a;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+/* the passing light: the same drawing in a paler stroke, seen only through a narrow band that crosses it once */
+html body section#collection.c14col.c15 .c73sh{position:absolute;inset:0;stroke:#fff6e2;stroke-width:1.3;opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(105deg,transparent 38%,#000 50%,transparent 62%);mask-image:linear-gradient(105deg,transparent 38%,#000 50%,transparent 62%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:120% 0;mask-position:120% 0}
+html body section#collection.c14col.c15 .c16nav .c16w{transition:color .4s ease}
 html body section#collection.c14col.c15 .c16soon .c73ic{opacity:.5}
 html body section#collection.c14col.c15 .c16nav .c16soon small{position:static!important;inset:auto!important;margin:-6px 0 0!important;transform:none!important}
 html body section#collection.c14col.c15 .c73live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (min-width:1100px){
   html body section#collection.c14col.c15 .c14lead{max-width:21em;margin-top:14px!important;text-wrap:balance}
   html body section#collection.c14col.c15 .c14sym{height:172px!important}
-  html body section#collection.c14col.c15 .c73ic{width:38px;height:38px}
+  html body section#collection.c14col.c15 .c73iw{width:38px;height:38px}
   html body section#collection.c14col.c15 .c16nav .c16it{gap:13px!important;padding-top:4px;padding-bottom:4px}
   html body section#collection.c14col.c15 .c16nav{height:auto!important;min-height:96px;row-gap:18px!important}
-  html body section#collection.c14col.c15 .c16nav .c16ln{display:none!important}
+  /* a hairline that opens from the centre under the name */
+  html body section#collection.c14col.c15 .c16nav .c16ln{display:block!important;position:static!important;inset:auto!important;width:32px!important;height:1px!important;margin:-4px 0 0!important;background:#d9c39a!important;opacity:.9;transform:scaleX(0)!important;transform-origin:50% 50%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  html body section#collection.c14col.c15 a.c16it:focus-visible .c73iw{transform:translateY(-3px) scale(1.06)}
+  html body section#collection.c14col.c15 a.c16it:focus-visible .c16w{color:#fff6e6!important;-webkit-text-fill-color:#fff6e6!important;text-shadow:none!important;transform:none!important}
+  html body section#collection.c14col.c15 a.c16it:focus-visible .c16ln{transform:scaleX(1)!important}
   html body section#collection.c14col.c15 .c15all{align-self:center}
   /* narrower computers: the caption takes more of the card, so the bracelet and the pendant are lifted clear of it */
   html body section#collection.c14col.c15 .c14card:nth-child(1) .c14pic img,html body section#collection.c14col.c15 .c14card:nth-child(3) .c14pic img{margin-top:calc(clamp(0px,(1760px - 100vw) * .09,54px) * -1)}
 }
 @media (min-width:1100px) and (hover:hover) and (pointer:fine){
-  html body section#collection.c14col.c15 a.c16it:hover .c73ic,html body section#collection.c14col.c15 a.c16it:focus-visible .c73ic{transform:translateY(-3px);stroke:#f3e6c8}
+  html body section#collection.c14col.c15 a.c16it:hover .c73iw{transform:translateY(-3px) scale(1.06)}
+  html body section#collection.c14col.c15 a.c16it:hover .c73sh,html body section#collection.c14col.c15 a.c16it:focus-visible .c73sh{opacity:1;-webkit-mask-position:-20% 0;mask-position:-20% 0;transition:-webkit-mask-position .45s ease-in-out,mask-position .45s ease-in-out}
+  html body section#collection.c14col.c15 a.c16it:hover .c16w{color:#fff6e6!important;-webkit-text-fill-color:#fff6e6!important;text-shadow:none!important;transform:none!important}
+  html body section#collection.c14col.c15 a.c16it:hover .c16ln{transform:scaleX(1)!important}
 }
 @media (max-width:1099px){
   html body section#collection.c14col.c15 .c73d{display:none}
@@ -105,11 +116,10 @@ html body section#collection.c14col.c15 .c73live{position:absolute;width:1px;hei
   html body section#collection.c14col.c15 .c14h{grid-column:1!important;grid-row:1!important;order:0!important;margin:0!important;align-self:end;justify-self:start!important;width:auto!important;max-width:none!important;font-size:clamp(21px,6.1vw,26px)!important;line-height:1.15!important;letter-spacing:.2em!important;text-align:start!important}
   html body section#collection.c14col.c15 .c14rule{display:none!important}
   html body section#collection.c14col.c15 .c14lead::first-line{font-size:inherit!important;color:inherit!important;letter-spacing:inherit!important;line-height:inherit!important}
-  html body section#collection.c14col.c15 .c14lead{grid-column:1!important;grid-row:2!important;order:0!important;align-self:start;justify-self:start!important;width:auto!important;margin:12px 0 0!important;padding:0!important;max-width:15.5em;text-align:start!important;font:italic 400 clamp(19px,5.5vw,23px)/1.16 "Cormorant 73","Cormorant Garamond",Georgia,serif!important;letter-spacing:.005em!important;color:#d9c39a!important;text-wrap:balance}
-  html body[data-ns] section#collection.c14col.c15 .c14lead,html[lang="he"] body section#collection.c14col.c15 .c14lead{font:400 clamp(15.5px,4.3vw,17px)/1.55 Heebo,Assistant,system-ui,sans-serif!important;letter-spacing:0!important;max-width:17em}
-  html body section#collection.c14col.c15 .c14sym{grid-column:2!important;grid-row:1 / span 2!important;order:0!important;align-self:center;justify-self:end;width:clamp(96px,27vw,118px)!important;height:clamp(104px,29vw,126px)!important;margin:-8px -14px -8px 0!important;transform:none!important}
-  html[dir="rtl"] body section#collection.c14col.c15 .c14sym{margin:-8px 0 -8px -14px!important}
-  html body section#collection.c14col.c15 .c14sym .c14hint{display:none!important}
+  html body section#collection.c14col.c15 .c14lead{grid-column:1 / -1!important;grid-row:2!important;order:0!important;align-self:start;justify-self:stretch!important;width:auto!important;max-width:none!important;margin:14px 0 0!important;padding:0!important;text-align:start!important;font:400 clamp(15px,4.1vw,16.5px)/1.6 Jost,system-ui,sans-serif!important;font-style:normal!important;letter-spacing:.01em!important;color:rgba(217,195,154,.94)!important;text-wrap:wrap}
+  html[lang="he"] body section#collection.c14col.c15 .c14lead{font:400 clamp(15px,4.1vw,16.5px)/1.65 Heebo,Assistant,system-ui,sans-serif!important;letter-spacing:0!important}
+  /* phones and tablets: no emblem here (it is never built, the flat symbol and the canvas are both absent) */
+  html body section#collection.c14col.c15 .c14sym{display:none!important}
   /* the gallery */
   html body section#collection.c14col.c15 .c14cards{grid-column:1 / -1!important;grid-row:3!important;order:0!important;display:flex!important;gap:12px!important;margin:24px calc(var(--g73) * -1) 0!important;padding:0 var(--g73)!important;width:auto!important;height:auto!important;
     overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g73);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}
@@ -148,8 +158,9 @@ html body section#collection.c14col.c15 .c73live{position:absolute;width:1px;hei
   html body section#collection.c14col.c15 .c16nav{grid-column:1 / -1!important;grid-row:6!important;order:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:10px!important;column-gap:0!important;margin:18px 0 0!important;height:auto!important;align-items:start!important}
   html body section#collection.c14col.c15 .c16nav .c16it{height:auto!important;min-height:86px;padding:10px 2px!important;gap:11px!important;justify-content:flex-start!important}
   html body section#collection.c14col.c15 .c16nav .c16it::before,html body section#collection.c14col.c15 .c16nav .c16it::after,html body section#collection.c14col.c15 .c16nav .c16ln{display:none!important}
-  html body section#collection.c14col.c15 .c16nav .c16w{padding:0!important;font-size:15px!important;letter-spacing:.02em!important;text-transform:none!important;line-height:1.2!important}
-    html body section#collection.c14col.c15 a.c16it:active .c73ic{transform:scale(.95)}
+  html body section#collection.c14col.c15 .c16nav .c16w{padding:0 0 0 .2em!important;font-size:clamp(10.5px,2.9vw,11.5px)!important;letter-spacing:.2em!important;line-height:1.3!important;white-space:nowrap}
+  html[lang="he"] body section#collection.c14col.c15 .c16nav .c16w{padding:0!important;font-size:15px!important;letter-spacing:0!important}
+    html body section#collection.c14col.c15 a.c16it:active .c73iw{transform:scale(.95)}
   /* the catalogue: a thin outlined button */
   html body section#collection.c14col.c15 .c15all{grid-column:1 / -1!important;grid-row:7!important;order:0!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:22px!important;width:auto!important;height:54px!important;margin:26px 20px 2px!important;padding:0 18px!important;border:1px solid rgba(217,195,154,.6)!important;border-radius:999px!important;font-size:11.5px!important;letter-spacing:.3em!important;text-decoration:none!important}
   html body section#collection.c14col.c15 .c15all>i,html body section#collection.c14col.c15 .c15all::before,html body section#collection.c14col.c15 .c15all::after,html body section#collection.c14col.c15 .c15all span::after,html body section#collection.c14col.c15 .c15all span::before{display:none!important}
@@ -175,5 +186,5 @@ html body section#collection.c14col.c15 .c73live{position:absolute;width:1px;hei
   html body section#collection.c14col.c15 .c16nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}
   html body section#collection.c14col.c15 .c15all{max-width:420px;margin-inline:auto!important;width:100%!important}
 }
-@media (prefers-reduced-motion:reduce){html body section#collection.c14col.c15 .c73bar i,html body section#collection.c14col.c15 .c73ic{transition:none}html body section#collection.c14col.c15 .c14cards{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html body section#collection.c14col.c15 .c73bar i,html body section#collection.c14col.c15 .c73iw,html body section#collection.c14col.c15 .c16nav .c16ln{transition:none!important}html body section#collection.c14col.c15 a.c16it:hover .c73iw,html body section#collection.c14col.c15 a.c16it:focus-visible .c73iw{transform:none}html body section#collection.c14col.c15 .c73sh{display:none}html body section#collection.c14col.c15 .c14cards{scroll-behavior:auto}}
 `;
