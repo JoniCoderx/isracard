@@ -77,7 +77,7 @@ paint()})();`;
 
 export const CSS_COL73 = `
 /* ---- test73: the Collections section (21 Dec 2026) ---- */
-@font-face{font-family:"Cormorant 73";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/cormorant-italic-latin-6f2f5c.woff2) format("woff2");unicode-range:u+0000-00ff,u+2013-2014,u+2018-201d,u+2026}
+@font-face{font-family:"Cormorant 73";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-italic-latin-6f2f5c.woff2) format("woff2");unicode-range:u+0000-00ff,u+2013-2014,u+2018-201d,u+2026}
 html body section#collection.c14col.c15 .c73m,html body section#collection.c14col.c15 .c73ar,html body section#collection.c14col.c15 .c73ctl{display:none}
 html body section#collection.c14col.c15 .c73ic{display:block;width:34px;height:34px;fill:none;stroke:#d9c39a;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;overflow:visible;transition:transform .25s cubic-bezier(.2,.8,.2,1),stroke .25s ease}
 html body section#collection.c14col.c15 .c16soon .c73ic{opacity:.5}
