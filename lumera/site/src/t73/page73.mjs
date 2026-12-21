@@ -145,6 +145,13 @@ export async function preview73({ hEn, hHe, outDir, root }) {
        the page's load (that work would land on the first seconds), only once the reader has begun to scroll */
     must('new IntersectionObserver(function (es) { nearK = es[0].isIntersecting; arm(); }, { rootMargin: "0px 0px 15% 0px" }).observe(host);',
       'new IntersectionObserver(function (es) { nearK = es[0].isIntersecting; if (scrollY > 2) arm(); }, { rootMargin: "0px 0px 15% 0px" }).observe(host);');
+    /* the hero's two films (the house, 21 Dec 2026, option B): Desert plays once, then Lumiere. The second film used to
+       be asked for on Desert's "playing" event, which on a real network had already fired before this script ran, so
+       the order depended on a race. Now it is asked for on purpose: in Desert's last five seconds, only when Desert is
+       buffered to its end, is playing on screen and the tab is in front. If Lumiere is not ready when Desert ends,
+       Desert plays again and the crossfade waits for its next ending, as before. */
+    must('a.addEventListener("playing", ask);',
+      'a.addEventListener("timeupdate", function () { if (asked || cur !== 0 || a.paused || document.hidden) return; var d = a.duration; if (!d || !isFinite(d)) return; var r = hero.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight) return;\n    var buf = a.buffered.length ? a.buffered.end(a.buffered.length - 1) : 0; if (d - a.currentTime <= 5 && buf >= d - .3) ask(); });');
     h = col73(h, he);
     h = menu73(h, he);
     return h; };
