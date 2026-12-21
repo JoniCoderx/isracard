@@ -236,7 +236,7 @@ async function arGuide({ outDir, js, rules }) {
   fs.rmSync(dst, { recursive: true, force: true });
   const D = loadDict(["guide"]), Dsite = loadDict(["site"]);
   for (const k in Dsite) if (D[k] == null) D[k] = Dsite[k];
-  const Djs = loadDict(["guide-js", "guide-ui", "site-dyn"]);
+  const Djs = { ...loadDict(["site-dyn"]), ...loadDict(["guide-js", "guide-ui"]) }; /* the guide's own words win over the site's */
   const missing = new Map(), bad = new Set();
   const rt = RUNTIME.replace("__DICT__", () => JSON.stringify(Djs)).replace("__RULES__", () => JSON.stringify([...guideRules(), ...rules]));
   const rtName = "ar73g." + sha(rt) + ".js";
@@ -307,10 +307,10 @@ function guideRules() { const out = []; for (const f of fs.existsSync(DICT_DIR) 
 const RUNTIME = `(function(){if(document.documentElement.lang!=="ar"&&!(window.__lang73&&window.__lang73.me==="ar"))return;
 var D=__DICT__,RU=__RULES__.map(function(r){return[new RegExp(r[0]),r[1]]});window.__dict73=D;
 var of=window.fetch;if(of)window.fetch=function(u,o){if(typeof u==="string"&&/(^|\\/)lang\\/ar\\.json$/.test(u))return Promise.resolve(new Response(JSON.stringify(D),{status:200,headers:{"content-type":"application/json"}}));return of.apply(this,arguments)};
-var LAT=/[A-Za-z]{2}/,SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1,CODE:1,PRE:1};
+var LAT=/[A-Za-z]/,SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1,CODE:1,PRE:1};
 function look(k){var v=D[k];if(v!=null)return v;for(var i=0;i<RU.length;i++){var m=k.match(RU[i][0]);if(m)return RU[i][1].replace(/\\$(\\d)/g,function(x,n){var g=m[+n]||"";return D[g]!=null?D[g]:g})}return null}
 function tx(s){if(!s||!LAT.test(s))return null;var k=s.replace(/\\s+/g," ").trim();if(!k)return null;var v=look(k);if(v==null||v.indexOf("<")>=0)return null;return s.replace(/^(\\s*)[\\s\\S]*?(\\s*)$/,function(m,a,b){return a+v+b})}
-var AT=["aria-label","title","placeholder","alt"];
+var AT=["aria-label","title","placeholder","alt","aria-valuetext"];
 function el(e){for(var i=0;i<AT.length;i++){var a=e.getAttribute&&e.getAttribute(AT[i]);if(a&&LAT.test(a)){var v=look(a.replace(/\\s+/g," ").trim());if(v!=null&&v.indexOf("<")<0&&v!==a)e.setAttribute(AT[i],v)}}}
 function text(n){var p=n.parentNode;if(!p||SKIP[p.nodeName]||(p.closest&&p.closest("[data-noar],[contenteditable]")))return;var v=tx(n.nodeValue);if(v!=null&&v!==n.nodeValue){if(window.__ar73log)window.__ar73log.push(n.nodeValue.trim().slice(0,40));n.nodeValue=v}else if(/[\u0600-\u06ff], /.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/([\u0600-\u06ff]), /g,"$1\u060c ")}
 function scan(r){if(!r)return;if(r.nodeType===3){text(r);return}if(r.nodeType!==1||SKIP[r.nodeName])return;el(r);
