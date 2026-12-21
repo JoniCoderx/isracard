@@ -35,6 +35,10 @@ export function social73(x, lang = "en") {
   });
   if (n && SOCIAL.some((s) => s.active)) x = x.replace(/\s*<p class="f13soon"[^>]*>[\s\S]*?<\/p>/g, "");
   x = x.replace(/"sameAs":\[[^\]]*\]/g, '"sameAs":' + JSON.stringify(sameAs()));
+  /* an older footer script (test14's) makes any icon without an address in its own table do nothing when pressed; it is
+     given the open channels from this configuration, so their links work */
+  x = x.replace(/window\.SILAVU_SOCIAL = window\.SILAVU_SOCIAL \|\| \{[^}]*\};/g, () => "window.SILAVU_SOCIAL = " + JSON.stringify(Object.fromEntries(SOCIAL.filter((s) => s.active).map((s) => [s.id, s.url]))) + ";")
+    .replace(/(if \(u\) \{ a\.href = u; a\.target = "_blank"; a\.rel = )"noopener"/g, '$1"noopener noreferrer"');
   return x;
 }
 
