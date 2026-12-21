@@ -153,6 +153,18 @@ export async function preview73({ hEn, hHe, outDir, root }) {
        Desert plays again and the crossfade waits for its next ending, as before. */
     must('a.addEventListener("playing", ask);',
       'a.addEventListener("timeupdate", function () { if (asked || cur !== 0 || a.paused || document.hidden) return; var d = a.duration; if (!d || !isFinite(d)) return; var r = hero.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight) return;\n    var buf = a.buffered.length ? a.buffered.end(a.buffered.length - 1) : 0; if (d - a.currentTime <= 5 && buf >= d - .3) ask(); });');
+    /* phones (21 Dec 2026): the panther sequence's still opening is shorter. Its first 28 frames (the ring alone, before
+       the panther begins to show) took about 35% of a screen of scrolling and now take 6%; every frame is still drawn,
+       and from the reveal on the film advances at the same pace as before, forward and back. The section is shorter
+       by the same amount (CSS73). Computers are not touched. */
+    must('target = reduce ? 1 : span > 0 ? Math.min(1, Math.max(0, (-r.top - off) / span)) : 1;',
+      'target = reduce ? 1 : span > 0 ? Math.min(1, Math.max(0, (-r.top - off) / span)) : 1; if (phone && !reduce) target = target < .0324 ? target / .0324 * .164 : .164 + (target - .0324) * .836 / .9676;');
+    /* the floating "Book a private viewing" steps aside while the same invitation is on screen in the page itself
+       (the panther's and VOW's own buttons, the footer's), and returns a moment after it has left */
+    must('</body>', `<script id="fab73js">(function(){var fab=document.getElementById("fab");if(!fab)return;var S='#pan54 .q54go,#pan54 .v68go,#end .f13cta,#enquire .f13cta',off=false,t=0,raf=0;
+function seen(e){var r=e.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<8||r.top>innerHeight-8)return false;for(var n=e;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){var c=getComputedStyle(n);if(c.display==="none"||c.visibility==="hidden"||+c.opacity<.35)return false}return true}
+function check(){raf=0;var on=[].some.call(document.querySelectorAll(S),seen);if(on){clearTimeout(t);t=0;if(!off){off=true;document.body.classList.add("fab73off")}}else if(off&&!t)t=setTimeout(function(){t=0;off=false;document.body.classList.remove("fab73off")},280)}
+function kick(){if(!raf)raf=requestAnimationFrame(check)}addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);document.addEventListener("transitionend",kick,true);setInterval(function(){if(fab.offsetParent!==null||off)kick()},500);kick()})();</script>\n</body>`);
     /* inquiry integrity: the entry's intent and product are kept and sent (inq73.mjs) */
     must('</head>', inqHead() + '</head>');
     must('</body>', inqBody() + '\n</body>');
@@ -206,6 +218,9 @@ function vowJs() { return `(function () {
 })();`; }
 
 const CSS73 = `
+/* phones: the panther section is shorter by its still opening (the scroll is remapped in the page script) */
+@media (max-width:760px){html body #pan54{height:301svh!important}}
+html body.fab73off #fab{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .2s ease,visibility 0s linear .2s!important}
 /* the enquiry's intro (owner, 20 Dec, on a real iPhone: "We'll take care / of the rest."): the block was shrink-wrapped
    to its widest child, the letter-spaced "PRIVATE CONCIERGE" label (187px), which left the sentence 28px of slack; any
    difference in how a phone sets the type wrapped it. The block now takes the whole column, so each sentence has its line. */
