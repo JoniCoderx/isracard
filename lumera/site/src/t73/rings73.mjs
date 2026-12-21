@@ -27,6 +27,12 @@ export const RINGS73 = [
     full: L("SILAVU DUET Ring", "טבעת SILAVU DUET"),
     desc: L("Two pear-shaped diamonds face each other on a slender band of white gold. Their tips almost meet, one just above the other.", "שני יהלומים בצורת טיפה פונים זה אל זה על חישוק דק מזהב לבן. קצותיהם כמעט נוגעים, האחד מעט מעל השני."),
     metal: L("White gold", "זהב לבן"), stones: L("Two pear-shaped diamonds", "שני יהלומים בצורת טיפה") },
+  { id: "arc", slug: "arc-diamond-ring", name: "ARC", tags: "rings",
+    kind: L("Ring", "טבעת"), kindLd: "Ring",
+    title: L("SILAVU ARC · Curved Diamond Ring", "SILAVU ARC · טבעת יהלומים בקשת"),
+    full: L("SILAVU ARC Ring", "טבעת SILAVU ARC"),
+    desc: L("Nine round diamonds trace a shallow curve in white gold. A slightly larger diamond sits at its lowest point.", "תשעה יהלומים עגולים משובצים בקשת עדינה של זהב לבן. במרכז הקשת יהלום מעט גדול יותר."),
+    metal: L("White gold", "זהב לבן"), stones: L("Nine round diamonds", "תשעה יהלומים עגולים") },
 ];
 /* what each photograph shows (the same five views for the three rings) */
 const VIEWS = [
