@@ -153,6 +153,20 @@ export async function preview73({ hEn, hHe, outDir, root }) {
        Desert plays again and the crossfade waits for its next ending, as before. */
     must('a.addEventListener("playing", ask);',
       'a.addEventListener("timeupdate", function () { if (asked || cur !== 0 || a.paused || document.hidden) return; var d = a.duration; if (!d || !isFinite(d)) return; var r = hero.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight) return;\n    var buf = a.buffered.length ? a.buffered.end(a.buffered.length - 1) : 0; if (d - a.currentTime <= 5 && buf >= d - .3) ask(); });');
+    /* the opening film (the house, 22 Dec 2026): Desert is retired until there is a better one; the Lumiere film plays
+       alone, on a loop, with no effect added. Its own files as they were made (1080×2338 for phones, 1920×1080 and
+       2560×1440 for computers), its first frame as the still, and the sequence that joined the two films is not run */
+    { const ALT = ["A woman in a black silk dress wears the SILAVU SOUL necklace, the ICON ring and the MOMENT bracelet", "אישה בשמלת משי שחורה עונדת את שרשרת SILAVU SOUL, טבעת ICON וצמיד MOMENT"];
+      const swap = (a, b) => { if (!h.includes(a)) throw new Error("test73: hero: " + a); h = h.split(a).join(b); };
+      swap('data-src="v/hero-desire4k.mp4" data-src-m="v68/desert-v.mp4" data-src-m-lite="v/hero-desire4k-720.mp4" data-src-4k="v/hero-desire4k-4k.mp4"',
+        'data-src="v41/lumiere41-1080.mp4" data-src-m="v41/lumiere41-v.mp4" data-src-m-lite="v41/lumiere41-v.mp4" data-src-4k="v41/lumiere41-1440.mp4"');
+      swap("v68/desert-v-poster.jpg", "v41/lumiere41-v-poster.jpg");
+      swap("img/hero-desire4k-1600.jpg", "v41/lumiere41-1600.jpg"); swap("img/hero-desire4k-1920.jpg", "v41/lumiere41-1920.jpg");
+      h = h.replace(/(<img class="hv" id="heroimg"[^>]*?) alt="[^"]*" data-alt-he="[^"]*"/, (m, a) => `${a} alt="${ALT[he ? 1 : 0]}" data-alt-en="${ALT[0]}" data-alt-he="${ALT[1]}"`);
+      must('var b = document.createElement("video"); b.className = "hv2";', 'return; /* one film */ var b = document.createElement("video"); b.className = "hv2";');
+      must('<a class="h13tag rv late d4" href="#build"><span class="k" data-en="In the film" data-he="בסרט">In the film</span><b data-en="The tennis line" data-he="צמיד הטניס">The tennis line</b><span class="k" data-en="Round brilliant diamonds" data-he="יהלומי בריליאנט עגולים">Round brilliant diamonds</span></a>'.replace(/>In the film</, he ? ">בסרט<" : ">In the film<").replace(/>The tennis line</, he ? ">צמיד הטניס<" : ">The tennis line<").replace(/>Round brilliant diamonds</, he ? ">יהלומי בריליאנט עגולים<" : ">Round brilliant diamonds<"),
+        `<a class="h13tag rv late d4" href="#collection"><span class="k" data-en="In the film" data-he="בסרט">${he ? "בסרט" : "In the film"}</span><b data-en="The SILAVU signature" data-he="חתימת SILAVU">${he ? "חתימת SILAVU" : "The SILAVU signature"}</b><span class="k" data-en="SOUL · ICON · MOMENT" data-he="SOUL · ICON · MOMENT">SOUL · ICON · MOMENT</span></a>`);
+    }
     /* phones (21 Dec 2026): the panther sequence's still opening is shorter. Its first 28 frames (the ring alone, before
        the panther begins to show) took about 35% of a screen of scrolling and now take 6%; every frame is still drawn,
        and from the reveal on the film advances at the same pace as before, forward and back. The section is shorter
