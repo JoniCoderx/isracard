@@ -69,10 +69,11 @@ after(async () => { await browser?.close(); server?.close(); await db.end().catc
 
 /* A visitor. `reply` decides who answers the backend address: "real" is the
    backend's own code; anything else is a refusal or a fault made up here. */
-async function visitor({ he = false } = {}) {
+async function visitor({ lang = "en" } = {}) {
+  const he = lang === "he";
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
   await ctx.addInitScript(() => { try { localStorage.setItem("silavu-seen", "1"); localStorage.setItem("silavu-staff", "1"); } catch (e) {} });
-  const v = { ctx, he, sent: [], answers: [], reply: "real", ip: "203.0.113." + (++ipN), errs: [], stray: [] };
+  const v = { ctx, he, lang, sent: [], answers: [], reply: "real", ip: "203.0.113." + (++ipN), errs: [], stray: [] };
   await ctx.route("**/*", async (route) => {
     const rq = route.request(), u = rq.url();
     if (u.startsWith(origin + "/")) return route.continue();
@@ -93,7 +94,8 @@ async function visitor({ he = false } = {}) {
   v.page.on("pageerror", (e) => v.errs.push(e.message.slice(0, 120)));
   return v;
 }
-const U = (v, p) => base + (v.he ? "he/" : "") + p;
+const pre = (v) => v.lang === "en" ? "" : v.lang + "/";
+const U = (v, p) => base + pre(v) + p;
 const go = async (v, p) => { await v.page.goto(U(v, p), { waitUntil: "load" }); await v.page.waitForTimeout(1200); };
 const follow = async (v, sel, txt) => {
   await Promise.all([v.page.waitForNavigation({ waitUntil: "load" }), v.page.evaluate(([s, t]) => {
@@ -149,9 +151,9 @@ const openVow = async (v) => {
 };
 const JOURNEYS = {
   product: { run: async (v) => { await go(v, "jewellery/icon-diamond-ring/"); await follow(v, 'a[href*="for=piece"]'); },
-    saved: (r, v) => { assert.equal(r.product_ref, "SLV·R·001"); assert.match(r.spec_text, /^Product inquiry · (SILAVU ICON Ring|טבעת SILAVU ICON) · SLV·R·001/); assert.match(r.spec_text, /Collection: ICON/); assert.match(r.spec_text, /jewellery\/icon-diamond-ring\//); assert.equal(r.page, "/test73/" + (v.he ? "he/" : "") + "jewellery/icon-diamond-ring/"); assert.ok(!/viewing/i.test(r.spec_text), "not labelled a viewing"); } },
-  viewing: { run: async (v) => { await go(v, "jewellery/icon-diamond-ring/"); await follow(v, 'a[href*="for=viewing"]', v.he ? "פגישה" : "private viewing"); },
-    saved: (r, v) => { assert.equal(r.product_ref, "SLV·R·001"); assert.match(r.spec_text, /^Private viewing of a product · (SILAVU ICON Ring|טבעת SILAVU ICON) · SLV·R·001/); assert.match(r.spec_text, /Collection: ICON/); assert.equal(r.page, "/test73/" + (v.he ? "he/" : "") + "jewellery/icon-diamond-ring/"); assert.equal(r.want, "Private viewing"); /* the subject is a fixed word for the house, in either language */ } },
+    saved: (r, v) => { assert.equal(r.product_ref, "SLV·R·001"); assert.match(r.spec_text, /^Product inquiry · (SILAVU ICON Ring|טבעת SILAVU ICON|خاتم SILAVU ICON) · SLV·R·001/); assert.match(r.spec_text, /Collection: ICON/); assert.match(r.spec_text, /jewellery\/icon-diamond-ring\//); assert.equal(r.page, "/test73/" + pre(v) + "jewellery/icon-diamond-ring/"); assert.ok(!/viewing/i.test(r.spec_text), "not labelled a viewing"); } },
+  viewing: { run: async (v) => { await go(v, "jewellery/icon-diamond-ring/"); await follow(v, 'a[href*="for=viewing"]', v.he ? "פגישה" : v.lang === "ar" ? "معاينة" : "private viewing"); },
+    saved: (r, v) => { assert.equal(r.product_ref, "SLV·R·001"); assert.match(r.spec_text, /^Private viewing of a product · (SILAVU ICON Ring|טבעת SILAVU ICON|خاتم SILAVU ICON) · SLV·R·001/); assert.match(r.spec_text, /Collection: ICON/); assert.equal(r.page, "/test73/" + pre(v) + "jewellery/icon-diamond-ring/"); assert.equal(r.want, "Private viewing"); /* the subject is a fixed word for the house, in either language */ } },
   vow: { run: async (v) => { await go(v, ""); await openVow(v); },
     saved: (r) => { assert.match(r.spec_text, /^Product inquiry · VOW/); assert.match(r.spec_text, /Collection: Bridal/); assert.equal(r.product_ref, null); } },
   builder: { run: async (v) => { await go(v, ""); await openBuilder(v); },
@@ -162,9 +164,9 @@ const JOURNEYS = {
 /* what the backend reads from the body; any other key is dropped unseen, so the page must not rely on one */
 const KNOWN = ["idem", "pow", "website", "name", "contact", "email", "phone", "city", "channel", "want", "product", "ref", "spec", "selection", "message", "lang", "page", "utm", "reply", "consent_marketing"];
 
-for (const lang of ["en", "he"]) for (const [name, J] of Object.entries(JOURNEYS)) {
+for (const lang of ["en", "he", "ar"]) for (const [name, J] of Object.entries(JOURNEYS)) {
   test(`${lang} · ${name}: the backend accepts and saves what the page sends`, async () => {
-    const v = await visitor({ he: lang === "he" }), before = await count();
+    const v = await visitor({ lang }), before = await count();
     try {
       await J.run(v);
       await fill(v, WHO);
@@ -204,11 +206,14 @@ const REFUSALS = {
   "200 not json": { status: 200, body: "OK", type: "text/plain" },
   "the network fails": "offline"
 };
-const TYPED = { fName: "Dana Levi", fContact: "dana@example.invalid", fCity: "Tel Aviv", fMsg: "My own words about an anniversary.\nSecond line." };
+const TYPED_EN = { fName: "Dana Levi", fContact: "dana@example.invalid", fCity: "Tel Aviv", fMsg: "My own words about an anniversary.\nSecond line." }, TYPED = TYPED_EN;
+/* an Arabic inquiry, as a client in the Gulf would write it: it must arrive and be stored letter for letter */
+const TYPED_AR = { fName: "نورة آل مكتوم", fContact: "noura@example.invalid", fCity: "دبي", fMsg: "أرغب في معاينة خاصة لخاتم ICON بمناسبة ذكرى زواجنا.\nالسطر الثاني: مقاس ٥٢ — «هدية»." };
 
-for (const lang of ["en", "he"]) {
+for (const lang of ["en", "he", "ar"]) {
+  const TYPED = lang === "ar" ? TYPED_AR : TYPED_EN;
   test(`${lang} · a refused or failed request never shows success, and keeps what the customer wrote`, async () => {
-    const v = await visitor({ he: lang === "he" }), before = await count();
+    const v = await visitor({ lang }), before = await count();
     try {
       await JOURNEYS.product.run(v);
       await fill(v, TYPED);
@@ -225,7 +230,7 @@ for (const lang of ["en", "he"]) {
         assert.deepEqual([s.name, s.contact, s.city, s.msg], [TYPED.fName, TYPED.fContact, TYPED.fCity, TYPED.fMsg], label + ": the customer's words are kept");
         assert.equal(s.box, start.box, label + ": the chosen piece is kept"); assert.equal(s.chip, start.chip, label + ": the chosen subject is kept");
         assert.ok(s.button, label + ": Send can be pressed again");
-        if (lang === "he" && s.err) assert.ok(!/[A-Za-z]{4,}/.test(s.err.replace(/SILAVU/g, "")), label + ": the notice is in Hebrew: " + s.err);
+        if (lang !== "en" && s.err) assert.ok(!/[A-Za-z]{4,}/.test(s.err.replace(/SILAVU/g, "")), label + ": the notice is in the page's language: " + s.err);
         if (idem) assert.equal(payload.idem, idem, label + ": a retry carries the same key"); idem = payload.idem;
       }
       /* the same holds across a reload of the page */
@@ -241,7 +246,7 @@ for (const lang of ["en", "he"]) {
       assert.ok(ok.state.delivered && ok.state.thanksShown && ok.state.thanksText.includes(ok.answer.body.ref));
       assert.equal(await count(), before + 1);
       const r = await row(ok.answer.body.id);
-      assert.equal(r.name, TYPED.fName); assert.equal(r.city, TYPED.fCity); assert.match(r.message, /My own words about an anniversary\./); assert.equal(r.product_ref, "SLV·R·001");
+      assert.equal(r.name, TYPED.fName); assert.equal(r.city, TYPED.fCity); assert.ok(r.message.includes(TYPED.fMsg.split("\n")[0]) && r.message.includes(TYPED.fMsg.split("\n")[1]), "the message is stored as written: " + r.message); assert.equal(r.lang, lang); assert.equal(r.product_ref, "SLV·R·001");
       assert.deepEqual(v.errs, []);
     } finally { await v.ctx.close(); }
   });

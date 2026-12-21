@@ -18,12 +18,18 @@ const min = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n+/g, "");
 /* the way from a page's base to the root of the site */
 export const rootOf = (x, file, outDir) => /<base href="/.test(x) ? "" : "../".repeat(path.relative(outDir, path.dirname(file)).split(path.sep).filter(Boolean).length);
 
+/* the three languages of an address, said to search engines by every one of them: the Arabic address is the Hebrew
+   one with /ar/ for /he/ */
+export const hreflang3 = (x) => x.includes('hreflang="ar"') ? x : x.replace(/(<link rel="alternate" hreflang="he" href="([^"]*)">)/, (m, a, he) => a + `\n<link rel="alternate" hreflang="ar" href="${he.replace("/he/", "/ar/")}">`)
+  .replace(/(<meta property="og:locale:alternate" content="[^"]*">)(?![\s\S]*og:locale:alternate)/, (m, a) => a + `\n<meta property="og:locale:alternate" content="ar_AE">`);
+
 /* one page of the site (not the guide): everything but the Arabic */
 export function sitePage(x, { lang, R, js }) {
   if (/<body[^>]*>\s*<script>location\.replace/.test(x) || !/<header/.test(x)) return x; /* a forwarding page */
   x = social73(x, lang);
   x = feat73(x, lang === "he");
   x = must(x, /<script>window\.__alt69=[\s\S]*?<\/script>/, () => langHead(lang), "language script");
+  x = hreflang3(x);
   x = must(x, /<\/head>/, () => langCss(R) + `<style id="x73css">${min(CSS_SOCIAL + CSS_FEAT)}</style></head>`, "head");
   x = must(x, /<\/body>/, () => `<script src="${R}test73/${js}" defer></script></body>`, "body");
   return x;
@@ -32,6 +38,7 @@ export function sitePage(x, { lang, R, js }) {
 export function guidePage(x, { lang, R, js }) {
   if (!/class="g-lang"/.test(x)) return x;
   x = must(x, /<meta charset="utf-8">/, (m) => m + "\n" + langHead(lang), "guide head");
+  x = hreflang3(x);
   x = must(x, /<\/head>/, () => langCss(R) + "</head>", "guide head end");
   x = must(x, /<\/body>/, () => `<script src="${R}test73/${js}" defer></script></body>`, "guide body");
   return x;

@@ -74,7 +74,7 @@ const setAttr = (el, n, v) => { el.open = el.open.replace(new RegExp("(\\s" + n 
 const hasText = (el) => el.kids.some((k) => k.text != null && !k.raw && /\S/.test(k.text));
 const allInline = (el) => el.kids.every((k) => k.text != null ? !k.raw || /^<!--/.test(k.text) : INLINE.has(k.name) && attr(k, "data-en") == null && (k.name === "svg" || allInline(k)));
 /* words that are never translated on their own */
-const KEEP = /\b(?:SILAVU|MOMENT|ICON|SOUL|CADENCE|VOW|AURA|BLUSH|PROMISE|GIA|IGI|HRD|WhatsApp|TikTok|Instagram|Pinterest|Facebook|English|SLV|VVS[12]|VS[12]|SI[12]|EN|HE|AR)\b/g;
+const KEEP = /\b(?:SILAVU|MOMENT|ICON|SOUL|CADENCE|VOW|AURA|BLUSH|PROMISE|GIA|IGI|HRD|WhatsApp|TikTok|Instagram|Pinterest|Facebook|English|SLV|VVS[12]|VS[12]|SI[12]|EN|HE|AR|4Cs|A4|Letter|ISO|US|UK|EU|IL|CVD|HPHT|AGS|FTC|LBMA|Royal Asscher|Blue Nile|Tiffany|Gems)\b/g;
 /* does this still hold English to translate? (names kept in Latin letters, addresses and codes do not count) */
 const needs = (s) => /[A-Za-z]{2}/.test(s.replace(/<[^>]*>/g, " ").replace(/&[a-z#0-9]+;/g, " ").replace(/https?:\/\/\S+|[\w.+-]+@[\w.-]+\.\w+/g, " ").replace(KEEP, " "));
 
@@ -142,7 +142,7 @@ export const arCss = (css) => css
   .replace(/\[lang=(["']?)he\1\]/g, '[lang="ar"]').replace(/\[data-lang=(["']?)he\1\]/g, '[data-lang="ar"]').replace(/:lang\(he\)/g, ":lang(ar)")
   .replace(/(["']?)\b(?:Heebo|Rubik|Assistant|Frank Ruhl Libre)\b\1(?=\s*[,;!}])/g, FACE);
 const fontCss = (R) => `<style id="ar73font">
-${[300, 400, 500, 600].map((w) => `@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:${w};font-display:swap;src:url(${R}fonts/plex-arabic/plex-arabic-${w}.woff2) format("woff2");unicode-range:u+0600-06ff,u+0750-077f,u+0870-088e,u+0890-0891,u+0897-08e1,u+08e3-08ff,u+200c-200e,u+2010-2011,u+204f,u+2e41,u+fb50-fdff,u+fe70-fe74,u+fe76-fefc}`).join("\n")}
+${[300, 400, 500, 600].map((w) => `@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:${w};font-display:swap;size-adjust:106%;src:url(${R}fonts/plex-arabic/plex-arabic-${w}.woff2) format("woff2");unicode-range:u+0600-06ff,u+0750-077f,u+0870-088e,u+0890-0891,u+0897-08e1,u+08e3-08ff,u+200c-200e,u+2010-2011,u+204f,u+2e41,u+fb50-fdff,u+fe70-fe74,u+fe76-fefc}`).join("\n")}
 html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] textarea,html[lang="ar"] select{font-family:"Jost","IBM Plex Sans Arabic",system-ui,sans-serif}
 html[lang="ar"] *{letter-spacing:0!important;font-style:normal!important}
 html[lang="ar"] [dir="ltr"],html[lang="ar"] .lg,html[lang="ar"] bdi[dir="ltr"]{unicode-bidi:isolate}
@@ -219,17 +219,76 @@ export async function ar73({ outDir, root, js }) {
       return a + "ar/" + name + '.js"'; });
     fs.writeFileSync(to, x); n++;
   }
-  const rep = { pages: n, entries: Object.keys(D).length, missing: [...missing].map(([k, v]) => ({ en: k, kind: v.kind, pages: [...v.pages].slice(0, 3) })), bad: [...bad] };
+  const guide = await arGuide({ outDir, js, rules: loadRules() });
+  const rep = { guide, pages: n, entries: Object.keys(D).length, missing: [...missing].map(([k, v]) => ({ en: k, kind: v.kind, pages: [...v.pages].slice(0, 3) })), bad: [...bad] };
   if (process.env.AR73_REPORT) fs.writeFileSync(process.env.AR73_REPORT, JSON.stringify(rep, null, 1));
   console.log(`test73: ${n} Arabic pages under test73/ar/ (${rep.entries} dictionary entries, ${rep.missing.length} units still English${rep.bad.length ? ", " + rep.bad.length + " entries with a wrong tag number" : ""})`);
 }
 
-/* the head of an Arabic page: its own address, the three languages, its title and description from the dictionary */
+/* ── the guide ────────────────────────────────────────────────────────────
+   The same method on the pages of guide73: each English page is written under guide73/ar/ from the guide's own
+   dictionaries (guide*.json). The guide's stylesheets get an Arabic copy (guide73/ar/assets); its scripts are shared,
+   and what they write is put into Arabic by the same small script, with the guide's own dictionary of tool words. */
+async function arGuide({ outDir, js, rules }) {
+  const G = path.join(outDir, "guide73"), dst = path.join(G, "ar");
+  if (!fs.existsSync(G)) return null;
+  fs.rmSync(dst, { recursive: true, force: true });
+  const D = loadDict(["guide"]), Dsite = loadDict(["site"]);
+  for (const k in Dsite) if (D[k] == null) D[k] = Dsite[k];
+  const Djs = loadDict(["guide-js", "guide-ui"]);
+  const missing = new Map(), bad = new Set();
+  const rt = RUNTIME.replace("__DICT__", () => JSON.stringify(Djs)).replace("__RULES__", () => JSON.stringify(rules));
+  const rtName = "ar73g." + sha(rt) + ".js";
+  fs.mkdirSync(path.join(dst, "assets"), { recursive: true }); fs.writeFileSync(path.join(dst, rtName), rt);
+  for (const f of fs.readdirSync(path.join(G, "assets"))) if (f.endsWith(".css")) fs.writeFileSync(path.join(dst, "assets", f), arCss(fs.readFileSync(path.join(G, "assets", f), "utf8")).replace(/url\((["']?)\.\.\//g, "url($1../../"));
+  let n = 0;
+  for (const f of walk(G)) {
+    const rel = path.relative(G, f).replace(/\\/g, "/");
+    if (!f.endsWith(".html") || /^(?:he|ar)\//.test(rel)) continue;
+    let x = fs.readFileSync(f, "utf8"); if (!x.includes('id="lg73h"')) continue;
+    const to = path.join(dst, rel); fs.mkdirSync(path.dirname(to), { recursive: true });
+    const ctx = { D, bad, page: rel, nav: 0, rewrite: () => false, miss: (k, kind) => { const e = missing.get(k) || { kind, pages: new Set() }; e.pages.add(rel); missing.set(k, e); } };
+    x = arPage(x, ctx);
+    x = x.replace(/(["'(]|,\s)((?:\.\.\/)+)/g, "$1../$2").replace(/((?:href|src)=")\.\//g, "$1../");
+    /* the page's own folder ("./he/…" on the guide's home became "../he/…"): back inside the Arabic guide */
+    const up = "../".repeat(rel.split("/").length - 1) || "./";
+    x = links(x);
+    x = x.replace(/(<link rel="stylesheet" href=")[^"]*?assets\/([\w.-]+\.css)"/g, (m, a, name) => a + up + "assets/" + name + '"');
+    const R = rootOf(x, to, outDir);
+    x = x.replace(/<script id="lg73h">[\s\S]*?<\/script>/, () => langHead("ar"));
+    x = x.replace(/<\/head>/, () => fontCss(R) + `<link rel="preload" as="font" type="font/woff2" href="${R}fonts/plex-arabic/plex-arabic-400.woff2" crossorigin><script src="${R}guide73/ar/${rtName}"></script></head>`);
+    x = head(x, ctx);
+    fs.writeFileSync(to, x); n++;
+  }
+  const out = { pages: n, entries: Object.keys(D).length, missing: [...missing].map(([k, v]) => ({ en: k, kind: v.kind, pages: [...v.pages].slice(0, 2) })), bad: [...bad] };
+  console.log(`guide73: ${n} Arabic pages under guide73/ar/ (${out.missing.length} units still English)`);
+  return out;
+}
+
+/* the head of an Arabic page: its own address (the Hebrew one with /ar/ for /he/), the three languages, its title and
+   description from the dictionary, and its structured data in Arabic with Arabic addresses */
+const arUrl = (u) => /^https:\/\/silavu\.com\/guide\/(?!he\/|ar\/)/.test(u) ? u.replace("/guide/", "/guide/ar/") : /^https:\/\/silavu\.com\/(?!he\/|ar\/|guide\/)/.test(u) ? u.replace("silavu.com/", "silavu.com/ar/") : u;
 function head(x, ctx) {
   const t = (s) => { const k = norm(unA(s)); if (!needs(k)) return s; const ar = ctx.D[k]; if (ar == null) { ctx.miss(k, "head"); return s; } return escA(ar); };
   x = x.replace(/<title\b([^>]*)>([\s\S]*?)<\/title>/, (m, a, s) => "<title" + a + ">" + t(s).replace(/&quot;/g, '"') + "</title>");
   x = x.replace(/(<meta (?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description|og:image:alt|twitter:image:alt)" content=")([^"]*)"/g, (m, a, s) => a + t(s) + '"');
-  x = x.replace(/(<meta property="og:locale" content=")[^"]*"/, "$1ar_AE\"");
+  const ar = (x.match(/<link rel="alternate" hreflang="ar" href="([^"]*)">/) || [])[1];
+  if (ar) x = x.replace(/(<link rel="canonical" href=")[^"]*"/, (m, a) => a + ar + '"').replace(/(<meta property="og:url" content=")[^"]*"/, (m, a) => a + ar + '"');
+  x = x.replace(/(<meta property="og:locale" content=")[^"]*"/, '$1ar_AE"').replace(/<meta property="og:locale:alternate" content="ar_AE">/, '<meta property="og:locale:alternate" content="en_US">');
+  x = x.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, body, z) => { let j; try { j = JSON.parse(body); } catch (e) { return m; }
+    const TEXT = new Set(["name", "description", "headline", "category", "text", "caption", "abstract", "about", "keywords", "material", "color"]), URL = new Set(["url", "@id", "item", "mainEntityOfPage"]);
+    const go = (o, key, site) => {
+      if (typeof o === "string") {
+        if (URL.has(key)) return site || /#(?:website|organization|logo)$/.test(o) ? o : arUrl(o);
+        if (key === "inLanguage") return "ar";
+        if (TEXT.has(key) && needs(o)) { const v = ctx.D[norm(o)]; if (v == null) { ctx.miss(norm(o), "structured data"); return o; } return v.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&"); }
+        return o; }
+      if (Array.isArray(o)) return o.map((v) => go(v, key, site));
+      if (o && typeof o === "object") { const ty = [].concat(o["@type"] || []), s2 = site || ty.some((v) => v === "Organization" || v === "WebSite" || v === "Brand"); const r = {};
+        for (const k in o) r[k] = go(o[k], k, s2 && k !== "description" && k !== "slogan" ? true : false); if (s2) for (const k of ["description", "slogan"]) if (typeof o[k] === "string") r[k] = go(o[k], "description", false);
+        return r; }
+      return o; };
+    return a + JSON.stringify(go(j, "", false)) + z; });
   return x;
 }
 
