@@ -168,12 +168,11 @@ function kick(){if(!raf)raf=requestAnimationFrame(check)}addEventListener("scrol
     /* inquiry integrity: the entry's intent and product are kept and sent (inq73.mjs) */
     must('</head>', inqHead() + '</head>');
     must('</body>', inqBody() + '\n</body>');
-    /* the Collections sky (the house, 21 Dec 2026): half the stars, a smaller and fainter light under the pointer, and
-       no thread or motes drawn after it (less work each frame, not more) */
-    must('S = []; var n = Math.round(W * H / (hover ? 1100 : 1500));', 'S = []; var n = Math.round(W * H / (hover ? 2200 : 3000));');
-    must('var R = 88, best = null, bd = 1e9,', 'var R = 54, best = null, bd = 1e9,');
-    must('a = Math.min(1, s.a * tw + s.lit * .6), r = s.r * (1 + s.lit * .9);', 'a = Math.min(1, s.a * tw + s.lit * .22), r = s.r * (1 + s.lit * .3);');
-    must('if (best && (!tail || (tail.s !== best && Math.hypot(best.x - tail.s.x, best.y - tail.s.y) > 30))) chain.push(', 'if (false) chain.push(');
+    /* the Collections sky (the house, 21 Dec 2026, second note: "restore the interactive constellations"): the threads
+       between stars, the trail and the motes are the engine's own again, with its 88px reach; about 70% of the stars,
+       and the light and growth under the pointer at 80% of the original, so the sky is calm until it is touched */
+    must('S = []; var n = Math.round(W * H / (hover ? 1100 : 1500));', 'S = []; var n = Math.round(W * H / (hover ? 1570 : 2140));');
+    must('a = Math.min(1, s.a * tw + s.lit * .6), r = s.r * (1 + s.lit * .9);', 'a = Math.min(1, s.a * tw + s.lit * .48), r = s.r * (1 + s.lit * .72);');
     h = col73(h, he);
     h = menu73(h, he);
     return h; };
@@ -333,6 +332,8 @@ export async function post73({ outDir, root }) {
   { const { editDir } = await import("./edit73.mjs"); console.log(`test73: editorial corrections in ${editDir(path.join(outDir, SUB))} files of test73, ${editDir(path.join(outDir, "guide73"))} of guide73, ${editDir(path.join(outDir, "d73"))} of the builder`); }
   { const { usDir } = await import("./us73.mjs"); console.log(`test73: American English in ${usDir(path.join(outDir, SUB))} files of test73, ${usDir(path.join(outDir, "guide73"))} of guide73`); }
   { const { postDir } = await import("./edit73.mjs"); console.log(`test73: approved wording in ${postDir(path.join(outDir, SUB))} files of test73, ${postDir(path.join(outDir, "guide73"))} of guide73, ${postDir(path.join(outDir, "d73"))} of the builder`); }
+  /* the language menu, the social channels, the menu refinements, and the Arabic pages (final73.mjs) */
+  { const { final73 } = await import("./final73.mjs"); await final73({ outDir, root }); }
 }
 
 /* one active selection: the bracelet, VOW or a piece from the collection, never two at once; the customer's own words stay */
