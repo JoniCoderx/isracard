@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { menu73 } from "./menu73.mjs";
 import { col73, CSS_COL73 } from "./col73.mjs";
+import { inqHead, inqBody, inqS1, inqLinks, inqNav, inqNavJs } from "./inq73.mjs";
 import { buildHome } from "../t71/page71.mjs";
 import { parts72 } from "../t72/page72.mjs";
 
@@ -152,6 +153,9 @@ export async function preview73({ hEn, hHe, outDir, root }) {
        Desert plays again and the crossfade waits for its next ending, as before. */
     must('a.addEventListener("playing", ask);',
       'a.addEventListener("timeupdate", function () { if (asked || cur !== 0 || a.paused || document.hidden) return; var d = a.duration; if (!d || !isFinite(d)) return; var r = hero.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight) return;\n    var buf = a.buffered.length ? a.buffered.end(a.buffered.length - 1) : 0; if (d - a.currentTime <= 5 && buf >= d - .3) ask(); });');
+    /* inquiry integrity: the entry's intent and product are kept and sent (inq73.mjs) */
+    must('</head>', inqHead() + '</head>');
+    must('</body>', inqBody() + '\n</body>');
     h = col73(h, he);
     h = menu73(h, he);
     return h; };
@@ -159,7 +163,7 @@ export async function preview73({ hEn, hHe, outDir, root }) {
     out[out.length - 1] += CSS73 + CSS_COL73; return out; };
   /* arriving on #build (a link, the guide's return), the page's own jump honours the builder's margin, so its title is
      not under the sticky header; other anchors land as before */
-  const s1Extra = s => { s = p.s1Extra(s); const a = 'window.scrollTo({top:Math.max(0,scrollY+t.getBoundingClientRect().top),left:0,behavior:"instant"})';
+  const s1Extra = s => { s = inqS1(p.s1Extra(s)); const a = 'window.scrollTo({top:Math.max(0,scrollY+t.getBoundingClientRect().top),left:0,behavior:"instant"})';
     if (s.split(a).length !== 2) throw new Error("test73: s1 hash jump"); return s.replace(a, 'window.scrollTo({top:Math.max(0,scrollY+t.getBoundingClientRect().top-("build"===t.id?parseFloat(getComputedStyle(t).scrollMarginTop)||0:0)),left:0,behavior:"instant"})'); };
   return buildHome({ hEn, hHe, outDir, root, sub: SUB, prefix: "site73", s1Extra, htmlExtra, cssExtra });
 }
@@ -280,7 +284,7 @@ export async function post73({ outDir, root }) {
     if (/^(?:he[\\/])?(?:site7\d|x71|s1)\.[^\\/]+$/.test(rel)) continue; /* test73's own home files are never replaced */
     fs.mkdirSync(path.dirname(dst), { recursive: true });
     if (/\.(html|js|css|json)$/.test(f)) { let x = fs.readFileSync(f, "utf8").split("test69/").join(SUB + "/").replace(/(href="(?:\.\.\/)+)guide\//g, "$1" + GUIDE + "/");
-      if (f.endsWith(".html")) { x = menu73(x, /^he[\\/]/.test(rel)); x = x.split("?for=viewing&piece=").join("?for=piece&piece=").split("?for=viewing&amp;piece=").join("?for=piece&amp;piece="); x = shop73(x, rel.replace(/\\/g, "/"), /^he[\\/]/.test(rel)); } fs.writeFileSync(dst, x); }
+      if (f.endsWith(".html")) { x = menu73(x, /^he[\\/]/.test(rel)); x = x.split("?for=viewing&piece=").join("?for=piece&piece=").split("?for=viewing&amp;piece=").join("?for=piece&amp;piece="); x = shop73(x, rel.replace(/\\/g, "/"), /^he[\\/]/.test(rel)); x = inqNav(inqLinks(x)); } else x = inqNavJs(x); fs.writeFileSync(dst, x); }
     else fs.copyFileSync(f, dst); n++; }
   console.log(`test73: ${n} files of the pages around the home, as test73's own`);
   /* first render (LCP investigation, 20 Dec): the home's inline first-screen CSS loses what cannot render before the full
