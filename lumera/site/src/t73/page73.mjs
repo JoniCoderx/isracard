@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { menu73 } from "./menu73.mjs";
+import { col73, CSS_COL73 } from "./col73.mjs";
 import { buildHome } from "../t71/page71.mjs";
 import { parts72 } from "../t72/page72.mjs";
 
@@ -136,10 +137,19 @@ export async function preview73({ hEn, hHe, outDir, root }) {
       'new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis && cv.parentNode) { size(); last = 0; go(); } }).observe(host);\n    setTimeout(function () { if (r.compileAsync) r.compileAsync(scene, cam).then(show73, show73); else show73(); }, 0);\n    }, 0); }, 0);\n  }');
     /* P0: one active selection in the enquiry */
     must('</body>', `<script>${selJs(he)}</script>\n</body>`);
+    /* the emblem where WebGL exists in name only (turned off, or refused by the device): the flat symbol simply stays,
+       with no script error */
+    must('var r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: "high-performance" });',
+      'var r; try { r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: "high-performance" }); } catch (e73) { return; }');
+    /* the emblem now sits near the top of the section, just under the first screen on a phone: it is not built during
+       the page's load (that work would land on the first seconds), only once the reader has begun to scroll */
+    must('new IntersectionObserver(function (es) { nearK = es[0].isIntersecting; arm(); }, { rootMargin: "0px 0px 15% 0px" }).observe(host);',
+      'new IntersectionObserver(function (es) { nearK = es[0].isIntersecting; if (scrollY > 2) arm(); }, { rootMargin: "0px 0px 15% 0px" }).observe(host);');
+    h = col73(h, he);
     h = menu73(h, he);
     return h; };
   const cssExtra = parts => { const out = p.cssExtra(parts).map(c => c.split('href="test69/').join('href="' + SUB + '/'));
-    out[out.length - 1] += CSS73; return out; };
+    out[out.length - 1] += CSS73 + CSS_COL73; return out; };
   /* arriving on #build (a link, the guide's return), the page's own jump honours the builder's margin, so its title is
      not under the sticky header; other anchors land as before */
   const s1Extra = s => { s = p.s1Extra(s); const a = 'window.scrollTo({top:Math.max(0,scrollY+t.getBoundingClientRect().top),left:0,behavior:"instant"})';
