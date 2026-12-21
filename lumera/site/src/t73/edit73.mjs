@@ -130,18 +130,23 @@ const EN_POST = [
 ];
 const RX_POST = [[/אבנים אמיתיות משתנות לפי הפרופורציות שלהן, לא פעם ב[־-](?:<bdi>)?5–10%(?:<\/bdi>)?\./g, "אלה הערכות להמחשה בלבד; המידות בפועל משתנות לפי הפרופורציות והליטוש של כל אבן."]];
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
-/* test73 only (21 Dec 2026): the inquiry no longer promises a confirmation email (its delivery is not verified) */
+/* test73 only (21 Dec 2026): the inquiry no longer promises a confirmation email (its delivery is not verified), and the
+   English metadata names American English, as the copy is */
 const T73_POST = [
   [/Your inquiry goes straight to the SILAVU concierge\. Leave an email and a confirmation comes back to you at once\./g, "Your inquiry goes straight to the SILAVU concierge, who will reply personally."],
   [/הפנייה נשלחת ישירות לקונסיירז[׳'] של SILAVU\. השאירו אימייל, ואישור יישלח אליכם מיד\./g, "הפנייה נשלחת ישירות לקונסיירז׳ של SILAVU, ונחזור אליכם באופן אישי."],
   [/\+\((\w+)\.cv\?" "\+\w+\("A confirmation is on its way to","אישור נשלח אליכם אל"\)\+"[^"]*"\+\1\.cv\+"[^"]*":""\)/g, ""],
+];
+const T73_META = [
+  [/(<meta property="og:locale(?::alternate)?" content=")en_GB(")/g, "$1en_US$2"],
+  [/("inLanguage":\s*\[?\s*")en-GB(")/g, "$1en-US$2"],
 ];
 export function postDir(dir) {
   let n = 0; if (!fs.existsSync(dir)) return 0; const t73 = path.basename(dir) === "test73";
   for (const f of walk(dir)) { if (!/\.(html|js)$/.test(f)) continue; const a = fs.readFileSync(f, "utf8"); let b = a;
     for (const [x, y] of EN_POST) if (b.includes(x)) b = b.split(x).join(y);
     for (const [re, to] of RX_POST) b = b.replace(re, to);
-    if (t73) { for (const [re, to] of T73_POST) b = b.replace(re, to); }
+    if (t73) { for (const [re, to] of T73_POST) b = b.replace(re, to); if (f.endsWith(".html")) for (const [re, to] of T73_META) b = b.replace(re, to); }
     if (a !== b) { fs.writeFileSync(f, b); n++; } }
   return n;
 }
