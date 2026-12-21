@@ -25,6 +25,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { langHead } from "./lang73.mjs";
+import { waArabic } from "./social73.mjs";
 import { rootOf } from "./final73.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), DICT_DIR = path.join(HERE, "ar");
@@ -188,7 +189,7 @@ export async function ar73({ outDir, root, js }) {
       /* a page run by the home's own script keeps its English keys (the form's subjects are sent as they are); the
          menu's panels and the pages around the home read data-en directly, so there it becomes the Arabic */
       rewrite: (el) => !s1 || ctx.nav > 0, nav: 0 };
-    x = arPage(x, ctx);
+    x = waArabic(arPage(x, ctx));
     /* one folder deeper */
     if (home) x = x.replace('<base href="../">', '<base href="../../">').replace(/<script type="importmap">[^<]*<\/script>/, (m) => m.split('"../vendor/').join('"../../vendor/'));
     else x = x.replace(/(["'(]|,\s)((?:\.\.\/)+)/g, "$1../$2");

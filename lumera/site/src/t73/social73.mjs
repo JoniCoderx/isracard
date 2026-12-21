@@ -18,6 +18,19 @@ export const SOCIAL = [
 export const PHONE = { wa: "972534308866", tel: "+972534308866" };
 /* the WhatsApp mark, for footers that never carried one (the same drawing as the older footer script's) */
 const SVG_FALLBACK = { whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 1.8a8.2 8.2 0 017 12.5l-.2.3.7 2.7-2.8-.7-.3.2A8.2 8.2 0 1112 3.8zm-3 4.4c-.2 0-.5 0-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5L9.8 8.6c-.2-.4-.4-.4-.5-.4H9z"/></svg>' };
+/* the WhatsApp link opens the chat with a first line already written, in the page's language, and on a piece's page
+   with the piece's name, so the house knows at once what the message is about */
+const WA_TEXT = {
+  en: (p) => p ? `Hello SILAVU, I'm interested in ${p}.` : "Hello SILAVU, I'd like to know more about your jewelry.",
+  he: (p) => p ? `שלום SILAVU, אני מתעניין/ת ב־${p}.` : "שלום SILAVU, אשמח לשמוע עוד על התכשיטים שלכם.",
+  ar: (p) => p ? `مرحبًا SILAVU، أنا مهتم بـ ${p}.` : "مرحبًا SILAVU، أود معرفة المزيد عن مجوهراتكم.",
+};
+export const waUrl = (lang, piece) => `https://wa.me/${PHONE.wa}?text=` + encodeURIComponent((WA_TEXT[lang] || WA_TEXT.en)(piece || ""));
+const pieceOf = (x) => (x.match(/"@type":"Product","@id":"[^"]*","name":"[^"]*?SILAVU ([A-Z]+)/) || [])[1] || "";
+/* an Arabic page is made from the Hebrew one: its WhatsApp links are written again in Arabic */
+export const waArabic = (x) => x.replace(/href="https:\/\/wa\.me\/\d+\?text=[^"]*"/g, () => `href="${waUrl("ar", pieceOf(x))}"`)
+  .replace(/("whatsapp":")https:\/\/wa\.me\/[^"]*"/g, (m, a) => a + waUrl("ar", pieceOf(x)) + '"')
+  .replace(/(window\.__wa73=")[^"]*"/g, (m, a) => a + waUrl("ar", pieceOf(x)) + '"');
 export const sameAs = () => SOCIAL.filter((s) => s.active && !s.contact).map((s) => s.url);
 
 const LABEL = {
@@ -31,21 +44,24 @@ const LABEL = {
 export function social73(x, lang = "en") {
   const L = LABEL[lang] || LABEL.en;
   let n = 0;
+  const wa = waUrl(lang, pieceOf(x)), url = (s) => s.id === "whatsapp" ? wa.replace(/&/g, "&amp;") : s.url;
   x = x.replace(/<ul class="f13soc"[^>]*>([\s\S]*?)<\/ul>/g, (m, body) => {
     const svg = {}; for (const li of body.match(/<li>[\s\S]*?<\/li>/g) || []) { const id = (li.match(/data-soc="([a-z]+)"/) || [])[1], s = (li.match(/<svg[\s\S]*?<\/svg>/) || [])[0]; if (id && s) svg[id] = s; }
     for (const k in SVG_FALLBACK) if (!svg[k]) svg[k] = SVG_FALLBACK[k];
     if (SOCIAL.some((s) => !svg[s.id])) return m;
     n++;
     return `<ul class="f13soc s73soc" aria-label="${L.list}">` + SOCIAL.filter((s) => !s.hidden).map((s) => s.active
-      ? `<li><a data-soc="${s.id}" href="${s.url}" target="_blank" rel="noopener noreferrer" aria-label="${L.on(s.name)}" title="${s.name}">${svg[s.id]}</a></li>`
+      ? `<li><a data-soc="${s.id}" href="${url(s)}" target="_blank" rel="noopener noreferrer" aria-label="${L.on(s.name)}" title="${s.name}">${svg[s.id]}</a></li>`
       : `<li><span class="soon" data-soc="${s.id}" role="img" aria-label="${L.off(s.name)}" title="${L.off(s.name)}">${svg[s.id]}</span></li>`).join("") + `</ul>`;
   });
   if (n && SOCIAL.some((s) => s.active)) x = x.replace(/\s*<p class="f13soon"[^>]*>[\s\S]*?<\/p>/g, "");
+  /* the older menu script draws its own WhatsApp icon from the form's number, without a first line: it is given one */
+  if (/data-wa="" data-tel=""/.test(x)) x = x.replace(/<\/body>/, () => `<script>window.__wa73="${wa}";(function(){function f(){var l=document.querySelectorAll('a[href="https://wa.me/${PHONE.wa}"]');for(var i=0;i<l.length;i++)l[i].href=window.__wa73}document.addEventListener("DOMContentLoaded",function(){setTimeout(f,0)});addEventListener("load",f)})();</script></body>`);
   x = x.replace(/data-wa="" data-tel=""/g, `data-wa="${PHONE.wa}" data-tel="${PHONE.tel}"`);
   x = x.replace(/"sameAs":\[[^\]]*\]/g, '"sameAs":' + JSON.stringify(sameAs()));
   /* an older footer script (test14's) makes any icon without an address in its own table do nothing when pressed; it is
      given the open channels from this configuration, so their links work */
-  x = x.replace(/window\.SILAVU_SOCIAL = window\.SILAVU_SOCIAL \|\| \{[^}]*\};/g, () => "window.SILAVU_SOCIAL = " + JSON.stringify(Object.fromEntries(SOCIAL.filter((s) => s.active).map((s) => [s.id, s.url]))) + ";")
+  x = x.replace(/window\.SILAVU_SOCIAL = window\.SILAVU_SOCIAL \|\| \{[^}]*\};/g, () => "window.SILAVU_SOCIAL = " + JSON.stringify(Object.fromEntries(SOCIAL.filter((s) => s.active).map((s) => [s.id, s.id === "whatsapp" ? wa : s.url]))) + ";")
     .replace(/(if \(u\) \{ a\.href = u; a\.target = "_blank"; a\.rel = )"noopener"/g, '$1"noopener noreferrer"');
   return x;
 }
