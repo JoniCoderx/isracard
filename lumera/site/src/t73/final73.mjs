@@ -9,7 +9,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { langHead, langCss, LANG_JS } from "./lang73.mjs";
 import { social73, CSS_SOCIAL } from "./social73.mjs";
-import { feat73, CSS_FEAT } from "./feat73.mjs";
+import { feat73, CSS_FEAT, featJs } from "./feat73.mjs";
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const must = (x, re, to, what) => { if (!re.test(x)) throw new Error("test73 final: " + what); return x.replace(re, to); };
@@ -31,7 +31,7 @@ export function sitePage(x, { lang, R, js }) {
   x = must(x, /<script>window\.__alt69=[\s\S]*?<\/script>/, () => langHead(lang), "language script");
   x = hreflang3(x);
   x = must(x, /<\/head>/, () => langCss(R) + `<style id="x73css">${min(CSS_SOCIAL + CSS_FEAT)}</style></head>`, "head");
-  x = must(x, /<\/body>/, () => `<script src="${R}test73/${js}" defer></script></body>`, "body");
+  x = must(x, /<\/body>/, () => featJs() + `<script src="${R}test73/${js}" defer></script></body>`, "body");
   return x;
 }
 /* one page of the guide: the language menu only */

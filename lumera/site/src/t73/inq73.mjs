@@ -17,7 +17,8 @@ const J = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
 export const inqHead = () => `<script id="inq73h">(function(){try{var q=new URLSearchParams(location.search),f=q.get("for"),id=q.get("piece"),P=${J(MAP)},S=sessionStorage,
 ref="";try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin&&r.pathname!==location.pathname)ref=r.pathname}catch(e){}
 var nav=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0]||{}).type||"navigate",old=null;try{old=JSON.parse(S.getItem("silavu-sel")||"null")}catch(e){}
-if(f&&id&&P[id]){S.setItem("silavu-sel",JSON.stringify({k:"piece",a:f==="viewing"?"viewing":"reserve",p:P[id].p,ph:P[id].ph,r:P[id].r}));S.setItem("silavu-ctx73",JSON.stringify({i:f==="viewing"?"viewing":"piece",id:id,u:ref,o:ref?["Page "+ref,"העמוד "+ref]:null}))}
+if(f&&id&&P[id]){S.removeItem("silavu-langnav");S.setItem("silavu-sel",JSON.stringify({k:"piece",a:f==="viewing"?"viewing":"reserve",p:P[id].p,ph:P[id].ph,r:P[id].r}));S.setItem("silavu-ctx73",JSON.stringify({i:f==="viewing"?"viewing":"piece",id:id,u:ref,o:ref?["Page "+ref,"העמוד "+ref]:null}))}
+else if(S.getItem("silavu-langnav")){S.removeItem("silavu-langnav")}
 else if(nav!=="reload"&&nav!=="back_forward"&&(f||(ref&&/#(concierge|enquire)/.test(location.hash)))){if(old&&old.k==="piece")S.removeItem("silavu-sel");S.setItem("silavu-ctx73",JSON.stringify({i:f==="viewing"?"viewing":f==="bespoke"?"bespoke":"general",o:ref?["Page "+ref,"העמוד "+ref]:null}))}
 }catch(e){}})();</script>`;
 

@@ -206,8 +206,9 @@ export async function ar73({ outDir, root, js }) {
     /* scripts that keep rewriting their own labels (the builder's summary rows) must say them in Arabic themselves, or
        the page and the script would correct each other for ever: their small "English or Hebrew" helper reads the
        dictionary on an Arabic page. The Arabic pages get their own copy; the original file is not touched. */
-    x = x.replace(/(src="[^"]*test73\/)(x71\.[0-9a-f]+\.js)"/g, (m, a, name) => { const src = path.join(site, name); if (!fs.existsSync(src)) return m;
-      const c = fs.readFileSync(src, "utf8"), d = scriptFix(c); if (d === c) return m;
+    x = x.replace(/(src="[^"]*test73\/)((?:x71|s1)\.[0-9a-f]+\.js)"/g, (m, a, name) => { const src = path.join(site, name); if (!fs.existsSync(src)) return m;
+      /* …and the links they build lead to the Arabic pages */
+      const c = fs.readFileSync(src, "utf8"), d = links(scriptFix(c)); if (d === c) return m;
       if (!fs.existsSync(path.join(dst, name))) fs.writeFileSync(path.join(dst, name), d); return a + "ar/" + name + '"'; });
     x = x.replace(/<script\b(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g, (m, a, c) => /return he(?:\(\))? \?/.test(c) ? "<script" + a + ">" + scriptFix(c) + "</script>" : m);
     x = head(x, ctx);
@@ -235,9 +236,9 @@ async function arGuide({ outDir, js, rules }) {
   fs.rmSync(dst, { recursive: true, force: true });
   const D = loadDict(["guide"]), Dsite = loadDict(["site"]);
   for (const k in Dsite) if (D[k] == null) D[k] = Dsite[k];
-  const Djs = loadDict(["guide-js", "guide-ui"]);
+  const Djs = loadDict(["guide-js", "guide-ui", "site-dyn"]);
   const missing = new Map(), bad = new Set();
-  const rt = RUNTIME.replace("__DICT__", () => JSON.stringify(Djs)).replace("__RULES__", () => JSON.stringify(rules));
+  const rt = RUNTIME.replace("__DICT__", () => JSON.stringify(Djs)).replace("__RULES__", () => JSON.stringify([...guideRules(), ...rules]));
   const rtName = "ar73g." + sha(rt) + ".js";
   fs.mkdirSync(path.join(dst, "assets"), { recursive: true }); fs.writeFileSync(path.join(dst, rtName), rt);
   for (const f of fs.readdirSync(path.join(G, "assets"))) if (f.endsWith(".css")) fs.writeFileSync(path.join(dst, "assets", f), arCss(fs.readFileSync(path.join(G, "assets", f), "utf8")).replace(/url\((["']?)\.\.\//g, "url($1../../"));
@@ -295,6 +296,9 @@ function head(x, ctx) {
 /* "English or Hebrew" helpers of the page's scripts: T = function (a, b) { return he() ? b : a; } */
 const scriptFix = (c) => c.replace(/(\b[\w$]+ = function \((\w+), (\w+)\) \{ return he(?:\(\))? \? \3 : )\2(; \})/g, (m, a, en, he, z) => a + "(window.__dict73 && window.__dict73[" + en + "]) || " + en + z);
 function loadRules() { const f = path.join(DICT_DIR, "rules.json"); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : []; }
+/* the guide's tools: the patterns kept with their words (guide-js-*.json, "_rules"), tried before the site's own */
+function guideRules() { const out = []; for (const f of fs.existsSync(DICT_DIR) ? fs.readdirSync(DICT_DIR).sort() : []) if (/^guide-js.*\.json$/.test(f)) { const r = JSON.parse(fs.readFileSync(path.join(DICT_DIR, f), "utf8"))._rules;
+  for (const x of Array.isArray(r) ? r : []) { try { new RegExp(x[0]); out.push([x[0], String(x[1])]); } catch (e) { console.warn("guide73 ar: a rule of " + f + " does not compile: " + x[0]); } } } return out; }
 
 /* ── the script of an Arabic page ─────────────────────────────────────────
    It holds the dictionary, answers the page's own request for its Arabic strings, and puts into Arabic any English

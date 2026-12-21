@@ -1,0 +1,140 @@
+{
+ "_rules": [
+  [
+   "^Calibrated with a ruler · ([\\d.]+) px/mm$",
+   "تمّت المعايرة بمسطرة · $1 بكسل/ملم"
+  ],
+  [
+   "^Calibrated with a card · ([\\d.]+) px/mm$",
+   "تمّت المعايرة ببطاقة · $1 بكسل/ملم"
+  ],
+  [
+   "^mm · ([\\d.]+) px/mm$",
+   "ملم · $1 بكسل/ملم"
+  ],
+  [
+   "^([\\d.]+) px/mm$",
+   "$1 بكسل/ملم"
+  ],
+  [
+   "^CAL RULER · ([\\d.]+) PX/MM$",
+   "معايرة بمسطرة · $1 بكسل/ملم"
+  ],
+  [
+   "^CAL CARD · ([\\d.]+) PX/MM$",
+   "معايرة ببطاقة · $1 بكسل/ملم"
+  ],
+  [
+   "^CAL · ([\\d.]+) PX/MM$",
+   "معايَرة · $1 بكسل/ملم"
+  ],
+  [
+   "^EST · ([\\d.]+) PX/MM$",
+   "تقديري · $1 بكسل/ملم"
+  ],
+  [
+   "^Inner diameter ([\\d.]+) millimeters, circumference ([\\d.]+)\\. Israel (\\S+), Europe (\\S+), US (\\S+), UK (\\S+)\\.$",
+   "القطر الداخلي $1 ملم، المحيط $2 ملم. إسرائيل ⁦$3⁩، أوروبا ⁦$4⁩، الولايات المتحدة ⁦$5⁩، بريطانيا ⁦$6⁩."
+  ],
+  [
+   "^A medium band can feel a touch snugger\\. If you are near the top of a size, consider up to a quarter size more: EU (\\S+) · US (\\S+)\\. With a larger knuckle, choose a size between knuckle and base, or ask a jeweler about a comfort-fit band or sizing beads\\.$",
+   "الحلقة المتوسطة قد تبدو أضيق قليلًا. إذا كنتم قريبين من الحدّ الأعلى لمقاس ما، ففكّروا في زيادة تصل إلى ربع مقاس: أوروبا ⁦$1⁩ · US ⁦$2⁩. وإذا كان مفصل الإصبع أكبر من قاعدته، فاختاروا مقاسًا بين مقاس المفصل ومقاس القاعدة، أو اسألوا صائغًا عن حلقة بباطن مريح أو عن حبيبات ضبط المقاس."
+  ],
+  [
+   "^A medium band can feel a touch snugger\\. If you are near the top of a size, consider up to a quarter size more: EU (\\S+) · US (\\S+)\\.$",
+   "الحلقة المتوسطة قد تبدو أضيق قليلًا. إذا كنتم قريبين من الحدّ الأعلى لمقاس ما، ففكّروا في زيادة تصل إلى ربع مقاس: أوروبا ⁦$1⁩ · US ⁦$2⁩."
+  ],
+  [
+   "^Wide bands sit tighter\\. The usual advice is a quarter to a half size up: EU (\\S+) · US (\\S+) · UK (\\S+) · Israel (\\S+)\\. With a larger knuckle, choose a size between knuckle and base, or ask a jeweler about a comfort-fit band or sizing beads\\.$",
+   "الحلقات العريضة تبدو أضيق. والنصيحة الشائعة هي زيادة ربع مقاس إلى نصف مقاس: أوروبا ⁦$1⁩ · US ⁦$2⁩ · UK ⁦$3⁩ · إسرائيل ⁦$4⁩. وإذا كان مفصل الإصبع أكبر من قاعدته، فاختاروا مقاسًا بين مقاس المفصل ومقاس القاعدة، أو اسألوا صائغًا عن حلقة بباطن مريح أو عن حبيبات ضبط المقاس."
+  ],
+  [
+   "^Wide bands sit tighter\\. The usual advice is a quarter to a half size up: EU (\\S+) · US (\\S+) · UK (\\S+) · Israel (\\S+)\\.$",
+   "الحلقات العريضة تبدو أضيق. والنصيحة الشائعة هي زيادة ربع مقاس إلى نصف مقاس: أوروبا ⁦$1⁩ · US ⁦$2⁩ · UK ⁦$3⁩ · إسرائيل ⁦$4⁩."
+  ],
+  [
+   "^≈ ([\\d.]+) in · a good range is ([\\d.]+)–([\\d.]+) cm$",
+   "≈ $1 بوصة · والنطاق المناسب ⁦$2–$3⁩ سم"
+  ],
+  [
+   "^Wrist ([\\d.]+) centimeters\\. Recommended comfortable bracelet length ([\\d.]+) centimeters\\.$",
+   "المعصم $1 سم. طول السوار الموصى به لملاءمة مريحة: $2 سم."
+  ],
+  [
+   "^Wrist ([\\d.]+) centimeters\\. Recommended loose bracelet length ([\\d.]+) centimeters\\.$",
+   "المعصم $1 سم. طول السوار الموصى به لملاءمة واسعة: $2 سم."
+  ],
+  [
+   "^Wrist ([\\d.]+) centimeters\\. Recommended snug bracelet length ([\\d.]+) centimeters\\.$",
+   "المعصم $1 سم. طول السوار الموصى به لملاءمة محكمة: $2 سم."
+  ],
+  [
+   "^Your wrist, ([\\d.]+) cm, is shown as it is in the bracelet builder\\.$",
+   "محيط معصمكم، $1 سم، يُعرض كما هو في أداة تصميم السوار."
+  ],
+  [
+   "^Design at (\\d+) cm$",
+   "صمّموا بمقاس $1 سم"
+  ],
+  [
+   "^The builder shows whole centimeters: choose the one it shows\\. Your exact ([\\d.]+) cm goes with your inquiry\\.$",
+   "أداة التصميم تعرض سنتيمترات كاملة: اختاروا المقاس الذي تريدون عرضه فيها. وسيُرفق مقاسكم الدقيق، $1 سم، باستفساركم."
+  ],
+  [
+   "^The builder shows wrists of 15–20 cm\\. We make bracelets to any wrist: send your ([\\d.]+) cm and the atelier will size it\\.$",
+   "أداة التصميم تعرض مقاسات معصم من ⁦15–20⁩ سم. ونحن نصنع الأساور لأي معصم: أرسلوا مقاسكم، $1 سم، وسيضبط المشغل السوار عليه."
+  ],
+  [
+   "^The bracelet builder asks for your wrist, not the length: choose (\\d+) cm\\.$",
+   "أداة تصميم السوار تطلب محيط معصمكم لا طول السوار: اختاروا $1 سم."
+  ],
+  [
+   "^Your wrist \\(([\\d.]+) cm\\) is outside the builder’s 15–20 cm range\\. A jewellery specialist can advise on a made-to-measure length\\.$",
+   "محيط معصمكم ($1 سم) خارج نطاق أداة التصميم، وهو ⁦15–20⁩ سم. ويستطيع مختصّ في المجوهرات أن ينصحكم بطول يُصنع على المقاس."
+  ],
+  [
+   "^Calibrate the screen first: the ruler is only true to scale once calibrated\\. ([\\d.]+) mm × (\\d+) = ([\\d.]+) cm$",
+   "عايروا الشاشة أولًا: فالمسطرة لا تكون بالحجم الحقيقي إلا بعد المعايرة. $1 ملم × $2 = $3 سم"
+  ],
+  [
+   "^Calibrate the screen first: the ruler is only true to scale once calibrated\\. ([\\d.]+) mm = ([\\d.]+) cm$",
+   "عايروا الشاشة أولًا: فالمسطرة لا تكون بالحجم الحقيقي إلا بعد المعايرة. $1 ملم = $2 سم"
+  ],
+  [
+   "^([\\d.]+) mm × (\\d+) = ([\\d.]+) cm$",
+   "$1 ملم × $2 = $3 سم"
+  ],
+  [
+   "^([\\d.]+) mm = ([\\d.]+) cm$",
+   "$1 ملم = $2 سم"
+  ]
+ ],
+ "Not calibrated yet: the circle is only an estimate": "لم تُعايَر الشاشة بعد: الدائرة تقدير فقط",
+ "Your screen or zoom has changed since calibration: please recalibrate": "تغيّرت شاشتكم أو نسبة التكبير منذ المعايرة: يُرجى إعادة المعايرة",
+ "Recalibrate": "إعادة المعايرة",
+ "Calibrate": "معايرة",
+ "Skip for now": "تخطٍّ الآن",
+ "ID-1 · 85.60 × 53.98 mm": "ID-1 · 85.60 × 53.98 ملم",
+ "ID-1 · 53.98 × 85.60 mm": "ID-1 · 53.98 × 85.60 ملم",
+ "INNER Ø · MM": "القطر الداخلي Ø · ملم",
+ "Estimate only. Calibrate the screen for a true-scale circle.": "تقدير فقط. عايروا الشاشة للحصول على دائرة بالحجم الحقيقي.",
+ "True scale on this screen.": "بالحجم الحقيقي على هذه الشاشة.",
+ "A slim band sits as measured: your reading is your size.": "الحلقة الرفيعة تستقر كما قيست: قراءتكم هي مقاسكم.",
+ "A slim band sits as measured: your reading is your size. With a larger knuckle, choose a size between knuckle and base, or ask a jeweler about a comfort-fit band or sizing beads.": "الحلقة الرفيعة تستقر كما قيست: قراءتكم هي مقاسكم. وإذا كان مفصل الإصبع أكبر من قاعدته، فاختاروا مقاسًا بين مقاس المفصل ومقاس القاعدة، أو اسألوا صائغًا عن حلقة بباطن مريح أو عن حبيبات ضبط المقاس.",
+ "Please enter a circumference between 38 and 80 mm, to one decimal place (e.g. 54.3).": "يُرجى إدخال محيط بين 38 و80 ملم، بخانة عشرية واحدة على الأكثر (مثلًا 54.3).",
+ "Between 38 and 80 mm, to 0.1.": "بين 38 و80 ملم، بدقة 0.1.",
+ "Copied to the clipboard.": "تم نسخ الملخّص.",
+ "Copying was blocked; the summary is selected below.": "تعذّر النسخ؛ الملخّص محدَّد أدناه.",
+ "Size card saved.": "تم حفظ بطاقة المقاس.",
+ "CM": "سم",
+ "Rigid bangles are sized by the hand, not the wrist: fold your thumb toward your little finger and measure around the widest part. The bangle’s inside circumference must be at least that.": "يُحدَّد مقاس السوار الصلب بحسب اليد لا المعصم: اضمّوا الإبهام نحو الخنصر وقيسوا حول أعرض جزء من اليد. ويجب ألا يقلّ المحيط الداخلي للسوار عن هذا القياس.",
+ "Tennis bracelets are usually worn close, so the stones stay on top of the wrist: we use slightly smaller allowances.": "يُلبس سوار التنس عادةً قريبًا من المعصم، لتبقى الأحجار في أعلاه: ولذلك نستخدم هوامش أصغر قليلًا.",
+ "Chain and link bracelets: allowances from common industry guidance.": "أساور السلاسل والحلقات: الهوامش مستمدة من الإرشادات الشائعة في القطاع.",
+ "Design your bracelet": "صمّموا سواركم",
+ "Request a custom size": "اطلبوا مقاسًا خاصًا",
+ "Calibrate the screen first: the ruler is only true to scale once calibrated.": "عايروا الشاشة أولًا: فالمسطرة لا تكون بالحجم الحقيقي إلا بعد المعايرة.",
+ "Please enter a wrist size between 12 and 24 cm, to one decimal place (e.g. 16.5).": "يُرجى إدخال مقاس معصم بين 12 و24 سم، بخانة عشرية واحدة على الأكثر (مثلًا 16.5).",
+ "Between 12 and 24 cm. Measure without pulling tight.": "بين 12 و24 سم. قيسوا من غير شدّ.",
+ "Play film": "تشغيل الفيلم",
+ "Pause film": "إيقاف الفيلم مؤقتًا"
+}

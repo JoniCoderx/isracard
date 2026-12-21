@@ -46,5 +46,9 @@ html body .f13soc.s73soc a:focus-visible{outline:1px solid rgba(230,207,159,.8);
 html body .f13soc.s73soc .soon,html body #end .f13soc.s73soc .soon{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;color:rgba(243,236,224,.3)!important;cursor:default;border:0;background:none}
 html body .f13soc.s73soc .soon svg{fill:currentColor}
 @media (min-width:900px){html body .f13soc.s73soc .soon,html body #end .f13soc.s73soc .soon{width:52px;height:52px}}
+html body .f13soc.s73soc .soon svg{width:23px;height:23px}
+html body #menu .m73soc a{color:rgba(244,239,230,.86)}
+html body #menu .m73soc a:active{color:#e6cf9f}
+html body #menu .m73soc .soon{display:grid;place-items:center;width:44px;height:44px;margin:-13px;color:rgba(244,239,230,.26);cursor:default}
 @media (prefers-reduced-motion:reduce){html body .f13soc.s73soc a{transition:color .01s linear!important;transform:none!important}}
 `;

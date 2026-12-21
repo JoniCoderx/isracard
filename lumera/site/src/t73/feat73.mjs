@@ -1,5 +1,5 @@
 /* Two refinements of the Collections menu (the house, 21 Dec 2026), test73 only:
-   1. the desktop panel is smoked glass, not black: rgba(8,8,8,.68) over a 28px blur, so the film behind stays faintly
+   1. the desktop panel is smoked glass, not black: rgba(8,8,8,.72) over a 28px blur, so the film behind stays faintly
       there; a champagne hairline along the bottom, the bottom corners rounded, 320ms to open and close. The header
       above it takes the same glass so the two read as one sheet. Where a browser cannot blur, it is near-opaque.
       The words and the photograph sit on the glass, not under it, and stay sharp.
@@ -16,22 +16,25 @@ export function feat73(x, he) {
   /* desktop panel: the Discover column's guide link */
   x = x.replace(/<li><a href="([^"]*guide73\/(?:he\/)?)"( data-img="[^"]*")><span class="n69n" data-en="The jewel(?:le)?ry guide"[^>]*>[^<]*<\/span><\/a><\/li>/g,
     (m, href, img) => { n++; return `<li class="g73fl"><a class="g73f" href="${href}"${img}>${inner(he)}</a></li>`; });
-  /* phone menu (the template the menu is made from): the same invitation, a little smaller */
-  x = x.replace(/<a href="([^"]*guide73\/(?:he\/)?)" data-en="The jewel(?:le)?ry guide" data-he="[^"]*">[^<]*<\/a>/g,
-    (m, href) => { n++; return `<a class="g73f g73fm" href="${href}">${inner(he)}</a>`; });
   return x;
 }
+
+/* the phone menu builds its rows in script: its "The guide" row is given the same invitation once it exists */
+export const featJs = () => `<script id="g73fjs">(function(){var n=0;(function up(){var a=document.querySelector('#menu a[href*="guide73/"][data-en="The guide"]');
+if(!a){if(++n<60)setTimeout(up,200);return}var he=document.documentElement.lang==="he";a.removeAttribute("data-en");a.removeAttribute("data-he");a.classList.add("g73f","g73fm");
+a.innerHTML=${JSON.stringify(inner(false))}.replace(/data-en="([^"]*)" data-he="([^"]*)">[^<]*/g,function(m,e,h){return 'data-en="'+e+'" data-he="'+h+'">'+(he?h:e)})})()})();</script>`;
 
 export const CSS_FEAT = `
 /* smoked glass */
 @media (min-width:900px){
-html body div#n69.n69{background:rgba(8,8,8,.68);-webkit-backdrop-filter:blur(28px) saturate(1.12);backdrop-filter:blur(28px) saturate(1.12);border-top:0;border-bottom:1px solid rgba(233,211,166,.24);
+html body div#n69.n69{background:rgba(8,8,8,.72);-webkit-backdrop-filter:blur(28px) saturate(1.12);backdrop-filter:blur(28px) saturate(1.12);border-top:0;border-bottom:1px solid rgba(233,211,166,.24);
 border-radius:0 0 18px 18px;box-shadow:0 18px 40px rgba(0,0,0,.28);transform:translateY(-10px);
 transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
 html.n69open body div#n69.n69{transform:none;transition:opacity .34s ease-out,transform .34s cubic-bezier(.2,.8,.2,1),visibility 0s}
-html.n69open body header#header.sh,html.n69open body header.sh,html.n69open body header#header{background:rgba(8,8,8,.68)!important;-webkit-backdrop-filter:blur(28px) saturate(1.12)!important;backdrop-filter:blur(28px) saturate(1.12)!important;border-bottom-color:rgba(233,211,166,.1)!important}
+html.n69open body header#header.sh,html.n69open body header.sh,html.n69open body header#header{background:rgba(8,8,8,.72)!important;-webkit-backdrop-filter:blur(28px) saturate(1.12)!important;backdrop-filter:blur(28px) saturate(1.12)!important;border-bottom-color:rgba(233,211,166,.1)!important}
 html body .n69veil{background:rgba(0,0,0,.34);transition:opacity .3s ease}
-html body .n69 .n69s{color:rgba(244,239,230,.66)}
+html body .n69 .n69s{color:rgba(244,239,230,.74)}
+html body .n69 .n69k{color:#d9c59c}
 html body .n69 .n69g a{color:rgba(244,239,230,.88)}
 html body .n69 .n69pic{border-radius:6px;box-shadow:0 0 0 1px rgba(233,211,166,.12)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html body div#n69.n69,html.n69open body header#header.sh,html.n69open body header.sh,html.n69open body header#header{background:rgba(8,8,8,.96)!important}}
@@ -57,6 +60,10 @@ html body a.g73f:hover .g73fi{stroke:#f0e0b8}}
 html body a.g73f:focus-visible{border-color:rgba(233,211,166,.8);box-shadow:0 0 0 1px rgba(233,211,166,.5)}
 html body a.g73f:focus-visible .g73fa{transform:translateX(4px);opacity:1}html[dir="rtl"] body a.g73f:focus-visible .g73fa{transform:scaleX(-1) translateX(4px)}
 html body a.g73f:active{background-color:rgba(233,211,166,.08)}
-html body a.g73f.g73fm{max-width:none;margin:10px 0 6px;padding:12px 14px;min-height:56px}
+html body #menu a.g73f.g73fm{display:grid!important;grid-column:1/-1;max-width:none;width:auto;margin:14px 0 4px;padding:13px 15px;min-height:60px;border:1px solid rgba(233,211,166,.3)!important;border-radius:12px;text-transform:none;letter-spacing:0;opacity:1}
+html body #menu a.g73f.g73fm::after,html body #menu a.g73f.g73fm::before{content:none!important;display:none!important}
+html body #menu a.g73f.g73fm .g73fn{font-size:.74rem}
+html body #menu a.g73f.g73fm .g73fs{font-size:.8rem}
+html[data-ns] body #menu a.g73f.g73fm .g73fn{font-size:.95rem}
 @media (prefers-reduced-motion:reduce){html body a.g73f,html body a.g73f .g73fa,html body a.g73f .g73fi{transition:none!important}html body a.g73f:hover .g73fa,html body a.g73f:focus-visible .g73fa{transform:none}html[dir="rtl"] body a.g73f:hover .g73fa,html[dir="rtl"] body a.g73f:focus-visible .g73fa{transform:scaleX(-1)}}
 `;

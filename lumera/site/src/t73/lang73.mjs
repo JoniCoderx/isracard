@@ -13,7 +13,9 @@ export const LANGS73 = [["en", "English", "EN"], ["ar", "العربية", "AR"],
 /* the head of every page: which language this address is, and where the site and the guide begin */
 export const langHead = (me) => `<script id="lg73h">window.__lang73={me:${JSON.stringify(me)},roots:["test73/","guide73/"]};${me !== "en" ? `window.__pageLang=${JSON.stringify(me)};` : ""}(function(){var L=window.__lang73;
 L.to=function(c){var m=location.pathname.match(new RegExp("^(.*/(?:"+L.roots.join("|").replace(/\\//g,"\\\\/")+"))(?:(?:he|ar)/)?(.*)$"));return m?m[1]+(c==="en"?"":c+"/")+m[2]+location.search+location.hash:null};
-try{var s=localStorage.getItem("silavu-lang");if(L.me!=="en")localStorage.setItem("silavu-lang",L.me);else if(s==="he"||s==="ar"){var u=L.to(s);if(u){location.replace(u);return}}}catch(e){}})();</script>`;
+/* only a language the visitor picked in the menu is followed from an English address; an address they open is never overruled */
+try{if(!/[?&]for=|#(?:concierge|enquire)/.test(location.search+location.hash))sessionStorage.removeItem("silavu-langnav")}catch(e){}
+try{var s=localStorage.getItem("silavu-lang-pick");if(L.me==="en"&&(s==="he"||s==="ar")){var u=L.to(s);if(u){location.replace(u);return}}}catch(e){}})();</script>`;
 
 const DIAMOND = '<svg class="lg73d" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0c.5 3.4 2.6 5.5 6 6-3.4.5-5.5 2.6-6 6-.5-3.4-2.6-5.5-6-6 3.4-.5 5.5-2.6 6-6z"/></svg>';
 const CHEV = '<svg class="lg73c" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>';
@@ -65,12 +67,21 @@ function build(){menu=D.createElement("div");menu.id="lg73";menu.setAttribute("r
 menu.innerHTML=LS.map(function(l){var u=L.to(l[0])||"#";return'<a role="menuitemradio" href="'+u.replace(/"/g,"%22")+'" lang="'+l[0]+'" hreflang="'+l[0]+'" data-c="'+l[0]+'" aria-checked="'+(l[0]===L.me)+'" tabindex="-1"><span>'+l[1]+'</span>${DIAMOND}</a>'}).join("");
 D.body.appendChild(menu);
 menu.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var c=a.getAttribute("data-c");if(c===L.me){e.preventDefault();close(true);return}
-try{localStorage.setItem("silavu-lang",c)}catch(x){}var u=L.to(c);if(u)a.setAttribute("href",u)});
+try{localStorage.setItem("silavu-lang",c);localStorage.setItem("silavu-lang-pick",c)}catch(x){}carry();var u=L.to(c);if(u)a.setAttribute("href",u)});
 menu.addEventListener("keydown",function(e){var it=[].slice.call(menu.querySelectorAll("a")),i=it.indexOf(D.activeElement),k=e.key;
 if(k==="ArrowDown"||k==="ArrowUp"){e.preventDefault();it[(i+(k==="ArrowDown"?1:it.length-1))%it.length].focus()}
 else if(k==="Home"||k==="End"){e.preventDefault();it[k==="Home"?0:it.length-1].focus()}
 else if(k==="Tab"){close(false)}
 else if(k===" "){e.preventDefault();D.activeElement.click()}})}
+/* what the visitor has chosen travels with them: the form and the chosen piece are in the session already; the
+   bracelet they designed is written down here and set again on the page they arrive at */
+function carry(){try{sessionStorage.setItem("silavu-langnav","1");var d=(window.__d21||window.__d21f||{}).D;if(d&&d.pattern)sessionStorage.setItem("silavu-d21",JSON.stringify({t:Date.now(),pattern:d.pattern,base:d.base,grad:d.grad,metal:d.metal,wrist:d.wrist,wristSet:!!d.wristSet,wristExact:d.wristExact||0,preset:d.preset}))}catch(e){}}
+function bring(){var s=null;try{s=JSON.parse(sessionStorage.getItem("silavu-d21")||"null")}catch(e){}if(!s||!D.getElementById("build")||Date.now()-s.t>6e5)return;var n=0;(function go(){var a=window.__d21||window.__d21f;if(!a||!a.D||(window.__d21&&!window.__d21.st)){if(++n<300)setTimeout(go,300);return}
+try{sessionStorage.removeItem("silavu-d21");var d=a.D,sec=D.getElementById("build"),click=function(e){if(e&&e.getAttribute("aria-pressed")!=="true")e.click()},byText=function(q,re){return[].filter.call(sec.querySelectorAll(q),function(b){return re.test(b.textContent.trim())})[0]};
+var one=s.pattern.every(function(x){return x.cut===s.pattern[0].cut&&(x.size||"M")==="M"});
+if(one)click(D.getElementById("d21-cut-"+s.pattern[0].cut));else{d.pattern=s.pattern;d.preset=s.preset}
+click(D.getElementById("d21-metal-"+s.metal));click(byText("#d21-base button,#build button",new RegExp("^"+(+s.base).toFixed(1).replace(".","\\."))));
+if(s.wristSet)click(byText("#d21-wrist button",new RegExp("^"+s.wrist+"(\\D|$)")));if(s.wristExact)d.wristExact=s.wristExact;d.grad=s.grad||0;if(!one&&a.rebuild)a.rebuild()}catch(e){}})()}
 function place(){if(!cur||!menu)return;var r=cur.getBoundingClientRect(),w=menu.offsetWidth,h=menu.offsetHeight,cx=r.left+r.width/2;
 var left=Math.min(Math.max(8,cx-w+34),innerWidth-w-8),up=r.bottom+12+h>innerHeight&&r.top-12-h>0,top=up?r.top-12-h:r.bottom+12;
 menu.classList.toggle("up",up);menu.style.left=Math.round(left)+"px";menu.style.top=Math.round(top)+"px";
@@ -88,7 +99,7 @@ D.addEventListener("keydown",function(e){if(e.key==="Escape"&&cur){e.stopPropaga
 var b=trig(e.target);if(b&&e.key==="ArrowDown"){e.preventDefault();prep();if(!cur)open(b,true)}},true);
 addEventListener("resize",function(){close(false)},{passive:true});
 addEventListener("scroll",function(){if(cur){var r=cur.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)close(false);else place()}},{passive:true});
-if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",prep);else prep();
+if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",prep);else prep();bring();
 addEventListener("load",function(){prep();setTimeout(prep,1200)});
 var pt=0;try{new MutationObserver(function(){if(!pt)pt=setTimeout(function(){pt=0;var need=D.querySelector(".g-lang:not([data-lg73])");[].forEach.call(D.querySelectorAll(".lang32"),function(m){if(!m.querySelector(".lg73t"))need=1});if(need)prep()},120)}).observe(D.body||D.documentElement,{childList:true,subtree:true})}catch(e){}
 })();`;
