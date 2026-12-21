@@ -283,6 +283,14 @@ export async function post73({ outDir, root }) {
   /* American English across test73 and guide73 (words only; URLs and identifiers untouched) */
   /* Hebrew labels that live in the shared engine (d68, used by earlier versions and never edited): test73's own builder
      script renames them as it reads them: rose gold is זהב ורוד, baguette is בגט */
+  /* three.js r169 for the builder comes from the site itself (public/vendor/three-0.169.0, unmodified, MIT), not from a
+     CDN: the import map is read against the page's own address, the preload list against the page's base (the root) */
+  for (const [rel, up] of [["index.html", "../"], ["he/index.html", "../../"]]) { const f = path.join(outDir, SUB, rel), cdn = "https://cdn.jsdelivr.net/npm/three@0.169.0/"; let x = fs.readFileSync(f, "utf8");
+    const im = x.match(/<script type="importmap">[^<]*<\/script>/); if (!im || im[0].split(cdn).length !== 3) throw new Error("test73: import map in " + rel);
+    x = x.replace(im[0], im[0].split(cdn).join(up + "vendor/three-0.169.0/")).split(cdn).join("vendor/three-0.169.0/");
+    if (x.includes("cdn.jsdelivr.net")) throw new Error("test73: a CDN address is left in " + rel);
+    if (![path.join(root, "public"), path.join(root, "lumera", "site", "public"), outDir].some((d) => fs.existsSync(path.join(d, "vendor", "three-0.169.0", "build", "three.module.min.js")))) throw new Error("test73: vendor/three-0.169.0 is missing (public/vendor): root " + root);
+    fs.writeFileSync(f, x); }
   { const f = path.join(outDir, "d73", "design21.js"); let d = fs.readFileSync(f, "utf8");
     const a1 = 'import { createStudio, layout, CUTS, METALS, CUT_INFO } from "../d68/engine.js";', a2 = "cutName, metalName, metalShort,";
     if (d.split(a1).length !== 2 || d.split(a2).length !== 2) throw new Error("test73: builder imports");
