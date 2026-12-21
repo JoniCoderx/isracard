@@ -9,6 +9,9 @@ import { SLUG } from "../t69/routes69.mjs";
 
 const MAP = Object.fromEntries(PIECES.filter((p) => p.id && !p.exceptional && SLUG[p.id]).map((p) => [p.id, {
   p: p.plain || String(p.name.en).replace(/<[^>]+>/g, ""), ph: p.plainHe || "", r: p.ref || (p.specs || []).map((x) => x[1].en).find((v) => /^SLV/.test(v)) || "", c: p.word || "", u: SLUG[p.id] }]));
+/* the rings added in test73 (rings73.mjs): no reference or collection was supplied, so none is sent */
+import { RINGS73 } from "./rings73.mjs";
+for (const r of RINGS73) MAP[r.id] = { p: r.full.en, ph: r.full.he, r: "", c: "", u: r.slug };
 const J = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
 
 /* in the head, after the older script that reads ?piece=: the entry's intent is kept, a product named in the address is

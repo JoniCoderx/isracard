@@ -48,6 +48,8 @@ export async function final73({ outDir, root }) {
   const site = path.join(outDir, "test73"), guide = path.join(outDir, "guide73");
   const js = "lang73." + crypto.createHash("sha1").update(LANG_JS).digest("hex").slice(0, 10) + ".js";
   fs.writeFileSync(path.join(site, js), LANG_JS);
+  /* the new rings first, so they get everything below */
+  { const { rings73 } = await import("./rings73.mjs"); rings73(site); }
   let n = 0, g = 0;
   for (const f of walk(site)) { if (!f.endsWith(".html") || path.basename(f) === "old.html") continue;
     const rel = path.relative(site, f).replace(/\\/g, "/"), x = fs.readFileSync(f, "utf8");
