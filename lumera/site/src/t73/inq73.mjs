@@ -18,9 +18,10 @@ export const inqHead = () => `<script id="inq73h">(function(){try{var q=new URLS
 ref="";try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin&&r.pathname!==location.pathname)ref=r.pathname}catch(e){}
 var nav=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0]||{}).type||"navigate",old=null;try{old=JSON.parse(S.getItem("silavu-sel")||"null")}catch(e){}
 if(f&&id&&P[id]){S.setItem("silavu-sel",JSON.stringify({k:"piece",a:f==="viewing"?"viewing":"reserve",p:P[id].p,ph:P[id].ph,r:P[id].r}));S.setItem("silavu-ctx73",JSON.stringify({i:f==="viewing"?"viewing":"piece",id:id,u:ref,o:ref?["Page "+ref,"העמוד "+ref]:null}))}
-else if(f||(nav==="navigate"&&ref&&/#(concierge|enquire)/.test(location.hash))){if(old&&old.k==="piece")S.removeItem("silavu-sel");S.setItem("silavu-ctx73",JSON.stringify({i:f==="viewing"?"viewing":f==="bespoke"?"bespoke":"general",o:ref?["Page "+ref,"העמוד "+ref]:null}))}
+else if(nav!=="reload"&&nav!=="back_forward"&&(f||(ref&&/#(concierge|enquire)/.test(location.hash)))){if(old&&old.k==="piece")S.removeItem("silavu-sel");S.setItem("silavu-ctx73",JSON.stringify({i:f==="viewing"?"viewing":f==="bespoke"?"bespoke":"general",o:ref?["Page "+ref,"העמוד "+ref]:null}))}
 }catch(e){}})();</script>`;
 
+/* (a reload or a step back keeps what was chosen: the address has already dropped the piece by then) */
 /* product pages: "Book a private viewing" keeps the product it was pressed on */
 export function inqLinks(x) {
   const m = x.match(/\?for=piece&(?:amp;)?piece=([a-z0-9-]+)/); if (!m || !MAP[m[1]]) return x;
