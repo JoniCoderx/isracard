@@ -8,8 +8,9 @@
 export const SOCIAL = [
   { id: "tiktok", name: "TikTok", url: "https://www.tiktok.com/@silavu.jewelry", active: true },
   { id: "pinterest", name: "Pinterest", url: "https://www.pinterest.com/silavu/", active: true },
-  { id: "instagram", name: "Instagram", url: "https://www.instagram.com/silavu/", active: false },
-  { id: "facebook", name: "Facebook", url: "https://www.facebook.com/silavu", active: false },
+  { id: "facebook", name: "Facebook", url: "https://www.facebook.com/silavuu", active: true },
+  /* hidden: not shown at all until the house opens it (set hidden: false, then active: true) */
+  { id: "instagram", name: "Instagram", url: "https://www.instagram.com/silavu/", active: false, hidden: true },
 ];
 export const sameAs = () => SOCIAL.filter((s) => s.active).map((s) => s.url);
 
@@ -28,7 +29,7 @@ export function social73(x, lang = "en") {
     const svg = {}; for (const li of body.match(/<li>[\s\S]*?<\/li>/g) || []) { const id = (li.match(/data-soc="([a-z]+)"/) || [])[1], s = (li.match(/<svg[\s\S]*?<\/svg>/) || [])[0]; if (id && s) svg[id] = s; }
     if (SOCIAL.some((s) => !svg[s.id])) return m;
     n++;
-    return `<ul class="f13soc s73soc" aria-label="${L.list}">` + SOCIAL.map((s) => s.active
+    return `<ul class="f13soc s73soc" aria-label="${L.list}">` + SOCIAL.filter((s) => !s.hidden).map((s) => s.active
       ? `<li><a data-soc="${s.id}" href="${s.url}" target="_blank" rel="noopener noreferrer" aria-label="${L.on(s.name)}" title="${s.name}">${svg[s.id]}</a></li>`
       : `<li><span class="soon" data-soc="${s.id}" role="img" aria-label="${L.off(s.name)}" title="${L.off(s.name)}">${svg[s.id]}</span></li>`).join("") + `</ul>`;
   });

@@ -147,7 +147,7 @@ html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"
 html[lang="ar"] *{letter-spacing:0!important;font-style:normal!important}
 html[lang="ar"] [dir="ltr"],html[lang="ar"] .lg,html[lang="ar"] bdi[dir="ltr"]{unicode-bidi:isolate}
 html[lang="ar"] body{line-height:1.75;font-synthesis:none}
-html[lang="ar"] body header#header nav a,html[lang="ar"] body header#header .n69t,html[lang="ar"] body header#header .hbook{font-size:13.5px!important}
+html[lang="ar"] body header#header nav a,html[lang="ar"] body header#header .n69t,html[lang="ar"] body header#header .hbook{font-size:14.5px!important;font-weight:400!important;color:#f6f1e7}
 html[lang="ar"] body .n69k,html[lang="ar"] body .n69mk{font-size:.86rem}
 </style>`;
 

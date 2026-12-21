@@ -40,6 +40,9 @@ html body .n69 .n69pic{border-radius:6px;box-shadow:0 0 0 1px rgba(233,211,166,.
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html body div#n69.n69,html.n69open body header#header.sh,html.n69open body header.sh,html.n69open body header#header{background:rgba(8,8,8,.96)!important}}
 }
 @media (prefers-reduced-motion:reduce){html body div#n69.n69,html body .n69veil{transition:none!important;transform:none!important}}
+/* Hebrew and Arabic: the line under a collection's name stays on one line, the same size on the three cards */
+html[data-ns] body section#collection.c14col .c14card .c14t>span{white-space:nowrap;font-size:clamp(13px,1.05vw,15.5px);letter-spacing:0}
+@media (max-width:767px){html[data-ns] body section#collection.c14col .c14card .c14t>span{font-size:15px}}
 /* the guide's invitation */
 html body .n69g li.g73fl{margin:12px 0 6px}
 html body a.g73f{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:11px;padding:13px 13px;max-width:330px;
@@ -49,9 +52,9 @@ html[dir="rtl"] body a.g73f{background:radial-gradient(120% 140% at 100% 0%,rgba
 html body a.g73f .g73fi{width:27px;height:22px;fill:none;stroke:#dcc594;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s ease}
 html body a.g73f .g73ft{display:block;min-width:0}
 html body a.g73f .g73fn{display:block;font:400 .68rem/1.25 Jost,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ecdcb8;white-space:nowrap}
-html body a.g73f .g73fs{display:block;margin-top:5px;font:300 .78rem/1.35 Jost,system-ui,sans-serif;letter-spacing:.02em;color:rgba(244,239,230,.66);text-transform:none}
+html body a.g73f .g73fs{display:block;margin-top:5px;font:300 .875rem/1.35 Jost,system-ui,sans-serif;letter-spacing:.02em;color:rgba(244,239,230,.66);text-transform:none}
 html[data-ns] body a.g73f .g73fn{font-size:.92rem;letter-spacing:0;text-transform:none;font-weight:400;white-space:normal}
-html[data-ns] body a.g73f .g73fs{font-size:.8rem;letter-spacing:0}
+html[data-ns] body a.g73f .g73fs{font-size:.9rem;letter-spacing:0}
 html body a.g73f .g73fa{width:20px;height:8px;fill:none;stroke:#dcc594;stroke-width:.9;stroke-linecap:round;stroke-linejoin:round;opacity:.8;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
 html[dir="rtl"] body a.g73f .g73fa{transform:scaleX(-1)}
 @media (hover:hover){html body a.g73f:hover{border-color:rgba(233,211,166,.52);background-color:rgba(233,211,166,.05);box-shadow:0 0 22px rgba(233,211,166,.06)}
@@ -63,7 +66,7 @@ html body a.g73f:active{background-color:rgba(233,211,166,.08)}
 html body #menu a.g73f.g73fm{display:grid!important;grid-column:1/-1;max-width:none;width:auto;margin:14px 0 4px;padding:13px 15px;min-height:60px;border:1px solid rgba(233,211,166,.3)!important;border-radius:12px;text-transform:none;letter-spacing:0;opacity:1}
 html body #menu a.g73f.g73fm::after,html body #menu a.g73f.g73fm::before{content:none!important;display:none!important}
 html body #menu a.g73f.g73fm .g73fn{font-size:.74rem}
-html body #menu a.g73f.g73fm .g73fs{font-size:.8rem}
+html body #menu a.g73f.g73fm .g73fs{font-size:.9rem}
 html[data-ns] body #menu a.g73f.g73fm .g73fn{font-size:.95rem}
 @media (prefers-reduced-motion:reduce){html body a.g73f,html body a.g73f .g73fa,html body a.g73f .g73fi{transition:none!important}html body a.g73f:hover .g73fa,html body a.g73f:focus-visible .g73fa{transform:none}html[dir="rtl"] body a.g73f:hover .g73fa,html[dir="rtl"] body a.g73f:focus-visible .g73fa{transform:scaleX(-1)}}
 `;
