@@ -23,9 +23,9 @@ const draw = (k, c) => `<svg class="${c}" viewBox="0 0 44 44" width="44" height=
 const svg = (k) => `<span class="c73iw">${draw(k, "c73ic")}${k === "bangles" ? "" : draw(k, "c73ic c73sh")}</span>`;
 
 const TXT = {
-  hD: ["Our signature collections", "קולקציות החתימה שלנו"], hM: ["Collections", "הקולקציות"],
+  hD: ["Our signature collections", "קולקציות החתימה שלנו"], hM: ["Our signature", "החתימה שלנו"],
   lD: ["The SILAVU knot takes shape as a bracelet, a ring and a pendant.", "הקשר של <bdi>SILAVU</bdi> מקבל שלוש צורות. צמיד, טבעת ותליון."],
-  lM: ["One signature. Three expressions.<br>Find the piece that feels like you.", "חתימה אחת. שלושה ביטויים.<br>מצאו את התכשיט שמרגיש כמוכם."],
+  lM: ["Three expressions.<br>Discover MOMENT, ICON and SOUL.<br>Find the piece that feels like you.", "שלושה ביטויים.<br>גלו את ⁨MOMENT⁩, ⁨ICON⁩ ו־⁨SOUL⁩.<br>מצאו את התכשיט שמרגיש כמוכם."],
   all: ["View all jewelry", "לכל התכשיטים"],
   prev: ["Previous collection", "הקולקציה הקודמת"], next: ["Next collection", "הקולקציה הבאה"],
   group: ["Collections", "הקולקציות"], of: ["of", "מתוך"],
