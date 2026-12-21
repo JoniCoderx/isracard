@@ -86,6 +86,10 @@ if(/^https?:|\\//.test(a.getAttribute("href").replace(/#concierge$/,"")))return;
 var t=(a.getAttribute("data-en")||a.textContent||"");setCtx({i:/viewing/i.test(t)?"viewing":(ctx().i==="viewing"&&!/viewing/i.test(t)?"general":ctx().i||"general"),o:where(a)})},true);
 /* the outgoing request: the same words, as fields the concierge can sort by */
 var F=window.fetch;if(F)window.fetch=function(u,o){try{if(o&&typeof o.body==="string"&&o.body.charAt(0)==="{"){var d=JSON.parse(o.body);if(d&&"contact" in d&&"want" in d&&"name" in d){var n=info(),r={},k;
+/* the house's own endpoint reads fixed fields (and takes "product" for a catalogue key): nothing is added to it. The context
+   travels in the fields it already stores: the selection line, the reference, and the page the inquiry is about */
+if("idem" in d){var parts=[n.intent,d.selection||n.product,n.collection?"Collection: "+n.collection:"",n.configuration,n.product_url,n.origin?"Sent from: "+n.origin:""].filter(Boolean);d.selection=parts.join(" · ").slice(0,1900);
+if(n.reference&&!d.ref)d.ref=n.reference;if(n.product_url&&!/#/.test(n.product_url)){try{d.page=new URL(n.product_url).pathname}catch(e){}}return F.call(this,u,Object.assign({},o,{body:JSON.stringify(d)}))}
 ["name","city","contact"].forEach(function(k){if(k in d)r[k]=d[k]});r.intent=n.intent;["product","reference","collection","configuration"].forEach(function(k){if(n[k])r[k]=n[k]});
 for(k in d)if(!(k in r)&&k!=="page"&&k!=="text"&&k.charAt(0)!=="_")r[k]=d[k];if(n.origin)r.origin=n.origin;if(n.product_url)r.product_url=n.product_url;if("page" in d)r.page=d.page;if("text" in d)r.text=d.text;
 for(k in d)if(k.charAt(0)==="_")r[k]=d[k];if("_subject" in r)r._subject="SILAVU inquiry · "+(d.name||"")+" · "+n.intent+(n.product?" · "+n.product+(n.reference?" ("+n.reference+")":""):"");
