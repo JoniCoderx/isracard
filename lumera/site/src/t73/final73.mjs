@@ -23,6 +23,15 @@ export const rootOf = (x, file, outDir) => /<base href="/.test(x) ? "" : "../".r
 export const hreflang3 = (x) => x.includes('hreflang="ar"') ? x : x.replace(/(<link rel="alternate" hreflang="he" href="([^"]*)">)/, (m, a, he) => a + `\n<link rel="alternate" hreflang="ar" href="${he.replace("/he/", "/ar/")}">`)
   .replace(/(<meta property="og:locale:alternate" content="[^"]*">)(?![\s\S]*og:locale:alternate)/, (m, a) => a + `\n<meta property="og:locale:alternate" content="ar_AE">`);
 
+/* one Hebrew face for the whole site: the house's Hebrew is Assistant (the inner pages call it "Silavu Hebrew"),
+   but parts of the home page asked for Rubik, for Heebo (never loaded, so a system face) or for Jost alone (no Hebrew,
+   so a system face). Each of those names is given Assistant for the Hebrew letters only; their Latin is untouched.
+   Declared last, so these faces win over any earlier Hebrew face of the same name; a face joining a family that
+   already has faces takes that family's own weight range, or the browser keeps to the faces it had. */
+const HE_RANGE = "U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F";
+const heFont = (R) => `<style id="he73font">` + ["Rubik", "Heebo", "Jost", "Assistant", "Silavu Hebrew"].map((f) =>
+  `@font-face{font-family:'${f}';font-style:normal;font-weight:${f === "Rubik" || f === "Heebo" ? "100 900" : "300 600"};font-display:swap;src:url(${R}fonts/assistant-normal-hebrew-715779.woff2) format('woff2');unicode-range:${HE_RANGE}}`).join("") + `</style>`;
+
 /* one page of the site (not the guide): everything but the Arabic */
 export function sitePage(x, { lang, R, js }) {
   if (/<body[^>]*>\s*<script>location\.replace/.test(x) || !/<header/.test(x)) return x; /* a forwarding page */
@@ -30,7 +39,7 @@ export function sitePage(x, { lang, R, js }) {
   x = feat73(x, lang === "he");
   x = must(x, /<script>window\.__alt69=[\s\S]*?<\/script>/, () => langHead(lang), "language script");
   x = hreflang3(x);
-  x = must(x, /<\/head>/, () => langCss(R) + `<style id="x73css">${min(CSS_SOCIAL + CSS_FEAT)}</style></head>`, "head");
+  x = must(x, /<\/head>/, () => langCss(R) + heFont(R) + `<style id="x73css">${min(CSS_SOCIAL + CSS_FEAT)}</style></head>`, "head");
   x = must(x, /<\/body>/, () => featJs() + `<script src="${R}test73/${js}" defer></script></body>`, "body");
   return x;
 }
