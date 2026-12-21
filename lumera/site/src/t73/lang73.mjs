@@ -15,7 +15,9 @@ export const langHead = (me) => `<script id="lg73h">window.__lang73={me:${JSON.s
 L.to=function(c){var m=location.pathname.match(new RegExp("^(.*/(?:"+L.roots.join("|").replace(/\\//g,"\\\\/")+"))(?:(?:he|ar)/)?(.*)$"));return m?m[1]+(c==="en"?"":c+"/")+m[2]+location.search+location.hash:null};
 /* only a language the visitor picked in the menu is followed from an English address; an address they open is never overruled */
 try{if(!/[?&]for=|#(?:concierge|enquire)/.test(location.search+location.hash))sessionStorage.removeItem("silavu-langnav")}catch(e){}
-try{var s=localStorage.getItem("silavu-lang-pick");if(L.me==="en"&&(s==="he"||s==="ar")){var u=L.to(s);if(u){location.replace(u);return}}}catch(e){}})();</script>`;
+try{var s=localStorage.getItem("silavu-lang-pick");if(L.me==="en"&&(s==="he"||s==="ar")){var u=L.to(s);if(u){location.replace(u);return}}
+/* the pages' own scripts read the language from here: it is the language of the address */
+localStorage.setItem("silavu-lang",L.me)}catch(e){}})();</script>`;
 
 const DIAMOND = '<svg class="lg73d" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0c.5 3.4 2.6 5.5 6 6-3.4.5-5.5 2.6-6 6-.5-3.4-2.6-5.5-6-6 3.4-.5 5.5-2.6 6-6z"/></svg>';
 const CHEV = '<svg class="lg73c" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>';
@@ -24,7 +26,8 @@ const CHEV = '<svg class="lg73c" viewBox="0 0 10 6" aria-hidden="true"><path d="
 export const langCss = (R) => `<style id="lg73css">
 @font-face{font-family:"Plex Arabic Label";font-weight:400;font-display:swap;src:url(${R}fonts/plex-arabic/plex-arabic-label.woff2) format("woff2");unicode-range:u+0600-06ff}
 #langmenu{display:none!important}
-#lg73{position:fixed;z-index:2147483000;top:0;left:0;width:184px;padding:6px;border-radius:16px;direction:ltr;
+html body div#lg73{display:block!important;padding:6px!important;gap:0!important;grid-template:none!important;width:184px!important;height:auto!important;min-height:0!important;max-width:none!important;margin:0!important;border-radius:16px!important;text-align:start}
+#lg73{position:fixed;z-index:2147483000;top:0;left:0;right:auto;bottom:auto;width:184px;height:auto;min-height:0;max-height:none;margin:0;padding:6px;box-sizing:border-box;border-radius:16px;direction:ltr;
 background:rgba(24,21,18,.62);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);
 border:1px solid rgba(233,211,166,.2);box-shadow:0 14px 34px rgba(0,0,0,.34);
 opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:var(--lgx,80%) 0;
@@ -35,10 +38,11 @@ transition:opacity .22s ease-out,transform .22s cubic-bezier(.2,.8,.2,1),visibil
 #lg73::before{content:"";position:absolute;top:-5px;left:var(--lgx,80%);width:9px;height:9px;margin-left:-5px;transform:rotate(45deg);
 background:rgba(24,21,18,.62);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);border-left:1px solid rgba(233,211,166,.2);border-top:1px solid rgba(233,211,166,.2);border-top-left-radius:2px}
 #lg73.up::before{top:auto;bottom:-5px;transform:rotate(225deg)}
-#lg73 a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 14px;border-radius:11px;
+#lg73 a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;height:46px;margin:0;box-sizing:border-box;padding:0 14px;border-radius:11px;border:0;
 font:400 16px/1.2 "Jost","Heebo","Plex Arabic Label","IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;
 color:rgba(244,239,230,.84);-webkit-tap-highlight-color:transparent;outline:0;transition:background-color .15s ease,color .15s ease}
 #lg73 a+a{margin-top:2px}
+#lg73 a span{display:inline;margin:0;padding:0;font:inherit;letter-spacing:0;color:inherit}
 #lg73 a[lang="ar"]{font-size:17px}
 @media (hover:hover){#lg73 a:hover{background:rgba(255,255,255,.055);color:#fbf6ea}}
 #lg73 a:focus-visible{box-shadow:inset 0 0 0 1px rgba(233,211,166,.55);color:#fbf6ea}
