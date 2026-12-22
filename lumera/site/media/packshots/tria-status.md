@@ -28,3 +28,6 @@ up, warm side light, visible skin texture, white background. The bangle has it; 
 Earrings, as on Messika's product pages (owner, 22 Dec): four packshots, two of them showing how the earring closes: a pair in
 3/4 with post and butterfly back, and one from the front beside one in pure profile. Macro: tight crop (290,430,2440,2580) of
 the 4K original, so the blurred second earring is out.
+Models, standing wish of the owner (22 Dec): always write the model's look into the prompt and vary it between pieces: a natural
+blonde, or a young Israeli / Mediterranean look (olive skin, dark wavy hair); always clearly adult, 25-30. Without it Seedream
+gives the same face every time. Ring: Israeli look. Necklace: blonde.
