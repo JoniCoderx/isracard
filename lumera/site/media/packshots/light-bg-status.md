@@ -5,5 +5,5 @@ close to the packshots. Use the -lightbg- files; the older -whitebg- files stay 
 - metal colours: <set>-gold/<piece>-<wg|yg|rg>-worn-lightbg-2048.jpg + .webp, made with light_bg_gold.py
 - ICON plain colours, and the BLUSH and ICON base photos, exist only at 1254
 - TRIA earrings: crop 550,1296 size 2800 of the 4096 original
-- SILLAGE ring: the photo was taken in a room with a window, so it is the cut-out on the house grey; a new model photo is the real fix
+- SILLAGE ring: new model photo (nV45mUJYQD) on the light backdrop; the first one is kept as sillage-rg-worn-v1
 For new sets: run light_bg.py, not white_bg.py.
