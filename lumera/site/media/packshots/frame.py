@@ -5,7 +5,8 @@ catalogue does), maps the photo's own grey to exactly BG, and writes <name>-{640
 import sys, subprocess, numpy as np
 
 OUT, FILL, BG, LIFT = 2048, 0.42, np.array([242, 242, 242], float), 0.02
-src, outdir, name = sys.argv[1], sys.argv[2], sys.argv[3]
+src, outdir, name = sys.argv[1:4]
+FILL = float(sys.argv[4]) if len(sys.argv) > 4 else FILL
 
 def size(p):
     w, h = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", p]).decode().strip().split(",")
@@ -26,7 +27,9 @@ edge = np.concatenate([img[:b].reshape(-1, 3), img[-b:].reshape(-1, 3), img[:, :
 bg = np.median(edge, axis=0)
 
 # the piece: pixels clearly unlike the background (the soft shadow stays below this)
-d = np.abs(img - bg).max(axis=2)
+geo = sys.argv[5] if len(sys.argv) > 5 else None
+ref = np.frombuffer(read(geo), np.uint8).reshape(H, W, 3).astype(float) if geo else img
+d = np.abs(ref - bg).max(axis=2)
 m = d > 62  # above the soft shadow, below the metal and the stones
 rows = np.where(m.sum(1) >= 4)[0]; cols = np.where(m.sum(0) >= 4)[0]
 y0, y1, x0, x1 = rows[0], rows[-1], cols[0], cols[-1]
