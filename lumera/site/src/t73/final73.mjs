@@ -69,6 +69,7 @@ export function sitePage(x, { lang, R, js }) {
   if (/<body[^>]*>\s*<script>location\.replace/.test(x) || !/<header/.test(x)) return x; /* a forwarding page */
   x = social73(x, lang);
   x = noCall(x);
+  x = x.replace(/(\sdata-(?:en|he|ar))=״([^״]*)״(?=[\s>])/g, '$1="$2"'); /* a Hebrew quotation mark in place of the attribute's own: the heading lost all but its first word */
   x = feat73(x, lang === "he");
   x = must(x, /<script>window\.__alt69=[\s\S]*?<\/script>/, () => langHead(lang), "language script");
   x = hreflang3(x);
