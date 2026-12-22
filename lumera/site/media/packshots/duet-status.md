@@ -9,8 +9,11 @@ White gold:
 - macro: done, passes the recipe check, 8665cf8a78bf4d47a2485fb1057fe879, in duet/duet-wg-macro-* (macro.py, not frame.py)
 - side profile: done, passes the recipe check, d5052488ecd24fcf9291277bf80899f1, framed in duet/duet-wg-side-*
 
-Rose / yellow: not started. Make each from the matching duet/duet-wg-*-2048.jpg (packshot-recipe.md, section 4),
-starting with the 3/4 in rose as the test.
+Rose / yellow: one paid rose image per view, then metal_colors.py puts both golds on the white photo itself, so the
+three colours match pixel for pixel and yellow costs nothing. Rose prompt: packshot-recipe.md section 4, image 1 is
+the matching duet/duet-wg-<view>-2048.jpg.
+- 3/4: rose and yellow done (AI rose e8e19b428f8c469793d9e95e391ce61d)
+- top, macro, side, worn: rose quoted, waiting for the owner's approval
 Check atlas_list_predictions before running anything. Nothing goes on the site until the owner says so.
 
 Refs in the Atlas Asset Library: style asset_237ce851fd22221a391cf19529cc22cb,
