@@ -19,6 +19,12 @@ def cut(p,g,v):
     if p=="tneck" and v=="front":m[1272:1330,862:912]=0;m[1272:1330,1118:1158]=0;m[1290:1330,700:745]=0
     if p=="dneck":b_=cv2.morphologyEx(m,cv2.MORPH_CLOSE,EL(71));b_[:int(930)]=0;m|=cv2.erode(b_,EL(3))
     if p=="dneck":yy,xx=np.mgrid[0:2048,0:2048];q=(yy>1330)&(xx>1100)&(G(np.abs(L-G(L,3)),6)<7)&(L<225);m[cv2.dilate(q.astype(np.uint8),EL(9))>0]=0
+    if p=="dneck" and v=="macro":   # white on white: where the mask bit into the stones, the prong and the chain, their outline is drawn by hand
+        pl=lambda q,c:cv2.fillPoly(m,[np.array(q,np.int32)],c)
+        pl([(540,840),(590,834),(660,838),(670,900),(540,900)],1);pl([(1180,1320),(1560,1300),(1640,1300),(1625,1345),(1590,1395),(1545,1430),(1500,1438),(1462,1428),(1437,1402),(1400,1403),(1300,1388),(1200,1355)],1)
+        pl([(1040,1046),(1080,1060),(1100,1060),(1045,1090),(1012,1116),(985,1104),(1018,1074)],0);pl([(840,1184),(880,1200),(893,1172),(915,1150),(880,1160)],0)
+        LK=(((282,10),(30,46)),((300,105),(27,52)),((318,222),(35,60)),((339,347),(39,54)),((359,457),(40,50)),((383,585),(41,56)));m[:640,:480]=0
+        for i,(c,r_) in enumerate(LK):cv2.ellipse(m,c,r_,0,0,360,1,-1);cv2.line(m,c,LK[i+1][0] if i<5 else (398,680),1,46)
     m=cv2.morphologyEx(m,cv2.MORPH_OPEN,EL(5));n,l,st,_=CC(m);m=((st[:,4]>700)[l]&(l>0)).astype(np.uint8);a=np.clip(G(cv2.erode(m,EL(5)),1.3)*1.1-.05,0,1);return im,a
 P=dict(  # piece, gold, view, point of the photograph that is placed, (x, y, scale) wide and phone, warmth of the ground
  icon=("soul","yg","macro",(1010,1060),(.35,.52,1.16),(.5,.32,.92),(10,16,24)),duet=("dneck","wg","macro",(1020,1090),(.36,.52,1.12),(.5,.33,1.0),(26,18,11)),
