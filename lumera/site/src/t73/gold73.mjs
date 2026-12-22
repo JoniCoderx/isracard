@@ -57,7 +57,12 @@ const OTHERS = [
     story: [["18K white gold and closed", "18K gold and closed"], ["עדינות בזהב לבן 18K", "עדינות בזהב 18K"]] },
 ];
 const byId = Object.fromEntries([...GOLD_RINGS, ...OTHERS].map((r) => [r.id, r]));
-byId.icon.col = "icon"; byId.vow.cat = byId.promise.cat = "rings engagement";
+byId.icon.col = "icon";
+/* ICON is offered with and without diamonds, chosen on its page (the owner, 22 Dec 2026). The plain one has no reference yet, so none is shown */
+byId.icon.plain = { views: V5, kind: L("Polished knot ring", "טבעת הקשר, מלוטשת"),
+  desc: L("A sculptural 18K gold ring in the shape of the SILAVU signature, in polished metal.", "טבעת פיסולית מזהב 18K בצורת חתימת SILAVU, במתכת מלוטשת."),
+  story: L("ICON turns the SILAVU mark into a sculptural ring. Its flowing form is polished metal from end to end, and the design balances a bold silhouette with fine detail.", "‏ICON הופכת את סמל SILAVU לטבעת פיסולית. הצורה הזורמת שלה עשויה כולה מתכת מלוטשת, והעיצוב מאזן בין צללית נועזת לפרטים עדינים."),
+  facts: [[L("Diamonds", "יהלומים"), L("None. The signature is polished metal", "ללא. החתימה עשויה מתכת מלוטשת")], [L("Finish", "גימור"), L("Polished", "מלוטש")]] }; byId.vow.cat = byId.promise.cat = "rings engagement";
 /* the four pieces that carry the SILAVU knot come first, ICON before all */
 const KNOT = ["icon", "moment", "soul", "aura"].map((k) => byId[k]);
 const PIECES = [...KNOT, ...["vow", "duet", "cadence", "muse", "promise", "arc", "blush"].map((k) => byId[k])];
@@ -72,7 +77,7 @@ const W = { rings: L("Rings", "טבעות"), jew: L("Jewelry", "תכשיטים")
   none: L("No ring matches this choice yet.", "אין עדיין טבעת שמתאימה לבחירה."), more: L("Also in the collection", "עוד בקולקציה"), all: L("All the rings", "לכל הטבעות"), close: L("Close", "סגירה"), enlarge: L("Enlarge", "הגדלה"),
   alead: L("Diamond bracelets, rings, necklaces and earrings in 18K gold, each signed by SILAVU and made to order by hand in Dubai.", "צמידים, טבעות, שרשראות ועגילים משובצי יהלומים בזהב 18K, כל אחד חתום SILAVU ומיוצר לפי הזמנה בעבודת יד בדובאי."),
   aura: L("AURA, in yellow gold", "AURA, בזהב צהוב"), amk: L("Or one made only for you.", "או אחד שנוצר רק בשבילכם."), amkn: L("A bracelet of your own", "צמיד משלכם"), design: L("Design your bracelet", "עצבו צמיד"), ashow: L("Show the pieces", "הצגת התכשיטים"),
-  anone: L("Nothing here yet.", "עדיין אין כאן תכשיטים."), aall: L("The whole collection", "לכל הקולקציה"), set: L("Complete the set", "להשלמת הסט"), sigc: L("Signature collection", "קולקציית חתימה"), kindw: L("Pieces", "סוג התכשיט") };
+  anone: L("Nothing here yet.", "עדיין אין כאן תכשיטים."), aall: L("The whole collection", "לכל הקולקציה"), set: L("Complete the set", "להשלמת הסט"), sigc: L("Signature collection", "קולקציית חתימה"), dia: L("Diamonds", "יהלומים"), wd: L("With diamonds", "עם יהלומים"), nd: L("Without diamonds", "בלי יהלומים"), kindw: L("Pieces", "סוג התכשיט") };
 
 const I = (p) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const IC = { filter: I('<path d="M3 7h10M17 7h4M3 17h4M11 17h10"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'), x: I('<path d="M5 5l14 14M19 5L5 19"/>'), menu: I('<path d="M3 7h18M3 12h18M3 17h18"/>'), wa: I('<path d="M4 20l1.2-4A8 8 0 1 1 8.300 19z"/><path d="M9 9.500c.3 2.600 2.600 4.900 5.300 5.200"/>'), cal: I('<rect x="4" y="5.500" width="16" height="14.500" rx="1.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>'), tick: I('<path d="M5 12.500l4.200 4.200L19 7"/>').replace('class="ic"', 'class="ic tk"'), half: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="f" d="M12 4a8 8 0 0 1 0 16z"/></svg>' };
@@ -160,6 +165,9 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 .gd{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}
 .gd p{margin:0 0 12px}.gd p b{font-weight:500}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+&[data-s=p] .vd,&:not([data-s=p]) .vp{display:none!important}
+.g3.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3.g2 button{min-height:50px;align-content:center;padding-block:8px}
+.gd+.gd{border-top:0;margin-top:0;padding-top:22px}
 .g3 button{border:1px solid var(--line);padding:12px 4px 10px;display:grid;justify-items:center;gap:8px;min-height:78px;font-size:15px;line-height:1.25;transition:border-color .16s ease}
 .g3 button[aria-pressed=true]{border-color:var(--ink)}.g3 i{width:24px;height:24px;border-radius:50%}
 .sp{margin:22px 0 0;display:grid}
@@ -338,31 +346,35 @@ else if(q("[data-rgmenu]")){var m=document.getElementById("menuBtn");if(m)m.clic
 document.addEventListener("keydown",function(e){if(!sheet.classList.contains("op"))return;if(e.key==="Escape")close();if(e.key==="Tab"){var f=A("button",sheet),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 })();`;
 const JS_RING = `(function(){${JS_THEME}
-var A=function(s,r){return[].slice.call((r||document).querySelectorAll(s))},Q=function(s){return document.querySelector(s)},M=Q(".rg"),gal=Q(".rg .gal"),sl=A(".sl",gal),dots=A(".rg .dots button"),P=M.getAttribute("data-p"),ID=M.getAttribute("data-sel"),N={white:"w",yellow:"y",rose:"r"},NAME={w:"white",y:"yellow",r:"rose"},turn=0;
+var A=function(s,r){return[].slice.call((r||document).querySelectorAll(s))},Q=function(s){return document.querySelector(s)},M=Q(".rg"),gal=Q(".rg .gal"),sl=A(".sl",gal),dots=A(".rg .dots button"),P=M.getAttribute("data-p"),P0=P,ID=M.getAttribute("data-sel"),N={white:"w",yellow:"y",rose:"r"},NAME={w:"white",y:"yellow",r:"rose"},turn=0;
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function set(im,g,v){im.srcset=[640,900,1254].map(function(w){return P+g+"-"+v+"-"+w+".webp "+w+"w"}).join(", ");im.src=P+g+"-"+v+"-900.webp"}
 /* the whole gallery changes gold together, and the reader stays on the same view */
-function gold(g,quiet){if(M.getAttribute("data-g")===g)return;M.setAttribute("data-g",g);A(".g3 button",M).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-m")===g)});
-if(!quiet)try{history.replaceState(history.state,"",location.pathname+location.search+(g==="w"?"":"#"+NAME[g]))}catch(e){}
+function put(){var h=[M.getAttribute("data-s")==="p"?"plain":"",M.getAttribute("data-g")==="w"?"":NAME[M.getAttribute("data-g")]].filter(Boolean).join("-");try{history.replaceState(history.state,"",location.pathname+location.search+(h?"#"+h:""))}catch(e){}}
+function seen(s){return s.offsetParent!==null}
+/* with diamonds or without: the same views of the other ring; what the plain one has no picture of is left out */
+function kind(k,quiet){if(!M.hasAttribute("data-s")||M.getAttribute("data-s")===k)return;M.setAttribute("data-s",k);P=k==="p"?P0+"plain-":P0;A("[data-s2]",M).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-s2")===k)});var v=sl.filter(seen);if(v.length%2&&k==="p")v[v.length-1].classList.add("wide");else sl.forEach(function(s){if(s.hasAttribute("data-v"))s.classList.remove("wide")});if(!seen(sl[Math.max(0,dots.findIndex(function(d){return d.classList.contains("cur")}))]))gal.scrollLeft=0;gold(M.getAttribute("data-g"),true,true);if(!quiet)put();at()}
+function gold(g,quiet,again){if(!again&&M.getAttribute("data-g")===g)return;M.setAttribute("data-g",g);A("[data-m]",M).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-m")===g)});
+if(!quiet)put();
 A(".mo .c",M).forEach(function(c){var p=c.getAttribute("data-p");[["img.a",c.getAttribute("data-v")],["img.on","worn"]].forEach(function(k){var im=c.querySelector(k[0]);im.srcset=[640,900,1254].map(function(w){return p+g+"-"+k[1]+"-"+w+".webp "+w+"w"}).join(", ");im.src=p+g+"-"+k[1]+"-900.webp"});A("a",c).forEach(function(a){a.href=a.href.split("#")[0]+(g==="w"?"":"#"+NAME[g])})});
-var me=++turn,pics=sl.filter(function(s){return s.hasAttribute("data-v")}).map(function(s){var o=s.querySelector("img:not(.go)"),n=new Image;n.alt=o.alt;n.width=n.height=1254;n.sizes=o.sizes;n.className="go";set(n,g,s.getAttribute("data-v"));return[s,n]});
+var me=++turn,pics=sl.filter(function(s){return s.hasAttribute("data-v")&&seen(s)}).map(function(s){var o=s.querySelector("img:not(.go)"),n=new Image;n.alt=o.alt;n.width=n.height=1254;n.sizes=o.sizes;n.className="go";set(n,g,s.getAttribute("data-v"));return[s,n]});
 Promise.all(pics.map(function(p){return p[1].decode?p[1].decode().catch(function(){}):0})).then(function(){if(me!==turn)return;pics.forEach(function(p){p[0].querySelector("button").append(p[1]);p[1].offsetWidth;p[1].classList.remove("go")});setTimeout(function(){if(me===turn)pics.forEach(function(p){A("img",p[0]).forEach(function(x){if(x!==p[1])x.remove()})})},320)})}
-function at(){var c=gal.getBoundingClientRect(),n=0;sl.forEach(function(s,i){if(Math.abs(s.getBoundingClientRect().left-c.left)<c.width/2&&gal.scrollWidth>gal.clientWidth+4)n=i});dots.forEach(function(b,i){b.classList.toggle("cur",i===n);b.setAttribute("aria-current",i===n)})}
+function at(){var c=gal.getBoundingClientRect(),n=0;sl.forEach(function(s,i){if(seen(s)&&Math.abs(s.getBoundingClientRect().left-c.left)<c.width/2&&gal.scrollWidth>gal.clientWidth+4)n=i});dots.forEach(function(b,i){b.classList.toggle("cur",i===n);b.setAttribute("aria-current",i===n)})}
 gal.addEventListener("scroll",at,{passive:true});at();
 /* the enlarged picture */
-var box=Q(".ppbox"),pics=sl.filter(function(s){return s.hasAttribute("data-v")}),bi=0,back=null;
+var box=Q(".ppbox"),pics=sl.filter(function(s){return s.hasAttribute("data-v")}),all=pics,bi=0,back=null;
 function show(i){bi=(i+pics.length)%pics.length;var im=pics[bi].querySelector("img:not(.go)"),b=box.querySelector("img");b.removeAttribute("srcset");b.src=P+M.getAttribute("data-g")+"-"+pics[bi].getAttribute("data-v")+"-1254.webp";b.alt=im.alt}
 function shut(){if(box.hidden)return;box.hidden=true;document.documentElement.classList.remove("ppopen");if(back)back.focus({preventScroll:true})}
 if(box){box.querySelector(".ppx").addEventListener("click",shut);box.querySelector(".prev").addEventListener("click",function(){show(bi-1)});box.querySelector(".next").addEventListener("click",function(){show(bi+1)});box.addEventListener("click",function(e){if(e.target===box)shut()});
 var sx=0;box.addEventListener("pointerdown",function(e){sx=e.clientX});box.addEventListener("pointerup",function(e){if(e.pointerType==="mouse")return;var d=e.clientX-sx;if(Math.abs(d)>40)show(bi+(d<0?1:-1))});
 document.addEventListener("keydown",function(e){if(box.hidden)return;if(e.key==="Escape")shut();else if(e.key==="ArrowRight")show(bi+1);else if(e.key==="ArrowLeft")show(bi-1)})}
-document.addEventListener("click",function(e){var q=function(s){return e.target.closest(s)},b;if(b=q(".rg .g3 button"))gold(b.getAttribute("data-m"));else if(b=q(".rg .dots button")){var s=sl[+b.getAttribute("data-i")];gal.scrollBy({left:s.getBoundingClientRect().left-gal.getBoundingClientRect().left,behavior:reduce?"auto":"smooth"})}
-else if((b=q(".rg .sl button"))&&box){back=b;show(pics.indexOf(b.closest(".sl")));box.hidden=false;document.documentElement.classList.add("ppopen");box.querySelector(".ppx").focus()}
+document.addEventListener("click",function(e){var q=function(s){return e.target.closest(s)},b;if(b=q(".rg [data-s2]"))kind(b.getAttribute("data-s2"));else if(b=q(".rg .g3 button"))gold(b.getAttribute("data-m"));else if(b=q(".rg .dots button")){var s=sl[+b.getAttribute("data-i")];gal.scrollBy({left:s.getBoundingClientRect().left-gal.getBoundingClientRect().left,behavior:reduce?"auto":"smooth"})}
+else if((b=q(".rg .sl button"))&&box){back=b;pics=all.filter(seen);show(pics.indexOf(b.closest(".sl")));box.hidden=false;document.documentElement.classList.add("ppopen");box.querySelector(".ppx").focus()}
 /* the gold chosen here goes with the inquiry */
-if(q('a[href*="#concierge"]'))try{sessionStorage.setItem("silavu-gold73",JSON.stringify({id:ID,g:M.getAttribute("data-g")}))}catch(x){}},true);
+if(q('a[href*="#concierge"]'))try{sessionStorage.setItem("silavu-gold73",JSON.stringify({id:ID,g:M.getAttribute("data-g"),s:M.getAttribute("data-s")||""}))}catch(x){}},true);
 /* the film loads and plays only while it is on screen */
 var v=gal.querySelector("video");if(v&&"IntersectionObserver"in window)new IntersectionObserver(function(es){var on=es[es.length-1].isIntersecting;if(on&&!v.getAttribute("src"))v.src=v.getAttribute(innerWidth<900?"data-src-sm":"data-src");if(on&&!reduce){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()},{threshold:.4}).observe(v);
-function hash(){var g=N[location.hash.slice(1)];if(g)gold(g,true)}hash();addEventListener("hashchange",hash);
+function hash(){var h=location.hash.slice(1).split("-"),g=N[h[h.length-1]];if(h[0]==="plain")kind("p",true);else if(g)kind("d",true);if(g)gold(g,true)}hash();addEventListener("hashchange",hash);
 })();`;
 
 function tools(he, up) {
@@ -458,18 +470,24 @@ function ringPage(x, r, he) {
   const key = rows(/<dl class="ppkey">([\s\S]*?)<\/dl>/), spec = rows(/<section class="ppspec"[\s\S]*?<dl>([\s\S]*?)<\/dl>/), of = (l, re) => l.filter(([k]) => re.test(k)).map((e) => e[1]);
   const metal = L("Metal", "מתכת");
   const ring = !r.cat || r.cat.startsWith("rings"), cat = ring ? null : CATS.find(([k]) => k === r.cat.split(" ")[0]);
-  const facts = [...of(key, /^(Diamonds?|Stones?)$/), `<div><dt ${de(metal)}>${esc(t(metal))}</dt><dd>${golds(true)}</dd></div>`, ...of(spec, ring ? /^(?!(?:Metal|Stones?|Price)$)/ : /^(?!(?:Metal|Stones?|Diamonds?|Price)$)/), ...of(key, /^Availability$/), ...of(spec, /^Price$/)].join("");
-  const kind = s(r.kind, "p", "d1"), cta = get(/<div class="cca pp69a" id="ppcta">[\s\S]*?<span class="sh69ok"[^>]*><\/span><\/div>\s*<\/div>/, "inquiry")[0], alt = get(/<p class="pp69alt">[\s\S]*?<\/p>/, "viewing")[0], note = get(/<p class="ppnote"[\s\S]*?<\/p>/, "note")[0];
+  const pl = r.plain, both = (d, q) => pl ? d.replace(/class="/, 'class="vd ') + q.replace(/class="/, 'class="vp ') : d, vd = (l, re) => pl ? l.replace(re, (m) => m.replace("<div>", '<div class="vd">')) : l;
+  let facts = [...of(key, /^(Diamonds?|Stones?)$/), `<div><dt ${de(metal)}>${esc(t(metal))}</dt><dd>${golds(true)}</dd></div>`, ...of(spec, ring ? /^(?!(?:Metal|Stones?|Price)$)/ : /^(?!(?:Metal|Stones?|Diamonds?|Price)$)/), ...of(key, /^Availability$/), ...of(spec, /^Price$/)].join("");
+  if (pl) facts = pl.facts.map(([k, v], i) => i ? "" : `<div class="vp">${s(k, "dt")}${s(v, "dd")}</div>`).join("") + vd(vd(vd(facts, /<div><dt data-en="Diamonds"/), /<div><dt data-en="Reference"/), /<div><dt data-en="Setting"/).replace(/(<div class="vd"><dt data-en="Setting"[\s\S]*?<\/div>)/, (m) => m + `<div class="vp">${s(pl.facts[1][0], "dt")}${s(pl.facts[1][1], "dd")}</div>`);
+  if (pl && (facts.match(/class="vd"/g) || []).length !== 3) throw new Error("test73 gold: facts of the plain " + r.id);
+  const kind = both(s(r.kind, "p", "d1"), pl ? s(pl.kind, "p", "d1") : ""), cta = get(/<div class="cca pp69a" id="ppcta">[\s\S]*?<span class="sh69ok"[^>]*><\/span><\/div>\s*<\/div>/, "inquiry")[0], alt = get(/<p class="pp69alt">[\s\S]*?<\/p>/, "viewing")[0], note = get(/<p class="ppnote"[\s\S]*?<\/p>/, "note")[0];
   let story = (old.match(/<section class="ppstory"[\s\S]*?(<p data-en=[\s\S]*?<\/p>)\s*<\/section>/) || [])[1] || "";
   for (const [f, to] of r.story || []) { if (story && !story.includes(f)) throw new Error(`test73 gold: story of ${r.id}: ${f}`); story = story.split(f).join(to); }
+  if (pl) story = story.replace("<p ", '<p class="vd" ') + s(pl.story, "p", "vp");
+  const gone = (v) => pl && !pl.views.includes(v) ? " vd" : "";
   const al = (v) => L(`SILAVU ${r.name}, ${ALT(r, v).en}`, `SILAVU ${r.name}, ${ALT(r, v).he}`), n = views.length + (r.film ? 1 : 0), odd = n % 2;
-  const slides = views.map((v, i) => `<li class="sl${odd && i === (r.wide ?? n - 1) ? " wide" : ""}" data-v="${v}"><button type="button" ${a(W.enlarge)}><img ${set(r.id, "w", v)} sizes="(min-width: 861px) 30vw, 100vw" width="1254" height="1254" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" alt="${esc(t(al(v)))}" data-alt-he="${esc(al(v).he)}"></button></li>`);
-  if (r.film) { const g = GOLD.find((q) => q[0] === r.film[2])[1], cap = L(`Film, in ${g.en.toLowerCase()}`, `סרט, ב${g.he}`); slides.push(`<li class="sl film${odd ? " wide" : ""}"><video muted loop playsinline preload="none" poster="${up}${r.film[1]}" data-src="${up}${r.film[0]}" data-src-sm="${up}${r.film[3] || r.film[0]}" aria-label="SILAVU ${r.name}"></video>${s(cap)}</li>`); }
+  const slides = views.map((v, i) => `<li class="sl${odd && i === (r.wide ?? n - 1) ? " wide" : ""}${gone(v)}" data-v="${v}"><button type="button" ${a(W.enlarge)}><img ${set(r.id, "w", v)} sizes="(min-width: 861px) 30vw, 100vw" width="1254" height="1254" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" alt="${esc(t(al(v)))}" data-alt-he="${esc(al(v).he)}"></button></li>`);
+  if (r.film) { const g = GOLD.find((q) => q[0] === r.film[2])[1], cap = L(`Film, in ${g.en.toLowerCase()}`, `סרט, ב${g.he}`); slides.push(`<li class="sl film${odd ? " wide" : ""}${pl ? " vd" : ""}"><video muted loop playsinline preload="none" poster="${up}${r.film[1]}" data-src="${up}${r.film[0]}" data-src-sm="${up}${r.film[3] || r.film[0]}" aria-label="SILAVU ${r.name}"></video>${s(cap)}</li>`); }
   const pill = s(W.gold, "b");
-  const main = `<main class="rg" id="main" data-g="w" data-sel="${r.sel || r.id}" data-p="${up}p73/g/${r.id}-">
-<div class="pg g"><div><ul class="gal" tabindex="0" aria-label="SILAVU ${r.name}">${slides.join("")}</ul><div class="dots">${slides.map((_, i) => `<button type="button" data-i="${i}" aria-label="${i + 1}"${i ? "" : ' class="cur"'}><i></i></button>`).join("")}</div></div>
+  const main = `<main class="rg" id="main" data-g="w" data-sel="${r.sel || r.id}"${pl ? ' data-s="d"' : ""} data-p="${up}p73/g/${r.id}-">
+<div class="pg g"><div><ul class="gal" tabindex="0" aria-label="SILAVU ${r.name}">${slides.join("")}</ul><div class="dots">${slides.map((_, i) => `<button type="button" data-i="${i}" aria-label="${i + 1}"${i ? (gone(views[i] || "film") ? ' class="vd"' : "") : ' class="cur"'}><i></i></button>`).join("")}</div></div>
 <div class="nf"><div class="cx"><nav class="cr" aria-label="Breadcrumb"><a href="${site}">SILAVU</a><i></i>${ring ? `<a href="${site}jewellery/rings/" ${de(W.rings)}>${esc(t(W.rings))}</a>` : `<a href="${site}jewellery/?c=${cat[0]}" ${de(cat[1])}>${esc(t(cat[1]))}</a>`}<i></i><b>${r.name}</b></nav>${theme}</div>
-${kind}${hd(L(`SILAVU <em>${r.name}</em>`, `SILAVU <em>${r.name}</em>`), he, ' id="pn"')}${s(r.desc, "p", "d2")}
+${kind}${hd(L(`SILAVU <em>${r.name}</em>`, `SILAVU <em>${r.name}</em>`), he, ' id="pn"')}${both(s(r.desc, "p", "d2"), pl ? s(pl.desc, "p", "d2") : "")}
+${pl ? `<div class="gd"><p>${s(W.dia, "b")}</p><div class="g3 g2" role="group" ${a(W.dia)}><button type="button" data-s2="d" aria-pressed="true">${s(W.wd)}</button><button type="button" data-s2="p" aria-pressed="false">${s(W.nd)}</button></div></div>` : ""}
 <div class="gd"><p>${pill} · <span aria-live="polite">${golds()}</span></p><div class="g3" role="group" ${a(W.gold)}>${GOLD.map(([g, q]) => `<button type="button" data-m="${g}" aria-pressed="${g === "w"}"><i class="${g}"></i>${s(q)}</button>`).join("")}</div></div>
 <dl class="sp">${facts}</dl>
 ${ring ? cta.replace(/<\/a><a class="rs73"/, () => `</a>${alt}<a class="rs73"`) : cta.replace("</a>", () => "</a>" + alt)}
