@@ -35,13 +35,26 @@ const heFont = (R) => `<style id="he73font">` + ["Rubik", "Heebo", "Jost", "Assi
   `@font-face{font-family:'${f}';font-style:normal;font-weight:${f === "Rubik" || f === "Heebo" ? "100 900" : "300 600"};font-display:swap;src:url(${R}fonts/assistant-normal-hebrew-715779.woff2) format('woff2');unicode-range:${HE_RANGE}}`).join("") + `</style>`;
 
 /* one page of the site (not the guide): everything but the Arabic */
+/* the builder on a laptop: the bracelet was given the screen less 530px, so a MacBook left it at its least height (the owner, 23 Dec 2026).
+   It now takes the room, and the empty space between the choices is closed so the inquiry stays near the fold */
+const CSS_STAGE = `@media (min-width:900px) and (max-height:960px){
+html body section#build#build#build:not(.play33){padding-top:6px!important;padding-bottom:26px!important}
+html body section#build#build#build:not(.play33) .b32l>.b32stage{height:clamp(350px,calc(100svh - 346px),560px)!important;min-height:0!important;max-height:none!important}
+html body section#build#build#build:not(.play33) .b32l>.views{margin-top:-60px!important;position:relative;z-index:3}
+html body section#build#build#build:not(.play33) .b32r{margin-top:14px!important}
+html body section#build#build#build:not(.play33) .b32acc .b32h{min-height:0!important;height:auto!important;padding-block:8px 6px!important}
+html body section#build#build#build:not(.play33) .w72row{margin-top:8px!important}
+html body section#build#build#build:not(.play33) .b32r{gap:0!important;row-gap:0!important}
+html body section#build#build#build:not(.play33) .b32acc{margin-bottom:0!important}
+html body section#build#build#build:not(.play33) .b32acc .b32i{padding-bottom:0!important}
+html body section#build#build#build:not(.play33) .b32l>.b32hint{top:auto!important;bottom:18px!important;left:calc(50% + 104px)!important;right:auto!important;transform:none!important}}`;
 export function sitePage(x, { lang, R, js }) {
   if (/<body[^>]*>\s*<script>location\.replace/.test(x) || !/<header/.test(x)) return x; /* a forwarding page */
   x = social73(x, lang);
   x = feat73(x, lang === "he");
   x = must(x, /<script>window\.__alt69=[\s\S]*?<\/script>/, () => langHead(lang), "language script");
   x = hreflang3(x);
-  x = must(x, /<\/head>/, () => langCss(R) + heFont(R) + `<style id="x73css">${min(CSS_SOCIAL + CSS_FEAT)}</style></head>`, "head");
+  x = must(x, /<\/head>/, () => langCss(R) + heFont(R) + `<style id="x73css">${min(CSS_SOCIAL + CSS_FEAT + CSS_STAGE)}</style></head>`, "head");
   x = must(x, /<\/body>/, () => featJs() + `<script src="${R}test73/${js}" defer></script></body>`, "body");
   return x;
 }
