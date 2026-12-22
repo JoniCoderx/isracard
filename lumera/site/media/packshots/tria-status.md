@@ -18,10 +18,13 @@ the account, checked and saved here. Wanted per piece, as for DUET: main, macro,
 | necklace | front | - | - | done | done |
 | ring | top | 34 | side | done | done |
 | bangle | 34 | - | - | done | done, new style |
-| earrings | front | - | - | MISSING | MISSING |
+| earrings | front | MISSING, with the closure | MISSING, with the closure | done | done, new style |
 Ring profile: second round of four, all true circles; the one with the cleanest bezels was kept.
 Worn ring: two of the four had two round stones instead of round + pear, rejected; the kept one is round, emerald, pear.
 Framing: 2048 copy, flat.py for clean paper, then frame.py (same size and grey 246 as the other sets); macros flat.py only;
 worn: mattes/tria-*-rg-worn.png with white_bg.py.
 Worn, new style asked for by the owner (livelier, more real, elegant): black one-shoulder silk evening dress, hair loosely pinned
 up, warm side light, visible skin texture, white background. The bangle has it; ring and necklace still have the black T-shirt.
+Earrings, as on Messika's product pages (owner, 22 Dec): four packshots, two of them showing how the earring closes: a pair in
+3/4 with post and butterfly back, and one from the front beside one in pure profile. Macro: tight crop (290,430,2440,2580) of
+the 4K original, so the blurred second earring is out.
