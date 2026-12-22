@@ -4,7 +4,7 @@ page=r'''<title>SILAVU rings</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600&family=Jost:wght@300;400;500&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fff;--tile:#f2f2f2;--ink:#0d0c0b;--mut:#6f6a64;--line:#e6e4e1;--ch:#a98a52;--gut:max(5.5vw,16px)}
+:root{color-scheme:light;--bg:#fff;--tile:#f5f5f5;--ink:#0d0c0b;--mut:#6f6a64;--line:#e6e4e1;--ch:#a98a52;--gut:max(5.5vw,16px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Jost,Assistant,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -51,7 +51,7 @@ h1{font-weight:400;font-size:clamp(34px,4vw,50px);line-height:1.05;margin:0 0 14
 .sw i{width:21px;height:21px;border-radius:50%;box-shadow:0 0 0 0 var(--ink);transition:box-shadow .16s ease,transform .16s ease;position:relative}
 .sw [aria-pressed=true] i{box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)}
 .sw button:active i{transform:scale(.92)}
-.w{background:linear-gradient(100deg,#cfd1d3,#f6f6f6 45%,#c3c5c8)}.y{background:linear-gradient(100deg,#c39a4b,#edd394 45%,#b98e3f)}.o{background:linear-gradient(100deg,#d59f8a,#f5d3c5 45%,#cf957f)}
+.w{background:linear-gradient(100deg,#cfd1d3,#f6f6f6 45%,#c3c5c8)}.y{background:linear-gradient(100deg,#c8a86b,#f4dbab 45%,#c5a264)}.o{background:linear-gradient(100deg,#d09e81,#f7d5c0 45%,#cb977a)}
 .pr{margin:2px 0 0;font-size:15px}
 .ed{grid-column:span 2;grid-row:span 2;position:relative;overflow:hidden;background:#120d0a;min-height:100%}
 .ed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

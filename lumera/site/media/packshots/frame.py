@@ -4,7 +4,7 @@ Finds the piece, scales it so its larger side fills FILL of the frame, centres i
 catalogue does), maps the photo's own grey to exactly BG, and writes <name>-{640,900,1254}.webp and a 2048 jpg."""
 import sys, subprocess, numpy as np
 
-OUT, FILL, BG, LIFT = 2048, 0.42, np.array([242, 242, 242], float), 0.02
+OUT, FILL, BG, LIFT = 2048, 0.42, np.array([246, 246, 246], float), 0.02
 src, outdir, name = sys.argv[1:4]
 FILL = float(sys.argv[4]) if len(sys.argv) > 4 else FILL
 
@@ -36,12 +36,22 @@ y0, y1, x0, x1 = rows[0], rows[-1], cols[0], cols[-1]
 ph, pw = y1 - y0, x1 - x0
 s = FILL * OUT / max(ph, pw)
 
+# the paper is made flat: faint clouds in the photo's own grey disappear, the shadow and the piece stay (the white
+# photo decides where, so every colour gets the same paper)
+def box(a, r):
+    for ax in (0, 1):
+        p = [(0, 0), (0, 0)]; p[ax] = (r + 1, r); c = np.cumsum(np.pad(a, p, mode="edge"), axis=ax); n = 2 * r + 1
+        a = (c[n:] - c[:-n]) / n if ax == 0 else (c[:, n:] - c[:, :-n]) / n
+    return a
+k = np.clip((box(box(d, 9), 9) - 3.5) / 9, 0, 1); k = (k * k * (3 - 2 * k))[..., None]
+img = bg + (img - bg) * k
+
 # a generous crop around the piece, so its shadow comes along
 mx, my = int(pw * 0.6), int(ph * 0.6)
 cx0, cy0, cx1, cy1 = max(0, x0 - mx), max(0, y0 - my), min(W, x1 + mx), min(H, y1 + my)
 cw, ch = cx1 - cx0, cy1 - cy0
 tw, th = max(2, round(cw * s)), max(2, round(ch * s))
-raw = read(src, f"crop={cw}:{ch}:{cx0}:{cy0},scale={tw}:{th}:flags=lanczos")
+raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-i", "-", "-vf", f"crop={cw}:{ch}:{cx0}:{cy0},scale={tw}:{th}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], input=(img + .5).clip(0, 255).astype(np.uint8).tobytes(), stdout=subprocess.PIPE, check=True).stdout
 crop = np.frombuffer(raw, np.uint8).reshape(th, tw, 3).astype(float)
 crop = np.clip(crop * (BG / bg), 0, 255)  # the photo's grey becomes the house grey
 

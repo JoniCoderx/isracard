@@ -48,13 +48,19 @@ a=box(box(keep.astype(np.float32),1),V.get("feather",1))
 if soft.any():  # out-of-focus metal: a wide soft edge, led by how far it stands from the background
     f=box(box(box(soft,14),14),14);g=np.clip((box(box(d,9),9)-3)/13,0,1);c0=np.clip((f-.8)/.18,0,1);a=np.maximum(a,np.maximum(np.clip(f*1.25,0,1)*g,c0)*(1-box(np.maximum(metal,stone),2)))
 L=im@np.array([.299,.587,.114],np.float32)/255*V.get("gain",1)
-# metal colour by brightness: black stays black, the body takes the gold, the brightest glints go almost white
-TONES={"rg":[(0,0,0),(120,70,53),(223,166,144),(255,243,236)],"yg":[(0,0,0),(114,76,28),(219,175,100),(255,247,226)]}
+# fine jewellery photographs gold bright: the body of the metal sits near white and only the reflections go deep.
+# LIFT opens the white photo's mid tones to that level; then each brightness has its own gold, light and peach (never
+# copper) for rose, light champagne for yellow. Black stays black.
+LIFT=V.get("lift",([0,.2,.36,.6,.74,.84,.92,1],[0,.19,.37,.69,.85,.915,.955,1]))
+L=np.interp(L,*LIFT).astype(np.float32)
+LV=[0,42,67,92,117,142,167,192,217,242,255]
+TONES={"rg":[(0,0,0),(70,36,20),(101,58,38),(129,83,61),(156,110,86),(184,134,106),(208,158,129),(228,183,155),(247,213,192),(254,239,227),(255,251,247)],
+"yg":[(0,0,0),(60,40,10),(89,66,25),(117,91,42),(143,117,64),(170,143,87),(200,168,107),(221,192,135),(244,219,171),(253,241,217),(255,251,243)]}
 # what a warm ring gives back: a little of its colour in the stone beside it
 glow=box(box(a,V.get("glow",10)),V.get("glow",10))*stone*V.get("warm",.35)
 for m,t in TONES.items():
-    q=np.stack([np.interp(L,[0,.36,.76,1],[k[i] for k in t]) for i in range(3)],-1)
-    body=np.array(t[2],np.float32);cast=body/(body@np.array([.299,.587,.114]))
+    q=np.stack([np.interp(L*255,LV,[k[i] for k in t]) for i in range(3)],-1)
+    body=np.array(t[6],np.float32);cast=body/(body@np.array([.299,.587,.114]))
     base=im*(1+(cast-1)*(glow*np.clip(1.25-L,0,1))[...,None])
     r=(base*(1-a[...,None])+q*a[...,None]).clip(0,255)
     subprocess.run(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{N}x{N}","-i","-",f"{out}/{piece}-{m}-{view}.png"],input=(r+.5).clip(0,255).astype(np.uint8).tobytes(),check=True)
