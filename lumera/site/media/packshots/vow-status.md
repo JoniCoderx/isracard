@@ -6,9 +6,11 @@ vow/ holds the framed versions and web sizes (frame.py; macro.py for the macro; 
 - macro: done, 39d59c6b933f4bbdb91a12b7f5919ff6
 - side profile: done, d8f11be84dbc4e50b40ceef202e8e107. No side photo of VOW exists, so the height of the stone and the
   setting under it are the model's guess: check them against the real ring.
-- worn, hand in hair: done, dc8aaa80b7af4a5e84bbdb4ca7879073
-- worn, bold (hand on hip, black patent trousers, white background): quote 66484617-4556-4b2d-9383-ccdc89d8e756; check
-  atlas_list_predictions and the owner's answer before running it
+- worn, hand in hair: REJECTED by the owner (style), dc8aaa80b7af4a5e84bbdb4ca7879073
+- worn, bold (hand on hip, black patent trousers, white background): the owner's chosen style for every ring.
+  First try ecf71ea997d04069ab2f9817e40b22a7 (original/vow-wg-worn-bold.jpg): great picture, but the ring is on the middle
+  finger and the band lies over the next finger. Fix = an edit that only moves the ring; quoted, check
+  atlas_list_predictions and the owner's answer before running it.
 
 What worked: the piece's own site photo as image 2 for each view, with "ignore its yellow colour" in the prompt, and
 for the worn photo "exactly the size of the ring finger, no gap, not over the neighbouring fingers".

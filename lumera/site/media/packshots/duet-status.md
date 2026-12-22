@@ -9,7 +9,10 @@ White gold:
 - macro: done, passes the recipe check, 8665cf8a78bf4d47a2485fb1057fe879, in duet/duet-wg-macro-* (macro.py, not frame.py)
 - side profile: done, passes the recipe check, d5052488ecd24fcf9291277bf80899f1, framed in duet/duet-wg-side-*
 
-White gold is COMPLETE. duet/original/ holds the untouched 2048x2048 files exactly as Atlas delivered them (never resize
+The owner rejected the hand-in-hair model style (22 Dec 2026): the worn photo is to be remade in the bold style, see
+vow-status.md.
+
+White gold: all five views exist, worn to be remade. duet/original/ holds the untouched 2048x2048 files exactly as Atlas delivered them (never resize
 or re-encode these), plus duet-wg-worn-neutral.png, the worn photo with the warm tint taken off the band, lossless.
 
 Rose / yellow: STOPPED by the owner in this session (22 Dec 2026); they are made in another session. The three open rose
