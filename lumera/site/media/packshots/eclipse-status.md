@@ -1,0 +1,12 @@
+# ÉCLIPSE, rose gold
+
+Design, stone counts and earring construction: `eclipse/ECLIPSE-brief.md` and `eclipse/ECLIPSE-final.png` (sizes are design targets, a goldsmith has to confirm them). Ring and earrings: exactly 9 stones in the row, approved by the owner.
+
+Processing: 2048 copy -> `rose_match.py` (gold colour to the SILLAGE rose) -> `flat.py` -> `frame.py`.
+
+| Picture | Source | State |
+|---|---|---|
+| Ring 3/4 | 1lfVhBKr4r | done, 9 + 1 stones counted |
+| Ring front (extra) | huM60zrvqL | done, 9 + 1 stones counted |
+| Ring top, side, macro, worn | | to do |
+| Earrings, necklace, bracelet | | to do |
