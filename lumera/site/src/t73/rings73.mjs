@@ -72,6 +72,19 @@ RINGS73.push(
   SILL("lear", "sillage-diamond-earrings", "earrings", L("SILAVU SILLAGE Earrings", "עגילי SILAVU SILLAGE"), L("Earrings", "עגילים"), "Earrings", L("SILAVU SILLAGE · Marquise Diamond Earrings", "SILAVU SILLAGE · עגילי יהלום מרקיזה"),
     L("A pair of earrings that sit close to the lobe. Each one is drawn in two gold curves, with seven graduated round diamonds and a marquise diamond in the opening.", "זוג עגילים צמודים לתנוך. כל עגיל בנוי משני קימורי זהב, עם שבעה יהלומים עגולים בגדלים משתנים ויהלום מרקיזה בתוך הפתח."), L("One marquise and seven round diamonds in each earring", "בכל עגיל יהלום מרקיזה ושבעה יהלומים עגולים")),
 );
+/* ÉCLIPSE (the owner's own set, 22 Dec 2026): the same rule; the stone counts are the owner's brief */
+const NINE = L("Nine round diamonds and one larger round diamond", "תשעה יהלומים עגולים ויהלום עגול אחד גדול יותר");
+const ECLIPSE = (...a) => ({ ...FAM(...a), name: "ÉCLIPSE", stones: a[8] || NINE });
+RINGS73.push(
+  ECLIPSE("eclipse", "eclipse-diamond-ring", "rings", L("SILAVU ÉCLIPSE Ring", "טבעת SILAVU ÉCLIPSE"), L("Ring", "טבעת"), "Ring", L("SILAVU ÉCLIPSE · Diamond Circle Ring", "SILAVU ÉCLIPSE · טבעת עיגול יהלומים"),
+    L("An open gold circle on a slender band. Nine graduated round diamonds follow its left side, and a larger round diamond in a gold bezel rests inside.", "עיגול זהב פתוח על חישוק דק. תשעה יהלומים עגולים בגדלים משתנים לאורך צדו השמאלי, ויהלום עגול גדול יותר במסגרת זהב נח בתוכו.")),
+  ECLIPSE("ebrac", "eclipse-diamond-bracelet", "bracelets", L("SILAVU ÉCLIPSE Bracelet", "צמיד SILAVU ÉCLIPSE"), L("Bracelet", "צמיד"), "Bracelet", L("SILAVU ÉCLIPSE · Diamond Circle Bracelet", "SILAVU ÉCLIPSE · צמיד עיגול יהלומים"),
+    L("An open gold circle on a fine chain. Sixteen graduated round diamonds follow its left side, and a larger round diamond in a gold bezel rests inside.", "עיגול זהב פתוח על שרשרת עדינה לפרק היד. שישה עשר יהלומים עגולים בגדלים משתנים לאורך צדו השמאלי, ויהלום עגול גדול יותר במסגרת זהב נח בתוכו."), L("Sixteen round diamonds and one larger round diamond", "שישה עשר יהלומים עגולים ויהלום עגול אחד גדול יותר")),
+  ECLIPSE("eneck", "eclipse-diamond-necklace", "necklaces", L("SILAVU ÉCLIPSE Necklace", "שרשרת SILAVU ÉCLIPSE"), L("Necklace", "שרשרת"), "Necklace", L("SILAVU ÉCLIPSE · Diamond Circle Necklace", "SILAVU ÉCLIPSE · שרשרת עיגול יהלומים"),
+    L("An open gold circle held at two points by a fine chain. Sixteen graduated round diamonds follow its left side, and a larger round diamond in a gold bezel rests inside.", "עיגול זהב פתוח, אחוז בשתי נקודות בשרשרת עדינה. שישה עשר יהלומים עגולים בגדלים משתנים לאורך צדו השמאלי, ויהלום עגול גדול יותר במסגרת זהב נח בתוכו."), L("Sixteen round diamonds and one larger round diamond", "שישה עשר יהלומים עגולים ויהלום עגול אחד גדול יותר")),
+  ECLIPSE("eear", "eclipse-diamond-earrings", "earrings", L("SILAVU ÉCLIPSE Earrings", "עגילי SILAVU ÉCLIPSE"), L("Earrings", "עגילים"), "Earrings", L("SILAVU ÉCLIPSE · Diamond Circle Earrings", "SILAVU ÉCLIPSE · עגילי עיגול יהלומים"),
+    L("A mirrored pair of open gold circles that sit flat on the lobe. Each one carries nine graduated round diamonds and a larger round diamond in a gold bezel.", "זוג עיגולי זהב פתוחים, תמונת מראה זה של זה, שיושבים צמוד לתנוך. בכל עגיל תשעה יהלומים עגולים בגדלים משתנים ויהלום עגול גדול יותר במסגרת זהב."), L("Nine round diamonds and one larger round diamond in each earring", "בכל עגיל תשעה יהלומים עגולים ויהלום עגול אחד גדול יותר")),
+);
 /* what each photograph shows (the same five views for the three rings) */
 const VIEWS = [
   L("The SILAVU {N} ring, from the front", "טבעת SILAVU {N}, מלפנים"),

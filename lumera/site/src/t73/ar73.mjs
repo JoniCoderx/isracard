@@ -76,7 +76,7 @@ const setAttr = (el, n, v) => { el.open = el.open.replace(new RegExp("(\\s" + n 
 const hasText = (el) => el.kids.some((k) => k.text != null && !k.raw && /\S/.test(k.text));
 const allInline = (el) => el.kids.every((k) => k.text != null ? !k.raw || /^<!--/.test(k.text) : INLINE.has(k.name) && attr(k, "data-en") == null && (k.name === "svg" || allInline(k)));
 /* words that are never translated on their own */
-const KEEP = /\b(?:SILAVU|MOMENT|ICON|SOUL|CADENCE|VOW|MUSE|DUET|TRIA|SILLAGE|ARC|AURA|BLUSH|PROMISE|GIA|IGI|HRD|WhatsApp|TikTok|Instagram|Pinterest|Facebook|English|SLV|VVS[12]|VS[12]|SI[12]|EN|HE|AR|4Cs|A4|Letter|ISO|US|UK|EU|IL|CVD|HPHT|AGS|FTC|LBMA|Royal Asscher|Blue Nile|Tiffany|Gems)\b/g;
+const KEEP = /\b(?:SILAVU|MOMENT|ICON|SOUL|CADENCE|VOW|MUSE|DUET|TRIA|SILLAGE|CLIPSE|ARC|AURA|BLUSH|PROMISE|GIA|IGI|HRD|WhatsApp|TikTok|Instagram|Pinterest|Facebook|English|SLV|VVS[12]|VS[12]|SI[12]|EN|HE|AR|4Cs|A4|Letter|ISO|US|UK|EU|IL|CVD|HPHT|AGS|FTC|LBMA|Royal Asscher|Blue Nile|Tiffany|Gems)\b/g;
 /* does this still hold English to translate? (names kept in Latin letters, addresses and codes do not count) */
 const needs = (s) => /[A-Za-z]{2}/.test(s.replace(/<[^>]*>/g, " ").replace(/&[a-z#0-9]+;/g, " ").replace(/https?:\/\/\S+|[\w.+-]+@[\w.-]+\.\w+/g, " ").replace(KEEP, " "));
 

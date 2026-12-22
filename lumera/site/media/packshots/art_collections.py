@@ -14,8 +14,10 @@ def cut(p,g,v):
     m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,EL(13));n,l,st,_=CC(1-m,connectivity=4);m|=((st[:,4]<1500)[l]&(l>0)).astype(np.uint8)
     pap=((np.abs(L-246)<4)&(G(np.abs(L-G(L,3)),4)<1.3)).astype(np.uint8);pap=cv2.morphologyEx(pap,cv2.MORPH_OPEN,EL(9));n,l,st,_=CC(pap);pap=((st[:,4]>1500)[l]&(l>0)).astype(np.uint8);m&=1-cv2.dilate(pap,EL(5));h2=G(np.abs(L-G(L,3)),3)
     for _ in range(9):ring=m-cv2.erode(m,EL(5));m=m*(1-(ring&(d<.30*want)&(h2<(5 if p!='dneck' else 3.2))).astype(np.uint8))
+    if p=="eneck":m[1882:]=0;q=((np.abs(L-246)<5)&(np.mgrid[0:2048,0:2048][0]<720)).astype(np.uint8);q=cv2.morphologyEx(q,cv2.MORPH_OPEN,EL(5));m&=1-cv2.dilate(q,EL(3))
     if p=="lneck" and v=="front":cv2.fillPoly(m,[np.array([(820,1340),(872,1361),(915,1376),(960,1384),(1100,1388),(1100,1440),(820,1440)],np.int32)],0)
     if p=="tneck" and v=="front":m[1272:1330,862:912]=0;m[1272:1330,1118:1158]=0;m[1290:1330,700:745]=0
+    if p=="dneck":b_=cv2.morphologyEx(m,cv2.MORPH_CLOSE,EL(71));b_[:int(930)]=0;m|=cv2.erode(b_,EL(3))
     if p=="dneck":yy,xx=np.mgrid[0:2048,0:2048];q=(yy>1330)&(xx>1100)&(G(np.abs(L-G(L,3)),6)<7)&(L<225);m[cv2.dilate(q.astype(np.uint8),EL(9))>0]=0
     m=cv2.morphologyEx(m,cv2.MORPH_OPEN,EL(5));n,l,st,_=CC(m);m=((st[:,4]>700)[l]&(l>0)).astype(np.uint8);a=np.clip(G(cv2.erode(m,EL(5)),1.3)*1.1-.05,0,1);return im,a
 P=dict(  # piece, gold, view, point of the photograph that is placed, (x, y, scale) wide and phone, warmth of the ground

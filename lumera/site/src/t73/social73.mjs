@@ -26,7 +26,7 @@ const WA_TEXT = {
   ar: (p) => p ? `مرحبًا SILAVU، أنا مهتم بـ ${p}.` : "مرحبًا SILAVU، أود معرفة المزيد عن مجوهراتكم.",
 };
 export const waUrl = (lang, piece) => `https://wa.me/${PHONE.wa}?text=` + encodeURIComponent((WA_TEXT[lang] || WA_TEXT.en)(piece || ""));
-const pieceOf = (x) => (x.match(/"@type":"Product","@id":"[^"]*","name":"[^"]*?SILAVU ([A-Z]+)/) || [])[1] || "";
+const pieceOf = (x) => (x.match(/"@type":"Product","@id":"[^"]*","name":"[^"]*?SILAVU ([A-ZÉ]+)/) || [])[1] || "";
 /* an Arabic page is made from the Hebrew one: its WhatsApp links are written again in Arabic */
 export const waArabic = (x) => x.replace(/href="https:\/\/wa\.me\/\d+\?text=[^"]*"/g, () => `href="${waUrl("ar", pieceOf(x))}"`)
   .replace(/("whatsapp":")https:\/\/wa\.me\/[^"]*"/g, (m, a) => a + waUrl("ar", pieceOf(x)) + '"')
