@@ -11,5 +11,5 @@ Processing: 2048 copy -> `rose_match.py` (gold colour to the SILLAGE rose) -> `f
 | Ring front (extra) | ksaTEiL16B | done, 9 + 1 stones counted |
 | Ring side | dtz7VZ1XSL | done, 9 + 1 stones counted |
 | Ring macro | jUupKrvLD0 | done, 9 + 1 stones counted. The gold at the end of the row and the inner wall were polished locally; no stone was touched. Untouched photo: `original/eclipse-rg-macro-source.jpg` |
-| Ring worn | | to do |
+| Ring worn | 0eisBBmTfW | done. It came with ten stones in the row; the extra one at the top end was turned into plain gold locally, now 9 + 1. Untouched photo: `original/eclipse-rg-worn-source.jpg` |
 | Earrings, necklace, bracelet | | to do |
