@@ -6,7 +6,7 @@ ONE pear with its tip pointing outward. Each in a smooth closed rose-gold bezel,
 - ring: thin round wire, the three stones in front with a bar between them
 - bangle: rigid, wide oval, thin round wire, hidden closure seen as one fine line at the back
 - necklace: the horizontal three-stone bar on a fine cable chain, one ring at each end. The owner sees it as the star
-- earrings: per ear three stones hanging: round on top, emerald upright, pear tip down; small links, free to move
+- earrings: per ear three stones hanging: round on top, emerald upright, pear tip down; joined by short straight round gold bars (owner, 22 Dec), post and butterfly back
 necklace main: tria-necklace-rg-front, chosen by comparison with the master out of four made by the owner free of charge on the
 Magnific website (Seedream 5 Lite, 2K, 1:1, master crop as reference). The owner runs the generations there; they are read from
 the account, checked and saved here. Wanted per piece, as for DUET: main, macro, worn on clean white
@@ -18,7 +18,7 @@ the account, checked and saved here. Wanted per piece, as for DUET: main, macro,
 | necklace | front | - | - | done | done, blonde model |
 | ring | top | 34 | side | done | done |
 | bangle | 34 | - | - | done | done, new style |
-| earrings (OLD link design, to be redone with bars) | front | 34 | side | done | done |
+| earrings | front (bars) | 34 OLD links | side OLD links | OLD links | OLD links |
 Ring profile: second round of four, all true circles; the one with the cleanest bezels was kept.
 Worn ring: two of the four had two round stones instead of round + pear, rejected; the kept one is round, emerald, pear.
 Framing: 2048 copy, flat.py for clean paper, then frame.py (same size and grey 246 as the other sets); macros flat.py only;
@@ -32,6 +32,7 @@ Models, standing wish of the owner (22 Dec): always write the model's look into 
 blonde, or a young Israeli / Mediterranean look (olive skin, dark wavy hair); always clearly adult, 25-30. Without it Seedream
 gives the same face every time. Ring: Israeli look. Necklace: blonde.
 Earrings, design change (owner, 22 Dec): between the stones there must be a short straight gold bar, as in the ring, bangle and
-necklace, not chain links, so the set is consistent. All five earring photos are of the link design and wait to be replaced.
+necklace, not chain links, so the set is consistent. The front (new main, ovWSUmQ829) has the bars; macro, 34, side and worn
+are still of the link design and wait to be replaced. Old front: original/tria-earrings-rg-front-links-v1.jpg.
 Ring worn: third round (Israeli look, 100mm macro lens, hand close to the camera): stones right in all four; the kept one has the ring
 on the ring finger. Lesson: worn ring needs the hand large in the frame. Earlier worn photos: original/tria-{ring,necklace}-rg-worn-v1.jpg.
