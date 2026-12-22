@@ -18,7 +18,7 @@ the account, checked and saved here. Wanted per piece, as for DUET: main, macro,
 | necklace | front | - | - | done | done, blonde model |
 | ring | top | 34 | side | done | done |
 | bangle | 34 | - | - | done | done, new style |
-| earrings | front (bars) | 34 OLD links | side OLD links | OLD links | OLD links |
+| earrings | front | 34 | side | done | done, Israeli model |
 Ring profile: second round of four, all true circles; the one with the cleanest bezels was kept.
 Worn ring: two of the four had two round stones instead of round + pear, rejected; the kept one is round, emerald, pear.
 Framing: 2048 copy, flat.py for clean paper, then frame.py (same size and grey 246 as the other sets); macros flat.py only;
@@ -32,7 +32,8 @@ Models, standing wish of the owner (22 Dec): always write the model's look into 
 blonde, or a young Israeli / Mediterranean look (olive skin, dark wavy hair); always clearly adult, 25-30. Without it Seedream
 gives the same face every time. Ring: Israeli look. Necklace: blonde.
 Earrings, design change (owner, 22 Dec): between the stones there must be a short straight gold bar, as in the ring, bangle and
-necklace, not chain links, so the set is consistent. The front (new main, ovWSUmQ829) has the bars; macro, 34, side and worn
-are still of the link design and wait to be replaced. Old front: original/tria-earrings-rg-front-links-v1.jpg.
+necklace, not chain links, so the set is consistent. All five redone with the bars; the old link versions are
+original/tria-earrings-rg-*-links-v1.jpg. Crops of the 4K originals: macro (1000,0,3300,2300), worn (550,1296,3350,4096).
+The rose gold set is complete.
 Ring worn: third round (Israeli look, 100mm macro lens, hand close to the camera): stones right in all four; the kept one has the ring
 on the ring finger. Lesson: worn ring needs the hand large in the frame. Earlier worn photos: original/tria-{ring,necklace}-rg-worn-v1.jpg.
