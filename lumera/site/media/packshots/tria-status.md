@@ -17,9 +17,11 @@ the account, checked and saved here. Wanted per piece, as for DUET: main, macro,
 |---|---|---|---|---|---|
 | necklace | front | - | - | done | done |
 | ring | top | 34 | side | done | done |
-| bangle | 34 | - | - | done | MISSING (the owner wants a livelier model) |
-| earrings | MISSING | - | - | MISSING | MISSING |
+| bangle | 34 | - | - | done | done, new style |
+| earrings | front | - | - | MISSING | MISSING |
 Ring profile: second round of four, all true circles; the one with the cleanest bezels was kept.
 Worn ring: two of the four had two round stones instead of round + pear, rejected; the kept one is round, emerald, pear.
 Framing: 2048 copy, flat.py for clean paper, then frame.py (same size and grey 246 as the other sets); macros flat.py only;
 worn: mattes/tria-*-rg-worn.png with white_bg.py.
+Worn, new style asked for by the owner (livelier, more real, elegant): black one-shoulder silk evening dress, hair loosely pinned
+up, warm side light, visible skin texture, white background. The bangle has it; ring and necklace still have the black T-shirt.
