@@ -37,3 +37,9 @@ original/tria-earrings-rg-*-links-v1.jpg. Crops of the 4K originals: macro (1000
 The rose gold set is complete.
 Ring worn: third round (Israeli look, 100mm macro lens, hand close to the camera): stones right in all four; the kept one has the ring
 on the ring finger. Lesson: worn ring needs the hand large in the frame. Earlier worn photos: original/tria-{ring,necklace}-rg-worn-v1.jpg.
+
+## White and yellow gold (22 Dec 2026)
+All 16 views made from the rose photographs by code only (rose2.py, masks_tria.py, tria_gold.sh): no AI, no cost, nothing redrawn.
+Results: tria-gold/tria-<piece>-<wg|yg|rg>-<view>-2048.jpg. "rg" there is the same photograph in the site's own, lighter rose; the
+owner's original rose stays in tria/. On paper the metal is found by its own colour; on skin it was traced once.
+Waiting for the owner's word before anything goes on the site.
