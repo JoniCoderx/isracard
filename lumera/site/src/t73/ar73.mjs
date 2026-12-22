@@ -27,6 +27,7 @@ import { fileURLToPath } from "node:url";
 import { langHead } from "./lang73.mjs";
 import { waArabic } from "./social73.mjs";
 import { rootOf } from "./final73.mjs";
+import { renameKey, renameAr } from "./name73.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), DICT_DIR = path.join(HERE, "ar");
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
@@ -40,7 +41,7 @@ export function loadDict(names) {
   for (const f of fs.existsSync(DICT_DIR) ? fs.readdirSync(DICT_DIR).sort() : []) {
     if (!f.endsWith(".json") || (names && !names.some((n) => f.startsWith(n)))) continue;
     const j = JSON.parse(fs.readFileSync(path.join(DICT_DIR, f), "utf8"));
-    for (const k in j) if (k[0] !== "_" && typeof j[k] === "string" && j[k]) D[norm(k)] = j[k];
+    for (const k in j) if (k[0] !== "_" && typeof j[k] === "string" && j[k]) D[norm(renameKey(k))] = renameAr(j[k]);
   }
   return D;
 }

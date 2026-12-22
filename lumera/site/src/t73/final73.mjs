@@ -10,6 +10,7 @@ import crypto from "node:crypto";
 import { langHead, langCss, LANG_JS } from "./lang73.mjs";
 import { social73, CSS_SOCIAL } from "./social73.mjs";
 import { goldLinks } from "./gold73.mjs";
+import { rename, moves, slugs, duetWa } from "./name73.mjs";
 import { feat73, CSS_FEAT, featJs } from "./feat73.mjs";
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
@@ -70,5 +71,11 @@ export async function final73({ outDir, root }) {
     if (x.includes('id="lg73h"')) continue;
     const y = guidePage(x, { lang: /^he\//.test(rel) ? "he" : "en", R: rootOf(x, f, outDir), js }); if (y !== x) { fs.writeFileSync(f, y); g++; } }
   console.log(`test73: language menu, social channels and menu refinements in ${n} pages of test73, the language menu in ${g} of guide73`);
+  /* one name for the pieces of the knot, everywhere at once (name73.mjs); then the Arabic is made from the result */
+  { const f = path.join(site, "chrome69.css"); fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(/url\(fonts\//g, "url(../fonts/")); }   /* one font address was missing a level */
+  moves(site);
+  let k = 0; for (const dir of [site, guide]) for (const f of walk(dir)) { const rel = path.relative(dir, f).replace(/\\/g, "/"); if (/^ar\//.test(rel) || !/\.(?:html|js|css)$/.test(f) || rel === "old.html" || /^lang73\./.test(rel)) continue;
+    const x = fs.readFileSync(f, "utf8"); const y = x.includes("location.replace(") && x.length < 1500 ? slugs(x) : duetWa(rename(x, /^he\//.test(rel) || /he\.js$/.test(rel) ? "he" : "en"), rel); if (y !== x) { fs.writeFileSync(f, y); k++; } }
+  console.log(`test73: the ICON family under one name in ${k} files`);
   const { ar73 } = await import("./ar73.mjs"); await ar73({ outDir, root, js });
 }

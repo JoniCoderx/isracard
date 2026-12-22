@@ -34,6 +34,18 @@ export const RINGS73 = [
     desc: L("Nine round diamonds trace a shallow curve in white gold. A slightly larger diamond sits at its lowest point.", "תשעה יהלומים עגולים משובצים בקשת עדינה של זהב לבן. במרכז הקשת יהלום מעט גדול יותר."),
     metal: L("White gold", "זהב לבן"), stones: L("Nine round diamonds", "תשעה יהלומים עגולים") },
 ];
+/* the rest of the DUET family (the owner approved the designs on 22 Dec 2026). Only what the photographs show is said: no
+   reference, lengths, sizes, weights or how the bangle locks, until the goldsmith supplies them */
+const PEARS = L("Two pear-shaped diamonds", "שני יהלומים בצורת טיפה"), WHITE = L("White gold", "זהב לבן");
+const FAM = (id, slug, tags, name, kind, kindLd, title, desc, stones) => ({ id, slug, name: "DUET", tags, crumb: tags, kind, kindLd, title, full: name, desc, metal: WHITE, stones: stones || PEARS });
+RINGS73.push(
+  FAM("dbangle", "duet-diamond-bracelet", "bracelets", L("SILAVU DUET Bracelet", "צמיד SILAVU DUET"), L("Bracelet", "צמיד"), "Bracelet", L("SILAVU DUET · Pear Diamond Bracelet", "SILAVU DUET · צמיד יהלומי טיפה"),
+    L("A slender rigid bracelet, open at the front. Two pear-shaped diamonds face each other across the opening.", "צמיד קשיח ודק, פתוח בחזיתו. שני יהלומים בצורת טיפה פונים זה אל זה משני צדי הפתח.")),
+  FAM("dneck", "duet-diamond-necklace", "necklaces", L("SILAVU DUET Necklace", "שרשרת SILAVU DUET"), L("Necklace", "שרשרת"), "Necklace", L("SILAVU DUET · Pear Diamond Necklace", "SILAVU DUET · שרשרת יהלומי טיפה"),
+    L("Two pear-shaped diamonds meet tip to tip at the center of a fine chain.", "שני יהלומים בצורת טיפה נפגשים קצה אל קצה במרכזה של שרשרת עדינה.")),
+  FAM("dear", "duet-diamond-earrings", "earrings", L("SILAVU DUET Earrings", "עגילי SILAVU DUET"), L("Earrings", "עגילים"), "Earrings", L("SILAVU DUET · Pear Diamond Earrings", "SILAVU DUET · עגילי יהלומי טיפה"),
+    L("A pair of stud earrings. On each one, two pear-shaped diamonds meet tip to tip.", "זוג עגילים צמודים. בכל עגיל שני יהלומים בצורת טיפה נפגשים קצה אל קצה."), L("Two pear-shaped diamonds in each earring", "שני יהלומים בצורת טיפה בכל עגיל")),
+);
 /* what each photograph shows (the same five views for the three rings) */
 const VIEWS = [
   L("The SILAVU {N} ring, from the front", "טבעת SILAVU {N}, מלפנים"),
@@ -100,7 +112,7 @@ function page(x, r, he) {
 /* the catalogue: a card for each ring, before PROMISE; and the list search engines read */
 function card(r, he, up) {
   const t = (o) => (he ? o.he : o.en), a = { en: VIEWS[0].en.replace("{N}", r.name), he: VIEWS[0].he.replace("{N}", r.name) };
-  return `<li class="sp14" data-cat="rings" data-tags="${r.tags}" id="${r.id}73"><a href="${up}test73/${he ? "he/" : ""}jewellery/${r.slug}/">
+  return `<li class="sp14" data-cat="${r.crumb || "rings"}" data-tags="${r.tags}" id="${r.id}73"><a href="${up}test73/${he ? "he/" : ""}jewellery/${r.slug}/">
   <span class="sppic"><img src="${up}p73/${r.id}/01-900.webp" srcset="${up}p73/${r.id}/01-640.webp 640w, ${up}p73/${r.id}/01-900.webp 900w, ${up}p73/${r.id}/01-1254.webp 1254w" sizes="(min-width: 900px) 30vw, 90vw" width="1254" height="1254" loading="lazy" decoding="async" alt="${esc(t(a))}" data-alt-he="${esc(a.he)}"></span>
   <span class="spk" ${de(r.kind)}>${esc(t(r.kind))}</span><span class="spn" data-en="SILAVU &lt;em>${r.name}&lt;/em>" data-he="SILAVU &lt;em>${r.name}&lt;/em>">SILAVU <em>${r.name}</em></span><span class="spl" ${de(r.desc)}>${esc(t(r.desc))}</span></a></li>`;
 }
