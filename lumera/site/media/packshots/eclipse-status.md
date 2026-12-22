@@ -7,6 +7,7 @@ Processing: 2048 copy -> `rose_match.py` (gold colour to the SILLAGE rose) -> `f
 | Picture | Source | State |
 |---|---|---|
 | Ring 3/4 | 1lfVhBKr4r | done, 9 + 1 stones counted |
-| Ring front (extra) | huM60zrvqL | done, 9 + 1 stones counted |
-| Ring top, side, macro, worn | | to do |
+| Ring top | 5jhcIdAKxe | done, 9 + 1 stones counted |
+| Ring front (extra) | ksaTEiL16B | done, 9 + 1 stones counted |
+| Ring side, macro, worn | | to do |
 | Earrings, necklace, bracelet | | to do |
