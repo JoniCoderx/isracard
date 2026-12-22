@@ -7,17 +7,18 @@ import sys,cv2,os,subprocess,numpy as np,concurrent.futures as F
 S,OUT=sys.argv[1:3];H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H);from snap import snap
 N=2048;G=lambda a,s:cv2.GaussianBlur(a.astype(np.float32),(0,0),s);EL=lambda n:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n))
 def src(p,m,v):
-    for f in (f"{H}/{p}-gold/{p}-{m}-{v}-2048.jpg",f"{S}/tria/{dict(tria='sring',tbangle='sbangle',tear='searrings',tneck='trianecklace').get(p,p)}-{m}-{v}.png",f"{S}/flat/{p}-{m}-{v}.png",f"{S}/set/{p.replace('icon-','')}-{m}-{v}-2048.jpg"):
+    for f in (f"{H}/{p}-gold/{p}-{m}-{v}-2048.jpg",f"{S}/tria/{dict(tria='sring',tbangle='sbangle',tear='searrings',tneck='trianecklace').get(p,p)}-{m}-{v}.png",f"{S}/sil/{p}-{m}-{v}.png",f"{S}/flat/{p}-{m}-{v}.png",f"{S}/set/{p.replace('icon-','')}-{m}-{v}-2048.jpg"):
         if os.path.exists(f):return cv2.imread(f).astype(np.float32)
     raise SystemExit(f"no source {p} {m} {v}")
 # piece, view: what is measured, its size, centre height; k: strength of the photograph's own shadow; g: contrast; s: soft shadow added
 T={}
 for p in ("icon","icon-plain"):T[p,"34"]=("h",.52,.475,.5,1.0,0)
-for p in ("duet","tria","vow","muse","promise","arc","blush"):T[p,"34"]=("h",.52,.475,1,1.0,0)
+for p in ("duet","tria","vow","muse","promise","arc","blush","sillage"):T[p,"34"]=("h",.52,.475,1,1.0,0)
 T["moment","full"]=("w",.8,.49,1,1.12,.10);T["dbangle","34"]=("w",.8,.49,1,1,0);T["tbangle","34"]=("w",.8,.49,1,1,0);T["cadence","front"]=("w",.8,.49,1,1.05,.10)
 T["aura","pair"]=("w",.74,.49,0,1.15,.15);T["dear","front"]=("w",.8,.49,1,1,0);T["tear","front"]=("h",.56,.49,1,1,0)
 T["soul","detail"]=("pend",.30,.61,1,1.4,.14);T["dneck","front"]=("pend",.30,.61,1,1,0);T["tneck","front"]=("pend",.385,.61,1,1,0)
-PEND=dict(soul=(742,1000,1306,1602),dneck=(722,1091,1306,1347),tneck=(685,1189,1386,1328))
+T["lbangle","34"]=("w",.8,.49,1,1,0);T["lear","front"]=("h",.56,.49,1,1,0);T["lneck","front"]=("pend",.385,.61,1,1,0)
+PEND=dict(lneck=(636,1190,1424,1381),soul=(742,1000,1306,1602),dneck=(722,1091,1306,1347),tneck=(685,1189,1386,1328))
 def body(p,v):
     y,w=src(p,"yg",v),src(p,"wg",v);d=G(np.abs(y-w).max(2),1);m=(d>7).astype(np.uint8);n,l,st,_=cv2.connectedComponentsWithStats(m);m=((st[:,4]>250)[l]&(l>0)).astype(np.uint8);return m,w
 def relay(im,paths):
@@ -70,19 +71,21 @@ def job(j):
         o=o.clip(0,255);cv2.imwrite(f"{S}/mains/{p}-{c}-{v}.png",o.astype(np.uint8))
         for z in (640,900,1254):
             a=cv2.resize(o,(z,z),interpolation=cv2.INTER_AREA);b=G(a,.7);a=(a+(a-b)*.35).clip(0,255).astype(np.uint8);subprocess.run(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{z}x{z}","-i","-","-c:v","libwebp","-quality","90",f"{OUT}/{p}-{c[0]}-{v}-{z}.webp"],input=a.tobytes(),check=True)
-def family(g):
-    """ICON's set picture from the same main photographs, laid out like DUET's: nothing overlaps, so each lies on the paper as light"""
+def family(j):
+    """ICON's and SILLAGE's set pictures from the same main photographs, laid out like DUET's: nothing overlaps, so each lies on the paper as light"""
+    k_,g=j;nm={"icon":{},"sillage":{"soul":"lneck","icon":"sillage","moment":"lbangle","aura":"lear"}}[k_];vw={"soul-detail":"front","moment-full":"34","aura-pair":"front"}
     for v,w,h,L,Z in (("d",2560,1200,((f"soul-{g}-detail",1280,650,.635),(f"icon-{g}-34",1280,300,.36),(f"moment-{g}-full",420,740,.44),(f"aura-{g}-pair",2130,740,.44)),(900,1400,2000)),("m",1400,1400,((f"soul-{g}-detail",700,640,.625),(f"icon-{g}-34",700,295,.36),(f"moment-{g}-full",390,1170,.39),(f"aura-{g}-pair",1030,1170,.36)),(640,1000,1400))):
         c=np.full((h,w,3),246,np.float32)
         for k,x,y,s in L:
+            b_,_,v_=k.split("-");k=f"{nm[b_]}-{g}-{vw.get(b_+'-'+v_,v_)}" if nm else k
+            if k[:4]=="lear":s*=.84;y-=20
             n=round(N*s);a=cv2.resize(cv2.imread(f"{S}/mains/{k}.png"),(n,n),interpolation=cv2.INTER_AREA).astype(np.float32)/246;f=np.ones(n,np.float32)
             if k[:4]=="icon":f=np.clip((.84-np.arange(n)/n)/.08,0,1).astype(np.float32)   # the reflection ends before the knot
-            if k[:4]!="soul":a=1-(1-a)*(f*np.clip(np.minimum(np.arange(n),n-1-np.arange(n))/(n*.05),0,1))[:,None,None]
+            if k[:4] not in("soul","lnec"):a=1-(1-a)*(f*np.clip(np.minimum(np.arange(n),n-1-np.arange(n))/(n*.05),0,1))[:,None,None]
             x0,y0=round(x-n/2),round(y-n/2);X0,Y0,X1,Y1=max(0,x0),max(0,y0),min(w,x0+n),min(h,y0+n);c[Y0:Y1,X0:X1]*=a[Y0-y0:Y1-y0,X0-x0:X1-x0]
         for z in Z:
-            o=cv2.resize(c.clip(0,255),(z,round(h*z/w)),interpolation=cv2.INTER_AREA).astype(np.uint8);subprocess.run(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{o.shape[1]}x{o.shape[0]}","-i","-","-c:v","libwebp","-quality","90",f"{OUT}/set-icon-{g[0]}-{v}-{z}.webp"],input=o.tobytes(),check=True)
+            o=cv2.resize(c.clip(0,255),(z,round(h*z/w)),interpolation=cv2.INTER_AREA).astype(np.uint8);subprocess.run(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{o.shape[1]}x{o.shape[0]}","-i","-","-c:v","libwebp","-quality","90",f"{OUT}/set-{k_}-{g[0]}-{v}-{z}.webp"],input=o.tobytes(),check=True)
 if __name__=="__main__":
     os.makedirs(S+"/mains",exist_ok=True);only=sys.argv[3:]
     with F.ProcessPoolExecutor(4) as e:list(e.map(job,[j for j in T.items() if not only or j[0][0] in only]))
-    if not only or "icon" in only:
-        with F.ProcessPoolExecutor(3) as e:list(e.map(family,("wg","yg","rg")))
+    with F.ProcessPoolExecutor(3) as e:list(e.map(family,[(k,g) for k in("icon","sillage") for g in("wg","yg","rg") if not only or k in only]))

@@ -32,6 +32,8 @@ export const GOLD_RINGS = [   /* ICON first: it is the house's symbol (22 Dec 20
     desc: L("A marquise diamond sits at a gentle angle on a slender band. Two round diamonds on each side taper in size toward the band.", "יהלום מרקיזה משובץ באלכסון עדין על חישוק דק. מכל צד משובצים שני יהלומים עגולים, כשהקטן מביניהם בקצה.") },
   { id: "tria", slug: "tria-diamond-ring", name: "TRIA", stone: "round emerald pear", kind: L("Three-diamond ring", "טבעת שלושה יהלומים"),
     desc: L("Three diamonds in smooth gold bezels sit along a slender band: a round, an emerald cut and a pear.", "שלושה יהלומים במסגרות זהב חלקות לאורך חישוק דק: עגול, אמרלד וטיפה.") },
+  { id: "sillage", slug: "sillage-diamond-ring", name: "SILLAGE", stone: "marquise round", kind: L("Open ring, marquise diamond", "טבעת פתוחה עם יהלום מרקיזה"),
+    desc: L("Two flowing gold curves with an open space between them. Seven graduated round diamonds follow the lower curve, and a marquise diamond sits at an angle in the opening.", "שני קימורי זהב זורמים וביניהם חלל פתוח. שבעה יהלומים עגולים בגדלים משתנים לאורך הקימור התחתון, ויהלום מרקיזה משובץ באלכסון בתוך הפתח.") },
   { id: "promise", slug: "promise-baguette-engagement-ring", name: "PROMISE", stone: "baguette", kind: L("Baguette diamond ring", "טבעת יהלום בגט"),
     desc: L("A sculpted 18K gold band that folds open along its crown to hold a single baguette diamond.", "טבעת פיסולית מזהב 18K, שנפתחת לאורך הכתר שלה ומחזיקה יהלום בגט יחיד."),
     story: [["18K yellow gold", "18K gold"], ["הזהב הצהוב 18K המלוטש", "זהב 18K המלוטש"]] },
@@ -75,10 +77,18 @@ OTHERS.push(   /* TRIA beside its ring */
   { id: "tear", slug: "tria-diamond-earrings", name: "TRIA", stone: "round emerald pear", cat: "earrings", kind: L("Three-diamond drop earrings", "עגילים תלויים, שלושה יהלומים"), views: ["front", "worn", "34", "macro", "side"], wide: 0,
     vw: { front: L("the pair", "הזוג"), worn: L("worn on the ear", "על האוזן"), side: L("from the front and the side", "מלפנים ומהצד") }, desc: L("Drop earrings in three shapes: a round diamond at the ear, an emerald cut below it, and a pear at the end.", "עגילים תלויים בשלוש צורות: יהלום עגול על האוזן, מתחתיו אמרלד, ובקצה טיפה.") });
 const full = (r) => (FULL[r.id] ? L(FULL[r.id].en, FULL[r.id].he) : L(r.name, r.name));   /* ICON Ring, ICON Bracelet… (name73.mjs) */
+OTHERS.push(   /* SILLAGE beside its ring: "a trail of light" */
+  { id: "lbangle", slug: "sillage-diamond-bracelet", name: "SILLAGE", stone: "marquise round", cat: "bracelets", kind: L("Rigid bracelet, marquise diamond", "צמיד קשיח עם יהלום מרקיזה"), views: ["34", "worn", "macro"], wide: 0,
+    vw: { worn: L("worn on the wrist", "ענוד על פרק היד") }, desc: L("A slender rigid bracelet that parts into two curves at the front. Seven graduated round diamonds follow the lower curve, and a marquise diamond sits at an angle in the opening.", "צמיד קשיח ודק שנפתח בחזיתו לשני קימורים. שבעה יהלומים עגולים בגדלים משתנים לאורך הקימור התחתון, ויהלום מרקיזה משובץ באלכסון בתוך הפתח.") },
+  { id: "lneck", slug: "sillage-diamond-necklace", name: "SILLAGE", stone: "marquise round", cat: "necklaces", kind: L("Marquise diamond on a chain", "יהלום מרקיזה על שרשרת"), views: ["front", "worn", "macro"], wide: 0,
+    vw: { front: L("front view", "מבט מלפנים"), worn: L("worn at the collarbone", "ענודה על עצם הבריח") }, desc: L("A slender pendant of two gold curves on a fine chain. Seven graduated round diamonds follow the lower curve, and a marquise diamond sits at an angle in the opening.", "תליון דק של שני קימורי זהב על שרשרת עדינה. שבעה יהלומים עגולים בגדלים משתנים לאורך הקימור התחתון, ויהלום מרקיזה משובץ באלכסון בתוך הפתח.") },
+  { id: "lear", slug: "sillage-diamond-earrings", name: "SILLAGE", stone: "marquise round", cat: "earrings", kind: L("Marquise diamond earrings", "עגילי יהלום מרקיזה"), views: ["front", "worn", "34", "macro", "side"], wide: 0,
+    vw: { front: L("the pair", "הזוג"), worn: L("worn on the ear", "על האוזן"), side: L("from the front and the side", "מלפנים ומהצד") }, desc: L("A pair of earrings that sit close to the lobe. Each one is drawn in two gold curves, with seven graduated round diamonds and a marquise diamond in the opening.", "זוג עגילים צמודים לתנוך. כל עגיל בנוי משני קימורי זהב, עם שבעה יהלומים עגולים בגדלים משתנים ויהלום מרקיזה בתוך הפתח.") });
 const byId = Object.fromEntries([...GOLD_RINGS, ...OTHERS].map((r) => [r.id, r]));
 for (const k of ["icon", "moment", "soul", "aura"]) byId[k].col = "icon";
 for (const k of ["duet", "dbangle", "dneck", "dear"]) byId[k].col = "duet";
 for (const k of ["tria", "tbangle", "tneck", "tear"]) byId[k].col = "tria";
+for (const k of ["sillage", "lbangle", "lneck", "lear"]) byId[k].col = "sillage";
 /* ICON is offered with and without diamonds, chosen on its page (the owner, 22 Dec 2026). The plain one has no reference yet, so none is shown */
 byId.icon.plain = { views: V5, kind: L("Polished knot ring", "טבעת הקשר, מלוטשת"),
   desc: L("A sculptural 18K gold ring in the shape of the SILAVU signature, in polished metal.", "טבעת פיסולית מזהב 18K בצורת חתימת SILAVU, במתכת מלוטשת."),
@@ -88,18 +98,20 @@ byId.icon.plain = { views: V5, kind: L("Polished knot ring", "טבעת הקשר,
 const KNOT = ["icon", "moment", "soul", "aura"].map((k) => byId[k]);
 const PEAR = ["duet", "dbangle", "dneck", "dear"].map((k) => byId[k]);
 const TRI = ["tria", "tbangle", "tneck", "tear"].map((k) => byId[k]);
-const PIECES = [...KNOT, ...PEAR, ...TRI, ...["vow", "cadence", "muse", "promise", "arc", "blush"].map((k) => byId[k])];
+const SIL = ["sillage", "lbangle", "lneck", "lear"].map((k) => byId[k]);
+const PIECES = [...KNOT, ...PEAR, ...TRI, ...SIL, ...["vow", "cadence", "muse", "promise", "arc", "blush"].map((k) => byId[k])];
 /* the sets: only pieces that truly belong together ("רק את מה שסט", 22 Dec 2026). MUSE and PROMISE join here when their
    bracelets, necklaces and earrings exist; the tennis bracelets do not. One picture per gold: media/packshots/sets.py */
 const SETS = [{ id: "icon", name: L("The ICON <em>set</em>", "סט <em>ICON</em>"), line: L("A ring, a bracelet, a necklace and earrings. One SILAVU knot, in the same gold.", "טבעת, צמיד, שרשרת ועגילים. אותו קשר של SILAVU, באותו זהב."), alt: L("The ICON ring, bracelet, necklace and earrings together", "טבעת, צמיד, שרשרת ועגילי ICON יחד"), g: "y", pieces: KNOT },
   { id: "duet", name: L("The DUET <em>set</em>", "סט <em>DUET</em>"), line: L("A ring, a bracelet, a necklace and earrings. Two pear diamonds face to face, in the same gold.", "טבעת, צמיד, שרשרת ועגילים. שני יהלומי טיפה זה מול זה, באותו זהב."), alt: L("The DUET ring, bracelet, necklace and earrings together", "טבעת, צמיד, שרשרת ועגילי DUET יחד"), g: "w", pieces: PEAR },
-  { id: "tria", name: L("The TRIA <em>set</em>", "סט <em>TRIA</em>"), line: L("Three shapes. One story. A round, an emerald cut and a pear, in the same gold.", "שלוש צורות. סיפור אחד. עגול, אמרלד וטיפה, באותו זהב."), alt: L("The TRIA ring, bracelet, necklace and earrings together", "טבעת, צמיד, שרשרת ועגילי TRIA יחד"), g: "r", pieces: TRI }];
+  { id: "tria", name: L("The TRIA <em>set</em>", "סט <em>TRIA</em>"), line: L("Three shapes. One story. A round, an emerald cut and a pear, in the same gold.", "שלוש צורות. סיפור אחד. עגול, אמרלד וטיפה, באותו זהב."), alt: L("The TRIA ring, bracelet, necklace and earrings together", "טבעת, צמיד, שרשרת ועגילי TRIA יחד"), g: "r", pieces: TRI },
+  { id: "sillage", name: L("The SILLAGE <em>set</em>", "סט <em>SILLAGE</em>"), line: L("A trail of light. Seven round diamonds and one marquise, in the same gold.", "שובל של אור. שבעה יהלומים עגולים ויהלום מרקיזה אחד, באותו זהב."), alt: L("The SILLAGE ring, bracelet, necklace and earrings together", "טבעת, צמיד, שרשרת ועגילי SILLAGE יחד"), g: "y", pieces: SIL }];
 const HASH = { w: "", y: "#yellow", r: "#rose" };
 const rest = (cards) => ` s${4 - ((cards.length + 3) % 4)}${cards.length % 2 ? " odd" : ""}`;   /* the wide picture is four cells on a computer, a row on a phone */
 const setOf = (r) => (SETS.find((e) => e.pieces.includes(r)) || { pieces: [] }).pieces;
 const V0 = (r) => (r.views || V5)[0], ALT = (r, v) => (r.vw && r.vw[v]) || VIEW[v];
 const CATS = [["", L("All", "הכל")], ["rings", L("Rings", "טבעות")], ["bracelets", L("Bracelets", "צמידים")], ["earrings", L("Earrings", "עגילים")], ["necklaces", L("Necklaces", "שרשראות")], ["tennis", L("Tennis", "צמידי טניס")], ["engagement", L("Engagement", "אירוסין")]];
-const COLS = [["icon", "ICON", L("One SILAVU knot: a ring, a bracelet, a necklace and earrings", "קשר אחד של SILAVU: טבעת, צמיד, שרשרת ועגילים")], ["duet", "DUET", L("Two pear diamonds: a ring, a bracelet, a necklace and earrings", "שני יהלומי טיפה: טבעת, צמיד, שרשרת ועגילים")], ["tria", "TRIA", L("Three shapes. One story.", "שלוש צורות. סיפור אחד.")]];
+const COLS = [["icon", "ICON", L("One SILAVU knot: a ring, a bracelet, a necklace and earrings", "קשר אחד של SILAVU: טבעת, צמיד, שרשרת ועגילים")], ["duet", "DUET", L("Two pear diamonds: a ring, a bracelet, a necklace and earrings", "שני יהלומי טיפה: טבעת, צמיד, שרשרת ועגילים")], ["tria", "TRIA", L("Three shapes. One story.", "שלוש צורות. סיפור אחד.")], ["sillage", "SILLAGE", L("A trail of light.", "שובל של אור.")]];
 const STONE = [["oval", L("Oval", "אובל")], ["pear", L("Pear", "טיפה")], ["marquise", L("Marquise", "מרקיזה")], ["round", L("Round", "עגול")], ["emerald", L("Emerald cut", "אמרלד")], ["baguette", L("Baguette", "בגט")], ["sapphire", L("Pink sapphire", "ספיר ורוד")]];
 const W = { rings: L("Rings", "טבעות"), jew: L("Jewelry", "תכשיטים"), gold: L("Gold", "זהב"), stone: L("Stone", "אבן"), filter: L("Filter", "סינון"), clear: L("Clear", "ניקוי"), show: L("Show the rings", "הצגת הטבעות"), por: L("Price on request", "מחיר לפי בקשה"),
   lead: L("The SILAVU signature, engagement rings and diamond bands, in 18K white, yellow and rose gold. Each one is made to order.", "חתימת SILAVU, טבעות אירוסין וטבעות יהלומים, בזהב לבן, צהוב וורוד 18K. כל טבעת נוצרת לפי הזמנה."),

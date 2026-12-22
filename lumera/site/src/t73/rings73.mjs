@@ -59,6 +59,19 @@ RINGS73.push(
   TRIA("tear", "tria-diamond-earrings", "earrings", L("SILAVU TRIA Earrings", "עגילי SILAVU TRIA"), L("Earrings", "עגילים"), "Earrings", L("SILAVU TRIA · Three-Diamond Drop Earrings", "SILAVU TRIA · עגילים תלויים, שלושה יהלומים"),
     L("Drop earrings in three shapes: a round diamond at the ear, an emerald cut below it, and a pear at the end.", "עגילים תלויים בשלוש צורות: יהלום עגול על האוזן, מתחתיו אמרלד, ובקצה טיפה."), L("One round, one emerald-cut and one pear-shaped diamond in each earring", "בכל עגיל יהלום עגול, יהלום בליטוש אמרלד ויהלום בצורת טיפה")),
 );
+/* SILLAGE (the owner approved it on 22 Dec 2026): the same rule, only what the photographs show */
+const TRAIL = L("One marquise and seven round diamonds", "יהלום מרקיזה אחד ושבעה יהלומים עגולים");
+const SILL = (...a) => ({ ...FAM(...a), name: "SILLAGE", stones: a[8] || TRAIL });
+RINGS73.push(
+  SILL("sillage", "sillage-diamond-ring", "rings", L("SILAVU SILLAGE Ring", "טבעת SILAVU SILLAGE"), L("Ring", "טבעת"), "Ring", L("SILAVU SILLAGE · Marquise Diamond Ring", "SILAVU SILLAGE · טבעת יהלום מרקיזה"),
+    L("Two flowing gold curves with an open space between them. Seven graduated round diamonds follow the lower curve, and a marquise diamond sits at an angle in the opening.", "שני קימורי זהב זורמים וביניהם חלל פתוח. שבעה יהלומים עגולים בגדלים משתנים לאורך הקימור התחתון, ויהלום מרקיזה משובץ באלכסון בתוך הפתח.")),
+  SILL("lbangle", "sillage-diamond-bracelet", "bracelets", L("SILAVU SILLAGE Bracelet", "צמיד SILAVU SILLAGE"), L("Bracelet", "צמיד"), "Bracelet", L("SILAVU SILLAGE · Marquise Diamond Bracelet", "SILAVU SILLAGE · צמיד יהלום מרקיזה"),
+    L("A slender rigid bracelet that parts into two curves at the front. Seven graduated round diamonds follow the lower curve, and a marquise diamond sits at an angle in the opening.", "צמיד קשיח ודק שנפתח בחזיתו לשני קימורים. שבעה יהלומים עגולים בגדלים משתנים לאורך הקימור התחתון, ויהלום מרקיזה משובץ באלכסון בתוך הפתח.")),
+  SILL("lneck", "sillage-diamond-necklace", "necklaces", L("SILAVU SILLAGE Necklace", "שרשרת SILAVU SILLAGE"), L("Necklace", "שרשרת"), "Necklace", L("SILAVU SILLAGE · Marquise Diamond Necklace", "SILAVU SILLAGE · שרשרת יהלום מרקיזה"),
+    L("A slender pendant of two gold curves on a fine chain. Seven graduated round diamonds follow the lower curve, and a marquise diamond sits at an angle in the opening.", "תליון דק של שני קימורי זהב על שרשרת עדינה. שבעה יהלומים עגולים בגדלים משתנים לאורך הקימור התחתון, ויהלום מרקיזה משובץ באלכסון בתוך הפתח.")),
+  SILL("lear", "sillage-diamond-earrings", "earrings", L("SILAVU SILLAGE Earrings", "עגילי SILAVU SILLAGE"), L("Earrings", "עגילים"), "Earrings", L("SILAVU SILLAGE · Marquise Diamond Earrings", "SILAVU SILLAGE · עגילי יהלום מרקיזה"),
+    L("A pair of earrings that sit close to the lobe. Each one is drawn in two gold curves, with seven graduated round diamonds and a marquise diamond in the opening.", "זוג עגילים צמודים לתנוך. כל עגיל בנוי משני קימורי זהב, עם שבעה יהלומים עגולים בגדלים משתנים ויהלום מרקיזה בתוך הפתח."), L("One marquise and seven round diamonds in each earring", "בכל עגיל יהלום מרקיזה ושבעה יהלומים עגולים")),
+);
 /* what each photograph shows (the same five views for the three rings) */
 const VIEWS = [
   L("The SILAVU {N} ring, from the front", "טבעת SILAVU {N}, מלפנים"),
