@@ -15,10 +15,10 @@ the account, checked and saved here. Wanted per piece, as for DUET: main, macro,
 ## State of the views (all 4K originals in tria/original, made by the owner on the website; nothing generated here)
 | piece | main | upright 3/4 | profile | macro | worn on white |
 |---|---|---|---|---|---|
-| necklace | front | - | - | done | done |
+| necklace | front | - | - | done | done, blonde model |
 | ring | top | 34 | side | done | done |
 | bangle | 34 | - | - | done | done, new style |
-| earrings | front | MISSING, with the closure | MISSING, with the closure | done | done, new style |
+| earrings (OLD link design, to be redone with bars) | front | 34 | side | done | done |
 Ring profile: second round of four, all true circles; the one with the cleanest bezels was kept.
 Worn ring: two of the four had two round stones instead of round + pear, rejected; the kept one is round, emerald, pear.
 Framing: 2048 copy, flat.py for clean paper, then frame.py (same size and grey 246 as the other sets); macros flat.py only;
@@ -31,3 +31,7 @@ the 4K original, so the blurred second earring is out.
 Models, standing wish of the owner (22 Dec): always write the model's look into the prompt and vary it between pieces: a natural
 blonde, or a young Israeli / Mediterranean look (olive skin, dark wavy hair); always clearly adult, 25-30. Without it Seedream
 gives the same face every time. Ring: Israeli look. Necklace: blonde.
+Earrings, design change (owner, 22 Dec): between the stones there must be a short straight gold bar, as in the ring, bangle and
+necklace, not chain links, so the set is consistent. All five earring photos are of the link design and wait to be replaced.
+Ring worn, second round (Israeli look): four rejected on the stones (two rounds, four stones, or a pear that is not a pear).
+Kept until a better one: the T-shirt photo. Old necklace worn photo: original/tria-necklace-rg-worn-v1.jpg.
