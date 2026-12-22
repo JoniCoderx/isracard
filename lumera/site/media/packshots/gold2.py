@@ -19,7 +19,7 @@ def strokes(ps):
     return m/255
 if "path" in V:V["hull"]=[[(0,0),(1,0),(0,1)]]
 if "out" in V:V["hull"]=V["out"]
-near=D(poly(V["hull"]),V.get("rim",15) if "out" in V else 3).astype(bool) if "hull" in V else np.ones((N,N),bool)
+near=D(poly(V["hull"]),V.get("rim",15) if "out" in V else V.get("hd",3)).astype(bool) if "hull" in V else np.ones((N,N),bool)
 if not worn:
     # the paper behind the piece, shadow included
     gx=np.hypot(cv2.Sobel(G(g,1),5,1,0),cv2.Sobel(G(g,1),5,0,1));top=np.median(g[:60]);M=D((gx>V.get("grad",26))|(g<V.get("dark",150)),V.get("grow",15)).astype(bool)&near
@@ -53,7 +53,9 @@ if "soft" in V:  # out of focus
 if "force" in V:a=np.maximum(a,G(poly(V["force"]),V.get("forces",3)))
 if "forcepath" in V:a=np.maximum(a,G(strokes(V["forcepath"]),V.get("fps",24)))
 if "dark" in V and "ends" in V:a*=1-G(poly(V["ends"]),1.5)*np.clip((G(g,.6)-V["dark"])/25,0,1)
-if "trace" in V:a=np.maximum(G(np.maximum(strokes(V["trace"]),poly(V.get("tracep",[]))),.8),0)
+if "links" in V:   # a chain: only where there are sharp edges, so its own soft shadow stays grey
+    z=poly(V["links"]);q=cv2.morphologyEx((gx>V.get("sharp",60)).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5,5)));a=a*(1-z)+a*z*G(cv2.erode(D(q,3),np.ones((3,3))),.7)
+if "trace" in V:a=(a if "path" in V else 0)*1+0;a=np.maximum(a,G(np.maximum(strokes(V["trace"]),poly(V.get("tracep",[]))),.8))
 if "cut" in V:a*=1-G(poly(V["cut"]),1.5)
 if "warmth" in V:  # metal a little warmer than the paper, diamonds a little cooler
     n=im/B if not worn else im/im.max();cn=G((n[...,0]-n[...,2])*235,V.get("cb",1.4));lo,hi=V["warmth"];a=np.clip((cn-lo)/(hi-lo),0,1)*near
@@ -79,6 +81,8 @@ if "cool" in V:  # diamonds take the cooler light, the metal the warmer one
         n,l,st,_=cv2.connectedComponentsWithStats(m.astype(np.uint8),connectivity=4);o=st[:,4]>=k;o[0]=False;return o[l]
     m=keep(m,small);m=~keep(~m,V.get("cfill",900));stone=np.maximum(stone,G(cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((V.get('cclose',5),)*2)),1))
 if "quads" in V:stone=np.maximum(stone,G(poly(V["quads"]),1))
+if "clawp" in V:
+    m=G(poly(V["clawp"]),1);stone*=1-m;a=np.maximum(a,m)
 if "claws" in V:
     m=np.zeros((N,N),np.uint8)
     for x,y,r in V["claws"]:cv2.circle(m,(round(x*16),round(y*16)),round(r*16),255,-1,cv2.LINE_AA,4)
