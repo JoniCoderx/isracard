@@ -24,3 +24,4 @@ New designs: the goldsmith should confirm they can be made.
 soft_shadow.py: run after flat.py when a macro's shadow comes out ragged; it only replaces what lies under the piece.
 Owner's rule for every worn picture: jewellery looks very fine and delicate on the model. Necklace: small pendant, hair-thin chain. Earrings: close on the lobe, never hanging.
 Ring packshots 34, top, side, macro: now also on the house background in sillage/; originals untouched in original/.
+Ring worn: replaced by nV45mUJYQD in the style of the set. It came with six round diamonds; the seventh, smallest one was added locally (untouched photo: original/sillage-rg-worn-source.jpg). Old photo: -v1 files.
