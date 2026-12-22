@@ -12,3 +12,15 @@ and the other colours made in the other (colour) session, so nothing was recolou
 - first tries of both are in original/rejected/ (extra diamonds on the upper curve; front stuck onto a broken circle)
 A rejected view is made again only after the owner approves that spend.
 sillage/original/ holds the untouched 2048 files (never resize or re-encode them).
+
+## Family (22 Dec 2026), rose gold, run by the owner on the Magnific website (Seedream 5 Lite, 4K), reference: the ring's macro
+Rule for every piece: 7 graduated round diamonds + 1 diagonal marquise with two prongs; the other curve plain gold.
+| piece | main | others |
+|---|---|---|
+| bangle | 34 (ksanmxo16B), 7+1 counted | macro (BhYS0HwoQR), worn on white, blonde model (rgCWQeDxtc): done |
+| earrings | front (s7FVERRl8e), 7+1 in each | 34 (5jhG5gMKxe), side (KLvzKiKkqp), macro (O6roJwTynm): done. worn (P3jt0Un42C, with the smaller earring from Td3rKdmVNR joined in locally so it sits on the lobe), 7+1: done |
+| necklace | front (O6ro712ynm), flat pendant, 7+1; design source original/sillage-necklace-rg-design.jpg | macro (Xmngdu4Bfo): done. worn (jUuTRqRLD0), delicate, 7+1: done; the larger first one is original/sillage-necklace-rg-worn-large-v1.jpg |
+New designs: the goldsmith should confirm they can be made.
+soft_shadow.py: run after flat.py when a macro's shadow comes out ragged; it only replaces what lies under the piece.
+Owner's rule for every worn picture: jewellery looks very fine and delicate on the model. Necklace: small pendant, hair-thin chain. Earrings: close on the lobe, never hanging.
+Ring packshots 34, top, side, macro: now also on the house background in sillage/; originals untouched in original/.
