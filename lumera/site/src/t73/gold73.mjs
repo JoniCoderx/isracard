@@ -30,6 +30,8 @@ export const GOLD_RINGS = [   /* ICON first: it is the house's symbol (22 Dec 20
     desc: L("Two pear-shaped diamonds face each other on a slender band. Their tips almost meet, one just above the other.", "שני יהלומים בצורת טיפה פונים זה אל זה על חישוק דק. קצותיהם כמעט נוגעים, האחד מעט מעל השני.") },
   { id: "muse", slug: "muse-marquise-diamond-ring", name: "MUSE", stone: "marquise", kind: L("Marquise diamond ring", "טבעת יהלום מרקיזה"), film: ["p73/muse/loop.mp4", "p73/muse/05-1254.webp", "r"],
     desc: L("A marquise diamond sits at a gentle angle on a slender band. Two round diamonds on each side taper in size toward the band.", "יהלום מרקיזה משובץ באלכסון עדין על חישוק דק. מכל צד משובצים שני יהלומים עגולים, כשהקטן מביניהם בקצה.") },
+  { id: "tria", slug: "tria-diamond-ring", name: "TRIA", stone: "round emerald pear", kind: L("Three-diamond ring", "טבעת שלושה יהלומים"),
+    desc: L("Three diamonds in smooth gold bezels sit along a slender band: a round, an emerald cut and a pear.", "שלושה יהלומים במסגרות זהב חלקות לאורך חישוק דק: עגול, אמרלד וטיפה.") },
   { id: "promise", slug: "promise-baguette-engagement-ring", name: "PROMISE", stone: "baguette", kind: L("Baguette diamond ring", "טבעת יהלום בגט"),
     desc: L("A sculpted 18K gold band that folds open along its crown to hold a single baguette diamond.", "טבעת פיסולית מזהב 18K, שנפתחת לאורך הכתר שלה ומחזיקה יהלום בגט יחיד."),
     story: [["18K yellow gold", "18K gold"], ["הזהב הצהוב 18K המלוטש", "זהב 18K המלוטש"]] },
@@ -65,10 +67,18 @@ OTHERS.push(
     vw: { front: L("front view", "מבט מלפנים"), worn: L("worn at the collarbone", "ענודה על עצם הבריח") }, desc: L("Two pear-shaped diamonds meet tip to tip at the center of a fine chain.", "שני יהלומים בצורת טיפה נפגשים קצה אל קצה במרכזה של שרשרת עדינה.") },
   { id: "dear", slug: "duet-diamond-earrings", name: "DUET", stone: "pear", cat: "earrings", kind: L("Pear diamond studs", "עגילי יהלומי טיפה"), views: ["front", "worn", "macro"], wide: 0,
     vw: { front: L("the pair", "הזוג"), worn: L("worn on the ear", "על האוזן") }, desc: L("A pair of stud earrings. On each one, two pear-shaped diamonds meet tip to tip.", "זוג עגילים צמודים. בכל עגיל שני יהלומים בצורת טיפה נפגשים קצה אל קצה.") });
+OTHERS.push(   /* TRIA beside its ring */
+  { id: "tbangle", slug: "tria-diamond-bracelet", name: "TRIA", stone: "round emerald pear", cat: "bracelets", kind: L("Rigid bracelet, three diamonds", "צמיד קשיח, שלושה יהלומים"), views: ["34", "worn", "macro"], wide: 0,
+    vw: { worn: L("worn on the wrist", "ענוד על פרק היד") }, desc: L("A slender rigid bracelet. At the front, three diamonds in smooth gold bezels: a round, an emerald cut and a pear.", "צמיד קשיח ודק. בחזיתו שלושה יהלומים במסגרות זהב חלקות: עגול, אמרלד וטיפה.") },
+  { id: "tneck", slug: "tria-diamond-necklace", name: "TRIA", stone: "round emerald pear", cat: "necklaces", kind: L("Three diamonds on a chain", "שלושה יהלומים על שרשרת"), views: ["front", "worn", "macro"], wide: 0,
+    vw: { front: L("front view", "מבט מלפנים"), worn: L("worn at the collarbone", "ענודה על עצם הבריח") }, desc: L("Three diamonds in one line at the center of a fine chain: a round, an emerald cut and a pear, joined by short gold bars.", "שלושה יהלומים בקו אחד במרכזה של שרשרת עדינה: עגול, אמרלד וטיפה, מחוברים בגשרי זהב קצרים.") },
+  { id: "tear", slug: "tria-diamond-earrings", name: "TRIA", stone: "round emerald pear", cat: "earrings", kind: L("Three-diamond drop earrings", "עגילים תלויים, שלושה יהלומים"), views: ["front", "worn", "34", "macro", "side"], wide: 0,
+    vw: { front: L("the pair", "הזוג"), worn: L("worn on the ear", "על האוזן"), side: L("from the front and the side", "מלפנים ומהצד") }, desc: L("Drop earrings in three shapes: a round diamond at the ear, an emerald cut below it, and a pear at the end.", "עגילים תלויים בשלוש צורות: יהלום עגול על האוזן, מתחתיו אמרלד, ובקצה טיפה.") });
 const full = (r) => (FULL[r.id] ? L(FULL[r.id].en, FULL[r.id].he) : L(r.name, r.name));   /* ICON Ring, ICON Bracelet… (name73.mjs) */
 const byId = Object.fromEntries([...GOLD_RINGS, ...OTHERS].map((r) => [r.id, r]));
 for (const k of ["icon", "moment", "soul", "aura"]) byId[k].col = "icon";
 for (const k of ["duet", "dbangle", "dneck", "dear"]) byId[k].col = "duet";
+for (const k of ["tria", "tbangle", "tneck", "tear"]) byId[k].col = "tria";
 /* ICON is offered with and without diamonds, chosen on its page (the owner, 22 Dec 2026). The plain one has no reference yet, so none is shown */
 byId.icon.plain = { views: V5, kind: L("Polished knot ring", "טבעת הקשר, מלוטשת"),
   desc: L("A sculptural 18K gold ring in the shape of the SILAVU signature, in polished metal.", "טבעת פיסולית מזהב 18K בצורת חתימת SILAVU, במתכת מלוטשת."),
@@ -77,16 +87,20 @@ byId.icon.plain = { views: V5, kind: L("Polished knot ring", "טבעת הקשר,
 /* the four pieces that carry the SILAVU knot come first, ICON before all */
 const KNOT = ["icon", "moment", "soul", "aura"].map((k) => byId[k]);
 const PEAR = ["duet", "dbangle", "dneck", "dear"].map((k) => byId[k]);
-const PIECES = [...KNOT, ...PEAR, ...["vow", "cadence", "muse", "promise", "arc", "blush"].map((k) => byId[k])];
+const TRI = ["tria", "tbangle", "tneck", "tear"].map((k) => byId[k]);
+const PIECES = [...KNOT, ...PEAR, ...TRI, ...["vow", "cadence", "muse", "promise", "arc", "blush"].map((k) => byId[k])];
 /* the sets: only pieces that truly belong together ("רק את מה שסט", 22 Dec 2026). MUSE and PROMISE join here when their
    bracelets, necklaces and earrings exist; the tennis bracelets do not. One picture per gold: media/packshots/sets.py */
 const SETS = [{ id: "icon", name: L("The ICON <em>set</em>", "סט <em>ICON</em>"), line: L("A ring, a bracelet, a necklace and earrings. One SILAVU knot, in the same gold.", "טבעת, צמיד, שרשרת ועגילים. אותו קשר של SILAVU, באותו זהב."), alt: L("The ICON ring, bracelet, necklace and earrings together", "טבעת, צמיד, שרשרת ועגילי ICON יחד"), g: "y", pieces: KNOT },
-  { id: "duet", name: L("The DUET <em>set</em>", "סט <em>DUET</em>"), line: L("A ring, a bracelet, a necklace and earrings. Two pear diamonds face to face, in the same gold.", "טבעת, צמיד, שרשרת ועגילים. שני יהלומי טיפה זה מול זה, באותו זהב."), alt: L("The DUET ring, bracelet, necklace and earrings together", "טבעת, צמיד, שרשרת ועגילי DUET יחד"), g: "w", pieces: PEAR }];
+  { id: "duet", name: L("The DUET <em>set</em>", "סט <em>DUET</em>"), line: L("A ring, a bracelet, a necklace and earrings. Two pear diamonds face to face, in the same gold.", "טבעת, צמיד, שרשרת ועגילים. שני יהלומי טיפה זה מול זה, באותו זהב."), alt: L("The DUET ring, bracelet, necklace and earrings together", "טבעת, צמיד, שרשרת ועגילי DUET יחד"), g: "w", pieces: PEAR },
+  { id: "tria", name: L("The TRIA <em>set</em>", "סט <em>TRIA</em>"), line: L("Three shapes. One story. A round, an emerald cut and a pear, in the same gold.", "שלוש צורות. סיפור אחד. עגול, אמרלד וטיפה, באותו זהב."), alt: L("The TRIA ring, bracelet, necklace and earrings together", "טבעת, צמיד, שרשרת ועגילי TRIA יחד"), g: "r", pieces: TRI }];
+const HASH = { w: "", y: "#yellow", r: "#rose" };
+const rest = (cards) => ` s${4 - ((cards.length + 3) % 4)}${cards.length % 2 ? " odd" : ""}`;   /* the wide picture is four cells on a computer, a row on a phone */
 const setOf = (r) => (SETS.find((e) => e.pieces.includes(r)) || { pieces: [] }).pieces;
 const V0 = (r) => (r.views || V5)[0], ALT = (r, v) => (r.vw && r.vw[v]) || VIEW[v];
 const CATS = [["", L("All", "הכל")], ["rings", L("Rings", "טבעות")], ["bracelets", L("Bracelets", "צמידים")], ["earrings", L("Earrings", "עגילים")], ["necklaces", L("Necklaces", "שרשראות")], ["tennis", L("Tennis", "צמידי טניס")], ["engagement", L("Engagement", "אירוסין")]];
-const COLS = [["icon", "ICON", L("One SILAVU knot: a ring, a bracelet, a necklace and earrings", "קשר אחד של SILAVU: טבעת, צמיד, שרשרת ועגילים")], ["duet", "DUET", L("Two pear diamonds: a ring, a bracelet, a necklace and earrings", "שני יהלומי טיפה: טבעת, צמיד, שרשרת ועגילים")]];
-const STONE = [["oval", L("Oval", "אובל")], ["pear", L("Pear", "טיפה")], ["marquise", L("Marquise", "מרקיזה")], ["round", L("Round", "עגול")], ["baguette", L("Baguette", "בגט")], ["sapphire", L("Pink sapphire", "ספיר ורוד")]];
+const COLS = [["icon", "ICON", L("One SILAVU knot: a ring, a bracelet, a necklace and earrings", "קשר אחד של SILAVU: טבעת, צמיד, שרשרת ועגילים")], ["duet", "DUET", L("Two pear diamonds: a ring, a bracelet, a necklace and earrings", "שני יהלומי טיפה: טבעת, צמיד, שרשרת ועגילים")], ["tria", "TRIA", L("Three shapes. One story.", "שלוש צורות. סיפור אחד.")]];
+const STONE = [["oval", L("Oval", "אובל")], ["pear", L("Pear", "טיפה")], ["marquise", L("Marquise", "מרקיזה")], ["round", L("Round", "עגול")], ["emerald", L("Emerald cut", "אמרלד")], ["baguette", L("Baguette", "בגט")], ["sapphire", L("Pink sapphire", "ספיר ורוד")]];
 const W = { rings: L("Rings", "טבעות"), jew: L("Jewelry", "תכשיטים"), gold: L("Gold", "זהב"), stone: L("Stone", "אבן"), filter: L("Filter", "סינון"), clear: L("Clear", "ניקוי"), show: L("Show the rings", "הצגת הטבעות"), por: L("Price on request", "מחיר לפי בקשה"),
   lead: L("The SILAVU signature, engagement rings and diamond bands, in 18K white, yellow and rose gold. Each one is made to order.", "חתימת SILAVU, טבעות אירוסין וטבעות יהלומים, בזהב לבן, צהוב וורוד 18K. כל טבעת נוצרת לפי הזמנה."),
   title: L("SILAVU Rings · White, Yellow and Rose Gold", "טבעות SILAVU · זהב לבן, צהוב וורוד"), black: L("Black", "שחור"), white: L("White", "לבן"), theme: L("Change the background", "החלפת הרקע"),
@@ -154,7 +168,7 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 .mk .ph svg{width:32%;max-width:88px;aspect-ratio:875/1000;fill:currentColor}
 .mk .ph span{font-size:clamp(17px,1.5vw,21px);font-weight:300;line-height:1.35}
 .mk .go{margin:14px 0 0}
-@media(min-width:1101px){.gr .mk.dbl{grid-column:span 2}.mk.dbl .ph{aspect-ratio:auto;flex:1}.mk.dbl .ph svg{width:80px}}
+@media(min-width:1101px){.gr .mk.s2{grid-column:span 2}.gr .mk.s3{grid-column:span 3}.gr .mk.s4{grid-column:1/-1}.mk:is(.s2,.s3,.s4) .ph{aspect-ratio:auto;flex:1;min-height:300px}.mk:is(.s2,.s3,.s4) .ph svg{width:80px}}@media(max-width:1100px){.gr .mk.odd{grid-column:1/-1}.mk.odd .ph{aspect-ratio:2/1}}
 .gr.few{display:flex;flex-wrap:wrap;justify-content:center}.gr.few .c{width:calc(25% - 13.5px)}
 .set{padding-block:28px 0}
 .set .sp1{display:block;background:#f6f6f6;overflow:hidden;border-radius:18px;aspect-ratio:2560/1200}
@@ -362,7 +376,7 @@ var NAME={w:"white",y:"yellow",r:"rose"};
 /* a set changes gold as one */
 function suit(c,g){if(c.getAttribute("data-g")===g)return;c.setAttribute("data-g",g);A("[data-m]",c).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-m")===g)});A("a",c).forEach(function(a){a.href=a.href.split("#")[0]+(g==="w"?"":"#"+NAME[g])});
 A(".sp1 img",c).forEach(function(im){var v=im.getAttribute("data-v"),W=im.getAttribute("data-w").split(","),p=c.getAttribute("data-p")+g+"-"+v+"-",n=new Image;n.sizes=im.sizes;function go(){if(c.getAttribute("data-g")!==g)return;im.srcset=ss;im.src=p+W[1]+".webp";im.classList.remove("dim")}var ss=W.map(function(w){return p+w+".webp "+w+"w"}).join(", ");if(im.offsetParent===null)return go();im.classList.add("dim");n.srcset=ss;(n.decode?n.decode():Promise.resolve()).then(go,go)})}
-function apply(){var n=0;cards.forEach(function(c){var ok=(!F.stone.length||F.stone.indexOf(c.getAttribute("data-stone"))>-1)&&(!F.cat||(" "+c.getAttribute("data-cat")+" ").indexOf(" "+F.cat+" ")>-1)&&(!F.col||c.getAttribute("data-col")===F.col);c.hidden=!ok;if(ok){n++;if(F.gold)paint(c,F.gold)}});var on=(F.gold?1:0)+F.stone.length;
+function apply(){var n=0;cards.forEach(function(c){var ok=(!F.stone.length||F.stone.some(function(k){return(" "+c.getAttribute("data-stone")+" ").indexOf(" "+k+" ")>-1}))&&(!F.cat||(" "+c.getAttribute("data-cat")+" ").indexOf(" "+F.cat+" ")>-1)&&(!F.col||c.getAttribute("data-col")===F.col);c.hidden=!ok;if(ok){n++;if(F.gold)paint(c,F.gold)}});var on=(F.gold?1:0)+F.stone.length;
 if(F.gold)A(".rg .set").forEach(function(c){suit(c,F.gold)});A(".rg .ed,.rg .mk,.rg .set").forEach(function(x){x.hidden=!!(F.stone.length||F.cat||F.col)});Q(".rg .gr").classList.toggle("few",n<4&&!!(F.stone.length||F.cat||F.col));var no=Q(".rg .no");if(no)no.hidden=n>0;chips.forEach(function(b){b.setAttribute("aria-pressed",!F.col&&b.getAttribute("data-f")===F.cat)});A(".rg [data-h]").forEach(function(x){x.hidden=x.getAttribute("data-h")!==F.col});A(".rgn").forEach(function(x){x.textContent=n});Q(".rg .c1").hidden=n!==1;Q(".rg .c2").hidden=n===1;var e=Q(".rg .fb em");e.hidden=!on;e.textContent=on;
 A(".rgs [data-k]").forEach(function(b){var v=b.getAttribute("data-v");b.setAttribute("aria-pressed",b.getAttribute("data-k")==="gold"?F.gold===v:F.stone.indexOf(v)>-1)})}
 function put(){if(!chips.length)return;try{var u=new URL(location.href);u.searchParams.delete("c");u.searchParams.delete("collection");if(F.col)u.searchParams.set("collection",F.col);else if(F.cat)u.searchParams.set("c",F.cat);history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}}
@@ -447,7 +461,7 @@ function listPage(x, he) {
   x = x.replace(/<meta property="og:type" content="product">/, '<meta property="og:type" content="website">');
   const view = `${site}?for=viewing#concierge`, cards = GOLD_RINGS.map((r, i) => card(r, i, he, up));
   cards.splice(2, 0, `<li class="ed"><img src="${up}p73/g/hero-900.webp" srcset="${up}p73/g/hero-900.webp 900w, ${up}p73/g/hero-1254.webp 1254w" sizes="(min-width: 1101px) 45vw, 100vw" alt="" width="1254" height="1254" loading="lazy" decoding="async"><div>${s(W.muse, "h2")}<a class="bt" href="${site}jewellery/muse-marquise-diamond-ring/#rose" ${de(W.disc)}>${esc(t(W.disc))}</a></div></li>`);
-  cards.push(`<li class="c mk"><a class="ph" href="${view}" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 875 1000"><use href="#symb"/></svg>${s(W.mk)}</a>${s(W.mkn, "h2", "nm")}<p class="go"><a class="bt k" href="${view}" ${de(W.book)}>${esc(t(W.book))}</a></p></li>`);
+  cards.push(`<li class="c mk${rest(cards)}"><a class="ph" href="${view}" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 875 1000"><use href="#symb"/></svg>${s(W.mk)}</a>${s(W.mkn, "h2", "nm")}<p class="go"><a class="bt k" href="${view}" ${de(W.book)}>${esc(t(W.book))}</a></p></li>`);
   const main = `<main class="rg" id="main">
 <section class="in g"><nav class="cr" aria-label="Breadcrumb"><a href="${site}">SILAVU</a><i></i><a href="${site}jewellery/" ${de(W.jew)}>${esc(t(W.jew))}</a><i></i>${s(W.rings, "b")}</nav>${hd(L("SILAVU <em>Rings</em>", "טבעות <em>SILAVU</em>"), he, "")}${s(W.lead, "p")}</section>
 <div class="fbar g"><div><button type="button" class="fb" data-rgopen aria-haspopup="dialog">${s(W.filter)}${IC.filter}<em hidden></em></button><div class="be"><span class="ct" aria-live="polite"><span class="rgn">${GOLD_RINGS.length}</span> ${s(L("ring", "טבעת"), "span", "c1").replace("<span", "<span hidden")}${s(L("rings", "טבעות"), "span", "c2")}</span>${theme}</div></div></div>
@@ -456,7 +470,7 @@ function listPage(x, he) {
 </main>
 <div class="rgs" role="dialog" aria-modal="true" aria-hidden="true" ${a(W.filter)}><div class="pn"><div class="hh">${s(W.filter)}<button type="button" class="x" data-close ${a(W.close)}>${IC.x}</button></div>
 ${s(W.gold, "h3")}${GOLD.map(([g, n]) => `<button type="button" class="op1" data-k="gold" data-v="${g}" aria-pressed="false"><i class="d ${g}"></i>${s(n)}${IC.tick}</button>`).join("")}
-${s(W.stone, "h3")}${STONE.map(([k, n]) => `<button type="button" class="op1" data-k="stone" data-v="${k}" aria-pressed="false">${s(n)}<small>${GOLD_RINGS.filter((r) => r.stone === k).length}</small>${IC.tick}</button>`).join("")}
+${s(W.stone, "h3")}${STONE.map(([k, n]) => `<button type="button" class="op1" data-k="stone" data-v="${k}" aria-pressed="false">${s(n)}<small>${GOLD_RINGS.filter((r) => r.stone.split(" ").includes(k)).length}</small>${IC.tick}</button>`).join("")}
 <div class="ff"><button type="button" class="cl" ${de(W.clear)}>${esc(t(W.clear))}</button><button type="button" class="sw1" data-close ${de(W.show)}>${esc(t(W.show))}</button></div></div></div>
 `;
   x = must(x, /<main\b[\s\S]*?<\/main>\s*<div class="ppbox"[\s\S]*?<\/div>\s*<div class="pp69bar"[\s\S]*?<\/a><\/div>/, () => main, "the list's main");
@@ -467,16 +481,16 @@ ${s(W.stone, "h3")}${STONE.map(([k, n]) => `<button type="button" class="op1" da
 /* the whole collection, in the same design: the kinds as a line of words, the address (?c= or ?collection=) opens on one */
 function allPage(x, he) {
   const up = upOf(x), { t, s, site, a, set, theme } = tools(he, up), title = (x.match(/<title>([^<]*)<\/title>/) || [])[1].replace(/&amp;/g, "&"), d = (x.match(/<meta name="description" content="([^"]*)"/) || [])[1].replace(/&amp;/g, "&");
-  const cards = PIECES.map((r, i) => card(r, i, he, up)), have = STONE.filter(([k]) => PIECES.some((r) => r.stone === k));
+  const cards = PIECES.map((r, i) => card(r, i, he, up)), have = STONE.filter(([k]) => PIECES.some((r) => r.stone.split(" ").includes(k)));
   cards.splice(2, 0, `<li class="ed"><img ${set("aura", "y", "worn")} sizes="(min-width: 1101px) 45vw, 100vw" alt="" width="1254" height="1254" loading="lazy" decoding="async"><div>${s(W.aura, "h2")}<a class="bt" href="${site}jewellery/aura-diamond-earrings/#yellow" ${de(W.disc)}>${esc(t(W.disc))}</a></div></li>`);
-  cards.push(`<li class="c mk${(cards.length + 3) % 4 === 2 ? " dbl" : ""}"><a class="ph" href="${site}#build" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 875 1000"><use href="#symb"/></svg>${s(W.amk)}</a>${s(W.amkn, "h2", "nm")}<p class="go"><a class="bt k" href="${site}#build" ${de(W.design)}>${esc(t(W.design))}</a></p></li>`);
+  cards.push(`<li class="c mk${rest(cards)}"><a class="ph" href="${site}#build" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 875 1000"><use href="#symb"/></svg>${s(W.amk)}</a>${s(W.amkn, "h2", "nm")}<p class="go"><a class="bt k" href="${site}#build" ${de(W.design)}>${esc(t(W.design))}</a></p></li>`);
   x = head(x, { title, d, img: `${LIVE}p73/g/icon-w-34-1254.webp`, alt: "SILAVU ICON, " + t(VIEW["34"]), ld: (j) => { const l = j["@graph"].find((e) => e["@type"] === "CollectionPage").mainEntity, was = l.itemListElement;
     l.itemListElement = PIECES.map((r, i) => { const e = was.find((q) => q.url.includes(`/${r.slug}/`)); if (!e) throw new Error("test73 gold: list of " + r.id); return { ...e, position: i + 1, name: e.name.replace("White Gold ", "Gold ").replace("זהב לבן", "זהב") }; }); l.numberOfItems = PIECES.length; return j; } });
   const sets = SETS.map((e) => { const im = (v, ws, sz, first) => `<img class="${v}" data-v="${v}" data-w="${ws}" src="${up}p73/g/set-${e.id}-${e.g}-${v}-${ws[1]}.webp" srcset="${ws.map((w) => `${up}p73/g/set-${e.id}-${e.g}-${v}-${w}.webp ${w}w`).join(", ")}" sizes="${sz}" width="${v === "d" ? 2560 : 1400}" height="${v === "d" ? 1200 : 1400}" loading="lazy" decoding="async" alt="${esc(t(e.alt))}" data-alt-he="${esc(e.alt.he)}">`;
-    return `<section class="set g" data-g="${e.g}" data-p="${up}p73/g/set-${e.id}-"><a class="sp1" href="${site}jewellery/${e.pieces[0].slug}/${e.g === "y" ? "#yellow" : ""}">${im("d", [900, 1400, 2000], "89vw")}${im("m", [640, 1000, 1400], "92vw")}</a>
+    return `<section class="set g" data-g="${e.g}" data-p="${up}p73/g/set-${e.id}-"><a class="sp1" href="${site}jewellery/${e.pieces[0].slug}/${HASH[e.g]}">${im("d", [900, 1400, 2000], "89vw")}${im("m", [640, 1000, 1400], "92vw")}</a>
 <h2 data-en="${e.name.en.replace(/</g, "&lt;")}" data-he="${e.name.he.replace(/</g, "&lt;")}">${t(e.name)}</h2>${s(e.line, "p")}
 <div class="sw" role="group" ${a(W.gold)}>${GOLD.map(([g, n]) => `<button type="button" data-m="${g}" aria-pressed="${g === e.g}" ${a(n)}><i class="${g}"></i></button>`).join("")}</div>
-<div class="nl">${e.pieces.map((r) => `<a href="${site}jewellery/${r.slug}/${e.g === "y" ? "#yellow" : ""}" ${de(full(r))}>${esc(t(full(r)))}</a>`).join("")}</div></section>`; }).join("\n");
+<div class="nl">${e.pieces.map((r) => `<a href="${site}jewellery/${r.slug}/${HASH[e.g]}" ${de(full(r))}>${esc(t(full(r)))}</a>`).join("")}</div></section>`; }).join("\n");
   const main = `<main class="rg" id="main">
 <section class="in g"><nav class="cr" aria-label="Breadcrumb"><a href="${site}">SILAVU</a><i></i>${s(W.jew, "b")}</nav><div data-h="">${hd(L("The SILAVU <em>collection</em>", "קולקציית <em>SILAVU</em>"), he, "")}${s(W.alead, "p")}</div>${COLS.map(([k, n, w]) => `<div data-h="${k}" hidden>${s(W.sigc, "p", "ck")}<h1>${n}</h1>${s(w, "p")}</div>`).join("")}</section>
 <div class="cats g" role="group" ${a(W.kindw)}>${CATS.map(([k, n]) => `<button type="button" data-f="${k}" aria-pressed="${!k}" ${de(n)}>${esc(t(n))}</button>`).join("")}</div>
@@ -487,7 +501,7 @@ ${sets}
 </main>
 <div class="rgs" role="dialog" aria-modal="true" aria-hidden="true" ${a(W.filter)}><div class="pn"><div class="hh">${s(W.filter)}<button type="button" class="x" data-close ${a(W.close)}>${IC.x}</button></div>
 ${s(W.gold, "h3")}${GOLD.map(([g, n]) => `<button type="button" class="op1" data-k="gold" data-v="${g}" aria-pressed="false"><i class="d ${g}"></i>${s(n)}${IC.tick}</button>`).join("")}
-${s(W.stone, "h3")}${have.map(([k, n]) => `<button type="button" class="op1" data-k="stone" data-v="${k}" aria-pressed="false">${s(n)}<small>${PIECES.filter((r) => r.stone === k).length}</small>${IC.tick}</button>`).join("")}
+${s(W.stone, "h3")}${have.map(([k, n]) => `<button type="button" class="op1" data-k="stone" data-v="${k}" aria-pressed="false">${s(n)}<small>${PIECES.filter((r) => r.stone.split(" ").includes(k)).length}</small>${IC.tick}</button>`).join("")}
 <div class="ff"><button type="button" class="cl" ${de(W.clear)}>${esc(t(W.clear))}</button><button type="button" class="sw1" data-close ${de(W.ashow)}>${esc(t(W.ashow))}</button></div></div></div>
 `;
   x = must(x, /<main\b[\s\S]*?<\/main>/, () => main, "the collection's main");

@@ -7,7 +7,8 @@ import path from "node:path";
 
 export const FULL = { icon: { en: "ICON Ring", he: "טבעת ICON", ar: "خاتم ICON" }, moment: { en: "ICON Bracelet", he: "צמיד ICON", ar: "سوار ICON" },
   soul: { en: "ICON Necklace", he: "שרשרת ICON", ar: "عقد ICON" }, aura: { en: "ICON Earrings", he: "עגילי ICON", ar: "أقراط ICON" },
-  duet: { en: "DUET Ring", he: "טבעת DUET" }, dbangle: { en: "DUET Bracelet", he: "צמיד DUET" }, dneck: { en: "DUET Necklace", he: "שרשרת DUET" }, dear: { en: "DUET Earrings", he: "עגילי DUET" } };
+  duet: { en: "DUET Ring", he: "טבעת DUET" }, dbangle: { en: "DUET Bracelet", he: "צמיד DUET" }, dneck: { en: "DUET Necklace", he: "שרשרת DUET" }, dear: { en: "DUET Earrings", he: "עגילי DUET" },
+  tria: { en: "TRIA Ring", he: "טבעת TRIA" }, tbangle: { en: "TRIA Bracelet", he: "צמיד TRIA" }, tneck: { en: "TRIA Necklace", he: "שרשרת TRIA" }, tear: { en: "TRIA Earrings", he: "עגילי TRIA" } };
 export const SLUGS = { "moment-white-gold-bracelet": "icon-gold-bracelet", "soul-diamond-necklace": "icon-diamond-necklace", "aura-diamond-earrings": "icon-diamond-earrings" };
 const OLD = "(MOMENT|SOUL|AURA)", low = (x) => x.toLowerCase(), I = "[\\u2066-\\u2069]?";
 
@@ -65,8 +66,8 @@ export const renameAr = (v) => { for (const [a, b] of AR) v = v.replace(a, b); f
 export const slugs = (x) => x.replace(new RegExp(Object.keys(SLUGS).join("|"), "g"), (m) => SLUGS[m]);
 
 /* a ready WhatsApp message from the DUET pages says which piece */
-export const duetWa = (x, rel) => { const m = rel.match(/jewellery\/duet-(?:pear-)?diamond-(ring|bracelet|necklace|earrings)\//); return !m ? x : x.replace(/in%20DUET\./g, `in%20the%20DUET%20${m[1]}.`)
-  .replace(/%D7%91%D6%BEDUET\./g, encodeURIComponent(`ב${{ ring: "טבעת", bracelet: "צמיד", necklace: "שרשרת", earrings: "עגילי" }[m[1]]} DUET.`)); };
+export const duetWa = (x, rel) => { const m = rel.match(/jewellery\/(duet|tria)-(?:pear-)?diamond-(ring|bracelet|necklace|earrings)\//); if (!m) return x; const N = m[1].toUpperCase();
+  return x.split(`in%20${N}.`).join(`in%20the%20${N}%20${m[2]}.`).split(`%D7%91%D6%BE${N}.`).join(encodeURIComponent(`ב${{ ring: "טבעת", bracelet: "צמיד", necklace: "שרשרת", earrings: "עגילי" }[m[2]]} ${N}.`)); };
 
 /* the pieces' folders take the new names; the old ones forward (query and hash kept, never indexed) */
 export function moves(site) {

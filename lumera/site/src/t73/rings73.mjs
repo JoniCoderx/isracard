@@ -46,6 +46,19 @@ RINGS73.push(
   FAM("dear", "duet-diamond-earrings", "earrings", L("SILAVU DUET Earrings", "עגילי SILAVU DUET"), L("Earrings", "עגילים"), "Earrings", L("SILAVU DUET · Pear Diamond Earrings", "SILAVU DUET · עגילי יהלומי טיפה"),
     L("A pair of stud earrings. On each one, two pear-shaped diamonds meet tip to tip.", "זוג עגילים צמודים. בכל עגיל שני יהלומים בצורת טיפה נפגשים קצה אל קצה."), L("Two pear-shaped diamonds in each earring", "שני יהלומים בצורת טיפה בכל עגיל")),
 );
+/* TRIA (the owner's own collection, 22 Dec 2026: "Three shapes. One story."): the same rule, only what the photographs show */
+const THREE = L("One round, one emerald-cut and one pear-shaped diamond", "יהלום עגול, יהלום בליטוש אמרלד ויהלום בצורת טיפה");
+const TRIA = (...a) => ({ ...FAM(...a), name: "TRIA", stones: a[8] || THREE });
+RINGS73.push(
+  TRIA("tria", "tria-diamond-ring", "rings", L("SILAVU TRIA Ring", "טבעת SILAVU TRIA"), L("Ring", "טבעת"), "Ring", L("SILAVU TRIA · Three-Diamond Ring", "SILAVU TRIA · טבעת שלושה יהלומים"),
+    L("Three diamonds in smooth gold bezels sit along a slender band: a round, an emerald cut and a pear.", "שלושה יהלומים במסגרות זהב חלקות לאורך חישוק דק: עגול, אמרלד וטיפה.")),
+  TRIA("tbangle", "tria-diamond-bracelet", "bracelets", L("SILAVU TRIA Bracelet", "צמיד SILAVU TRIA"), L("Bracelet", "צמיד"), "Bracelet", L("SILAVU TRIA · Three-Diamond Bracelet", "SILAVU TRIA · צמיד שלושה יהלומים"),
+    L("A slender rigid bracelet. At the front, three diamonds in smooth gold bezels: a round, an emerald cut and a pear.", "צמיד קשיח ודק. בחזיתו שלושה יהלומים במסגרות זהב חלקות: עגול, אמרלד וטיפה.")),
+  TRIA("tneck", "tria-diamond-necklace", "necklaces", L("SILAVU TRIA Necklace", "שרשרת SILAVU TRIA"), L("Necklace", "שרשרת"), "Necklace", L("SILAVU TRIA · Three-Diamond Necklace", "SILAVU TRIA · שרשרת שלושה יהלומים"),
+    L("Three diamonds in one line at the center of a fine chain: a round, an emerald cut and a pear, joined by short gold bars.", "שלושה יהלומים בקו אחד במרכזה של שרשרת עדינה: עגול, אמרלד וטיפה, מחוברים בגשרי זהב קצרים.")),
+  TRIA("tear", "tria-diamond-earrings", "earrings", L("SILAVU TRIA Earrings", "עגילי SILAVU TRIA"), L("Earrings", "עגילים"), "Earrings", L("SILAVU TRIA · Three-Diamond Drop Earrings", "SILAVU TRIA · עגילים תלויים, שלושה יהלומים"),
+    L("Drop earrings in three shapes: a round diamond at the ear, an emerald cut below it, and a pear at the end.", "עגילים תלויים בשלוש צורות: יהלום עגול על האוזן, מתחתיו אמרלד, ובקצה טיפה."), L("One round, one emerald-cut and one pear-shaped diamond in each earring", "בכל עגיל יהלום עגול, יהלום בליטוש אמרלד ויהלום בצורת טיפה")),
+);
 /* what each photograph shows (the same five views for the three rings) */
 const VIEWS = [
   L("The SILAVU {N} ring, from the front", "טבעת SILAVU {N}, מלפנים"),

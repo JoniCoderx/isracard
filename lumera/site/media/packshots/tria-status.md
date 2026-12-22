@@ -42,4 +42,4 @@ on the ring finger. Lesson: worn ring needs the hand large in the frame. Earlier
 All 16 views made from the rose photographs by code only (rose2.py, masks_tria.py, tria_gold.sh): no AI, no cost, nothing redrawn.
 Results: tria-gold/tria-<piece>-<wg|yg|rg>-<view>-2048.jpg. "rg" there is the same photograph in the site's own, lighter rose; the
 owner's original rose stays in tria/. On paper the metal is found by its own colour; on skin it was traced once.
-Waiting for the owner's word before anything goes on the site.
+On the test site since 22 Dec 2026 with the owner's approval, rose in the site's own tone: tria_site.py makes public/p73/g/{tria,tbangle,tneck,tear}-* and set-tria-*.
