@@ -104,6 +104,10 @@ html body section#collection.c14col.c15 .c73live{position:absolute;width:1px;hei
 }
 @media (min-width:1100px) and (hover:hover) and (pointer:fine){
   html body section#collection.c14col.c15 a.c16it:hover .c73iw{transform:translateY(-3px) scale(1.06)}
+  /* what is pointed at stays bright and its neighbours step back a little */
+  html body section#collection.c14col.c15 .c16nav .c16it{transition:opacity .25s ease}
+  html body section#collection.c14col.c15 .c16nav:has(a.c16it:hover) .c16it:not(:hover){opacity:.42}
+  html body section#collection.c14col.c15:has(.c14card:hover) .c14card:not(:hover) .c14pic img{filter:brightness(.62) saturate(.8) contrast(1.04)!important}
   html body section#collection.c14col.c15 a.c16it:hover .c73sh,html body section#collection.c14col.c15 a.c16it:focus-visible .c73sh{opacity:1;-webkit-mask-position:-20% 0;mask-position:-20% 0;transition:-webkit-mask-position .45s ease-in-out,mask-position .45s ease-in-out}
   html body section#collection.c14col.c15 a.c16it:hover .c16w{color:#fff6e6!important;-webkit-text-fill-color:#fff6e6!important;text-shadow:none!important;transform:none!important}
   html body section#collection.c14col.c15 a.c16it:hover .c16ln{transform:scaleX(1)!important}

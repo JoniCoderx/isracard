@@ -182,11 +182,13 @@ function kick(){if(!raf)raf=requestAnimationFrame(check)}addEventListener("scrol
     /* inquiry integrity: the entry's intent and product are kept and sent (inq73.mjs) */
     must('</head>', inqHead() + '</head>');
     must('</body>', inqBody() + '\n</body>');
-    /* the Collections sky (the house, 21 Dec 2026, second note: "restore the interactive constellations"): the threads
-       between stars, the trail and the motes are the engine's own again, with its 88px reach; about 70% of the stars,
-       and the light and growth under the pointer at 80% of the original, so the sky is calm until it is touched */
+    /* the Collections sky (the house, 22 Dec 2026: the stars under the pointer drew customers away from the collection):
+       no threads, trail or motes any more. The stars drift quietly; one near the pointer warms a little on empty sky, and
+       nothing at all answers over a card or a category. The pieces answer instead (col73.mjs) */
     must('S = []; var n = Math.round(W * H / (hover ? 1100 : 1500));', 'S = []; var n = Math.round(W * H / (hover ? 1570 : 2140));');
-    must('a = Math.min(1, s.a * tw + s.lit * .6), r = s.r * (1 + s.lit * .9);', 'a = Math.min(1, s.a * tw + s.lit * .48), r = s.r * (1 + s.lit * .72);');
+    must('a = Math.min(1, s.a * tw + s.lit * .6), r = s.r * (1 + s.lit * .9);', 'a = Math.min(1, s.a * tw + s.lit * .12), r = s.r * (1 + s.lit * .2);');
+    must('if (best && (!tail ||', 'if (false && best && (!tail ||');
+    must('P.y = e.clientY - r.top; P.on = true; });\n    sec.addEventListener("pointerleave"', 'P.y = e.clientY - r.top; P.on = !(e.target.closest && e.target.closest("a,button,.c16nav")); });\n    sec.addEventListener("pointerleave"');
     h = col73(h, he);
     h = menu73(h, he);
     return h; };
