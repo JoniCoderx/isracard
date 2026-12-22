@@ -17,6 +17,8 @@ shopt -s nullglob
 rc=0
 for SRC in "$(dirname "$0")"/media/*/; do
   piece=$(basename "$SRC")
+  # the packshot sets are kept ring by ring in folders of their own; they are not a piece
+  [ "$piece" = packshots ] && continue
   # originals arrive in whatever the render wrote; they are not re-encoded here
   files=("$SRC"*.webp "$SRC"*.png)
   if [ ${#files[@]} -eq 0 ]; then
