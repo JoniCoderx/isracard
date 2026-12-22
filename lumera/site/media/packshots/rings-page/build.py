@@ -126,19 +126,19 @@ SYMB
 <script>
 {
 const T={
-en:{note:"Design test. Six rings are in three golds. ICON is waiting for its photos.",menu:"Menu",design:"Design yours",about:"About",guide:"The Jewelry Guide",book:"Book a private viewing",viewing:"Viewing",h1:"Rings",lead:"The SILAVU signature, engagement rings and diamond bands, in 18K white, yellow and rose gold. Each one is made to order.",jew:"Jewelry",filter:"Filter",clear:"Clear",foot:"SILAVU · Dubai · Tel Aviv",por:"Price on request",gold:"Gold",stone:"Stone",ct:n=>n+(n==1?" ring":" rings"),show:n=>"Show "+n,ed:"MUSE, in rose gold",disc:"Discover",mk:"Or one made only for you",mkn:"A ring of your own",mkm:"Private viewing",mkb:"Book a viewing",none:"No ring matches this choice yet.",w:"White gold",y:"Yellow gold",o:"Rose gold",lang:"עברית"},
-he:{note:"טסט עיצוב. שש טבעות בשלושה צבעים. ICON מחכה לתמונות.",menu:"תפריט",design:"עצבו בעצמכם",about:"אודות",guide:"מדריך התכשיטים",book:"פגישה פרטית",viewing:"פגישה",h1:"טבעות",lead:"חתימת SILAVU, טבעות אירוסין וטבעות יהלומים, בזהב לבן, צהוב ורוז 18K. כל טבעת נוצרת לפי הזמנה.",jew:"תכשיטים",filter:"סינון",clear:"ניקוי",foot:"SILAVU · דובאי · תל אביב",por:"המחיר לפי בקשה",gold:"זהב",stone:"אבן",ct:n=>n==1?"טבעת אחת":n+" טבעות",show:n=>"הצגת "+(n==1?"טבעת אחת":n+" טבעות"),ed:"MUSE, בזהב רוז",disc:"לגלות",mk:"או אחת שנוצרת רק בשבילכם",mkn:"טבעת משלכם",mkm:"פגישה פרטית",mkb:"לתיאום פגישה",none:"אין עדיין טבעת שמתאימה לבחירה הזו.",w:"זהב לבן",y:"זהב צהוב",o:"זהב רוז",lang:"English"}};
+en:{note:"Design test. All seven rings, each in three golds.",menu:"Menu",design:"Design yours",about:"About",guide:"The Jewelry Guide",book:"Book a private viewing",viewing:"Viewing",h1:"Rings",lead:"The SILAVU signature, engagement rings and diamond bands, in 18K white, yellow and rose gold. Each one is made to order.",jew:"Jewelry",filter:"Filter",clear:"Clear",foot:"SILAVU · Dubai · Tel Aviv",por:"Price on request",gold:"Gold",stone:"Stone",ct:n=>n+(n==1?" ring":" rings"),show:n=>"Show "+n,ed:"MUSE, in rose gold",disc:"Discover",mk:"Or one made only for you",mkn:"A ring of your own",mkm:"Private viewing",mkb:"Book a viewing",none:"No ring matches this choice yet.",w:"White gold",y:"Yellow gold",o:"Rose gold",lang:"עברית"},
+he:{note:"טסט עיצוב. כל שבע הטבעות, כל אחת בשלושה צבעים.",menu:"תפריט",design:"עצבו בעצמכם",about:"אודות",guide:"מדריך התכשיטים",book:"פגישה פרטית",viewing:"פגישה",h1:"טבעות",lead:"חתימת SILAVU, טבעות אירוסין וטבעות יהלומים, בזהב לבן, צהוב ורוז 18K. כל טבעת נוצרת לפי הזמנה.",jew:"תכשיטים",filter:"סינון",clear:"ניקוי",foot:"SILAVU · דובאי · תל אביב",por:"המחיר לפי בקשה",gold:"זהב",stone:"אבן",ct:n=>n==1?"טבעת אחת":n+" טבעות",show:n=>"הצגת "+(n==1?"טבעת אחת":n+" טבעות"),ed:"MUSE, בזהב רוז",disc:"לגלות",mk:"או אחת שנוצרת רק בשבילכם",mkn:"טבעת משלכם",mkm:"פגישה פרטית",mkb:"לתיאום פגישה",none:"אין עדיין טבעת שמתאימה לבחירה הזו.",w:"זהב לבן",y:"זהב צהוב",o:"זהב רוז",lang:"English"}};
 const S={oval:["Oval","אובל"],pear:["Pear","טיפה"],marquise:["Marquise","מרקיזה"],round:["Round","עגול"],baguette:["Baguette","באגט"],sapphire:["Pink sapphire","ספיר ורוד"]};
 /* id, slug, metals (first is shown first), stone, name of the piece in each language */
 const R=[
 ["vow","vow-oval-diamond-ring","wyo","oval","Oval diamond ring","טבעת יהלום אובל"],
 ["duet","duet-pear-diamond-ring","wyo","pear","Two pear diamonds","שני יהלומי טיפה"],
-["icon","icon-diamond-ring","w","round","Diamond knot ring","טבעת הקשר ביהלומים"],
+["icon","icon-diamond-ring","wyo","round","Diamond knot ring","טבעת הקשר ביהלומים"],
 ["muse","muse-marquise-diamond-ring","wyo","marquise","Marquise diamond ring","טבעת יהלום מרקיזה"],
 ["promise","promise-baguette-engagement-ring","wyo","baguette","Baguette diamond ring","טבעת יהלום באגט"],
 ["arc","arc-diamond-ring","wyo","round","Curved diamond ring","טבעת יהלומים מעוגלת"],
 ["blush","blush-pink-sapphire-eternity-ring","wyo","sapphire","Pink sapphire ring","טבעת ספירים ורודים"]];
-const full=id=>["duet","vow","muse","arc","promise","blush"].includes(id),mac=(id,m)=>"i/"+id+"-"+(m=="o"?"r":m)+"g-"+"worn"+"-1254.webp";
+const full=id=>["duet","vow","muse","arc","promise","blush","icon"].includes(id),mac=(id,m)=>"i/"+id+"-"+(m=="o"?"r":m)+"g-"+"worn"+"-1254.webp";
 const file=(id,m)=>"i/"+id+"-"+(m=="o"?"r":m)+".webp";
 const pick={},F={gold:new Set,stone:new Set};let L="en";
 try{const v=localStorage.getItem("rings-lang")||navigator.language.slice(0,2);if(v=="he")L="he"}catch(e){}
@@ -249,3 +249,10 @@ open('rings/page/promise.html','w').write(prom)
 bl=muse.replace('MUSE','BLUSH').replace('i/muse-','i/blush-').replace('Marquise diamond ring','Pink sapphire ring').replace('One marquise and four round diamonds','Pink sapphires and diamonds').replace('טבעת יהלום מרקיזה','טבעת ספירים ורודים').replace('יהלום מרקיזה וארבעה יהלומים עגולים','ספירים ורודים ויהלומים')
 assert 'arquise' not in bl and 'מרקיזה' not in bl
 open('rings/page/blush.html','w').write(bl)
+
+ic=muse.replace('MUSE','ICON').replace('i/muse-','i/icon-').replace('Marquise diamond ring','Diamond knot ring').replace('One marquise and four round diamonds','Round diamonds').replace('טבעת יהלום מרקיזה','טבעת הקשר ביהלומים').replace('יהלום מרקיזה וארבעה יהלומים עגולים','יהלומים עגולים')
+ic=ic.replace('V=["34","worn","top","macro","side"]','V=["34","worn","top","macro","side","signed"]')
+import re
+ic,n=re.subn(r'v:\["three-quarter view"([^\]]*)\]',r'v:["three-quarter view"\1,"the SILAVU engraving"]',ic);ic,k=re.subn(r'v:\["שלושה רבעים"([^\]]*)\]',r'v:["שלושה רבעים"\1,"חריטת SILAVU"]',ic)
+assert n==k==1 and ic.count('"signed"')==1 and 'arquise' not in ic and 'מרקיזה' not in ic
+open('rings/page/icon.html','w').write(ic)

@@ -29,13 +29,15 @@ def poly(P,o,s,smooth):
         if ay==by:continue
         ins^=((Y>=min(ay,by))&(Y<max(ay,by))&(X<(Y-ay)*(bx-ax)/(by-ay)+ax))
     m[y0:y1,x0:x1]=ins;return m
-metal=np.zeros((N,N),np.float32);stone=metal.copy();soft=metal.copy();cut=metal.copy()
+metal=np.zeros((N,N),np.float32);stone=metal.copy();soft=metal.copy();cut=metal.copy();pave=metal.copy()
 for kind,o,s,P in V["shapes"]:
     a=poly(P,o,s,kind not in("claw","cut"))
     if kind=="band":metal=np.maximum(metal,a)
     elif kind=="hole":metal*=1-a   # an opening: seen through, but its edge may still be metal
     elif kind=="cut":cut=np.maximum(cut,a)
+    elif kind=="pave":pave=np.maximum(pave,a)   # diamonds too fine to mark: the gold shows by brightness, the lights stay white
     elif kind=="soft":soft=np.maximum(soft,a)
+    elif kind=="softhole":soft*=1-a
     elif kind=="stone":stone=np.maximum(stone,a);metal*=1-a
     elif kind in("claw","sclaw"):metal=np.maximum(metal,a);stone*=1-a
 d=np.abs(im-bg).max(2)
@@ -51,6 +53,8 @@ a=box(box(keep.astype(np.float32),1),V.get("feather",1))
 if soft.any():  # out-of-focus metal: a wide soft edge, led by how far it stands from the background
     f=box(box(box(soft,14),14),14);g=np.clip((box(box(d,9),9)-3)/13,0,1);c0=np.clip((f-.8)/.18,0,1);a=np.maximum(a,np.maximum(np.clip(f*1.25,0,1)*g,c0)*(1-box(np.maximum(metal,stone),2)))
     a=np.maximum(a,c0*(1-box(stone,2)))  # no seam where the sharp and the soft tracing overlap
+if pave.any():
+    lp=box(im@np.array([.299,.587,.114],np.float32)/255,1);pv=box(box(pave,V.get("pb",1)),V.get("pb",1));a=a*(1-pv)+a*pv*np.interp(lp,V.get('pl',[0,.35,.6,.8,.95]),V.get('pa',[1,.95,.75,.35,.12])).astype(np.float32)
 L=im@np.array([.299,.587,.114],np.float32)/255*V.get("gain",1)
 if not V.get("white") and V.get("gate",1):  # studio views: paper, shadow and diamonds are colourless; a little of the fire stays
     g=(im@np.array([.299,.587,.114],np.float32))[...,None];im=g+(im-g)*(.3+.25*stone[...,None])
