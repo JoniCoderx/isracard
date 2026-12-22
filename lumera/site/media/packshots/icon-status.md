@@ -8,6 +8,5 @@ White gold with diamonds, from media/ring. $0.2928. COMPLETE. The knot was compa
   the band are the model's guess, the owner should compare them with the real ring
 - worn: the site's own photo, 1254 and not 2048 (original/icon-wg-worn-site.webp)
 icon/original/ holds the untouched files (never resize or re-encode them).
-Plain version, no diamonds and no pave (asked by the owner): a 3/4 is quoted, ca18a5b1-6d07-4cd5-a6b4-864e34d0330b; check
-atlas_list_predictions and the owner's answer before running it.
+Plain version, no diamonds: see icon-plain-status.md.
 Rose / yellow: made in another session.
