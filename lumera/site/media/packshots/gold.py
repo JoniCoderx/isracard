@@ -51,14 +51,18 @@ a=box(box(keep.astype(np.float32),1),V.get("feather",1))
 if soft.any():  # out-of-focus metal: a wide soft edge, led by how far it stands from the background
     f=box(box(box(soft,14),14),14);g=np.clip((box(box(d,9),9)-3)/13,0,1);c0=np.clip((f-.8)/.18,0,1);a=np.maximum(a,np.maximum(np.clip(f*1.25,0,1)*g,c0)*(1-box(np.maximum(metal,stone),2)))
 L=im@np.array([.299,.587,.114],np.float32)/255*V.get("gain",1)
-if V.get("white"):  # white gold that took the skin's warmth is brought back to white
-    w=(im*(1-a[...,None])+(L*255)[...,None]*np.array([1.012,1,.982])*a[...,None]).clip(0,255)
-    subprocess.run(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{N}x{N}","-i","-",f"{out}/{piece}-wg-{view}.png"],input=(w+.5).clip(0,255).astype(np.uint8).tobytes(),check=True)
+if not V.get("white") and V.get("gate",1):  # studio views: paper, shadow and diamonds are colourless; a little of the fire stays
+    g=(im@np.array([.299,.587,.114],np.float32))[...,None];im=g+(im-g)*(.3+.25*stone[...,None])
+L0=L.copy()
 # fine jewellery photographs gold bright: the body of the metal sits near white and only the reflections go deep.
 # LIFT opens the white photo's mid tones to that level; then each brightness has its own gold, light and peach (never
 # copper) for rose, light champagne for yellow. Black stays black.
 LIFT=V.get("lift",([0,.2,.36,.6,.74,.84,.92,1],[0,.19,.37,.69,.85,.915,.955,1]))
 L=np.interp(L,*LIFT).astype(np.float32)
+# white gold: the same light as the other two, and neutral, whatever warmth it took from the room or the skin
+Lw=L0 if V.get("white") else L0+(L-L0)*V.get("wlift",.9)
+w=(im*(1-a[...,None])+(Lw*255)[...,None]*(np.array([1.012,1,.982]) if V.get("white") else np.array([1,1,1.002]))*a[...,None]).clip(0,255)
+subprocess.run(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{N}x{N}","-i","-",f"{out}/{piece}-wg-{view}.png"],input=(w+.5).clip(0,255).astype(np.uint8).tobytes(),check=True)
 LV=[0,42,67,92,117,142,167,192,217,242,255]
 TONES={"rg":[(0,0,0),(70,36,20),(101,58,38),(129,83,61),(156,110,86),(184,134,106),(208,158,129),(228,183,155),(247,213,192),(254,239,227),(255,251,247)],
 "yg":[(0,0,0),(60,40,10),(89,66,25),(117,91,42),(143,117,64),(170,143,87),(200,168,107),(221,192,135),(244,219,171),(253,241,217),(255,251,243)]}
