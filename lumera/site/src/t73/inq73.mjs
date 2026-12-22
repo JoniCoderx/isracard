@@ -61,17 +61,20 @@ function conf(){var d=(window.__d21&&window.__d21.D)||(window.__d21f&&window.__d
 return["Shape: "+d.pattern.map(function(x){return x.cut+(x.size&&x.size!=="M"?" ("+x.size+")":"")}).join(" + "),"Stone size: "+(+d.base).toFixed(1)+" mm",d.grad?"Graduated: "+d.grad+"%":"","Metal: "+d.metal,w?"Wrist: "+w+" cm"+(d.wristExact?" (measured)":""):"Wrist: not given"].filter(Boolean).join(" · ")}
 function info(){var c=ctx(),s=sel(),v=c.i==="viewing",o={intent:"",product:"",reference:"",collection:"",configuration:"",product_url:"",origin:c.o?c.o[0]:""};
 if(s&&s.k==="vow"){o.intent=v?"Private viewing of a product":"Product inquiry";o.product="VOW";o.collection="Bridal";o.product_url=home+"#pan54"}
-else if(s&&s.k==="piece"){var id=idOf(s);o.intent=v?"Private viewing of a product":"Product inquiry";o.product=s.p||"";o.reference=s.r||"";if(id){o.collection=M[id].c;o.product_url=root+"jewellery/"+M[id].u+"/"}}
+else if(s&&s.k==="piece"){var id=idOf(s);o.intent=v?"Private viewing of a product":"Product inquiry";o.product=s.p||"";o.reference=s.r||"";if(id){o.collection=M[id].c;if(gold())o.configuration="Gold: "+gold()[0];o.product_url=root+"jewellery/"+M[id].u+"/"}}
 else if(design()){o.intent=v?"Private viewing · bracelet design":"Bracelet design inquiry";o.product="Tennis bracelet, designed in the builder";o.configuration=conf();o.product_url=home+"#build"}
 else if(s&&s.k==="bespoke"||c.i==="bespoke")o.intent="Bespoke commission";
 else o.intent=v?"Private viewing request":"General inquiry";
 return o}
+/* the gold chosen on the ring's own page (gold73.mjs) */
+var GOLD={w:["White gold","זהב לבן"],y:["Yellow gold","זהב צהוב"],r:["Rose gold","זהב ורוד"]};
+function gold(){var s=sel(),g=get("silavu-gold73");return s&&s.k==="piece"&&g&&GOLD[g.g]&&g.id===idOf(s)?GOLD[g.g]:null}
 var LAB={inq:["Inquiry about","פנייה לגבי"],view:["Private viewing of","פגישה פרטית לגבי"],bInq:["Inquiry","פנייה"],bView:["Private viewing","פגישה פרטית"]};
 function prod(){var s=sel();return s&&(s.k==="piece"||s.k==="vow")}
 window.__inq73={info:info,
 label:function(d){return prod()?T(ctx().i==="viewing"?LAB.view:LAB.inq):d},
 look:function(t){if(!he())return"Looking for: "+t;var c=document.querySelector("#cform .want .chip.on");return"מחפשים: "+((c&&c.getAttribute("data-he"))||t)},
-extra:function(){var n=info(),a=[];if(n.collection)a.push(T(["Collection: ","קולקציה: "])+n.collection);if(n.product_url)a.push(T(["Product page: ","עמוד התכשיט: "])+n.product_url);
+extra:function(){var n=info(),a=[],gd=gold();if(gd)a.push(T(["Gold: ","זהב: "])+T(gd));if(n.collection)a.push(T(["Collection: ","קולקציה: "])+n.collection);if(n.product_url)a.push(T(["Product page: ","עמוד התכשיט: "])+n.product_url);
 var o=ctx().o;if(o&&!n.product)a.push(T(["Sent from: ","נשלח מתוך: "])+T(o));return a.join("\\n")}};
 /* the selection box says the same as the message */
 function paint(){var a=document.getElementById("cselAct");if(!a||!prod())return;var t=T(ctx().i==="viewing"?LAB.bView:LAB.bInq);if(a.textContent!==t)a.textContent=t}

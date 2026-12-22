@@ -9,6 +9,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { langHead, langCss, LANG_JS } from "./lang73.mjs";
 import { social73, CSS_SOCIAL } from "./social73.mjs";
+import { goldLinks } from "./gold73.mjs";
 import { feat73, CSS_FEAT, featJs } from "./feat73.mjs";
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
@@ -58,12 +59,12 @@ export async function final73({ outDir, root }) {
   const js = "lang73." + crypto.createHash("sha1").update(LANG_JS).digest("hex").slice(0, 10) + ".js";
   fs.writeFileSync(path.join(site, js), LANG_JS);
   /* the new rings first, so they get everything below */
-  { const { rings73 } = await import("./rings73.mjs"); rings73(site); }
+  { const { rings73 } = await import("./rings73.mjs"); rings73(site); const { gold73 } = await import("./gold73.mjs"); gold73(site); }
   let n = 0, g = 0;
   for (const f of walk(site)) { if (!f.endsWith(".html") || path.basename(f) === "old.html") continue;
     const rel = path.relative(site, f).replace(/\\/g, "/"), x = fs.readFileSync(f, "utf8");
     if (x.includes('id="lg73h"')) continue;
-    const y = sitePage(x, { lang: /^he\//.test(rel) ? "he" : "en", R: rootOf(x, f, outDir), js }); if (y !== x) { fs.writeFileSync(f, y); n++; } }
+    const y = sitePage(x, { lang: /^he\//.test(rel) ? "he" : "en", R: rootOf(x, f, outDir), js }), z = goldLinks(y); if (z !== x) { fs.writeFileSync(f, z); n++; } }
   for (const f of walk(guide)) { if (!f.endsWith(".html")) continue;
     const rel = path.relative(guide, f).replace(/\\/g, "/"), x = fs.readFileSync(f, "utf8");
     if (x.includes('id="lg73h"')) continue;
