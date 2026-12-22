@@ -202,25 +202,35 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 .set .sp1 img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0;transition:opacity .2s ease}
 .set .sp1 .m{display:none}.set .sp1 .dim{opacity:.35}
 .set .sw{margin-top:14px}
-.art{grid-column:1/-1;position:relative;overflow:hidden;border-radius:18px;background:#0b0a0a;aspect-ratio:2400/1080;margin-top:26px;isolation:isolate}.art:first-child{margin-top:0}
+.art{grid-column:1/-1;position:relative;overflow:hidden;overflow:clip;view-timeline:--art block;border-radius:18px;background:#0b0a0a;aspect-ratio:2400/840;margin-top:26px;isolation:isolate}
+.art .mv{position:absolute;inset:-14.3% 0;display:block}
+@media(min-width:761px){.art .mv:has([data-src*="eclipse"]){inset:-10.5% 0 -18.1%}}.art:first-child{margin-top:0}
 .art img,.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
 .art video{opacity:0;transition:opacity .6s ease}.art video.ok{opacity:1}
 .art:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(8,8,8,.62) 70%);pointer-events:none}
-.art div{position:absolute;z-index:1;right:6%;bottom:11%;max-width:46%;text-align:right;color:#f6f0e4}
-.art h2{font:300 clamp(40px,6.4vw,104px)/1 Jost,Assistant,sans-serif;letter-spacing:.14em;margin:0 -.14em 0 0;color:#f6f0e4}
+.art div{position:absolute;z-index:1;right:5.5%;bottom:12%;max-width:46%;text-align:right;color:#f6f0e4}
+.art h2{font:300 clamp(40px,5.7vw,96px)/1 Jost,Assistant,sans-serif;letter-spacing:.14em;margin:0 -.14em 0 0;color:#f6f0e4}
 .art p{font-weight:300;font-size:clamp(17px,1.75vw,26px);line-height:1.4;margin:14px 0 20px;color:#ddd3c0}
 .art a{display:inline-flex;align-items:center;min-height:46px;padding:8px 26px;border:1px solid rgba(246,240,228,.55);border-radius:13px;font-size:15px;color:#f6f0e4;transition:background-color .2s ease,color .2s ease}
 @media(hover:hover){.art a:hover{background:#f6f0e4;color:#0d0c0b}}.art :focus-visible{outline:2px solid #f6f0e4;outline-offset:3px}
 .art .hold{position:absolute;z-index:1;left:14px;bottom:14px;width:44px;height:44px;padding:0;border:0;background:none;color:#f6f0e4;opacity:.75;cursor:pointer}.art .hold:hover{opacity:1}
 .art .hold svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}.art .hold .q,.art .hold[aria-pressed=true] .p{display:none}.art .hold[aria-pressed=true] .q{display:inline}
-.in .art{margin-top:0}.in .art[hidden]{display:none}.in .art h1{font:300 clamp(40px,6.4vw,104px)/1 Jost,Assistant,sans-serif;letter-spacing:.14em;text-transform:none;margin:0 -.14em 0 0;color:#f6f0e4}.in .art p{font-size:clamp(17px,1.75vw,26px);line-height:1.4;margin:14px 0 0;color:#ddd3c0;max-width:none}
+.in .art{margin-top:0}.in .art[hidden]{display:none}.in .art h1{font:300 clamp(40px,5.7vw,96px)/1 Jost,Assistant,sans-serif;letter-spacing:.14em;text-transform:none;margin:0 -.14em 0 0;color:#f6f0e4}.in .art p{font-size:clamp(17px,1.75vw,26px);line-height:1.4;margin:14px 0 0;color:#ddd3c0;max-width:none}
 .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:0 34px;margin-top:22px}.jump a{display:inline-flex;align-items:center;min-height:44px;font:400 15px Jost,Assistant,sans-serif;letter-spacing:.16em;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:7px;transition:text-decoration-color .16s ease}
 @media(hover:hover){.jump a:hover{text-decoration-color:currentColor}}.gr>.art{scroll-margin-top:160px}
 @media(max-width:760px){.jump{gap:0 22px;margin-top:14px}.jump a{font-size:14px;letter-spacing:.12em}.gr>.art{scroll-margin-top:132px}.in .art h1{font-size:clamp(38px,13.6vw,58px);margin-inline:0;padding-left:.14em}.in .art p{font-size:19px;margin:10px 0 0}}
-.art canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
-@media(hover:hover) and (pointer:fine){.gr>.art{cursor:pointer}.art:hover a{border-color:#f6f0e4}}
+.art canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(hover:hover) and (pointer:fine){.art a:hover{border-color:#f6f0e4}}
+/* the scroll moves them, drawn by the browser itself at the screen's own rate: a banner comes forward as it arrives, the film slides slower than its frame, the words a little faster */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.gr>.art{animation:artin linear both;animation-timeline:view(block);animation-range:entry 0% cover 45%}
+.art .mv{animation:artmv linear both;animation-timeline:--art}
+@media(min-width:761px){.gr>.art div{animation:arttx linear both;animation-timeline:--art}}}}
+@keyframes artin{from{transform:scale(.90)}to{transform:none}}
+@keyframes artmv{from{transform:translate3d(0,-7.5%,0)}to{transform:translate3d(0,7.5%,0)}}
+@keyframes arttx{from{transform:translate3d(0,46px,0)}to{transform:translate3d(0,-26px,0)}}
 .oth{grid-column:1/-1;margin-top:34px;text-align:center}.oth h2{font:300 clamp(24px,2.5vw,34px)/1.15 Jost,Assistant,sans-serif;letter-spacing:var(--t1);text-transform:uppercase;margin:0;color:var(--ink)}
-@media(max-width:760px){.art{aspect-ratio:1200/1440;border-radius:14px;margin-top:14px}.art:after{inset:40% 0 0;background:linear-gradient(transparent,rgba(8,8,8,.74) 48%,rgba(8,8,8,.86))}.art div{inset-inline:0;right:0;left:0;bottom:7%;max-width:none;text-align:center;padding-inline:20px}.art h2{font-size:clamp(38px,13.6vw,58px);margin-inline:0;padding-left:.14em}.art p{font-size:19px;margin:10px 0 18px}.art .hold{left:auto;right:6px;bottom:auto;top:6px}}
+@media(max-width:760px){.art .mv{inset:-8.5% 0}.art{aspect-ratio:1200/1440;border-radius:14px;margin-top:14px}.art:after{inset:40% 0 0;background:linear-gradient(transparent,rgba(8,8,8,.74) 48%,rgba(8,8,8,.86))}.art div{inset-inline:0;right:0;left:0;bottom:7%;max-width:none;text-align:center;padding-inline:20px}.art h2{font-size:clamp(38px,13.6vw,58px);margin-inline:0;padding-left:.14em}.art p{font-size:19px;margin:10px 0 18px}.art .hold{left:auto;right:6px;bottom:auto;top:6px}}
 @media(max-width:760px){.set{padding-block:18px 0}.set .sp1{aspect-ratio:1;border-radius:14px}.set .sp1 .d{display:none}.set .sp1 .m{display:block}}
 .cats{display:flex;gap:4px 30px;overflow-x:auto;scrollbar-width:none;margin:0}
 .cats::-webkit-scrollbar{display:none}
@@ -425,25 +435,34 @@ function put(){if(!chips.length)return;try{var u=new URL(location.href);u.search
 if(chips.length)try{var U=new URL(location.href).searchParams,c0=U.get("c")||"",k0=U.get("collection")||"";if(/^(moment|soul|aura|knot)$/.test(k0))k0="icon";if(A('.rg [data-h="'+k0+'"]').length)F.col=k0;if(!F.col&&chips.some(function(b){return b.getAttribute("data-f")===c0}))F.cat=c0;if(F.cat||F.col){apply();var cb=chips.filter(function(b){return b.getAttribute("aria-pressed")==="true"})[0];if(cb)cb.parentNode.scrollLeft+=cb.getBoundingClientRect().left-cb.parentNode.getBoundingClientRect().left-24}}catch(e){}
 /* the collections' films: fetched and played only while seen, never for reduced motion or data saving; one button stops them all */
 (function(){var V=A(".rg .art video"),H=A(".rg .hold"),N=navigator.connection,stop=false;if(!V.length||!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion:reduce)").matches||(N&&N.saveData))return;H.forEach(function(b){b.hidden=false});
-function go(v){if(stop||!v.seen){v.pause();return}var k=matchMedia("(max-width:760px)").matches?"m":"d";if(!v.getAttribute("src")){v.muted=true;v.src=v.getAttribute("data-src")+k+".mp4"}var p=v.play();if(p&&p.catch)p.catch(function(){})}
+/* the finer file where the machine unpacks it by itself (HEVC, 10 bit), the common one elsewhere or if that fails */
+var X="";
+function get(v,k){v.muted=true;v.addEventListener("error",function(){if(/-hevc/.test(v.src)){v.src=v.getAttribute("data-src")+k+".mp4";if(v.seen&&!stop)v.play().catch(function(){})}});v.src=v.getAttribute("data-src")+k+X+".mp4"}
+function go(v){if(stop||!v.seen){v.pause();return}var k=matchMedia("(max-width:760px)").matches?"m":"d";if(!v.getAttribute("src"))get(v,k);var p=v.play();if(p&&p.catch)p.catch(function(){})}
 var O=new IntersectionObserver(function(es){es.forEach(function(e){e.target.seen=e.isIntersecting;go(e.target)})},{threshold:.2});V.forEach(function(v){v.addEventListener("playing",function(){v.classList.add("ok")});O.observe(v)});
-/* dust in the collection's own gold follows the mouse over its film. Drawn only while the mouse moves there and until the last grain fades */
-if(matchMedia("(hover:hover) and (pointer:fine)").matches)A(".rg .art").forEach(function(b){var u=b.querySelector("video").getAttribute("data-src"),C=/duet/.test(u)?"222,232,255":/tria|eclipse/.test(u)?"255,205,184":"255,219,150",cv,g,P=[],on=0,over=0,glow=0,lx=0,ly=0,tx=0,ty=0,R=1,w,h,last,sp;
-function grain(){var c=document.createElement("canvas"),q=c.getContext("2d"),d=q.createRadialGradient(16,16,0,16,16,16);c.width=c.height=32;d.addColorStop(0,"rgba(255,255,255,1)");d.addColorStop(.22,"rgba("+C+",.9)");d.addColorStop(.5,"rgba("+C+",.18)");d.addColorStop(1,"rgba("+C+",0)");q.fillStyle=d;q.fillRect(0,0,32,32);return c}
-/* the hand is followed with a little delay, so the trail is one soft line whatever the mouse does */
-function draw(t){var s=Math.min(40,t-last)/1000;last=t;var K=1-Math.exp(-s*11),nx=lx+(tx-lx)*K,ny=ly+(ty-ly)*K,dx=nx-lx,dy=ny-ly,D=Math.hypot(dx,dy),n=over?Math.min(52,Math.floor(D*1.9+Math.random())):0;
-for(var i=0;i<n&&P.length<1100;i++){var k=Math.random(),o=Math.random()*6.28,m=Math.pow(Math.random(),2.2)*22;P.push({x:lx+dx*k+Math.cos(o)*m,y:ly+dy*k+Math.sin(o)*m,u:dx/s*.10+(Math.random()-.5)*20,v:dy/s*.10+(Math.random()-.5)*18,a:0,l:.6+Math.random()*1.7,r:Math.random()<.03?5.4:1.5+Math.random()*2,k:Math.random()*6.28})}lx=nx;ly=ny;
-glow+=((over&&D>.2?1:0)-glow)*(1-Math.exp(-s*4));g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,w,h);if(glow>.01){g.globalAlpha=glow*.16;g.drawImage(sp,lx-120,ly-120,240,240)}
-P=P.filter(function(p){return(p.a+=s)<p.l});P.forEach(function(p){var e=Math.exp(-s*1.6);p.u*=e;p.v=p.v*e+7*s;p.x+=(p.u+Math.sin(p.a*2.2+p.k)*9)*s;p.y+=(p.v+Math.cos(p.a*1.8+p.k)*6)*s;var f=p.a/p.l;g.globalAlpha=Math.min(1,f*7)*(1-f)*(.72+.28*Math.sin(p.a*7+p.k));g.drawImage(sp,p.x-p.r,p.y-p.r,p.r*2,p.r*2)});
-if(P.length||glow>.01||D>.2)requestAnimationFrame(draw);else{on=0;g.clearRect(0,0,w,h)}}
-b.addEventListener("pointermove",function(e){if(stop||e.pointerType!=="mouse")return;var B=b.getBoundingClientRect();tx=e.clientX-B.left;ty=e.clientY-B.top;if(!cv){cv=document.createElement("canvas");cv.setAttribute("aria-hidden","true");b.querySelector("video").after(cv);g=cv.getContext("2d");sp=grain()}
-if(w!==B.width){w=B.width;h=B.height;R=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(w*R);cv.height=Math.round(h*R)}if(!over){over=1;lx=tx;ly=ty}if(!on){on=1;last=performance.now()-16;requestAnimationFrame(draw)}});
+/* a film is fetched a screen before it is reached, so it is already moving when it arrives */
+var U=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var v=e.target;U.unobserve(v);if(!v.getAttribute("src")){v.preload="auto";get(v,matchMedia("(max-width:760px)").matches?"m":"d")}})},{rootMargin:"90% 0px"});V.forEach(function(v){U.observe(v)});
+/* dust in the collection's own gold follows the mouse over its film. Drawn by the graphics chip, at the screen's own rate, only while the mouse moves there and until the last grain fades */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches)A(".rg .art").forEach(function(b){var u=b.querySelector("video").getAttribute("data-src"),C=/duet/.test(u)?[.80,.88,1]:/tria|eclipse/.test(u)?[1,.72,.58]:[1,.78,.42],MAX=1800,B=new Float32Array((MAX+1)*4),X=new Float32Array(MAX*8),n=0,cv,g,on=0,over=0,glow=0,lx=0,ly=0,tx=0,ty=0,vx=0,vy=0,R=1,w=0,h=0,last,L,T=0,res;
+function make(){cv=document.createElement("canvas");cv.setAttribute("aria-hidden","true");b.querySelector(".mv").after(cv);g=cv.getContext("webgl",{alpha:true,antialias:false,premultipliedAlpha:true});if(!g)return;
+function sh(t,s){var o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);g.attachShader(p,o)}var p=g.createProgram();sh(g.VERTEX_SHADER,"attribute vec4 a;uniform vec2 r;varying float v;varying float z;void main(){gl_Position=vec4(a.x/r.x*2.-1.,1.-a.y/r.y*2.,0.,1.);gl_PointSize=a.z;v=a.w;z=a.z;}");
+sh(g.FRAGMENT_SHADER,"precision mediump float;uniform vec3 c;varying float v;varying float z;void main(){float d=length(gl_PointCoord-.5)*2.;float s=z>90.?pow(max(1.-d,0.),2.2):exp(-d*d*5.)*(1.-smoothstep(.8,1.,d));vec3 k=z>90.?c:mix(c,vec3(1.),exp(-d*d*16.)*.75);gl_FragColor=vec4(k*s*v,0.);}");
+g.bindAttribLocation(p,0,"a");g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.enableVertexAttribArray(0);g.vertexAttribPointer(0,4,g.FLOAT,false,0,0);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);g.uniform3fv(g.getUniformLocation(p,"c"),C);res=g.getUniformLocation(p,"r")}
+function size(){var W=b.clientWidth,H=b.clientHeight,D=Math.min(2,window.devicePixelRatio||1);if(W===w&&H===h&&D===R)return;w=W;h=H;R=D;cv.width=Math.round(w*R);cv.height=Math.round(h*R);g.viewport(0,0,cv.width,cv.height);g.uniform2f(res,w,h)}
+/* the hand is followed by a soft spring, so the trail is one line whatever the mouse does */
+function draw(t){var s=Math.min(.034,Math.max(.001,(t-last)/1000));last=t;T+=s;vx+=((tx-lx)*95-vx*17)*s;vy+=((ty-ly)*95-vy*17)*s;var dx=vx*s,dy=vy*s,D=Math.hypot(dx,dy),k,i,j,f,e=Math.exp(-s*1.5),q=0;
+var m=over?Math.min(60,D*2.1+Math.random()):0;for(i=1;i<=m&&n<MAX;i++){k=Math.random();var o=Math.random()*6.283,z=Math.pow(Math.random(),2.1)*24;j=n++*8;X[j]=lx+dx*k+Math.cos(o)*z;X[j+1]=ly+dy*k+Math.sin(o)*z;X[j+2]=vx*.13+(Math.random()-.5)*22;X[j+3]=vy*.13+(Math.random()-.5)*20;X[j+4]=0;X[j+5]=.7+Math.random()*2;X[j+6]=Math.random()<.03?11:2.6+Math.random()*3.6;X[j+7]=Math.random()*6.283}lx+=dx;ly+=dy;
+glow+=((over&&D>.25?1:0)-glow)*(1-Math.exp(-s*4));
+for(i=0;i<n;i++){j=i*8;X[j+4]+=s;if(X[j+4]>=X[j+5]){n--;if(i<n)X.copyWithin(j,n*8,n*8+8);i--;continue}X[j+2]*=e;X[j+3]=X[j+3]*e+6*s;var x=X[j],y=X[j+1],h1=X[j+7];x+=(X[j+2]+Math.sin(y*.013+T*.9+h1*.35)*15)*s;y+=(X[j+3]+Math.cos(x*.012-T*.8+h1*.35)*12)*s;X[j]=x;X[j+1]=y;f=X[j+4]/X[j+5];B[q++]=x;B[q++]=y;B[q++]=X[j+6]*R;B[q++]=Math.min(1,f*8)*(1-f)*(.78+.22*Math.sin(X[j+4]*6+h1))}
+if(glow>.01){B[q++]=lx;B[q++]=ly;B[q++]=230*R;B[q++]=glow*.15}
+g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);if(q){g.bufferData(g.ARRAY_BUFFER,B.subarray(0,q),g.DYNAMIC_DRAW);g.drawArrays(g.POINTS,0,q/4)}
+if(n||glow>.01||over&&D>.02)requestAnimationFrame(draw);else on=0}
+b.addEventListener("pointermove",function(e){if(stop||e.pointerType!=="mouse")return;if(!cv)make();if(!g)return;size();var Z=b.getBoundingClientRect(),q=w/Z.width;tx=(e.clientX-Z.left)*q;ty=(e.clientY-Z.top)*q;if(!over){over=1;lx=tx;ly=ty;vx=vy=0}if(!on){on=1;last=performance.now()-8;requestAnimationFrame(draw)}});
 b.addEventListener("pointerleave",function(){over=0})});
 H.forEach(function(b){b.addEventListener("click",function(){stop=!stop;H.forEach(function(h){h.setAttribute("aria-pressed",stop)});V.forEach(go)})})})();
 function open(){back=document.activeElement;sheet.classList.add("op");sheet.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";sheet.querySelector(".x").focus({preventScroll:true})}
 function close(){if(!sheet.classList.contains("op"))return;sheet.classList.remove("op");sheet.setAttribute("aria-hidden","true");document.body.style.overflow="";if(back)back.focus({preventScroll:true})}
 document.addEventListener("click",function(e){var q=function(s){return e.target.closest(s)},b;if(b=q(".rg .set [data-m]"))suit(b.closest(".set"),b.getAttribute("data-m"));else if(b=q(".rg [data-m]"))paint(b.closest(".c"),b.getAttribute("data-m"));
-else if((b=q(".rg .gr>.art"))&&!q("a,button"))b.querySelector("a").click();
 else if(b=q("[data-jump]")){e.preventDefault();if(F.cat||F.col||F.stone.length){F.cat=F.col="";F.stone=[];apply();put()}Q("#art-"+b.getAttribute("data-jump")).closest(".art").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 else if(b=q(".rg .cats button")){F.cat=b.getAttribute("data-f");F.col="";apply();put()}
 else if(b=q(".rgs [data-k]")){var v=b.getAttribute("data-v");if(b.getAttribute("data-k")==="gold")F.gold=F.gold===v?"":v;else{var i=F.stone.indexOf(v);i>-1?F.stone.splice(i,1):F.stone.push(v)}apply()}
@@ -547,7 +566,7 @@ function allPage(x, he) {
   cards.splice(22, 0, `<li class="ed"><img ${set("aura", "y", "worn")} sizes="(min-width: 1101px) 45vw, 100vw" alt="" width="1254" height="1254" loading="lazy" decoding="async"><div>${s(W.aura, "h2")}<a class="bt" href="${site}jewellery/aura-diamond-earrings/#yellow" ${de(W.disc)}>${esc(t(W.disc))}</a></div></li>`);
   cards.push(`<li class="c mk${rest(cards)}"><a class="ph" href="${site}#build" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 875 1000"><use href="#symb"/></svg>${s(W.amk)}</a>${s(W.amkn, "h2", "nm")}<p class="go"><a class="bt k" href="${site}#build" ${de(W.design)}>${esc(t(W.design))}</a></p></li>`);
   /* the film of a collection: above its pieces, and at the top of its own view */
-  const film = (k, n, top) => { const f = `${up}p73/art/${k}-`; return `<picture><source media="(max-width:760px)" srcset="${f}m.webp" width="800" height="960"><img src="${f}d.webp" width="1600" height="720" alt="" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="${f}"></video><div>${top ? `<h1 dir="ltr">${n}</h1>` : `<h2 id="art-${k}" dir="ltr">${n}</h2>`}${s(ARTS[k], "p")}${top ? "" : `<a id="go-${k}" href="${site}jewellery/?collection=${k}" aria-labelledby="go-${k} art-${k}" ${de(W.dcol)}>${esc(t(W.dcol))}</a>`}</div><button type="button" class="hold" aria-pressed="false" hidden ${a(W.still)}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="q" d="M9 6l9 6-9 6z"/></svg></button>`; };
+  const film = (k, n, top) => { const f = `${up}p73/art/${k}-`; return `<span class="mv"><picture><source media="(max-width:760px)" srcset="${f}m.webp" width="800" height="960"><img src="${f}d.webp" width="1600" height="720" alt="" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="${f}"></video></span><div>${top ? `<h1 dir="ltr">${n}</h1>` : `<h2 id="art-${k}" dir="ltr">${n}</h2>`}${s(ARTS[k], "p")}${top ? "" : `<a id="go-${k}" href="${site}jewellery/?collection=${k}" aria-labelledby="go-${k} art-${k}" ${de(W.dcol)}>${esc(t(W.dcol))}</a>`}</div><button type="button" class="hold" aria-pressed="false" hidden ${a(W.still)}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="q" d="M9 6l9 6-9 6z"/></svg></button>`; };
   /* after the count above, so the last row still closes; from the end, so the places hold */
   cards.splice(20, 0, `<li class="oth">${s(W.more, "h2")}</li>`);
   COLS.map(([k, n], i) => [k, n, i * 4]).reverse().forEach(([k, n, at]) => { if (PIECES[at].col !== k || PIECES[at + 3].col !== k) throw new Error("test73 gold: the pieces of " + k); cards.splice(at, 0, `<li class="art">${film(k, n)}</li>`); });

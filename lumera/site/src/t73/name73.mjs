@@ -36,7 +36,8 @@ const RE = [
   [/החתימה המשותפת ל־MOMENT, (?:ל־)?ICON (?:ו־|ול־)SOUL/g, () => "החתימה של משפחת ICON"],
   [new RegExp(`${I}MOMENT${I}, ${I}ICON${I} ו־${I}SOUL${I} הן שלוש קולקציות נפרדות, שכולן מחוברות בחתימת SILAVU\\.`, "g"), () => "משפחת ICON היא טבעת, צמיד, שרשרת ועגילים, שכולם מחוברים בחתימת SILAVU."],
   /* the addresses */
-  [/(jewellery\/)\?collection=(moment|icon|soul)(?=["'#&])/g, (m, a, k) => a + { moment: "icon-gold-bracelet/", icon: "icon-diamond-ring/", soul: "icon-diamond-necklace/" }[k]],
+  /* the old one-piece collections lead to their piece; ICON's own banner (go-icon) opens the whole collection */
+  [/(?<!id="go-icon" href="[^"]*)(jewellery\/)\?collection=(moment|icon|soul)(?=["'#&])/g, (m, a, k) => a + { moment: "icon-gold-bracelet/", icon: "icon-diamond-ring/", soul: "icon-diamond-necklace/" }[k]],
   [/(\[href\*="?'?)collection=(moment|icon|soul)/g, (m, a, k) => a + { moment: "icon-gold-bracelet", icon: "icon-diamond-ring", soul: "icon-diamond-necklace" }[k]],   /* each card's own crop */
   [new RegExp(Object.keys(SLUGS).join("|"), "g"), (m) => SLUGS[m]],
   [/"c":"(?:MOMENT|SOUL|AURA)"/g, () => '"c":"ICON"'],

@@ -21,9 +21,10 @@ const SUB = "test73", GUIDE = "guide73";
 /* VOW, as the house's own card already describes it (test68): an oval diamond solitaire, in yellow gold */
 const VOW = {
   desc: ["An oval diamond solitaire.", "סוליטר יהלום אובלי."],
-  matK: ["Material", "חומר"], mat: ["Yellow gold", "זהב צהוב"],
+  mat: ["White, yellow or rose gold", "זהב לבן, צהוב או ורוד"],
   price: ["Price on request", "מחיר לפי פנייה"],
-  go: ["Enquire about VOW", "פנייה לגבי VOW"],
+  go: ["Discover VOW", "לגלות את VOW"], all: ["Discover the collection", "לגלות את הקולקציה"],
+  alt: ["The SILAVU VOW ring worn on the hand", "טבעת SILAVU VOW על היד"],
   close: ["Close VOW", "סגירת VOW"],
 };
 
@@ -46,17 +47,22 @@ export async function preview73({ hEn, hHe, outDir, root }) {
     const T = ([e, x]) => he ? x : e, D = ([e, x]) => `data-en="${e}" data-he="${x}"`;
     /* the journey stays here: collection, pieces, designer, about (copied by post73) and the guide preview */
     h = h.split('test69/').join(SUB + '/').split('href="guide/').join('href="' + GUIDE + '/');
+    let swapped = false; const JEW = SUB + (he ? "/he" : "") + "/jewellery/";
     /* VOW: the point on the stone opens the presentation in the slogan's place; its old card and line are retired */
     must('aria-expanded="false" aria-controls="v68card"', 'aria-expanded="false" aria-controls="vow73"');
     must('<a class="q54go q59go" href="#concierge">', `<div class="vow73" id="vow73" role="region" aria-label="VOW" hidden>
 <button type="button" class="vow73x" aria-label="${T(VOW.close)}" ${D(VOW.close).replace(/data-(en|he)=/g, "data-aria-$1=")}><i aria-hidden="true"></i></button>
-<h3 class="vow73n">VOW</h3>
+<img class="vow73i" src="p73/vow/02-640.webp" width="640" height="640" loading="lazy" decoding="async" alt="${T(VOW.alt)}" ${D(VOW.alt).replace(/data-(en|he)=/g, "data-alt-$1=")}>
+<div class="vow73t"><h3 class="vow73n">VOW</h3>
 <p class="vow73d" ${D(VOW.desc)}>${T(VOW.desc)}</p>
-<p class="vow73m"><span class="vow73mk" ${D(VOW.matK)}>${T(VOW.matK)}</span><span class="vow73mv" ${D(VOW.mat)}>${T(VOW.mat)}</span></p>
+<p class="vow73m"><i class="w" aria-hidden="true"></i><i class="y" aria-hidden="true"></i><i class="r" aria-hidden="true"></i><span ${D(VOW.mat)}>${T(VOW.mat)}</span></p>
 <p class="vow73p" ${D(VOW.price)}>${T(VOW.price)}</p>
-<a class="vow73go" href="#concierge"><span ${D(VOW.go)}>${T(VOW.go)}</span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h21M16.5 .8 21 5l-4.5 4.2"/></svg></a>
+<a class="vow73go" href="${JEW}vow-oval-diamond-ring/"><span ${D(VOW.go)}>${T(VOW.go)}</span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h21M16.5 .8 21 5l-4.5 4.2"/></svg></a></div>
 </div>
-<a class="q54go q59go" href="#concierge">`);
+<a class="q54go q59go" href="${JEW}">`);
+    /* the panther's own button leads to the pieces, not to the form (the owner, 22 Dec 2026) */
+    h = h.replace(/(<a class="q54go q59go"[^>]*><span )data-en="[^"]*" data-he="[^"]*">[^<]*/, (m, a) => { swapped = true; return `${a}${D(VOW.all)}>${T(VOW.all)}`; });
+    if (!swapped) throw new Error("test73: the panther's button");
     /* the old card no longer opens: no hover opening (the conflict), the point toggles the presentation instead */
     must('  if (fine) {\n    var enter = function ()', '  if (false) {\n    var enter = function ()');
     must('hot.addEventListener("click", function (e) { e.preventDefault(); set(!open); });', 'hot.addEventListener("click", function (e) { e.preventDefault(); if (window.__vow73) window.__vow73.toggle(); });');
@@ -175,7 +181,7 @@ export async function preview73({ hEn, hHe, outDir, root }) {
       'target = reduce ? 1 : span > 0 ? Math.min(1, Math.max(0, (-r.top - off) / span)) : 1; if (phone && !reduce) target = target < .0324 ? target / .0324 * .164 : .164 + (target - .0324) * .836 / .9676;');
     /* the floating "Book a private viewing" steps aside while the same invitation is on screen in the page itself
        (the panther's and VOW's own buttons, the footer's), and returns a moment after it has left */
-    must('</body>', `<script id="fab73js">(function(){var fab=document.getElementById("fab");if(!fab)return;var S='#pan54 .q54go,#pan54 .v68go,#end .f13cta,#enquire .f13cta,#collection .c73ctl',off=false,t=0,raf=0;
+    must('</body>', `<script id="fab73js">(function(){var fab=document.getElementById("fab");if(!fab)return;var S='#pan54 .q54go,#pan54 .vow73go,#end .f13cta,#enquire .f13cta,#collection .c73ctl',off=false,t=0,raf=0;
 function seen(e){var r=e.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<8||r.top>innerHeight-8)return false;for(var n=e;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){var c=getComputedStyle(n);if(c.display==="none"||c.visibility==="hidden"||+c.opacity<.35)return false}return true}
 function check(){raf=0;var on=[].some.call(document.querySelectorAll(S),seen);if(on){clearTimeout(t);t=0;if(!off){off=true;document.body.classList.add("fab73off")}}else if(off&&!t)t=setTimeout(function(){t=0;off=false;document.body.classList.remove("fab73off")},280)}
 function kick(){if(!raf)raf=requestAnimationFrame(check)}addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);document.addEventListener("transitionend",kick,true);setInterval(function(){if(fab.offsetParent!==null||off)kick()},500);kick()})();</script>\n</body>`);
@@ -209,10 +215,10 @@ function kick(){if(!raf)raf=requestAnimationFrame(check)}addEventListener("scrol
   return buildHome({ hEn, hHe, outDir, root, sub: SUB, prefix: "site73", s1Extra, htmlExtra, cssExtra });
 }
 
-/* the presentation's behaviour; the enquiry is told about VOW in the selection it already shows and in the message */
+/* the presentation's behaviour; its button leads to VOW's own page, where the inquiry is */
 function vowJs() { return `(function () {
   var sec = document.getElementById("pan54"), t = sec && sec.querySelector(".q54t"), v = document.getElementById("vow73"); if (!t || !v) return;
-  var ov = sec.querySelector(".v68"), hot = sec.querySelector(".v68hot"), x = v.querySelector(".vow73x"), go = v.querySelector(".vow73go"), on = false, tm = 0;
+  var ov = sec.querySelector(".v68"), hot = sec.querySelector(".v68hot"), x = v.querySelector(".vow73x"), on = false, tm = 0;
   var he = function () { return document.documentElement.lang === "he"; }, T = function (a, b) { return he() ? b : a; };
   var rm = matchMedia("(prefers-reduced-motion: reduce)");
   function set(o, focus) { if (o === on) return; on = o; clearTimeout(tm);
@@ -224,26 +230,6 @@ function vowJs() { return `(function () {
   addEventListener("keydown", function (e) { if (on && e.key === "Escape") set(false, true); });
   /* the panther leaves (scrolled past, or not yet settled): the slogan returns */
   new MutationObserver(function () { if (on && !sec.classList.contains("lit")) set(false, false); }).observe(sec, { attributes: true, attributeFilter: ["class"] });
-  /* the enquiry: VOW in "Your selection" (the box the form already has) and at the head of the message */
-  var LINE = function () { return T("VOW · An oval diamond solitaire · Yellow gold", "VOW · סוליטר יהלום אובלי · זהב צהוב"); };
-  var HEAD = /^(?:I would like to [ei]nquire about VOW:|אשמח לפנות לגבי VOW:)\\n(?:[^\\n]+(?:\\n|$))?/;
-  var shot = "";
-  function crop() { try { var cv = sec.querySelector("canvas"), r = hot.getBoundingClientRect(), c = cv.getBoundingClientRect(), k = cv.width / c.width;
-      var w = r.width * 2.4, hh = r.height * 1.5, sx = (r.left - c.left + r.width / 2 - w / 2) * k, sy = (r.top - c.top + r.height / 2 - hh / 2) * k, o = document.createElement("canvas");
-      o.width = 320; o.height = Math.round(320 * hh / w); o.getContext("2d").drawImage(cv, Math.max(0, sx), Math.max(0, sy), w * k, hh * k, 0, 0, o.width, o.height); return o.toDataURL("image/jpeg", .86); } catch (e) { return ""; } }
-  function paintSel() { var cs = document.getElementById("csel"), ci = document.getElementById("cselImg"), ct = document.getElementById("cselTxt"); if (!cs || !ct) return;
-    ct.textContent = LINE(); if (ci && shot) { ci.src = shot; ci.alt = "VOW"; ci.hidden = false; } cs.hidden = false; }
-  function choose() { window.__vow73sel = 1; window.__piece33 = 1; try { sessionStorage.removeItem("silavu-sel"); } catch (e) {} shot = shot || crop();
-    var chip = document.querySelector('#cform .want [data-en="A piece from the collection"]'); if (chip && chip.getAttribute("aria-checked") !== "true") chip.click();
-    paintSel();
-    var m = document.getElementById("fMsg"); if (m) { var own = m.value.replace(HEAD, "").replace(/(?:^|\\n)(?:I would like to talk about this design:|אשמח לדבר על העיצוב הזה:)\\n(?:[^\\n]+(?:\\n|$))*/, "\\n").replace(/^\\n+/, "").replace(/\\n{3,}/g, "\\n\\n"), head = T("I would like to enquire about VOW:", "אשמח לפנות לגבי VOW:") + "\\n" + T("An oval diamond solitaire, in yellow gold.", "סוליטר יהלום אובלי, בזהב צהוב.");
-      m.value = head + (own ? "\\n\\n" + own : ""); m.dispatchEvent(new Event("input", { bubbles: true })); } }
-  go.addEventListener("click", choose);
-  /* the selection follows the language; "Edit selection" brings the reader back to VOW; "Remove" forgets it */
-  new MutationObserver(function () { if (window.__vow73sel) { var ct = document.getElementById("cselTxt"); if (ct && /^VOW/.test(ct.textContent)) ct.textContent = LINE(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  document.addEventListener("click", function (e) { if (!window.__vow73sel || !e.target.closest) return; var ct = document.getElementById("cselTxt"); if (!ct || !/^VOW/.test(ct.textContent)) { window.__vow73sel = 0; return; }
-    if (e.target.closest("#cselEdit") || (e.target.closest(".ctx32e") && document.querySelector(".ctx32.prod"))) { e.preventDefault(); e.stopImmediatePropagation(); sec.scrollIntoView({ behavior: rm.matches ? "auto" : "smooth" }); setTimeout(function () { set(true, true); }, rm.matches ? 50 : 900); }
-    else if (e.target.closest("#cselClear")) window.__vow73sel = 0; }, true);
 })();`; }
 
 const CSS73 = `
@@ -292,29 +278,38 @@ html:not([dir="rtl"]) body section#build.d21.acc32s #d21-base button{column-gap:
 #pan54 .v68hot:focus-visible{outline:1px solid #e9cf98;outline-offset:4px;border-radius:50%}
 #pan54 .q54t>.q59sig,#pan54 .q54t>h2,#pan54 .q54t>.q54go{transition:opacity .38s cubic-bezier(.2,.8,.2,1),transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s linear 0s}
 #pan54 .q54t.vow73on>.q59sig,#pan54 .q54t.vow73on>h2,#pan54 .q54t.vow73on>.q54go{opacity:0!important;transform:translateY(-10px)!important;visibility:hidden;pointer-events:none;transition:opacity .3s cubic-bezier(.2,.8,.2,1),transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
-#pan54 .vow73{position:absolute;left:0;right:0;top:0;margin-inline:auto;max-width:440px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 20px 0;opacity:0;transform:translateY(12px);transition:opacity .42s cubic-bezier(.2,.8,.2,1),transform .42s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:3}
-#pan54 .q54t.vow73on .vow73{opacity:1;transform:none;pointer-events:auto;transition-delay:.08s}
+#pan54 .vow73{position:absolute;left:0;right:0;top:50%;margin-inline:auto;width:min(520px,100% - 8px);display:grid;grid-template-columns:42% 1fr;align-items:stretch;text-align:start;overflow:hidden;border:1px solid rgba(233,207,152,.26);border-radius:22px;background:linear-gradient(160deg,rgba(38,32,24,.72),rgba(10,9,8,.9) 60%);box-shadow:0 30px 70px -30px #000,inset 0 1px 0 rgba(255,244,220,.07);opacity:0;transform:translateY(calc(-50% + 16px)) scale(.97);transition:opacity .42s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1),border-color .2s ease;pointer-events:none;z-index:3}
+#pan54 .q54t.vow73on .vow73{opacity:1;transform:translateY(-50%);pointer-events:auto;transition-delay:.08s}
 #pan54 .vow73[hidden]{display:none}
-#pan54 .vow73n{margin:0;font:300 40px/1 Jost,sans-serif;letter-spacing:.34em;padding-inline-start:.34em;color:#f3ede2}
-#pan54 .vow73d{margin:16px 0 0;font:300 17px/1.5 Jost,sans-serif;color:rgba(243,237,226,.82);max-width:30ch}
-#pan54 .vow73m{margin:14px 0 0;display:flex;gap:12px;align-items:baseline;justify-content:center;font:300 14px/1.4 Jost,sans-serif;color:#f3ede2}
-#pan54 .vow73mk{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#c9a878}
-#pan54 .vow73p{margin:10px 0 0;font:400 10.5px/1.4 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:rgba(243,237,226,.62)}
-#pan54 .vow73go{margin-top:20px;display:inline-flex;align-items:center;gap:14px;min-height:46px;padding:0 26px;border:1px solid rgba(201,168,120,.55);border-radius:999px;color:#f3ede2;text-decoration:none;font:400 11px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;transition:background-color .2s ease,border-color .2s ease}
-#pan54 .vow73go svg{width:22px;height:10px;fill:none;stroke:currentColor;stroke-width:1}
-#pan54 .vow73go:hover{background:rgba(201,168,120,.12);border-color:rgba(201,168,120,.9)}
-#pan54 .vow73go:active{transform:scale(.97)}
+#pan54 .vow73i{position:absolute;inset-block:0;inset-inline-start:0;width:42%;height:100%;object-fit:cover;object-position:32% 56%;transform:scale(1.32);transform-origin:32% 56%;clip-path:inset(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+#pan54 .q54t.vow73on .vow73i{transform:scale(1.18)}
+#pan54 .vow73t{grid-column:2;position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:30px 26px 28px}
+#pan54 .vow73:before{content:"";position:absolute;z-index:1;inset-block:0;inset-inline:30% 0;background:linear-gradient(90deg,transparent,#15120e 22%);pointer-events:none}
+html[dir="rtl"] #pan54 .vow73:before{background:linear-gradient(270deg,transparent,#15120e 22%)}
+#pan54 .vow73n{margin:0;font:300 44px/1 Jost,sans-serif;letter-spacing:.22em;background:linear-gradient(100deg,#f8efdc,#dcb679 55%,#f6e6c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#pan54 .vow73d{margin:14px 0 0;font:300 17px/1.45 Jost,sans-serif;color:#f3ede2}
+#pan54 .vow73m{margin:14px 0 0;display:flex;align-items:center;font:300 14px/1.4 Jost,sans-serif;color:rgba(243,237,226,.78)}
+#pan54 .vow73m i{flex:none;width:14px;height:14px;border-radius:50%;margin-inline-end:-4px;box-shadow:0 0 0 1.5px #15120e}
+#pan54 .vow73m i.w{background:linear-gradient(135deg,#fff,#b9bcc0)}#pan54 .vow73m i.y{background:linear-gradient(135deg,#f6dc9c,#c1924a)}#pan54 .vow73m i.r{background:linear-gradient(135deg,#f6cdb8,#c08468)}
+#pan54 .vow73m span{margin-inline-start:14px}
+#pan54 .vow73p{margin:8px 0 0;font:300 14px/1.4 Jost,sans-serif;color:rgba(243,237,226,.62)}
+#pan54 .vow73go{margin-top:20px;display:inline-flex;align-items:center;gap:14px;min-height:46px;padding:0 24px;border-radius:999px;background:linear-gradient(100deg,#f3e3c0,#d9b67c);color:#17120a;text-decoration:none;font:400 11.5px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+/* the whole card is the way in; the close control stays above it */
+#pan54 .vow73go:after{content:"";position:absolute;inset:-400px;z-index:0}
+#pan54 .vow73go svg{width:22px;height:10px;fill:none;stroke:currentColor;stroke-width:1.1;transition:translate .15s ease}
+@media (hover:hover) and (pointer:fine){#pan54 .vow73:hover{border-color:rgba(233,207,152,.6)}#pan54 .q54t.vow73on .vow73:hover .vow73i{transform:scale(1.26)}#pan54 .vow73:hover .vow73go svg{translate:4px 0}html[dir="rtl"] #pan54 .vow73:hover .vow73go svg{translate:-4px 0}}
 #pan54 .vow73go:focus-visible,#pan54 .vow73x:focus-visible{outline:1px solid #e9cf98;outline-offset:3px}
-#pan54 .vow73x{position:absolute;top:-6px;inset-inline-end:6px;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;color:rgba(243,237,226,.7);transition:color .15s ease}
+#pan54 .vow73x{position:absolute;z-index:3;top:6px;inset-inline-end:6px;width:44px;height:44px;border:0;border-radius:50%;background:none;padding:0;cursor:pointer;color:rgba(243,237,226,.7);transition:color .15s ease}
+#pan54 .vow73x:focus-visible{outline-offset:-6px}
 #pan54 .vow73x:hover{color:#f3ede2}
 #pan54 .vow73x i,#pan54 .vow73x i::after{position:absolute;left:14px;top:21px;width:16px;height:1px;background:currentColor;transform:rotate(45deg)}
 #pan54 .vow73x i::after{content:"";left:0;top:0;transform:rotate(90deg)}
-html[data-ns] #pan54 .vow73n{letter-spacing:.34em!important;font-family:Jost,sans-serif!important}
+html[data-ns] #pan54 .vow73n{letter-spacing:.22em!important;font-family:Jost,sans-serif!important}
 html[dir="rtl"] #pan54 .vow73go svg{transform:scaleX(-1)}
-html[data-ns] #pan54 .vow73d,html[data-ns] #pan54 .vow73m,html[data-ns] #pan54 .vow73go{font-family:Heebo,Jost,sans-serif}
-html[data-ns] #pan54 .vow73mk,html[data-ns] #pan54 .vow73p,html[data-ns] #pan54 .vow73go{letter-spacing:.04em}
-@media (max-width:760px){#pan54 .vow73n{font-size:28px}#pan54 .vow73d{font-size:15px;margin-top:10px}#pan54 .vow73m{margin-top:10px}#pan54 .vow73go{margin-top:16px}#pan54 .vow73x{top:-12px;inset-inline-end:4px}}
-@media (prefers-reduced-motion:reduce){#pan54 .vow73,#pan54 .q54t>*{transition-duration:.01s!important;transform:none!important}}
+html[data-ns] #pan54 :is(.vow73d,.vow73m,.vow73p,.vow73go){font-family:Heebo,Jost,sans-serif}
+html[data-ns] #pan54 .vow73go{letter-spacing:.02em;font-size:14px}
+@media (max-width:760px){#pan54 .vow73{grid-template-columns:36% 1fr;border-radius:18px}#pan54 .vow73i{width:40%}#pan54 .vow73t{padding:20px 14px 18px 12px}#pan54 .vow73n{font-size:32px}#pan54 .vow73d{font-size:15px;margin-top:9px}#pan54 .vow73m{font-size:13px;margin-top:9px}#pan54 .vow73m span{margin-inline-start:12px}#pan54 .vow73p{font-size:13px;margin-top:5px}#pan54 .vow73go{margin-top:14px;padding:0 18px;gap:10px;letter-spacing:.14em}html[data-ns] #pan54 .vow73go{letter-spacing:0}}
+@media (prefers-reduced-motion:reduce){#pan54 .vow73,#pan54 .vow73i,#pan54 .q54t>*{transition-duration:.01s!important}#pan54 .q54t>:not(.vow73){transform:none!important}#pan54 .vow73{transform:translateY(-50%)!important}}
 `;
 
 /* the pages around the home, as test73's own: test69's collection, pieces, designer and about pages, copied with

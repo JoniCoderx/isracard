@@ -48,13 +48,31 @@ html body section#build#build#build:not(.play33) .b32r{gap:0!important;row-gap:0
 html body section#build#build#build:not(.play33) .b32acc{margin-bottom:0!important}
 html body section#build#build#build:not(.play33) .b32acc .b32i{padding-bottom:0!important}
 html body section#build#build#build:not(.play33) .b32l>.b32hint{top:auto!important;bottom:18px!important;left:calc(50% + 104px)!important;right:auto!important;transform:none!important}}`;
+/* the reply choices of the inquiry (the owner, 22 Dec 2026): no call button, two rounded choices, each with a thin mark of its own */
+const mark = (d) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'>${d}</svg>`)}")`;
+const CSS_CHAN = `html body .chan.chan .chip{border-radius:999px!important}
+html body .chan.chan .chip:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;gap:9px}
+.chan .chip:before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:var(--mk) center/contain no-repeat;mask:var(--mk) center/contain no-repeat;opacity:.85}
+.chan .chip[data-ch=WhatsApp]{--mk:${mark("<path d='M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z'/><path d='M9 8.2c-.7 3.4 3.4 7.500 6.800 6.800l.6-1.500-2-1.200-1 .9c-1.200-.5-2.200-1.500-2.700-2.700l.9-1-1.200-2z'/>")}}
+.chan .chip[data-ch=Email]{--mk:${mark("<rect x='3' y='5.500' width='18' height='13' rx='2'/><path d='M3.500 7l8.500 6.500L20.500 7'/>")}}
+/* phones: the question and both choices stay on one line, whatever the language; the marks give way first where the words need the room */
+@media(max-width:480px){html body .chan.chan:not([hidden]){display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:7px!important}
+html body .chan.chan .k{flex:0 1 auto;min-width:0!important;margin:0!important;margin-inline-end:auto!important;padding:0!important;white-space:nowrap;font-size:13.5px!important;letter-spacing:0!important;text-transform:none!important}
+html body .chan.chan .chip:not([hidden]){flex:none;padding-inline:13px!important;gap:6px;font-size:13px!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap}}
+@media(max-width:408px){html:not([lang=he]) body .chan.chan .chip:before{display:none}}
+@media(max-width:480px){html[lang=ar] body .chan.chan .chip:before{display:none}}
+@media(max-width:350px){html[lang=ar] body .chan.chan .chip[data-ch=Email]{font-size:0!important;gap:0;width:44px}html[lang=ar] body .chan.chan .chip[data-ch=Email]:before{display:block}}
+@media(max-width:389px){html body .chan.chan .k{font-size:12.5px!important}html body .chan.chan .chip:not([hidden]){padding-inline:10px!important;font-size:12.5px!important}}`;
+/* the call button leaves the page with its own markup, so no script can bring it back */
+const noCall = (x) => x.replace(/\s*<button [^>]*data-ch="Call"[^>]*>[^<]*<\/button>/g, "");
 export function sitePage(x, { lang, R, js }) {
   if (/<body[^>]*>\s*<script>location\.replace/.test(x) || !/<header/.test(x)) return x; /* a forwarding page */
   x = social73(x, lang);
+  x = noCall(x);
   x = feat73(x, lang === "he");
   x = must(x, /<script>window\.__alt69=[\s\S]*?<\/script>/, () => langHead(lang), "language script");
   x = hreflang3(x);
-  x = must(x, /<\/head>/, () => langCss(R) + heFont(R) + `<style id="x73css">${min(CSS_SOCIAL + CSS_FEAT + CSS_STAGE)}</style></head>`, "head");
+  x = must(x, /<\/head>/, () => langCss(R) + heFont(R) + `<style id="x73css">${min(CSS_SOCIAL + CSS_FEAT + CSS_STAGE + CSS_CHAN)}</style></head>`, "head");
   x = must(x, /<\/body>/, () => featJs() + `<script src="${R}test73/${js}" defer></script></body>`, "body");
   return x;
 }

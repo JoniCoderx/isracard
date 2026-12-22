@@ -1,5 +1,7 @@
 /* The language menu of test73 and guide73 (the house, 21 Dec 2026: "a bespoke, understated luxury dropdown":
    English, العربية, עברית; smoked glass, a fine border, a small champagne diamond on the language in use).
+   Since 22 Dec 2026 (the owner: the short codes, right under the button, nothing else): the menu is a narrow column with
+   the two other languages by their codes, centred on the code in the header; their full names are read to screen readers.
    - The round language button of the desktop header stays as it is; on a phone the two-letter switch becomes the code of
      the language in use with a small chevron. Both open the same menu.
    - Each language has its own address (…/, …/ar/, …/he/). Picking one opens the same page there and is remembered;
@@ -19,17 +21,15 @@ try{var s=localStorage.getItem("silavu-lang-pick");if(L.me==="en"&&(s==="he"||s=
 /* the pages' own scripts read the language from here: it is the language of the address */
 localStorage.setItem("silavu-lang",L.me)}catch(e){}})();</script>`;
 
-const DIAMOND = '<svg class="lg73d" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0c.5 3.4 2.6 5.5 6 6-3.4.5-5.5 2.6-6 6-.5-3.4-2.6-5.5-6-6 3.4-.5 5.5-2.6 6-6z"/></svg>';
 const CHEV = '<svg class="lg73c" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>';
 
 /* R: the way from the page's base to the root of the site ("" on a page with <base>, "../../" two folders down) */
 export const langCss = (R) => `<style id="lg73css">
-@font-face{font-family:"Plex Arabic Label";font-weight:400;font-display:swap;src:url(${R}fonts/plex-arabic/plex-arabic-label.woff2) format("woff2");unicode-range:u+0600-06ff}
 #langmenu{display:none!important}
-html body div#lg73{display:block!important;padding:3px!important;gap:0!important;grid-template:none!important;width:128px!important;height:auto!important;min-height:0!important;max-width:none!important;margin:0!important;border-radius:12px!important;text-align:start}
+html body div#lg73{display:block!important;padding:3px!important;gap:0!important;grid-template:none!important;width:64px!important;height:auto!important;min-height:0!important;max-width:none!important;margin:0!important;border-radius:12px!important;text-align:start}
 #lg73::before{display:none!important}
 #lg73{position:fixed;z-index:2147483000;top:0;left:0;right:auto;bottom:auto;width:184px;height:auto;min-height:0;max-height:none;margin:0;padding:6px;box-sizing:border-box;border-radius:16px;direction:ltr;
-background:rgba(24,21,18,.62);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);
+background:rgba(17,15,13,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
 border:1px solid rgba(233,211,166,.2);box-shadow:0 14px 34px rgba(0,0,0,.34);
 opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:var(--lgx,80%) 0;
 transition:opacity .22s ease-out,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s linear .22s}
@@ -39,18 +39,14 @@ transition:opacity .22s ease-out,transform .22s cubic-bezier(.2,.8,.2,1),visibil
 #lg73::before{content:"";position:absolute;top:-5px;left:var(--lgx,80%);width:9px;height:9px;margin-left:-5px;transform:rotate(45deg);
 background:rgba(24,21,18,.62);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);border-left:1px solid rgba(233,211,166,.2);border-top:1px solid rgba(233,211,166,.2);border-top-left-radius:2px}
 #lg73.up::before{top:auto;bottom:-5px;transform:rotate(225deg)}
-#lg73 a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;height:34px;margin:0;box-sizing:border-box;padding:0 10px;border-radius:9px;border:0;
-font:400 14px/1.1 "Jost","Heebo","Plex Arabic Label","IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;
+#lg73 a{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;height:44px;margin:0;box-sizing:border-box;padding:0;border-radius:9px;border:0;
+font:400 12.5px/1 "Jost",system-ui,sans-serif;letter-spacing:.14em;text-transform:none;text-decoration:none;
 color:rgba(244,239,230,.84);-webkit-tap-highlight-color:transparent;outline:0;transition:background-color .15s ease,color .15s ease}
-#lg73 a+a{margin-top:0}
-#lg73 a span{display:inline;margin:0;padding:0;font:inherit;letter-spacing:0;color:inherit}
-#lg73 a[lang="ar"]{font-size:15px}
+#lg73 a+a::before{content:"";position:absolute;top:0;left:14px;right:14px;height:1px;background:rgba(233,211,166,.14)}
+#lg73 a span{display:inline;margin:0;padding:0;padding-inline-start:.14em;font:inherit;letter-spacing:inherit;color:inherit}
 @media (hover:hover){#lg73 a:hover{background:rgba(255,255,255,.055);color:#fbf6ea}}
 #lg73 a:focus-visible{box-shadow:inset 0 0 0 1px rgba(233,211,166,.55);color:#fbf6ea}
 #lg73 a:active{background:rgba(255,255,255,.08)}
-#lg73 a[aria-checked="true"]{color:#ecd9b0;background:linear-gradient(180deg,rgba(233,211,166,.13),rgba(233,211,166,.06))}
-#lg73 .lg73d{width:9px;height:9px;flex:none;fill:#e6cf9f;opacity:0;transform:scale(.6);transition:opacity .2s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
-#lg73 a[aria-checked="true"] .lg73d{opacity:1;transform:none}
 .lg73t{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 2px;margin:0;border:0;background:none;cursor:pointer;
 font:500 12px/1 "Jost",system-ui,sans-serif;letter-spacing:.14em;color:#f4efe6;direction:ltr;-webkit-tap-highlight-color:transparent}
 .lg73t .lg73c{width:9px;height:6px;flex:none;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.8;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
@@ -59,7 +55,7 @@ font:500 12px/1 "Jost",system-ui,sans-serif;letter-spacing:.14em;color:#f4efe6;d
 .lang32>:not(.lg73t){display:none!important}
 .g-lang[data-lg73]{display:none!important}
 .lg73t.lg73g{height:34px;min-width:52px;padding:0 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:11px}
-@media (prefers-reduced-motion:reduce){#lg73,#lg73.open,.lg73t .lg73c,#lg73 .lg73d{transition:opacity .01s linear,visibility 0s!important;transform:none!important}.lg73t[aria-expanded="true"] .lg73c{transform:rotate(180deg)!important}}
+@media (prefers-reduced-motion:reduce){#lg73,#lg73.open,.lg73t .lg73c{transition:opacity .01s linear,visibility 0s!important;transform:none!important}.lg73t[aria-expanded="true"] .lg73c{transform:rotate(180deg)!important}}
 </style>`;
 
 /* the menu's own script: test73/lang73.js, the same file for every page of the site and the guide */
@@ -69,7 +65,7 @@ function code(){for(var i=0;i<LS.length;i++)if(LS[i][0]===L.me)return LS[i][2];r
 function name(){for(var i=0;i<LS.length;i++)if(LS[i][0]===L.me)return LS[i][1];return"English"}
 function trig(t){return t&&t.closest&&t.closest("#langBtn,#langBtn2,#langBtn3,.lg73t")}
 function build(){menu=D.createElement("div");menu.id="lg73";menu.setAttribute("role","menu");menu.setAttribute("aria-label","Language");
-menu.innerHTML=LS.map(function(l){var u=L.to(l[0])||"#";return'<a role="menuitemradio" href="'+u.replace(/"/g,"%22")+'" lang="'+l[0]+'" hreflang="'+l[0]+'" data-c="'+l[0]+'" aria-checked="'+(l[0]===L.me)+'" tabindex="-1"><span>'+l[1]+'</span>${DIAMOND}</a>'}).join("");
+menu.innerHTML=LS.filter(function(l){return l[0]!==L.me}).map(function(l){var u=L.to(l[0])||"#";return'<a role="menuitem" href="'+u.replace(/"/g,"%22")+'" lang="'+l[0]+'" hreflang="'+l[0]+'" data-c="'+l[0]+'" aria-label="'+l[1]+'" tabindex="-1"><span aria-hidden="true">'+l[2]+'</span></a>'}).join("");
 D.body.appendChild(menu);
 menu.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var c=a.getAttribute("data-c");if(c===L.me){e.preventDefault();close(true);return}
 try{localStorage.setItem("silavu-lang",c);localStorage.setItem("silavu-lang-pick",c)}catch(x){}carry();var u=L.to(c);if(u)a.setAttribute("href",u)});
@@ -87,13 +83,13 @@ var one=s.pattern.every(function(x){return x.cut===s.pattern[0].cut&&(x.size||"M
 if(one)click(D.getElementById("d21-cut-"+s.pattern[0].cut));else{d.pattern=s.pattern;d.preset=s.preset}
 click(D.getElementById("d21-metal-"+s.metal));click(byText("#d21-base button,#build button",new RegExp("^"+(+s.base).toFixed(1).replace(".","\\."))));
 if(s.wristSet)click(byText("#d21-wrist button",new RegExp("^"+s.wrist+"(\\D|$)")));if(s.wristExact)d.wristExact=s.wristExact;d.grad=s.grad||0;if(!one&&a.rebuild)a.rebuild()}catch(e){}})()}
-function place(){if(!cur||!menu)return;var r=cur.getBoundingClientRect(),w=menu.offsetWidth,h=menu.offsetHeight,cx=r.left+r.width/2;
-var left=Math.min(Math.max(8,cx-w+26),innerWidth-w-8),up=r.bottom+8+h>innerHeight&&r.top-8-h>0,top=up?r.top-8-h:r.bottom+6;
+function place(){if(!cur||!menu)return;var r=cur.getBoundingClientRect(),w=menu.offsetWidth,h=menu.offsetHeight,q=cur.querySelector("span"),z=q&&q.offsetWidth?q.getBoundingClientRect():r,cx=z.left+z.width/2;
+var left=Math.min(Math.max(8,cx-w/2),innerWidth-w-8),up=r.bottom+8+h>innerHeight&&r.top-8-h>0,top=up?r.top-8-h:r.bottom+6;
 menu.classList.toggle("up",up);menu.style.left=Math.round(left)+"px";menu.style.top=Math.round(top)+"px";
 menu.style.setProperty("--lgx",Math.round(Math.min(Math.max(16,cx-left),w-16))+"px")}
 function open(b,key){if(!menu)build();[].forEach.call(menu.querySelectorAll("a"),function(a){var u=L.to(a.getAttribute("data-c"));if(u)a.setAttribute("href",u)});
 cur=b;place();menu.classList.add("open");b.setAttribute("aria-expanded","true");
-if(key){var a=menu.querySelector('[aria-checked="true"]')||menu.querySelector("a");setTimeout(function(){a.focus()},30)}}
+if(key){var a=menu.querySelector("a");setTimeout(function(){a.focus()},30)}}
 function close(back){if(!menu||!cur)return;menu.classList.remove("open");cur.setAttribute("aria-expanded","false");var b=cur;cur=null;if(back)try{b.focus()}catch(e){}}
 function prep(){[].forEach.call(D.querySelectorAll(".lang32"),function(m){if(m.querySelector(".lg73t"))return;var b=D.createElement("button");b.type="button";b.className="lg73t";b.innerHTML="<span>"+code()+'</span>${CHEV}';m.appendChild(b)});
 var g=D.querySelector(".g-lang:not([data-lg73])");if(g){g.setAttribute("data-lg73","");g.setAttribute("aria-hidden","true");g.setAttribute("tabindex","-1");var gb=D.createElement("button");gb.type="button";gb.className="lg73t lg73g";gb.innerHTML="<span>"+code()+'</span>${CHEV}';g.parentNode.insertBefore(gb,g.nextSibling)}

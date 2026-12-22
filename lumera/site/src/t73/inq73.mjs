@@ -89,7 +89,6 @@ document.addEventListener("click",function(e){if(!e.target.closest)return;
 if(e.target.closest("#d21-enq")){var x=document.getElementById("cselClear");if(x)x.click();setCtx({i:"design",o:["Design yours section","המקטע עצבו בעצמכם"]});return}
 if(e.target.closest("#cselClear")){var c0=ctx();setTimeout(function(){setCtx({i:c0.i==="viewing"?"viewing":"general",o:c0.o||null})},0);return}
 var a=e.target.closest('a[href$="#concierge"]');if(!a||a.closest("#enquire"))return;
-if(a.matches(".vow73go")){setCtx({i:"piece",o:["VOW section","המקטע VOW"]});return}
 if(a.id==="pmRes"||a.id==="pmReq"){setCtx({i:a.id==="pmReq"?"viewing":"piece",o:["Home, piece window","דף הבית, חלון התכשיט"]});return}
 if(a.id==="tsend")return;
 if(/^https?:|\\//.test(a.getAttribute("href").replace(/#concierge$/,"")))return;
