@@ -137,7 +137,7 @@ const R=[
 ["promise","promise-baguette-engagement-ring","y","baguette","Baguette diamond ring","טבעת יהלום באגט"],
 ["arc","arc-diamond-ring","wyo","round","Curved diamond ring","טבעת יהלומים מעוגלת"],
 ["blush","blush-pink-sapphire-eternity-ring","o","sapphire","Pink sapphire ring","טבעת ספירים ורודים"]];
-const full=id=>["duet","vow","muse","arc"].includes(id),mac=(id,m)=>"i/"+id+"-"+(m=="o"?"r":m)+"g-"+(id=="duet"?"macro":"worn")+"-1254.webp";
+const full=id=>["duet","vow","muse","arc"].includes(id),mac=(id,m)=>"i/"+id+"-"+(m=="o"?"r":m)+"g-"+"worn"+"-1254.webp";
 const file=(id,m)=>"i/"+id+"-"+(m=="o"?"r":m)+".webp";
 const pick={},F={gold:new Set,stone:new Set};let L="en";
 try{const v=localStorage.getItem("rings-lang")||navigator.language.slice(0,2);if(v=="he")L="he"}catch(e){}
