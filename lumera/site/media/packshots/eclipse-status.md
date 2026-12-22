@@ -30,4 +30,4 @@ Processing: 2048 copy -> `rose_match.py` (gold colour to the SILLAGE rose) -> `f
 | Bracelet | front | done (Sybt3YVUb8), 16 + 1 |
 | Bracelet | top view | done (MBZwo7mDCm), 16 + 1, framed at 0.68 |
 | Bracelet | worn, dark-haired model | `eclipse-rg-bracelet-worn-3` (dtzymckXSL), jewellery untouched; about 16 small stones, they blur together at full zoom |
-| Bracelet | side | to redo: first run had 15 small stones, second run came out as a front view (saved as front) |
+| Bracelet | side | done (EbXzgfouuO), 16 + 1; faint engraving-like marks on the side of the bezel, visible only at full zoom |
