@@ -12,3 +12,12 @@ and the other colours made in the other (colour) session, so nothing was recolou
 - first tries of both are in original/rejected/ (extra diamonds on the upper curve; front stuck onto a broken circle)
 A rejected view is made again only after the owner approves that spend.
 sillage/original/ holds the untouched 2048 files (never resize or re-encode them).
+
+## Family (22 Dec 2026), rose gold, run by the owner on the Magnific website (Seedream 5 Lite, 4K), reference: the ring's macro
+Rule for every piece: 7 graduated round diamonds + 1 diagonal marquise with two prongs; the other curve plain gold.
+| piece | main | others |
+|---|---|---|
+| bangle | 34 (ksanmxo16B), 7+1 counted | macro, worn to make |
+| earrings | front (s7FVERRl8e), mirrored pair, 7+1 in each | 34, side, macro, worn to make |
+| necklace | design chosen (SybpQFZUb8), but its right end curls back like a cut ring: being remade flat | macro, worn |
+New designs: the goldsmith should confirm they can be made.
