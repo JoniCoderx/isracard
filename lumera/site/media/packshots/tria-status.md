@@ -17,7 +17,7 @@ the account, checked and saved here. Wanted per piece, as for DUET: main, macro,
 |---|---|---|---|---|---|
 | necklace | front | - | - | done | done |
 | ring | top | 34 | side | done | done |
-| bangle | 34 | - | - | MISSING | MISSING |
+| bangle | 34 | - | - | done | MISSING (the owner wants a livelier model) |
 | earrings | MISSING | - | - | MISSING | MISSING |
 Ring profile: second round of four, all true circles; the one with the cleanest bezels was kept.
 Worn ring: two of the four had two round stones instead of round + pear, rejected; the kept one is round, emerald, pear.
