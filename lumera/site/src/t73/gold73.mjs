@@ -83,8 +83,8 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 .ph{position:relative;display:block;aspect-ratio:1;background:#f5f5f5;overflow:hidden}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .28s ease;border-radius:0}
 .ph .on,.ph img.go{opacity:0}
-.nm{margin:17px 0 0;font:400 18px/1.3 Jost,Assistant,sans-serif;color:var(--ink)}
-.nm a{display:block;letter-spacing:.06em}
+.nm{margin:14px 0 -3px;font:400 18px/1.3 Jost,Assistant,sans-serif;color:var(--ink)}
+.nm a{display:block;letter-spacing:.06em;padding-block:3px}
 .ds{margin:2px 0 0;font-size:15.5px;color:var(--soft)}
 .mt{color:var(--mut);font-size:14px;margin:3px 0 0;min-height:1.5em}
 .sw{display:flex;justify-content:center;margin-top:8px;height:44px}
