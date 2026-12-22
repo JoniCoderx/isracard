@@ -182,13 +182,21 @@ function kick(){if(!raf)raf=requestAnimationFrame(check)}addEventListener("scrol
     /* inquiry integrity: the entry's intent and product are kept and sent (inq73.mjs) */
     must('</head>', inqHead() + '</head>');
     must('</body>', inqBody() + '\n</body>');
-    /* the Collections sky (the house, 22 Dec 2026: the stars under the pointer drew customers away from the collection):
-       no threads, trail or motes any more. The stars drift quietly; one near the pointer warms a little on empty sky, and
-       nothing at all answers over a card or a category. The pieces answer instead (col73.mjs) */
+    /* the Collections sky (the house, 22 Dec 2026: "in all the background around, passing over it is nice", but over the
+       collection it drew customers away). The threads live on the empty sky only, softer than the engine's own; over the
+       cards, the categories, the links and the words the pointer leaves the sky and what was drawn fades within half a second */
     must('S = []; var n = Math.round(W * H / (hover ? 1100 : 1500));', 'S = []; var n = Math.round(W * H / (hover ? 1570 : 2140));');
-    must('a = Math.min(1, s.a * tw + s.lit * .6), r = s.r * (1 + s.lit * .9);', 'a = Math.min(1, s.a * tw + s.lit * .12), r = s.r * (1 + s.lit * .2);');
-    must('if (best && (!tail ||', 'if (false && best && (!tail ||');
-    must('P.y = e.clientY - r.top; P.on = true; });\n    sec.addEventListener("pointerleave"', 'P.y = e.clientY - r.top; P.on = !(e.target.closest && e.target.closest("a,button,.c16nav")); });\n    sec.addEventListener("pointerleave"');
+    must('a = Math.min(1, s.a * tw + s.lit * .6), r = s.r * (1 + s.lit * .9);', 'a = Math.min(1, s.a * tw + s.lit * .4 * calm), r = s.r * (1 + s.lit * .6 * calm);');
+    must('g.clearRect(0, 0, W, H);\n    var R = 88,', 'g.clearRect(0, 0, W, H); calm += ((P.on ? 1 : 0) - calm) * Math.min(1, dt * (P.on ? 5 : 7)); if (!P.on && calm < .02) { chain.length = 0; M.length = 0; Hd.x = -1; Hd.a = 0; }\n    var R = 88,');
+    must('TINT = ["255,250,242"', 'calm = 0, TINT = ["255,250,242"');
+    must('g.globalAlpha = f * (pass ? .75 : .1);', 'g.globalAlpha = calm * f * (pass ? .55 : .06);');
+    must('g.globalAlpha = ff * .6;', 'g.globalAlpha = calm * ff * .45;');
+    must('(.55 * Hd.a)', '(.4 * calm * Hd.a)');
+    must('g.globalAlpha = .5 * Hd.a;', 'g.globalAlpha = .35 * calm * Hd.a;');
+    must('if (Math.random() < dt * 9) M.push', 'if (P.on && Math.random() < dt * 4) M.push');
+    must('g.globalAlpha = (1 - mo.l / mo.m) * .6;', 'g.globalAlpha = calm * (1 - mo.l / mo.m) * .45;');
+    must('P.y = e.clientY - r.top; P.on = true; });\n    sec.addEventListener("pointerleave"', 'P.y = e.clientY - r.top; P.on = !held(e); });\n    sec.addEventListener("pointerleave"');
+    must('  if (hover) {\n    sec.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; var r = sec.', '  /* the collection\'s own ground: the row of cards with its gaps, the categories, links, buttons and words */\n  function held(e) { if (e.target.closest && e.target.closest("a,button,h2,p,.c16nav")) return true;\n    var c = sec.querySelectorAll(".c14card"), a = c[0] && c[0].getBoundingClientRect(), z = c[0] && c[c.length - 1].getBoundingClientRect(), x = e.clientX, y = e.clientY;\n    return !!a && x > Math.min(a.left, z.left) - 12 && x < Math.max(a.right, z.right) + 12 && y > a.top - 12 && y < a.bottom + 12; }\n  if (hover) {\n    sec.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; var r = sec.');
     h = col73(h, he);
     h = menu73(h, he);
     return h; };
