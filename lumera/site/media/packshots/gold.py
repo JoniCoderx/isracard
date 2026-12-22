@@ -51,6 +51,9 @@ a=box(box(keep.astype(np.float32),1),V.get("feather",1))
 if soft.any():  # out-of-focus metal: a wide soft edge, led by how far it stands from the background
     f=box(box(box(soft,14),14),14);g=np.clip((box(box(d,9),9)-3)/13,0,1);c0=np.clip((f-.8)/.18,0,1);a=np.maximum(a,np.maximum(np.clip(f*1.25,0,1)*g,c0)*(1-box(np.maximum(metal,stone),2)))
 L=im@np.array([.299,.587,.114],np.float32)/255*V.get("gain",1)
+if V.get("white"):  # white gold that took the skin's warmth is brought back to white
+    w=(im*(1-a[...,None])+(L*255)[...,None]*np.array([1.012,1,.982])*a[...,None]).clip(0,255)
+    subprocess.run(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{N}x{N}","-i","-",f"{out}/{piece}-wg-{view}.png"],input=(w+.5).clip(0,255).astype(np.uint8).tobytes(),check=True)
 # fine jewellery photographs gold bright: the body of the metal sits near white and only the reflections go deep.
 # LIFT opens the white photo's mid tones to that level; then each brightness has its own gold, light and peach (never
 # copper) for rose, light champagne for yellow. Black stays black.

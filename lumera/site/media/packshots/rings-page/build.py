@@ -138,7 +138,7 @@ const R=[
 ["promise","promise-baguette-engagement-ring","y","baguette","Baguette diamond ring","טבעת יהלום באגט"],
 ["arc","arc-diamond-ring","w","round","Curved diamond ring","טבעת יהלומים מעוגלת"],
 ["blush","blush-pink-sapphire-eternity-ring","o","sapphire","Pink sapphire ring","טבעת ספירים ורודים"]];
-const full=id=>id=="duet"||id=="vow",mac=(id,m)=>"i/"+id+"-"+(m=="o"?"r":m)+"g-macro-1254.webp";
+const full=id=>id=="duet"||id=="vow",mac=(id,m)=>"i/"+id+"-"+(m=="o"?"r":m)+"g-"+(id=="vow"?"worn":"macro")+"-1254.webp";
 const file=(id,m)=>"i/"+id+"-"+(m=="o"?"r":m)+".webp";
 const pick={},F={gold:new Set,stone:new Set};let L="en";
 try{const v=localStorage.getItem("rings-lang")||navigator.language.slice(0,2);if(v=="he")L="he"}catch(e){}
@@ -231,5 +231,6 @@ addEventListener("load",()=>setTimeout(()=>["w","y","r"].forEach(g=>g!=G&&V.forE
 }</script></body></html>'''
 open('rings/page/duet.html','w').write(duet)
 vow=duet.replace('DUET','VOW').replace('i/duet-','i/vow-').replace('Two pear diamonds, tip to tip','Oval diamond engagement ring').replace('Two pear-shaped diamonds','One oval diamond').replace('שני יהלומי טיפה, קצה מול קצה','טבעת אירוסין עם יהלום אובל').replace('sv:"שני יהלומי טיפה"','sv:"יהלום אובל אחד"')
-assert 'pear' not in vow and 'טיפה' not in vow
+vow=vow.replace('V=["34","top"','V=["34","worn","top"').replace('v:["three-quarter view",','v:["three-quarter view","worn on the hand",').replace('v:["שלושה רבעים",','v:["שלושה רבעים","ענודה על היד",')
+assert vow.count('"worn"')==1 and 'pear' not in vow and 'טיפה' not in vow
 open('rings/page/vow.html','w').write(vow)
