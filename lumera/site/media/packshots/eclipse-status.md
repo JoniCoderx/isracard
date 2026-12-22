@@ -27,6 +27,7 @@ Processing: 2048 copy -> `rose_match.py` (gold colour to the SILLAGE rose) -> `f
 | Bracelet | three-quarter | done (ksaVFD716B), 16 + 1, framed at 0.68 like the necklace |
 | Bracelet | worn, light background | done (nV4rAZCYQD, the owner's choice), untouched jewellery; about 15 small stones visible at full zoom, design is 16 |
 | Bracelet | worn, second option | `eclipse-rg-bracelet-worn-2` (YM9xZGCWeC), about 15 small stones visible at full zoom |
+| Bracelet | front | done (Sybt3YVUb8), 16 + 1 |
 | Bracelet | top view | done (MBZwo7mDCm), 16 + 1, framed at 0.68 |
 | Bracelet | worn, dark-haired model | `eclipse-rg-bracelet-worn-3` (dtzymckXSL), jewellery untouched; about 16 small stones, they blur together at full zoom |
-| Bracelet | side | to redo: the first run showed 15 small stones instead of 16 |
+| Bracelet | side | to redo: first run had 15 small stones, second run came out as a front view (saved as front) |
