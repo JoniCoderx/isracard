@@ -61,8 +61,8 @@ const OTHERS = [
 ];
 /* the DUET family beside its ring (rings73.mjs says what is known of each) */
 OTHERS.push(
-  { id: "dbangle", slug: "duet-diamond-bracelet", name: "DUET", stone: "pear", cat: "bracelets", kind: L("Rigid bracelet, two pear diamonds", "צמיד קשיח, שני יהלומי טיפה"), views: ["34", "worn", "macro"], wide: 0,
-    vw: { worn: L("worn on the wrist", "ענוד על פרק היד") }, desc: L("A slender rigid bracelet, open at the front. Two pear-shaped diamonds face each other across the opening.", "צמיד קשיח ודק, פתוח בחזיתו. שני יהלומים בצורת טיפה פונים זה אל זה משני צדי הפתח.") },
+  { id: "dbangle", slug: "duet-diamond-bracelet", name: "DUET", stone: "pear", cat: "bracelets", kind: L("Rigid bracelet, two pear diamonds", "צמיד קשיח, שני יהלומי טיפה"), views: ["34", "worn", "stand", "macro", "side"], wide: 0,
+    vw: { worn: L("worn on the wrist", "ענוד על פרק היד"), stand: L("standing", "עומד") }, desc: L("A slender rigid bracelet, open at the front. Two pear-shaped diamonds face each other across the opening.", "צמיד קשיח ודק, פתוח בחזיתו. שני יהלומים בצורת טיפה פונים זה אל זה משני צדי הפתח.") },
   { id: "dneck", slug: "duet-diamond-necklace", name: "DUET", stone: "pear", cat: "necklaces", kind: L("Two pear diamonds on a chain", "שני יהלומי טיפה על שרשרת"), views: ["front", "worn", "angle", "macro", "full", "close"],
     vw: { front: L("front view", "מבט מלפנים"), worn: L("worn at the collarbone", "ענודה על עצם הבריח"), angle: L("from an angle", "מזווית"), full: L("full length", "במלואה"), close: L("worn, close up", "ענודה, מקרוב") }, desc: L("Two pear-shaped diamonds meet tip to tip at the center of a fine chain.", "שני יהלומים בצורת טיפה נפגשים קצה אל קצה במרכזה של שרשרת עדינה.") },
   { id: "dear", slug: "duet-diamond-earrings", name: "DUET", stone: "pear", cat: "earrings", kind: L("Pear diamond studs", "עגילי יהלומי טיפה"), views: ["front", "worn", "34", "macro", "side"], wide: 0,
@@ -232,7 +232,7 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 #ppcta .btn.solid{grid-column:1/-1;background:var(--btn)!important;color:var(--btnt)!important;border:1px solid var(--btn)!important}
 .pp69alt{margin:0 0 10px!important;order:2;grid-column:1/-1;max-width:none!important}
 .pp69alt a,#ppcta .sh69b{background:none!important;color:var(--ink)!important;border:1px solid var(--ink)!important}#ppcta:not(:has(.rs73)) .sh69,#ppcta:not(:has(.rs73)) .sh69b{width:100%!important;max-width:none!important;flex:1 1 100%!important}
-#ppcta .sh69{order:4;position:relative;margin:0}
+#ppcta .sh69{order:4;position:relative;margin:0}#ppcta:not(:has(.rs73)) .sh69{grid-column:1/-1}
 #ppcta .sh69b{border-color:var(--line)!important;min-height:46px!important;font-size:15px!important}
 #ppcta .sh69b svg{width:18px;height:18px}
 #ppcta .rs73{order:3;color:var(--ink)!important;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;border:0!important;font-size:15px!important;letter-spacing:0!important;padding:11px 0!important;margin:0!important;justify-self:start}

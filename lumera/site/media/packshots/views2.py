@@ -3,7 +3,7 @@ public/p73/g. usage: python views2.py <work dir> <public/p73/g>"""
 import sys,cv2,subprocess,os,numpy as np,concurrent.futures as F
 W,OUT=sys.argv[1:3];H=os.path.dirname(os.path.abspath(__file__));os.makedirs(W,exist_ok=True)
 # id, view: file, how it is coloured, crop in 620ths of the photograph (x,y,size) or how much of the frame the piece fills
-J=[("tbangle","stand","tria-bracelet-stand","rose",.74),("tbangle","side","tria-bracelet-side","rose",.66),("tneck","angle","tria-necklace-angle","rose",(40,60,560)),("tneck","flat","tria-necklace-flat","rose",(105,90,430)),
+J=[("tbangle","stand","tria-bracelet-stand","rose",.74),("tbangle","side","tria-bracelet-side","rose",.66),("dbangle","stand","duet-bracelet-stand","rose",.74),("dbangle","side","duet-bracelet-side","rose",.66),("tneck","angle","tria-necklace-angle","rose",(40,60,560)),("tneck","flat","tria-necklace-flat","rose",(105,90,430)),
 ("tneck","close","tria-necklace-close","skin",(115,135,440)),("dneck","angle","duet-necklace-angle","white",(0,0,620)),("dneck","full","duet-necklace-full","white",(95,165,430)),("dneck","close","duet-necklace-close","white",(90,150,430)),
 ("dear","34","duet-earrings-34","white",(38,48,540)),("dear","side","duet-earrings-side","white",(50,40,540)),("dear","worn","duet-earrings-close","white",(95,190,360))]
 def flat(im,how):   # the soft mask is worked out small (it is soft), the picture itself is touched only on the paper
@@ -13,6 +13,7 @@ def flat(im,how):   # the soft mask is worked out small (it is soft), the pictur
 def job(j):
     p,v,f,how,c=j;im=cv2.imread(f"{H}/originals2/{f}.jpg").astype(np.float32);N=2048
     if how=="rose":im,d=flat(im,how)
+    if f=="duet-bracelet-stand":h=im.shape[0];im=246+(im-246)*(1-np.clip((np.arange(h)/h-.86)/.13,0,1)**1.3)[:,None,None]   # its shadow ran out of the photograph
     if isinstance(c,tuple):
         q=im.shape[0]/620;x,y,s=c;o=cv2.resize(im[round(y*q):round((y+s)*q),round(x*q):round((x+s)*q)],(N,N),interpolation=cv2.INTER_AREA)
     else:
