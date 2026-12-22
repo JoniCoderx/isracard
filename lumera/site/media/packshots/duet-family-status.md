@@ -16,6 +16,6 @@ not part of the set; its files stay as an unused option. Next: second angle, mac
 runs them free of charge on the Magnific website with the approved main photo as reference; they are checked here (two
 diamonds per motif, claws, gap or join as in the main photo) before they are saved.
 
-Worn photos done for earrings, necklace and bangle (Magnific, Seedream 5 Flash at 2k, 35 credits each, main photo as the only
+Worn photos (use the -whitebg files) done for earrings, necklace and bangle (Magnific, Seedream 5 Flash at 2k, 35 credits each, main photo as the only
 reference): two diamonds, claws, join and gap as in the main photos. The earring lies level and its front stone reaches past
 the lobe; the owner may prefer it smaller or upright. Still to make: macro and second angle for the three.
