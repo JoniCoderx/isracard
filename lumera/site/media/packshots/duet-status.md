@@ -3,9 +3,10 @@ White gold:
 - 3/4 upright: done, 8d08c13216d84ad69e312bbd492410ee, framed in duet/duet-wg-34-*
 - top view: done, passes the recipe check, 48632860879a46ad80e43c222204bc7a, framed in duet/duet-wg-top-*
 - worn on model: REJECTED, ec24700fd879449ebb3431caacc93802. The left diamond floats on the finger, joined to
-  nothing, and the pears point along the finger instead of around it. Needs the owner's approval to run again.
-- macro: never ran, never charged. New quote 7267b865-6776-4488-82ce-7e16a30a8ace ($0.0768), waiting for approval
-- side profile: never ran, never charged. New quote 926455c6-b8c8-44cb-8767-b7a65f3fc33b ($0.0768), waiting for approval
+  nothing, and the pears point along the finger instead of around it. New quote
+  efd484a2-7c25-4a3c-83ae-42813ee9c6a7 ($0.0768), waiting for the owner's approval.
+- macro: done, passes the recipe check, 8665cf8a78bf4d47a2485fb1057fe879, in duet/duet-wg-macro-* (macro.py, not frame.py)
+- side profile: done, passes the recipe check, d5052488ecd24fcf9291277bf80899f1, framed in duet/duet-wg-side-*
 
 Rose / yellow: not started. Each is made from an approved white-gold image (packshot-recipe.md, section 4).
 Check atlas_list_predictions before running anything. Nothing goes on the site until the owner says so.
@@ -22,3 +23,6 @@ Macro (images: 04, 01, macro ref):
 
 Side (images: 01, 04, side ref):
 > Images 1 and 2 are the product, the only ring allowed in the picture: an open toi-et-moi ring in polished 18K white gold, a very thin round wire band, open at the front, each open end holding one pear-shaped diamond in a three-claw setting, the two pears facing each other tip to tip with a small gap. Keep every stone, claw and the band width exactly identical. Image 3 is only the camera reference, do not copy its ring. Photograph: luxury catalogue packshot, square. The ring stands upright and is seen in pure side profile: the thin band appears as a clean circle, the diamonds at the top seen from the side so their height and claws read clearly. The ring is small in the frame, centred, with generous empty space. Seamless flat light grey background (#f2f2f2), soft even studio light, crisp reflections on the white gold, a soft short shadow beneath. Photorealistic, ultra sharp, no text, no props.
+
+Worn, corrected (images: 01, 02 which is the correct worn photo, worn ref):
+> Image 1 is the product, the only ring allowed in the picture: an open toi-et-moi ring in polished 18K white gold, a very thin round wire band whose two open ends each hold one pear-shaped diamond in a three-claw setting. Image 2 shows exactly how this ring sits on a finger: copy that construction and scale. The two diamonds lie side by side ACROSS the finger, in line with the band, tip to tip with a small gap, slightly offset. The rounded end of each diamond is joined directly to its own end of the band, and the band continues from there around the finger on both sides. No diamond floats, no diamond points along the length of the finger, and no band passes behind or between the diamonds. Each diamond is about 6 mm long. Image 3 is only the mood and pose reference, do not copy its ring. Photograph: a luxury fine-jewellery campaign image, square. A graceful adult woman seen from behind and slightly to the side, long glossy dark hair, wearing a simple black top; one elegant hand raised, fingers gently gathering her hair at the nape of her neck, the back of the hand facing the camera, the ring on her ring finger with both diamonds clearly visible and in sharp focus. Face not visible. Natural, flawless but real skin with fine texture, slim refined fingers, short almond nails with a sheer nude manicure, anatomically perfect hand with exactly five fingers. Clean seamless light grey studio backdrop, soft diffused key light from the upper left, gentle fill, subtle sparkle in the diamonds, 100mm lens, shallow depth of field with the ring as the sharpest point. Photorealistic, high-end, no text, no other jewellery.
