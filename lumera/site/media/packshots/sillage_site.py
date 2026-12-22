@@ -8,14 +8,15 @@ V=[("sillage","34",0),("sillage","top",.56),("sillage","side",.5),("sillage","ma
 ("lneck","front",0),("lneck","macro",None),("lneck","worn",(224,60,1600)),("lear","front",0),("lear","34",.64),("lear","side",.64),("lear","macro",None),("lear","worn",(430,180,1400))]
 def job(j):
     p,v,f=j
-    if v!="worn":r=f"{H}/sillage/{SRC[p]}-rg-{v}-2048.jpg"
+    if v!="worn":   # from the untouched original: the earlier clean copies had lost the rose at the ends of the bangle
+        o=next(q for x in("jpg","png") if os.path.exists(q:=f"{H}/sillage/original/{SRC[p]}-rg-{v}.{x}"));subprocess.run([sys.executable,H+"/paper.py",o,W,p,v]+(["1"] if v=="macro" else []),check=True)
     else:
         if p=="sillage":a=cv2.imread(H+"/originals2/sillage-ring-worn.jpg")[0:3277,410:3687];a=cv2.resize(a,(N,N),interpolation=cv2.INTER_AREA)
         else:a=cv2.imread(f"{H}/sillage/{SRC[p]}-rg-worn-lightbg-2048.png")[...,:3]
         for x0,y0,x1,y1 in dict(lbangle=[(740,1130,770,1155)],lneck=[(1035,1290,1070,1310)]).get(p,[]):   # a green speck on the metal
             c=a[y0:y1,x0:x1].astype(np.float32);c[...,1]=np.minimum(c[...,1],c[...,2]*.72+c[...,0]*.28);a[y0:y1,x0:x1]=c.astype(np.uint8)
         r=f"{W}/in-{p}.png";cv2.imwrite(r,a)
-    subprocess.run([sys.executable,H+"/rose2.py",r,W,p,v,H+"/masks_sillage.py"],check=True)
+    if v=="worn":subprocess.run([sys.executable,H+"/rose2.py",r,W,p,v,H+"/masks_sillage.py"],check=True)
     if f==0:return
     I={m:cv2.imread(f"{W}/{p}-{m}-{v}.png").astype(np.float32) for m in("wg","yg","rg")}
     if isinstance(f,float):

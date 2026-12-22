@@ -18,7 +18,7 @@ T["moment","full"]=("w",.8,.49,1,1.12,.10);T["dbangle","34"]=("w",.8,.49,1,1,0);
 T["aura","pair"]=("w",.74,.49,0,1.15,.15);T["dear","front"]=("w",.8,.49,1,1,0);T["tear","front"]=("h",.56,.49,1,1,0)
 T["soul","detail"]=("pend",.30,.61,1,1.4,.14);T["dneck","front"]=("pend",.30,.61,1,1,0);T["tneck","front"]=("pend",.385,.61,1,1,0)
 T["lbangle","34"]=("w",.8,.49,1,1,0);T["lear","front"]=("h",.56,.49,1,1,0);T["lneck","front"]=("pend",.385,.61,1,1,0)
-PEND=dict(lneck=(636,1190,1424,1381),soul=(742,1000,1306,1602),dneck=(722,1091,1306,1347),tneck=(685,1189,1386,1328))
+PEND=dict(lneck=(634,1184,1424,1380),soul=(742,1000,1306,1602),dneck=(722,1091,1306,1347),tneck=(685,1189,1386,1328))
 def body(p,v):
     y,w=src(p,"yg",v),src(p,"wg",v);d=G(np.abs(y-w).max(2),1);m=(d>7).astype(np.uint8);n,l,st,_=cv2.connectedComponentsWithStats(m);m=((st[:,4]>250)[l]&(l>0)).astype(np.uint8);return m,w
 def relay(im,paths):
@@ -67,6 +67,11 @@ def job(j):
         if s:
             if p=="soul":g_=G(Z*(1-K),2)[...,None];im=im*(1-g_)+np.minimum(np.maximum(im.max(2,keepdims=True),232),246)*g_   # no gold haze round the knot
             im=im*(1-(sh*(1-ob))[...,None])
+        if p=="soul" and c!="wg":   # the knot: gold where the matte says metal, the diamonds stay white
+            from tones import LV,TONES
+            mt=cv2.imread(H+"/mattes/soul-detail-metal.png").max(2).astype(np.float32)/255;t=keep.mean(2);mt=(np.clip(mt*1.7,0,1)*np.clip((G(mt,4)-.27)/.2,0,1)*G(K,1))[...,None];tn=np.stack([np.interp(t,LV,[q[i] for q in TONES[c]]) for i in(2,1,0)],-1)
+            new=keep*(1-mt)+tn*mt;zk=G(cv2.erode(Z,EL(9)),4)[...,None]*G(cv2.dilate(K,EL(3)),1)[...,None];im=im*(1-zk)+new*zk
+        if c=="wg":keep=im.copy()
         o=cv2.warpAffine(im,M,(N,N),flags=cv2.INTER_CUBIC,borderValue=(246,)*3) if q>=1 else cv2.warpAffine(G(im,.35/q),M,(N,N),flags=cv2.INTER_CUBIC,borderValue=(246,)*3)
         o=o.clip(0,255);cv2.imwrite(f"{S}/mains/{p}-{c}-{v}.png",o.astype(np.uint8))
         for z in (640,900,1254):
