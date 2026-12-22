@@ -18,13 +18,13 @@ const GOLD = [["w", L("White gold", "זהב לבן"), L("18K white gold", "זה�
 const VIEW = { "34": L("three-quarter view", "מבט שלושה רבעים"), worn: L("worn on the hand", "ענודה על היד"), top: L("from above", "מבט מלמעלה"), macro: L("close up", "מקרוב"), side: L("side view", "מבט מהצד"), signed: L("the SILAVU engraving inside the band", "חריטת SILAVU בתוך הטבעת") };
 const V5 = ["34", "worn", "top", "macro", "side"];
 /* was: the gold of the photographs the ring had until now (the catalogue's card still shows it, so its link opens on it) */
-export const GOLD_RINGS = [
+export const GOLD_RINGS = [   /* ICON first: it is the house's symbol (22 Dec 2026) */
+  { id: "icon", sel: "ring", slug: "icon-diamond-ring", name: "ICON", stone: "round", was: "w", kind: L("Diamond knot ring", "טבעת הקשר ביהלומים"), views: [...V5, "signed"], film: ["v/icon-film.mp4", "img/icon-film-poster.jpg", "w", "v/icon-film-720.mp4"],
+    desc: L("A sculptural 18K gold ring with the SILAVU signature set in pavé diamonds.", "טבעת פיסולית מזהב 18K, עם חתימת SILAVU משובצת ביהלומי פאווה.") },
   { id: "vow", slug: "vow-oval-diamond-ring", name: "VOW", stone: "oval", was: "y", kind: L("Oval diamond ring", "טבעת יהלום אובלי"), film: ["p73/vow/loop.mp4", "p73/vow/05-1254.webp", "y"],
     desc: L("An oval diamond solitaire.", "טבעת סוליטר עם יהלום אובלי.") },
   { id: "duet", slug: "duet-pear-diamond-ring", name: "DUET", stone: "pear", was: "w", kind: L("Two pear diamonds", "שני יהלומי טיפה"), film: ["p73/duet/loop.mp4", "p73/duet/05-1254.webp", "w"],
     desc: L("Two pear-shaped diamonds face each other on a slender band. Their tips almost meet, one just above the other.", "שני יהלומים בצורת טיפה פונים זה אל זה על חישוק דק. קצותיהם כמעט נוגעים, האחד מעט מעל השני.") },
-  { id: "icon", sel: "ring", slug: "icon-diamond-ring", name: "ICON", stone: "round", was: "w", kind: L("Diamond knot ring", "טבעת הקשר ביהלומים"), views: [...V5, "signed"], film: ["v/icon-film.mp4", "img/icon-film-poster.jpg", "w", "v/icon-film-720.mp4"],
-    desc: L("A sculptural 18K gold ring with the SILAVU signature set in pavé diamonds.", "טבעת פיסולית מזהב 18K, עם חתימת SILAVU משובצת ביהלומי פאווה.") },
   { id: "muse", slug: "muse-marquise-diamond-ring", name: "MUSE", stone: "marquise", was: "r", kind: L("Marquise diamond ring", "טבעת יהלום מרקיזה"), film: ["p73/muse/loop.mp4", "p73/muse/05-1254.webp", "r"],
     desc: L("A marquise diamond sits at a gentle angle on a slender band. Two round diamonds on each side taper in size toward the band.", "יהלום מרקיזה משובץ באלכסון עדין על חישוק דק. מכל צד משובצים שני יהלומים עגולים, כשהקטן מביניהם בקצה.") },
   { id: "promise", slug: "promise-baguette-engagement-ring", name: "PROMISE", stone: "baguette", was: "y", kind: L("Baguette diamond ring", "טבעת יהלום בגט"),
@@ -194,6 +194,62 @@ h3{font:500 16px/1.4 Jost,Assistant,sans-serif;letter-spacing:0;text-transform:n
 @media(max-width:760px){.pn{inset-block:auto 0;width:100%;max-height:88%;transform:translateY(102%);border-radius:16px 16px 0 0;padding-top:14px}&:dir(rtl) .pn{transform:translateY(102%)}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 `;
+/* ── the house's own look (measured on the site's product and catalogue pages, 22 Dec 2026): light capitals with wide
+   tracking for headings and names, small tracked capitals for labels and buttons, 13 px buttons, 18 px pictures.
+   Hebrew and Arabic keep their letters together, as everywhere on the site. */
+const HOUSE = `
+&{--t1:.16em;--t2:.2em;--t3:.24em;--tb:.124em;--em:#86703f;font-weight:300}
+&:lang(he),&:lang(ar){--t1:.01em;--t2:.01em;--t3:.01em;--tb:.01em}
+h1{font-weight:300;font-size:clamp(28px,3vw,44px);line-height:1.12;letter-spacing:var(--t1);text-transform:uppercase}
+h1 em{font-style:normal;color:var(--em)}
+.cr{font-size:11px;letter-spacing:var(--t3);text-transform:uppercase;gap:4px 10px;align-items:center}
+.cr i{width:auto;background:none;margin:0;font-style:normal}.cr i:before{content:"/"}
+.cr b{color:var(--mut)}
+.in{padding-block:58px 44px;text-align:center}
+.in .cr{margin:0 0 18px;justify-content:center}
+.in h1{font-size:clamp(28px,3.8vw,54px);margin:0 0 16px}
+.in p{font-size:16px;line-height:1.65;margin-inline:auto;max-width:52ch;text-wrap:balance}
+.fb,.th,.ct{font-size:12px;letter-spacing:var(--t2);text-transform:uppercase;font-weight:400}
+.th .ic{width:18px;height:18px}
+.ph,.ed{border-radius:18px}
+.nm{font-size:17px;font-weight:400;text-transform:uppercase}.nm a{letter-spacing:var(--t3);margin-inline-end:calc(var(--t3)*-1)}
+.ds{font-size:14.5px;font-weight:300}.mt{font-size:13px;font-weight:300}
+.pr{font-size:11px;letter-spacing:var(--t2);text-transform:uppercase;color:var(--mut);font-weight:400;margin-top:4px}
+.ed h2{font-weight:300;font-size:clamp(22px,2.4vw,34px);letter-spacing:var(--t1);text-transform:uppercase}
+.bt{border-radius:13px;font-size:12px;font-weight:500;letter-spacing:var(--tb);text-transform:uppercase;line-height:1.3}
+.mk .ph span{font-weight:300;letter-spacing:0}
+.mk .nm{letter-spacing:var(--t1);font-size:15px}
+.sl{border-radius:18px}.sl button{border-radius:inherit}
+.sl.film span{font-size:11px;letter-spacing:var(--t2);text-transform:uppercase}
+.nf h1{margin:10px 0 0;letter-spacing:var(--t1);font-size:clamp(28px,2.7vw,40px)}
+.d1{font-size:11.5px;letter-spacing:var(--t3);text-transform:uppercase;color:var(--mut);font-weight:400;margin-top:20px}
+.d2{font-size:17px;line-height:1.7}
+.gd p{font-size:14.5px}.gd p b,.sp dt{font-size:11px;letter-spacing:var(--t2);text-transform:uppercase;font-weight:400;color:var(--mut)}
+.g3 button{border-radius:13px;font-size:14px}
+.sp div{align-items:baseline}.sp dd{font-size:15px;font-weight:300}
+#ppcta .btn,.pp69alt a{font-size:12px!important;font-weight:500!important;letter-spacing:var(--tb)!important;text-transform:uppercase!important;border-radius:13px!important;min-height:50px!important}
+#ppcta .sh69b{font-size:11.5px!important}
+#ppcta .rs73{font-size:14.5px!important}
+.ppnote{font-size:13px!important}
+.st p{font-weight:300;font-size:clamp(20px,2vw,28px);line-height:1.6;max-width:44ch;text-wrap:pretty}
+.mo h2{font-size:12px;font-weight:400;letter-spacing:calc(var(--t3)*1.8);text-transform:uppercase;text-align:center;margin-bottom:32px}
+.mo .nm{font-size:14.5px}.mo .ds{font-size:13.5px}
+.mb a,.mb button{font-size:10.5px;letter-spacing:calc(var(--tb)*.5);text-transform:uppercase}
+&:lang(he) .cr,&:lang(ar) .cr{font-size:13px}&:lang(he) .fb,&:lang(ar) .fb,&:lang(he) .th,&:lang(ar) .th,&:lang(he) .ct,&:lang(ar) .ct,&:lang(he) .d1,&:lang(ar) .d1{font-size:14px}
+&:lang(he) .bt,&:lang(ar) .bt{font-size:14px}&:lang(he) .pr,&:lang(ar) .pr,&:lang(he) .sp dt,&:lang(ar) .sp dt,&:lang(he) .gd p b,&:lang(ar) .gd p b,&:lang(he) .sl.film span,&:lang(ar) .sl.film span{font-size:13px}
+&:lang(he) .mo h2,&:lang(ar) .mo h2{font-size:17px}&:lang(he) .mb a,&:lang(ar) .mb a,&:lang(he) .mb button,&:lang(ar) .mb button{font-size:12.5px}
+&:lang(he) #ppcta .btn,&:lang(ar) #ppcta .btn,&:lang(he) .pp69alt a,&:lang(ar) .pp69alt a{font-size:14.5px!important}
+@media(max-width:860px){.sl{border-radius:0}.nf h1{font-size:29px}.d1{margin-top:14px}}
+@media(max-width:760px){.in{padding-block:36px 30px}.in h1{font-size:28px}.in p{font-size:15px}.ph{border-radius:14px}.nm{font-size:15px}.nm a{letter-spacing:calc(var(--t3)*.8)}.ds{font-size:13.5px}.fb,.th,.ct{letter-spacing:calc(var(--t2)*.7);font-size:11px}.be{gap:14px}}
+`;
+const SHEETH = `
+&{--t2:.2em;--tb:.124em}&:lang(he),&:lang(ar){--t2:.01em;--tb:.01em}
+.hh>span{font-size:18px;font-weight:300;letter-spacing:var(--t2);text-transform:uppercase}
+h3{font-size:12px;font-weight:400;letter-spacing:var(--t2);text-transform:uppercase;color:var(--mut)}
+.op1{font-weight:300}
+.ff button{font-size:12px;font-weight:500;letter-spacing:var(--tb);text-transform:uppercase;border-radius:13px}
+&:lang(he) h3,&:lang(ar) h3,&:lang(he) .ff button,&:lang(ar) .ff button{font-size:14px}
+`;
 /* a small nester: every selector is put under the root (& is the root itself) */
 function scope(css, root) {
   let out = "", i = 0;
@@ -202,9 +258,9 @@ function scope(css, root) {
   while ((m = re.exec(css))) { out += block(css.slice(i, m.index)); let d = 1, j = re.lastIndex; while (d) { const c = css[j++]; if (c === "{") d++; else if (c === "}") d--; } out += m[0] + block(css.slice(re.lastIndex, j - 1)) + "}"; i = re.lastIndex = j; }
   return (out + block(css.slice(i))).replace(/\n+/g, "");
 }
-const PAGE_CSS = scope(CSS, "html body .rg") + scope(SHEET, "html body .rgs")
+const PAGE_CSS = scope(CSS + HOUSE, "html body .rg") + scope(SHEET + SHEETH, "html body .rgs")
   + "html body.rgp{background:#fff}html body.rgp:before,html body.rgp:after{display:none}"
-  + "html[data-rg=dark] body.rgp{background:#000}html[data-rg=dark] body .rg{--bg:#000;--ink:#f3eee4;--soft:#d9d2c5;--mut:#a59e92;--line:#2b2825;--btn:#f6f1e7;--btnt:#0d0c0b;--ring:#f3eee4}html[data-rg=dark] body .rgs{--bg:#0d0c0b;--ink:#f3eee4;--mut:#a59e92;--line:#2b2825;--btn:#f6f1e7;--btnt:#0d0c0b}"
+  + "html[data-rg=dark] body.rgp{background:#000}html[data-rg=dark] body .rg{--bg:#000;--ink:#f3eee4;--soft:#d9d2c5;--mut:#a59e92;--line:#2b2825;--btn:#f6f1e7;--btnt:#0d0c0b;--ring:#f3eee4;--em:#e6e0d2}html[data-rg=dark] body .rgs{--bg:#0d0c0b;--ink:#f3eee4;--mut:#a59e92;--line:#2b2825;--btn:#f6f1e7;--btnt:#0d0c0b}"
   + "html[data-rg=dark] body .rg .th .tb{display:none}html[data-rg=dark] body .rg .th .tw{display:inline}html[data-rg=dark] body .rg .mk .ph{background:#12100e}"
   + GOLD.map(([g]) => `html body .rg .c[data-g=${g}] [data-is=${g}],html body .rg[data-g=${g}] .nf [data-is=${g}]{display:inline}`).join("")
   /* the site's own header is transparent over dark pictures: on these pages it is solid */
@@ -276,6 +332,8 @@ function card(r, i, he, up, small) {
   return `<li class="c" data-id="${r.id}" data-stone="${r.stone}" data-g="w" data-p="${up}p73/g/${r.id}-"><a class="ph" href="${url}" tabindex="-1" aria-hidden="true"><img class="a" ${set(r.id, "w", "34")} sizes="${sz}" alt="" width="1254" height="1254"${i > 1 || small ? ' loading="lazy"' : ""} decoding="async"><img class="on ok" ${set(r.id, "w", "worn")} sizes="${sz}" alt="" width="1254" height="1254" loading="lazy" decoding="async"></a><h${small ? 3 : 2} class="nm"><a href="${url}">${r.name}</a></h${small ? 3 : 2}>${s(r.kind, "p", "ds")}`
     + (small ? "</li>" : `<p class="mt">${golds()}</p><div class="sw" role="group" ${a(W.gold)}>${GOLD.map(([g, n]) => `<button type="button" data-m="${g}" aria-pressed="${g === "w"}" ${a(nm(n))}><i class="${g}"></i></button>`).join("")}</div>${s(W.por, "p", "pr")}</li>`);
 }
+/* a heading in the site's own way: a word of it in <em> (data-en carries the tag, as elsewhere on the site) */
+const hd = (o, he, attrs) => `<h1${attrs} data-en="${o.en.replace(/</g, "&lt;")}" data-he="${o.he.replace(/</g, "&lt;")}">${he ? o.he : o.en}</h1>`;
 const upOf = (x) => { const u = (x.match(/<link rel="icon" href="((?:\.\.\/)+)favicon/) || [])[1]; if (!u) throw new Error("test73 gold: page depth"); return u; };
 function head(x, { title, d, img, alt, ld }) {
   x = must(x, /<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`, "title");
@@ -301,7 +359,7 @@ function listPage(x, he) {
   cards.splice(2, 0, `<li class="ed"><img src="${up}p73/g/hero-900.webp" srcset="${up}p73/g/hero-900.webp 900w, ${up}p73/g/hero-1254.webp 1254w" sizes="(min-width: 1101px) 45vw, 100vw" alt="" width="1254" height="1254" loading="lazy" decoding="async"><div>${s(W.muse, "h2")}<a class="bt" href="${site}jewellery/muse-marquise-diamond-ring/#rose" ${de(W.disc)}>${esc(t(W.disc))}</a></div></li>`);
   cards.push(`<li class="c mk"><a class="ph" href="${view}" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 875 1000"><use href="#symb"/></svg>${s(W.mk)}</a>${s(W.mkn, "h2", "nm")}<p class="go"><a class="bt k" href="${view}" ${de(W.book)}>${esc(t(W.book))}</a></p></li>`);
   const main = `<main class="rg" id="main">
-<section class="in g">${s(W.rings, "h1")}${s(W.lead, "p")}<nav class="cr" aria-label="Breadcrumb"><a href="${site}">SILAVU</a><i></i><a href="${site}jewellery/" ${de(W.jew)}>${esc(t(W.jew))}</a><i></i>${s(W.rings, "b")}</nav></section>
+<section class="in g"><nav class="cr" aria-label="Breadcrumb"><a href="${site}">SILAVU</a><i></i><a href="${site}jewellery/" ${de(W.jew)}>${esc(t(W.jew))}</a><i></i>${s(W.rings, "b")}</nav>${hd(L("SILAVU <em>Rings</em>", "טבעות <em>SILAVU</em>"), he, "")}${s(W.lead, "p")}</section>
 <div class="fbar g"><div><button type="button" class="fb" data-rgopen aria-haspopup="dialog">${s(W.filter)}${IC.filter}<em hidden></em></button><div class="be"><span class="ct" aria-live="polite"><span class="rgn">${GOLD_RINGS.length}</span> ${s(L("ring", "טבעת"), "span", "c1").replace("<span", "<span hidden")}${s(L("rings", "טבעות"), "span", "c2")}</span>${theme}</div></div></div>
 <ul class="gr g">${cards.join("\n")}</ul>
 <nav class="mb" ${a(W.rings)}><button type="button" data-rgmenu>${IC.menu}${s(W.menu)}</button><button type="button" data-rgopen aria-haspopup="dialog">${IC.filter}${s(W.filter)}</button><a href="https://wa.me/972534308866" target="_blank" rel="noopener noreferrer" class="rgwa">${IC.wa}<span>WhatsApp</span></a><a href="${view}">${IC.cal}${s(W.viewing)}</a></nav>
@@ -325,7 +383,7 @@ function ringPage(x, r, he) {
   const key = rows(/<dl class="ppkey">([\s\S]*?)<\/dl>/), spec = rows(/<section class="ppspec"[\s\S]*?<dl>([\s\S]*?)<\/dl>/), of = (l, re) => l.filter(([k]) => re.test(k)).map((e) => e[1]);
   const metal = L("Metal", "מתכת");
   const facts = [...of(key, /^(Diamonds?|Stones?)$/), `<div><dt ${de(metal)}>${esc(t(metal))}</dt><dd>${golds(true)}</dd></div>`, ...of(spec, /^(?!(?:Metal|Stones?|Price)$)/), ...of(key, /^Availability$/), ...of(spec, /^Price$/)].join("");
-  const kind = get(/<p class="cck"[^>]*>[^<]*<\/p>/, "kind")[0], cta = get(/<div class="cca pp69a" id="ppcta">[\s\S]*?<span class="sh69ok"[^>]*><\/span><\/div>\s*<\/div>/, "inquiry")[0], alt = get(/<p class="pp69alt">[\s\S]*?<\/p>/, "viewing")[0], note = get(/<p class="ppnote"[\s\S]*?<\/p>/, "note")[0];
+  const kind = s(r.kind, "p", "d1"), cta = get(/<div class="cca pp69a" id="ppcta">[\s\S]*?<span class="sh69ok"[^>]*><\/span><\/div>\s*<\/div>/, "inquiry")[0], alt = get(/<p class="pp69alt">[\s\S]*?<\/p>/, "viewing")[0], note = get(/<p class="ppnote"[\s\S]*?<\/p>/, "note")[0];
   let story = (old.match(/<section class="ppstory"[\s\S]*?(<p data-en=[\s\S]*?<\/p>)\s*<\/section>/) || [])[1] || "";
   for (const [f, to] of r.story || []) { if (story && !story.includes(f)) throw new Error(`test73 gold: story of ${r.id}: ${f}`); story = story.split(f).join(to); }
   const al = (v) => L(`SILAVU ${r.name}, ${VIEW[v].en}`, `SILAVU ${r.name}, ${VIEW[v].he}`), n = views.length + (r.film ? 1 : 0), odd = n % 2;
@@ -335,7 +393,7 @@ function ringPage(x, r, he) {
   const main = `<main class="rg" id="main" data-g="w" data-sel="${r.sel || r.id}" data-p="${up}p73/g/${r.id}-">
 <div class="pg g"><div><ul class="gal" tabindex="0" aria-label="SILAVU ${r.name}">${slides.join("")}</ul><div class="dots">${slides.map((_, i) => `<button type="button" data-i="${i}" aria-label="${i + 1}"${i ? "" : ' class="cur"'}><i></i></button>`).join("")}</div></div>
 <div class="nf"><div class="cx"><nav class="cr" aria-label="Breadcrumb"><a href="${site}">SILAVU</a><i></i><a href="${site}jewellery/rings/" ${de(W.rings)}>${esc(t(W.rings))}</a><i></i><b>${r.name}</b></nav>${theme}</div>
-<h1 id="pn">${r.name}</h1>${s(r.kind, "p", "d1")}${s(r.desc, "p", "d2")}
+${kind}${hd(L(`SILAVU <em>${r.name}</em>`, `SILAVU <em>${r.name}</em>`), he, ' id="pn"')}${s(r.desc, "p", "d2")}
 <div class="gd"><p>${pill} · <span aria-live="polite">${golds()}</span></p><div class="g3" role="group" ${a(W.gold)}>${GOLD.map(([g, q]) => `<button type="button" data-m="${g}" aria-pressed="${g === "w"}"><i class="${g}"></i>${s(q)}</button>`).join("")}</div></div>
 <dl class="sp">${facts}</dl>
 ${cta.replace(/<\/a><a class="rs73"/, () => `</a>${alt}<a class="rs73"`)}
