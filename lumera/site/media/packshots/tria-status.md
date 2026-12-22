@@ -11,3 +11,15 @@ necklace main: tria-necklace-rg-front, chosen by comparison with the master out 
 Magnific website (Seedream 5 Lite, 2K, 1:1, master crop as reference). The owner runs the generations there; they are read from
 the account, checked and saved here. Wanted per piece, as for DUET: main, macro, worn on clean white
 (white_bg.py). Check every image: 3 stones (6 for the pair), order, bezels, pear direction.
+
+## State of the views (all 4K originals in tria/original, made by the owner on the website; nothing generated here)
+| piece | main | upright 3/4 | profile | macro | worn on white |
+|---|---|---|---|---|---|
+| necklace | front | - | - | done | done |
+| ring | top | 34 | MISSING | done | done |
+| bangle | 34 | - | - | MISSING | MISSING |
+| earrings | MISSING | - | - | MISSING | MISSING |
+Ring profile: four tries, none straight on (the band came out as an oval, or lying down), so none was kept.
+Worn ring: two of the four had two round stones instead of round + pear, rejected; the kept one is round, emerald, pear.
+Framing: 2048 copy, flat.py for clean paper, then frame.py (same size and grey 246 as the other sets); macros flat.py only;
+worn: mattes/tria-*-rg-worn.png with white_bg.py.
