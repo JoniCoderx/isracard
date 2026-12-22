@@ -18,6 +18,7 @@ if "worn" in V:   # on skin: only inside the traced parts; a chain only where it
     m=np.zeros((N,N),np.uint8);P=lambda p:[np.round(np.array(p)*16).astype(np.int32)]
     for p in V["fill"]:cv2.fillPoly(m,P(p),255,cv2.LINE_AA,4)
     zone=G(m/255,.7);m[:]=0
+    if V.get("snap"):sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from snap import snap;V["chain"]=[(w,snap(g,p)) for w,p in V["chain"]]
     for w,p in V.get("chain",[]):cv2.polylines(m,P(p),False,255,max(1,round(2*w)),cv2.LINE_AA,4)
     if "chain" in V:
         z=G(m/255,.8);w=G(1-z,9)+1e-4;d=g-G(g*(1-z),9)/w;zone=np.maximum(zone,z*np.clip((np.abs(d)-6)/16,0,1))
