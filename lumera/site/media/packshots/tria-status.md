@@ -7,5 +7,7 @@ ONE pear with its tip pointing outward. Each in a smooth closed rose-gold bezel,
 - bangle: rigid, wide oval, thin round wire, hidden closure seen as one fine line at the back
 - necklace: the horizontal three-stone bar on a fine cable chain, one ring at each end. The owner sees it as the star
 - earrings: per ear three stones hanging: round on top, emerald upright, pear tip down; small links, free to move
-Nothing generated yet: Magnific has 20 credits. Wanted per piece, as for DUET: main, macro, worn on clean white
+necklace main: tria-necklace-rg-front, chosen by comparison with the master out of four made by the owner free of charge on the
+Magnific website (Seedream 5 Lite, 2K, 1:1, master crop as reference). The owner runs the generations there; they are read from
+the account, checked and saved here. Wanted per piece, as for DUET: main, macro, worn on clean white
 (white_bg.py). Check every image: 3 stones (6 for the pair), order, bezels, pear direction.
