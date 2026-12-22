@@ -20,6 +20,9 @@ Processing: 2048 copy -> `rose_match.py` (gold colour to the SILLAGE rose) -> `f
 | Necklace front | p8AwyqJehw | done, 16 + 1 |
 | Necklace macro | cp6LSjI0eP | done, 16 + 1 |
 | Necklace worn | BhYyNZ5oQR | done, 16 + 1. The pendant came out near 20 mm, so it was made smaller locally (to about two thirds, near the 12 mm target). Untouched photo: `original/eclipse-rg-necklace-worn-source.jpg` |
+| Necklace full chain | w4Km9HW7EI | done, 16 + 1, framed at 0.8 |
+| Necklace side | gOq8yshSXO | done, 16 + 1 |
+| Necklace worn, second model | 79kh63rJAL | `eclipse-rg-necklace-worn-2`, 16 + 1, jewellery untouched. The pendant looks larger than the 12 mm target (roughly 20 mm) |
 | Bracelet | macro | done (eIG73zPdqL), 16 + 1 |
 | Bracelet | three-quarter | done (ksaVFD716B), 16 + 1, framed at 0.68 like the necklace |
 | Bracelet | worn, light background | done (nV4rAZCYQD, the owner's choice), untouched jewellery; about 15 small stones visible at full zoom, design is 16 |
