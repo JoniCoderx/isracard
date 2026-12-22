@@ -4,6 +4,7 @@
    - the social channels from one configuration (social73.mjs);
    - the Collections menu as smoked glass, and the guide's invitation in it (feat73.mjs);
    - then the Arabic pages are made from the finished English ones (ar73.mjs). */
+import { isAbout, about73 } from "./about73.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -67,6 +68,7 @@ html body .chan.chan .chip:not([hidden]){flex:none;padding-inline:13px!important
 const noCall = (x) => x.replace(/\s*<button [^>]*data-ch="Call"[^>]*>[^<]*<\/button>/g, "");
 export function sitePage(x, { lang, R, js }) {
   if (/<body[^>]*>\s*<script>location\.replace/.test(x) || !/<header/.test(x)) return x; /* a forwarding page */
+  if (isAbout(x)) x = about73(x, { lang, R });
   x = social73(x, lang);
   x = noCall(x);
   x = x.replace(/(\sdata-(?:en|he|ar))=״([^״]*)״(?=[\s>])/g, '$1="$2"'); /* a Hebrew quotation mark in place of the attribute's own: the heading lost all but its first word */
