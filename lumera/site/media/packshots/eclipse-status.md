@@ -14,5 +14,7 @@ Processing: 2048 copy -> `rose_match.py` (gold colour to the SILLAGE rose) -> `f
 | Ring worn | 0eisBBmTfW | done. It came with ten stones in the row; the extra one at the top end was turned into plain gold locally, now 9 + 1. Untouched photo: `original/eclipse-rg-worn-source.jpg` |
 | Earrings front | nV4r8iWYQD | done, 9 + 1 each |
 | Earrings three-quarter with backs | Cqd2s18EEy | done, 9 + 1 each. Both came out as the same side, so the left one was mirrored locally to make a true pair. Untouched photo in `original/` |
-| Earrings side, macro, worn | | to do |
+| Earrings side | Cqd2PCREEy | done |
+| Earrings macro | jUueY0qLD0 | done, 9 + 1. A seam line in the plain gold was polished away locally. Untouched photo: `original/eclipse-rg-earrings-macro-source.jpg` |
+| Earring worn | UP5IM21wny | done, 9 + 1. The earring came out about 14 mm wide, so it was made smaller locally to about 6.5 mm and the lobe behind it was rebuilt; the photo was cropped around the ear. Untouched photo: `original/eclipse-rg-earrings-worn-source.jpg` |
 | Necklace, bracelet | | to do |
