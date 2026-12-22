@@ -10,3 +10,8 @@ goldsmith should confirm they can be made. Next families proposed: ARC, SILLAGE,
 duet-bangle (3/4), 50 credits, from the ring's 3/4 photo: the owner asked for a rigid bracelet that opens and closes on the
 wrist and keeps a gap in front. Two pears at the open ends, hidden hinge at the back. It is proposed as THE bracelet; the
 chain version (duet-bracelet) is kept as a lighter option until the owner decides. Goldsmith to decide how it locks.
+
+22 Dec 2026: owner APPROVED the family designs with the rigid bangle: earrings, necklace, duet-bangle. duet-bracelet (chain) is
+not part of the set; its files stay as an unused option. Next: second angle, macro and worn for each of the three. The owner
+runs them free of charge on the Magnific website with the approved main photo as reference; they are checked here (two
+diamonds per motif, claws, gap or join as in the main photo) before they are saved.
