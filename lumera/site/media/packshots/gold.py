@@ -33,14 +33,17 @@ metal=np.zeros((N,N),np.float32);stone=metal.copy();soft=metal.copy();cut=metal.
 for kind,o,s,P in V["shapes"]:
     a=poly(P,o,s,kind not in("claw","cut"))
     if kind=="band":metal=np.maximum(metal,a)
+    elif kind=="hole":metal*=1-a   # an opening: seen through, but its edge may still be metal
     elif kind=="cut":cut=np.maximum(cut,a)
     elif kind=="soft":soft=np.maximum(soft,a)
     elif kind=="stone":stone=np.maximum(stone,a);metal*=1-a
-    elif kind=="claw":metal=np.maximum(metal,a);stone*=1-a
+    elif kind in("claw","sclaw"):metal=np.maximum(metal,a);stone*=1-a
 d=np.abs(im-bg).max(2)
 if V.get("gate",1):
     # the traced edge is only a guide: within a few pixels of it, what differs from the background is metal
-    g=V.get("zone",6);u=np.maximum(metal,stone);b=box(u,g);core=(b>.985);zone=(b>.012)&~core;lo,hi=V.get("edge",(8,24))
+    g=V.get("zone",6);u=np.maximum(metal,stone);b=box(u,g);core=(b>.985);zone=(b>.012)&~core
+    if not V.get("bezel",1):zone&=box(metal,g)>.03   # a stone held by claws only: no metal along its edge
+    lo,hi=V.get("edge",(8,24))
     keep=(np.where(core,1,np.where(zone,np.clip((box(d,1)-lo)/(hi-lo),0,1),0))*(1-stone)*(1-cut)).astype(np.float32)
 else:
     n=V.get("grow",0);keep=((box(metal,n)>.02) if n else metal>0).astype(np.float32)*(1-stone)

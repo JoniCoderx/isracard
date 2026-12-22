@@ -106,7 +106,7 @@ h1{font-weight:400;font-size:clamp(34px,4vw,50px);line-height:1.05;margin:0 0 14
 .pg{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:clamp(28px,4.5vw,72px);padding-block:26px 90px;align-items:start}
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .sl{position:relative;aspect-ratio:1;background:var(--tile);overflow:hidden}.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .28s ease}.sl img.go{opacity:0}
-.sl:first-child{grid-column:1/-1}
+.sl:first-child:nth-last-child(odd){grid-column:1/-1}
 .nf{position:sticky;top:calc(100px + env(safe-area-inset-top,0px))}
 .nf h1{letter-spacing:.06em;margin:18px 0 6px}.nf .d1{font-size:19px;margin:0;color:#2c2926}
 .nf .cr{margin-top:0}
@@ -129,9 +129,9 @@ h1{font-weight:400;font-size:clamp(34px,4vw,50px);line-height:1.05;margin:0 0 14
 <dl class="sp"><div><dt data-t="sk"></dt><dd data-t="sv"></dd></div><div><dt data-t="mk"></dt><dd data-t="mv"></dd></div><div><dt data-t="pk"></dt><dd data-t="pv"></dd></div></dl>
 <div class="act"><a class="bt k" id="wa" target="_blank" rel="noopener" data-t="ask"></a><a class="bt l" data-h="view" data-t="book"></a></div></div></main>
 <script>{
-const T={en:{h1:"Rings",design:"Design yours",about:"About",book:"Book a private viewing",nm:"Two pear diamonds, tip to tip",gold:"Gold",w:"White gold",y:"Yellow gold",r:"Rose gold",sk:"Stones",sv:"Two pear-shaped diamonds",mk:"Metal",mv:"18K gold",pk:"Price",pv:"On request",ask:"Ask about DUET",lang:"עברית",v:["three-quarter view","worn on the hand","from above","close up","side view"],m:g=>"Hello SILAVU, I'm interested in DUET in "+g.toLowerCase()+"."},
-he:{h1:"טבעות",design:"עצבו בעצמכם",about:"אודות",book:"פגישה פרטית",nm:"שני יהלומי טיפה, קצה מול קצה",gold:"זהב",w:"זהב לבן",y:"זהב צהוב",r:"זהב רוז",sk:"אבנים",sv:"שני יהלומי טיפה",mk:"מתכת",mv:"זהב 18K",pk:"מחיר",pv:"לפי בקשה",ask:"שאלה על DUET",lang:"English",v:["שלושה רבעים","ענודה על היד","מלמעלה","תקריב","מהצד"],m:g=>"שלום SILAVU, אשמח לשמוע על DUET ב"+g+"."}};
-const V=["34","worn","top","macro","side"],$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={en:{h1:"Rings",design:"Design yours",about:"About",book:"Book a private viewing",nm:"Two pear diamonds, tip to tip",gold:"Gold",w:"White gold",y:"Yellow gold",r:"Rose gold",sk:"Stones",sv:"Two pear-shaped diamonds",mk:"Metal",mv:"18K gold",pk:"Price",pv:"On request",ask:"Ask about DUET",lang:"עברית",v:["three-quarter view","from above","close up","side view"],m:g=>"Hello SILAVU, I'm interested in DUET in "+g.toLowerCase()+"."},
+he:{h1:"טבעות",design:"עצבו בעצמכם",about:"אודות",book:"פגישה פרטית",nm:"שני יהלומי טיפה, קצה מול קצה",gold:"זהב",w:"זהב לבן",y:"זהב צהוב",r:"זהב רוז",sk:"אבנים",sv:"שני יהלומי טיפה",mk:"מתכת",mv:"זהב 18K",pk:"מחיר",pv:"לפי בקשה",ask:"שאלה על DUET",lang:"English",v:["שלושה רבעים","מלמעלה","תקריב","מהצד"],m:g=>"שלום SILAVU, אשמח לשמוע על DUET ב"+g+"."}};
+const V=["34","top","macro","side"],$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let L="en",G={w:"w",y:"y",o:"r",r:"r"}[location.hash.slice(1)]||"w";try{const v=localStorage.getItem("rings-lang")||navigator.language.slice(0,2);if(v=="he")L="he"}catch(e){}
 const f=(g,v)=>"i/duet-"+g+"g-"+v+"-1254.webp";
 const base=()=>"https://jonicoderx.github.io/isracard/test73/"+(L=="he"?"he/":""),H={home:()=>base(),build:()=>base()+"#build",about:()=>base()+"about/",view:()=>base()+"?for=viewing#concierge"};

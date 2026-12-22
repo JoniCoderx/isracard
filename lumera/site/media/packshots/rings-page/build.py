@@ -126,8 +126,8 @@ SYMB
 <script>
 {
 const T={
-en:{note:"Design test. DUET is complete in three golds. The other rings are waiting for their photos.",menu:"Menu",design:"Design yours",about:"About",guide:"The Jewelry Guide",book:"Book a private viewing",viewing:"Viewing",h1:"Rings",lead:"The SILAVU signature, engagement rings and diamond bands, in 18K white, yellow and rose gold. Each one is made to order.",jew:"Jewelry",filter:"Filter",clear:"Clear",foot:"SILAVU · Dubai · Tel Aviv",por:"Price on request",gold:"Gold",stone:"Stone",ct:n=>n+(n==1?" ring":" rings"),show:n=>"Show "+n,ed:"MUSE, in rose gold",disc:"Discover",mk:"Or one made only for you",mkn:"A ring of your own",mkm:"Private viewing",mkb:"Book a viewing",none:"No ring matches this choice yet.",w:"White gold",y:"Yellow gold",o:"Rose gold",lang:"עברית"},
-he:{note:"טסט עיצוב. DUET מוכנה בשלושה צבעים. שאר הטבעות מחכות לתמונות.",menu:"תפריט",design:"עצבו בעצמכם",about:"אודות",guide:"מדריך התכשיטים",book:"פגישה פרטית",viewing:"פגישה",h1:"טבעות",lead:"חתימת SILAVU, טבעות אירוסין וטבעות יהלומים, בזהב לבן, צהוב ורוז 18K. כל טבעת נוצרת לפי הזמנה.",jew:"תכשיטים",filter:"סינון",clear:"ניקוי",foot:"SILAVU · דובאי · תל אביב",por:"המחיר לפי בקשה",gold:"זהב",stone:"אבן",ct:n=>n==1?"טבעת אחת":n+" טבעות",show:n=>"הצגת "+(n==1?"טבעת אחת":n+" טבעות"),ed:"MUSE, בזהב רוז",disc:"לגלות",mk:"או אחת שנוצרת רק בשבילכם",mkn:"טבעת משלכם",mkm:"פגישה פרטית",mkb:"לתיאום פגישה",none:"אין עדיין טבעת שמתאימה לבחירה הזו.",w:"זהב לבן",y:"זהב צהוב",o:"זהב רוז",lang:"English"}};
+en:{note:"Design test. VOW and DUET are in three golds. The other rings are waiting for their photos.",menu:"Menu",design:"Design yours",about:"About",guide:"The Jewelry Guide",book:"Book a private viewing",viewing:"Viewing",h1:"Rings",lead:"The SILAVU signature, engagement rings and diamond bands, in 18K white, yellow and rose gold. Each one is made to order.",jew:"Jewelry",filter:"Filter",clear:"Clear",foot:"SILAVU · Dubai · Tel Aviv",por:"Price on request",gold:"Gold",stone:"Stone",ct:n=>n+(n==1?" ring":" rings"),show:n=>"Show "+n,ed:"MUSE, in rose gold",disc:"Discover",mk:"Or one made only for you",mkn:"A ring of your own",mkm:"Private viewing",mkb:"Book a viewing",none:"No ring matches this choice yet.",w:"White gold",y:"Yellow gold",o:"Rose gold",lang:"עברית"},
+he:{note:"טסט עיצוב. VOW ו־DUET בשלושה צבעים. שאר הטבעות מחכות לתמונות.",menu:"תפריט",design:"עצבו בעצמכם",about:"אודות",guide:"מדריך התכשיטים",book:"פגישה פרטית",viewing:"פגישה",h1:"טבעות",lead:"חתימת SILAVU, טבעות אירוסין וטבעות יהלומים, בזהב לבן, צהוב ורוז 18K. כל טבעת נוצרת לפי הזמנה.",jew:"תכשיטים",filter:"סינון",clear:"ניקוי",foot:"SILAVU · דובאי · תל אביב",por:"המחיר לפי בקשה",gold:"זהב",stone:"אבן",ct:n=>n==1?"טבעת אחת":n+" טבעות",show:n=>"הצגת "+(n==1?"טבעת אחת":n+" טבעות"),ed:"MUSE, בזהב רוז",disc:"לגלות",mk:"או אחת שנוצרת רק בשבילכם",mkn:"טבעת משלכם",mkm:"פגישה פרטית",mkb:"לתיאום פגישה",none:"אין עדיין טבעת שמתאימה לבחירה הזו.",w:"זהב לבן",y:"זהב צהוב",o:"זהב רוז",lang:"English"}};
 const S={oval:["Oval","אובל"],pear:["Pear","טיפה"],marquise:["Marquise","מרקיזה"],round:["Round","עגול"],baguette:["Baguette","באגט"],sapphire:["Pink sapphire","ספיר ורוד"]};
 /* id, slug, metals (first is shown first), stone, name of the piece in each language */
 const R=[
@@ -138,6 +138,7 @@ const R=[
 ["promise","promise-baguette-engagement-ring","y","baguette","Baguette diamond ring","טבעת יהלום באגט"],
 ["arc","arc-diamond-ring","w","round","Curved diamond ring","טבעת יהלומים מעוגלת"],
 ["blush","blush-pink-sapphire-eternity-ring","o","sapphire","Pink sapphire ring","טבעת ספירים ורודים"]];
+const full=id=>id=="duet"||id=="vow",mac=(id,m)=>"i/"+id+"-"+(m=="o"?"r":m)+"g-macro-1254.webp";
 const file=(id,m)=>"i/"+id+"-"+(m=="o"?"r":m)+".webp";
 const pick={},F={gold:new Set,stone:new Set};let L="en";
 try{const v=localStorage.getItem("rings-lang")||navigator.language.slice(0,2);if(v=="he")L="he"}catch(e){}
@@ -146,8 +147,8 @@ const base=()=>"https://jonicoderx.github.io/isracard/test73/"+(L=="he"?"he/":""
 const H={home:()=>base(),all:()=>base()+"jewellery/",build:()=>base()+"#build",about:()=>base()+"about/",guide:()=>"https://jonicoderx.github.io/isracard/guide73/"+(L=="he"?"he/":""),view:()=>base()+"?for=viewing#concierge"};
 const metal=r=>{const p=pick[r[0]];if(p)return p;for(const m of r[2])if(F.gold.has(m))return m;return r[2][0]};
 const list=()=>R.filter(r=>(!F.gold.size||[...r[2]].some(m=>F.gold.has(m)))&&(!F.stone.size||F.stone.has(r[3])));
-function card(r){const t=T[L],m=metal(r),nm=r[0].toUpperCase(),u=r[0]=="duet"?"duet.html#"+m:base()+"jewellery/"+r[1]+"/",d=r[L=="he"?5:4];
-return `<li class="c" data-id="${r[0]}"><a class="ph" href="${u}" tabindex="-1" aria-hidden="true"><img class="a" src="${file(r[0],m)}" alt="" width="900" height="900"><img class="on${m==r[2][0]&&r[0]!="vow"||r[0]=="vow"&&m=="y"?" ok":""}" src="i/${r[0]}-on.webp" alt="" loading="lazy" width="900" height="900"></a><h2 class="nm"><a href="${u}">${nm}</a></h2><p class="ds">${d}</p><p class="mt">${t[m]}</p><div class="sw" role="group" aria-label="${t.gold}">${[...r[2]].map(k=>`<button data-m="${k}" aria-pressed="${k==m}" aria-label="${nm}, ${t[k]}" title="${t[k]}"><i class="${k}"></i></button>`).join("")}</div><p class="pr">${t.por}</p></li>`}
+function card(r){const t=T[L],m=metal(r),nm=r[0].toUpperCase(),u=full(r[0])?r[0]+".html#"+m:base()+"jewellery/"+r[1]+"/",d=r[L=="he"?5:4];
+return `<li class="c" data-id="${r[0]}"><a class="ph" href="${u}" tabindex="-1" aria-hidden="true"><img class="a" src="${file(r[0],m)}" alt="" width="900" height="900"><img class="on${full(r[0])||m==r[2][0]?" ok":""}" src="${full(r[0])?mac(r[0],m):"i/"+r[0]+"-on.webp"}" alt="" loading="lazy" width="900" height="900"></a><h2 class="nm"><a href="${u}">${nm}</a></h2><p class="ds">${d}</p><p class="mt">${t[m]}</p><div class="sw" role="group" aria-label="${t.gold}">${[...r[2]].map(k=>`<button data-m="${k}" aria-pressed="${k==m}" aria-label="${nm}, ${t[k]}" title="${t[k]}"><i class="${k}"></i></button>`).join("")}</div><p class="pr">${t.por}</p></li>`}
 function grid(){const t=T[L],l=list(),on=F.gold.size+F.stone.size;
 const ed=`<li class="ed"><img src="i/hero.webp" alt="" width="1254" height="1254"><div><h2>${t.ed}</h2><a class="bt" href="${base()}jewellery/muse-marquise-diamond-ring/">${t.disc}</a></div></li>`;
 const mk=`<li class="c mk"><a class="ph" href="${H.view()}" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 875 1000"><use href="#symb"/></svg><span>${t.mk}</span></a><h2 class="nm">${t.mkn}</h2><p class="mt">${t.mkm}</p><p style="margin:14px 0 0"><a class="bt k" href="${H.view()}">${t.mkb}</a></p></li>`;
@@ -162,8 +163,8 @@ function lang(){const t=T[L];document.documentElement.lang=L;document.documentEl
 $$("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);$$("[data-h]").forEach(e=>e.href=H[e.dataset.h]());$$(".lg").forEach(e=>e.textContent=t.lang);$$("[data-close].x").forEach(e=>e.setAttribute("aria-label",L=="he"?"סגירה":"Close"));grid();filt()}
 /* a colour is loaded before it is shown, then the two pictures cross-fade */
 function swap(li,r,m){pick[r[0]]=m;const ph=li.querySelector(".ph"),old=ph.querySelector(".a"),im=new Image;im.width=im.height=900;im.alt="";im.className="a go";im.src=file(r[0],m);
-li.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m));li.querySelector(".mt").textContent=T[L][m];if(r[0]=="duet")li.querySelectorAll("a").forEach(a=>a.href="duet.html#"+m);
-const on=ph.querySelector(".on");on.classList.toggle("ok",m==(r[0]=="vow"?"y":r[2][0]));
+li.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m));li.querySelector(".mt").textContent=T[L][m];if(full(r[0]))li.querySelectorAll("a").forEach(a=>a.href=r[0]+".html#"+m);
+const on=ph.querySelector(".on");if(full(r[0]))on.src=mac(r[0],m);else on.classList.toggle("ok",m==r[2][0]);
 im.decode().catch(()=>{}).then(()=>{if(pick[r[0]]!=m)return;old.after(im);im.offsetWidth;im.classList.remove("go");setTimeout(()=>ph.querySelectorAll(".a").forEach(x=>x!=im&&x.remove()),320)})}
 let back;
 const open=id=>{back=document.activeElement;const s=$("#"+id);s.classList.add("op");document.body.style.overflow="hidden";s.querySelector(".x").focus({preventScroll:true})};
@@ -189,7 +190,7 @@ duet='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="v
 .pg{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:clamp(28px,4.5vw,72px);padding-block:26px 90px;align-items:start}
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .sl{position:relative;aspect-ratio:1;background:var(--tile);overflow:hidden}.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .28s ease}.sl img.go{opacity:0}
-.sl:first-child{grid-column:1/-1}
+.sl:first-child:nth-last-child(odd){grid-column:1/-1}
 .nf{position:sticky;top:calc(100px + env(safe-area-inset-top,0px))}
 .nf h1{letter-spacing:.06em;margin:18px 0 6px}.nf .d1{font-size:19px;margin:0;color:#2c2926}
 .nf .cr{margin-top:0}
@@ -207,9 +208,9 @@ duet='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="v
 <dl class="sp"><div><dt data-t="sk"></dt><dd data-t="sv"></dd></div><div><dt data-t="mk"></dt><dd data-t="mv"></dd></div><div><dt data-t="pk"></dt><dd data-t="pv"></dd></div></dl>
 <div class="act"><a class="bt k" id="wa" target="_blank" rel="noopener" data-t="ask"></a><a class="bt l" data-h="view" data-t="book"></a></div></div></main>
 <script>{
-const T={en:{h1:"Rings",design:"Design yours",about:"About",book:"Book a private viewing",nm:"Two pear diamonds, tip to tip",gold:"Gold",w:"White gold",y:"Yellow gold",r:"Rose gold",sk:"Stones",sv:"Two pear-shaped diamonds",mk:"Metal",mv:"18K gold",pk:"Price",pv:"On request",ask:"Ask about DUET",lang:"עברית",v:["three-quarter view","worn on the hand","from above","close up","side view"],m:g=>"Hello SILAVU, I'm interested in DUET in "+g.toLowerCase()+"."},
-he:{h1:"טבעות",design:"עצבו בעצמכם",about:"אודות",book:"פגישה פרטית",nm:"שני יהלומי טיפה, קצה מול קצה",gold:"זהב",w:"זהב לבן",y:"זהב צהוב",r:"זהב רוז",sk:"אבנים",sv:"שני יהלומי טיפה",mk:"מתכת",mv:"זהב 18K",pk:"מחיר",pv:"לפי בקשה",ask:"שאלה על DUET",lang:"English",v:["שלושה רבעים","ענודה על היד","מלמעלה","תקריב","מהצד"],m:g=>"שלום SILAVU, אשמח לשמוע על DUET ב"+g+"."}};
-const V=["34","worn","top","macro","side"],$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={en:{h1:"Rings",design:"Design yours",about:"About",book:"Book a private viewing",nm:"Two pear diamonds, tip to tip",gold:"Gold",w:"White gold",y:"Yellow gold",r:"Rose gold",sk:"Stones",sv:"Two pear-shaped diamonds",mk:"Metal",mv:"18K gold",pk:"Price",pv:"On request",ask:"Ask about DUET",lang:"עברית",v:["three-quarter view","from above","close up","side view"],m:g=>"Hello SILAVU, I'm interested in DUET in "+g.toLowerCase()+"."},
+he:{h1:"טבעות",design:"עצבו בעצמכם",about:"אודות",book:"פגישה פרטית",nm:"שני יהלומי טיפה, קצה מול קצה",gold:"זהב",w:"זהב לבן",y:"זהב צהוב",r:"זהב רוז",sk:"אבנים",sv:"שני יהלומי טיפה",mk:"מתכת",mv:"זהב 18K",pk:"מחיר",pv:"לפי בקשה",ask:"שאלה על DUET",lang:"English",v:["שלושה רבעים","מלמעלה","תקריב","מהצד"],m:g=>"שלום SILAVU, אשמח לשמוע על DUET ב"+g+"."}};
+const V=["34","top","macro","side"],$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let L="en",G={w:"w",y:"y",o:"r",r:"r"}[location.hash.slice(1)]||"w";try{const v=localStorage.getItem("rings-lang")||navigator.language.slice(0,2);if(v=="he")L="he"}catch(e){}
 const f=(g,v)=>"i/duet-"+g+"g-"+v+"-1254.webp";
 const base=()=>"https://jonicoderx.github.io/isracard/test73/"+(L=="he"?"he/":""),H={home:()=>base(),build:()=>base()+"#build",about:()=>base()+"about/",view:()=>base()+"?for=viewing#concierge"};
@@ -229,3 +230,6 @@ gal.addEventListener("scroll",at,{passive:true});lang();
 addEventListener("load",()=>setTimeout(()=>["w","y","r"].forEach(g=>g!=G&&V.forEach(v=>{new Image().src=f(g,v)})),600));
 }</script></body></html>'''
 open('rings/page/duet.html','w').write(duet)
+vow=duet.replace('DUET','VOW').replace('i/duet-','i/vow-').replace('Two pear diamonds, tip to tip','Oval diamond engagement ring').replace('Two pear-shaped diamonds','One oval diamond').replace('שני יהלומי טיפה, קצה מול קצה','טבעת אירוסין עם יהלום אובל').replace('sv:"שני יהלומי טיפה"','sv:"יהלום אובל אחד"')
+assert 'pear' not in vow and 'טיפה' not in vow
+open('rings/page/vow.html','w').write(vow)
