@@ -17,7 +17,7 @@ sillage/original/ holds the untouched 2048 files (never resize or re-encode them
 Rule for every piece: 7 graduated round diamonds + 1 diagonal marquise with two prongs; the other curve plain gold.
 | piece | main | others |
 |---|---|---|
-| bangle | 34 (ksanmxo16B), 7+1 counted | macro, worn to make |
+| bangle | 34 (ksanmxo16B), 7+1 counted | macro (BhYS0HwoQR), worn on white, blonde model (rgCWQeDxtc): done |
 | earrings | front (s7FVERRl8e), mirrored pair, 7+1 in each | 34, side, macro, worn to make |
-| necklace | design chosen (SybpQFZUb8), but its right end curls back like a cut ring: being remade flat | macro, worn |
+| necklace | design fixed (iGSawKQ3uK, original/sillage-necklace-rg-design.jpg): flat, both ends tapered, 7+1; too large in the frame, front being remade smaller | macro, worn to make |
 New designs: the goldsmith should confirm they can be made.
