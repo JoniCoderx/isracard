@@ -9,11 +9,14 @@ White gold:
 - macro: done, passes the recipe check, 8665cf8a78bf4d47a2485fb1057fe879, in duet/duet-wg-macro-* (macro.py, not frame.py)
 - side profile: done, passes the recipe check, d5052488ecd24fcf9291277bf80899f1, framed in duet/duet-wg-side-*
 
-Rose / yellow: one paid rose image per view, then metal_colors.py puts both golds on the white photo itself, so the
-three colours match pixel for pixel and yellow costs nothing. Rose prompt: packshot-recipe.md section 4, image 1 is
-the matching duet/duet-wg-<view>-2048.jpg.
-- 3/4: rose and yellow done (AI rose e8e19b428f8c469793d9e95e391ce61d)
-- top, macro, side, worn: rose quoted, waiting for the owner's approval
+White gold is COMPLETE. duet/original/ holds the untouched 2048x2048 files exactly as Atlas delivered them (never resize
+or re-encode these), plus duet-wg-worn-neutral.png, the worn photo with the warm tint taken off the band, lossless.
+
+Rose / yellow: STOPPED by the owner in this session (22 Dec 2026); they are made in another session. The three open rose
+quotes were cancelled. Already there: the 3/4 view in both colours (AI rose e8e19b428f8c469793d9e95e391ce61d).
+How it was done: one AI rose image per view (packshot-recipe.md section 4, from duet/duet-wg-<view>-2048.jpg), then
+metal_colors.py puts both golds on the white photo itself, so yellow costs nothing and all colours line up.
+Views left: top, macro, side, worn.
 Check atlas_list_predictions before running anything. Nothing goes on the site until the owner says so.
 
 Refs in the Atlas Asset Library: style asset_237ce851fd22221a391cf19529cc22cb,
