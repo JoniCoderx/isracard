@@ -3,13 +3,14 @@ White gold:
 - 3/4 upright: done, 8d08c13216d84ad69e312bbd492410ee, framed in duet/duet-wg-34-*
 - top view: done, passes the recipe check, 48632860879a46ad80e43c222204bc7a, framed in duet/duet-wg-top-*
 - worn on model, first try: REJECTED, ec24700fd879449ebb3431caacc93802 (a diamond joined to nothing)
-- worn on model, second try: 6448fd84892444b6a994926a45e9dfa4 (asset_546dc7d89193b4b80392dc6c1bfb382d). The ring's
-  construction is right, but it is wider than the finger and its left side reaches over the little finger.
-  A fit-only correction is quoted; check atlas_list_predictions and the owner's answer before running it.
+- worn on model, second try: REJECTED, 6448fd84892444b6a994926a45e9dfa4 (ring wider than the finger)
+- worn on model: done, 61270edc521b49cda846352010b93fbc (fit-only edit of the second try), then worn_neutral.py took a
+  warm tint off the band; in duet/duet-wg-worn-*
 - macro: done, passes the recipe check, 8665cf8a78bf4d47a2485fb1057fe879, in duet/duet-wg-macro-* (macro.py, not frame.py)
 - side profile: done, passes the recipe check, d5052488ecd24fcf9291277bf80899f1, framed in duet/duet-wg-side-*
 
-Rose / yellow: not started. Each is made from an approved white-gold image (packshot-recipe.md, section 4).
+Rose / yellow: not started. Make each from the matching duet/duet-wg-*-2048.jpg (packshot-recipe.md, section 4),
+starting with the 3/4 in rose as the test.
 Check atlas_list_predictions before running anything. Nothing goes on the site until the owner says so.
 
 Refs in the Atlas Asset Library: style asset_237ce851fd22221a391cf19529cc22cb,
