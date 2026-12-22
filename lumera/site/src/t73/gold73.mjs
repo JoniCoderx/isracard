@@ -66,6 +66,9 @@ byId.icon.plain = { views: V5, kind: L("Polished knot ring", "טבעת הקשר,
 /* the four pieces that carry the SILAVU knot come first, ICON before all */
 const KNOT = ["icon", "moment", "soul", "aura"].map((k) => byId[k]);
 const PIECES = [...KNOT, ...["vow", "duet", "cadence", "muse", "promise", "arc", "blush"].map((k) => byId[k])];
+/* the sets: only pieces that truly belong together ("רק את מה שסט", 22 Dec 2026). DUET, MUSE and PROMISE join here when their
+   bracelets, necklaces and earrings exist; the tennis bracelets do not. One picture per gold: media/packshots/sets.py */
+const SETS = [{ id: "icon", name: L("The signature <em>set</em>", "סט <em>החתימה</em>"), line: L("Four pieces, one SILAVU knot, in the same gold.", "ארבעה תכשיטים, אותו קשר של SILAVU, באותו זהב."), alt: L("The ICON ring, MOMENT bracelet, SOUL necklace and AURA earrings together", "טבעת ICON, צמיד MOMENT, שרשרת SOUL ועגילי AURA יחד"), pieces: KNOT }];
 const V0 = (r) => (r.views || V5)[0], ALT = (r, v) => (r.vw && r.vw[v]) || VIEW[v];
 const CATS = [["", L("All", "הכל")], ["rings", L("Rings", "טבעות")], ["bracelets", L("Bracelets", "צמידים")], ["earrings", L("Earrings", "עגילים")], ["necklaces", L("Necklaces", "שרשראות")], ["tennis", L("Tennis", "צמידי טניס")], ["engagement", L("Engagement", "אירוסין")]];
 const COLS = [["moment", "MOMENT", L("Everyday icons", "אייקונים לכל יום")], ["icon", "ICON", L("Signature pieces", "תכשיטי חתימה")], ["soul", "SOUL", L("Personal expressions", "ביטוי אישי")]];
@@ -138,6 +141,16 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 .mk .ph span{font-size:clamp(17px,1.5vw,21px);font-weight:300;line-height:1.35}
 .mk .go{margin:14px 0 0}
 .gr.few{display:flex;flex-wrap:wrap;justify-content:center}.gr.few .c{width:calc(25% - 13.5px)}
+.set{padding-block:28px 0}
+.set .sp1{display:block;background:#f6f6f6;overflow:hidden;border-radius:18px;aspect-ratio:2560/1200}
+.set .sp1 img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0;transition:opacity .2s ease}
+.set .sp1 .m{display:none}.set .sp1 .dim{opacity:.35}
+.set h2{font:300 clamp(24px,2.5vw,34px)/1.15 Jost,Assistant,sans-serif;letter-spacing:var(--t1);text-transform:uppercase;text-align:center;margin:26px 0 6px;color:var(--ink)}
+.set h2 em{font-style:normal;color:var(--em)}
+.set>p{text-align:center;margin:0;color:var(--soft);font-weight:300}
+.set .nl{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px;margin-top:6px}
+.set .nl a{min-height:44px;display:inline-flex;align-items:center;letter-spacing:.12em;font-size:14px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px}
+@media(max-width:760px){.set{padding-block:18px 0}.set .sp1{aspect-ratio:1;border-radius:14px}.set .sp1 .d{display:none}.set .sp1 .m{display:block}.set>p{font-size:15px}.set .nl{gap:0 20px}}
 .cats{display:flex;gap:4px 30px;overflow-x:auto;scrollbar-width:none;margin:0}
 .cats::-webkit-scrollbar{display:none}
 .cats button{flex:none;min-height:54px;white-space:nowrap;color:var(--mut);border-bottom:1px solid transparent;margin-bottom:-1px;transition:color .16s ease}
@@ -331,14 +344,17 @@ A("[data-m]",c).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute
 function done(){if(c.getAttribute("data-g")!==g)return;old=ph.querySelector(".a:not(.go)");(old||ph.firstChild).after(im);im.offsetWidth;im.classList.remove("go");setTimeout(function(){if(c.getAttribute("data-g")===g)A(".a",ph).forEach(function(x){if(x!==im)x.remove()})},320)}
 (im.decode?im.decode():Promise.resolve()).then(done,done)}
 var NAME={w:"white",y:"yellow",r:"rose"};
+/* a set changes gold as one */
+function suit(c,g){if(c.getAttribute("data-g")===g)return;c.setAttribute("data-g",g);A("[data-m]",c).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-m")===g)});A("a",c).forEach(function(a){a.href=a.href.split("#")[0]+(g==="w"?"":"#"+NAME[g])});
+A(".sp1 img",c).forEach(function(im){var v=im.getAttribute("data-v"),W=im.getAttribute("data-w").split(","),p=c.getAttribute("data-p")+g+"-"+v+"-",n=new Image;n.sizes=im.sizes;function go(){if(c.getAttribute("data-g")!==g)return;im.srcset=ss;im.src=p+W[1]+".webp";im.classList.remove("dim")}var ss=W.map(function(w){return p+w+".webp "+w+"w"}).join(", ");if(im.offsetParent===null)return go();im.classList.add("dim");n.srcset=ss;(n.decode?n.decode():Promise.resolve()).then(go,go)})}
 function apply(){var n=0;cards.forEach(function(c){var ok=(!F.stone.length||F.stone.indexOf(c.getAttribute("data-stone"))>-1)&&(!F.cat||(" "+c.getAttribute("data-cat")+" ").indexOf(" "+F.cat+" ")>-1)&&(!F.col||c.getAttribute("data-col")===F.col);c.hidden=!ok;if(ok){n++;if(F.gold)paint(c,F.gold)}});var on=(F.gold?1:0)+F.stone.length;
-A(".rg .ed,.rg .mk").forEach(function(x){x.hidden=!!(F.stone.length||F.cat||F.col)});Q(".rg .gr").classList.toggle("few",n<4&&!!(F.stone.length||F.cat||F.col));var no=Q(".rg .no");if(no)no.hidden=n>0;chips.forEach(function(b){b.setAttribute("aria-pressed",!F.col&&b.getAttribute("data-f")===F.cat)});A(".rg [data-h]").forEach(function(x){x.hidden=x.getAttribute("data-h")!==F.col});A(".rgn").forEach(function(x){x.textContent=n});Q(".rg .c1").hidden=n!==1;Q(".rg .c2").hidden=n===1;var e=Q(".rg .fb em");e.hidden=!on;e.textContent=on;
+if(F.gold)A(".rg .set").forEach(function(c){suit(c,F.gold)});A(".rg .ed,.rg .mk,.rg .set").forEach(function(x){x.hidden=!!(F.stone.length||F.cat||F.col)});Q(".rg .gr").classList.toggle("few",n<4&&!!(F.stone.length||F.cat||F.col));var no=Q(".rg .no");if(no)no.hidden=n>0;chips.forEach(function(b){b.setAttribute("aria-pressed",!F.col&&b.getAttribute("data-f")===F.cat)});A(".rg [data-h]").forEach(function(x){x.hidden=x.getAttribute("data-h")!==F.col});A(".rgn").forEach(function(x){x.textContent=n});Q(".rg .c1").hidden=n!==1;Q(".rg .c2").hidden=n===1;var e=Q(".rg .fb em");e.hidden=!on;e.textContent=on;
 A(".rgs [data-k]").forEach(function(b){var v=b.getAttribute("data-v");b.setAttribute("aria-pressed",b.getAttribute("data-k")==="gold"?F.gold===v:F.stone.indexOf(v)>-1)})}
 function put(){if(!chips.length)return;try{var u=new URL(location.href);u.searchParams.delete("c");u.searchParams.delete("collection");if(F.col)u.searchParams.set("collection",F.col);else if(F.cat)u.searchParams.set("c",F.cat);history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}}
 if(chips.length)try{var U=new URL(location.href).searchParams,c0=U.get("c")||"",k0=U.get("collection")||"";if(A('.rg [data-h="'+k0+'"]').length)F.col=k0;if(!F.col&&chips.some(function(b){return b.getAttribute("data-f")===c0}))F.cat=c0;if(F.cat||F.col){apply();var cb=chips.filter(function(b){return b.getAttribute("aria-pressed")==="true"})[0];if(cb)cb.parentNode.scrollLeft+=cb.getBoundingClientRect().left-cb.parentNode.getBoundingClientRect().left-24}}catch(e){}
 function open(){back=document.activeElement;sheet.classList.add("op");sheet.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";sheet.querySelector(".x").focus({preventScroll:true})}
 function close(){if(!sheet.classList.contains("op"))return;sheet.classList.remove("op");sheet.setAttribute("aria-hidden","true");document.body.style.overflow="";if(back)back.focus({preventScroll:true})}
-document.addEventListener("click",function(e){var q=function(s){return e.target.closest(s)},b;if(b=q(".rg [data-m]"))paint(b.closest(".c"),b.getAttribute("data-m"));
+document.addEventListener("click",function(e){var q=function(s){return e.target.closest(s)},b;if(b=q(".rg .set [data-m]"))suit(b.closest(".set"),b.getAttribute("data-m"));else if(b=q(".rg [data-m]"))paint(b.closest(".c"),b.getAttribute("data-m"));
 else if(b=q(".rg .cats button")){F.cat=b.getAttribute("data-f");F.col="";apply();put()}
 else if(b=q(".rgs [data-k]")){var v=b.getAttribute("data-v");if(b.getAttribute("data-k")==="gold")F.gold=F.gold===v?"":v;else{var i=F.stone.indexOf(v);i>-1?F.stone.splice(i,1):F.stone.push(v)}apply()}
 else if(q("[data-rgopen]"))open();else if(q(".rgs .cl,.rg [data-rgall]")){F={gold:"",stone:[],cat:"",col:""};apply();put()}else if(q(".rgs [data-close]")||e.target===sheet)close();
@@ -441,10 +457,16 @@ function allPage(x, he) {
   cards.push(`<li class="c mk"><a class="ph" href="${site}#build" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 875 1000"><use href="#symb"/></svg>${s(W.amk)}</a>${s(W.amkn, "h2", "nm")}<p class="go"><a class="bt k" href="${site}#build" ${de(W.design)}>${esc(t(W.design))}</a></p></li>`);
   x = head(x, { title, d, img: `${LIVE}p73/g/icon-w-34-1254.webp`, alt: "SILAVU ICON, " + t(VIEW["34"]), ld: (j) => { const l = j["@graph"].find((e) => e["@type"] === "CollectionPage").mainEntity, was = l.itemListElement;
     l.itemListElement = PIECES.map((r, i) => { const e = was.find((q) => q.url.includes(`/${r.slug}/`)); if (!e) throw new Error("test73 gold: list of " + r.id); return { ...e, position: i + 1, name: e.name.replace("White Gold ", "Gold ").replace("זהב לבן", "זהב") }; }); l.numberOfItems = PIECES.length; return j; } });
+  const sets = SETS.map((e) => { const im = (v, ws, sz, first) => `<img class="${v}" data-v="${v}" data-w="${ws}" src="${up}p73/g/set-${e.id}-y-${v}-${ws[1]}.webp" srcset="${ws.map((w) => `${up}p73/g/set-${e.id}-y-${v}-${w}.webp ${w}w`).join(", ")}" sizes="${sz}" width="${v === "d" ? 2560 : 1400}" height="${v === "d" ? 1200 : 1400}" loading="lazy" decoding="async" alt="${esc(t(e.alt))}" data-alt-he="${esc(e.alt.he)}">`;
+    return `<section class="set g" data-g="y" data-p="${up}p73/g/set-${e.id}-"><a class="sp1" href="${site}jewellery/${e.pieces[0].slug}/#yellow">${im("d", [900, 1400, 2000], "89vw")}${im("m", [640, 1000, 1400], "92vw")}</a>
+<h2 data-en="${e.name.en.replace(/</g, "&lt;")}" data-he="${e.name.he.replace(/</g, "&lt;")}">${t(e.name)}</h2>${s(e.line, "p")}
+<div class="sw" role="group" ${a(W.gold)}>${GOLD.map(([g, n]) => `<button type="button" data-m="${g}" aria-pressed="${g === "y"}" ${a(n)}><i class="${g}"></i></button>`).join("")}</div>
+<div class="nl">${e.pieces.map((r) => `<a href="${site}jewellery/${r.slug}/#yellow">${r.name}</a>`).join("")}</div></section>`; }).join("\n");
   const main = `<main class="rg" id="main">
 <section class="in g"><nav class="cr" aria-label="Breadcrumb"><a href="${site}">SILAVU</a><i></i>${s(W.jew, "b")}</nav><div data-h="">${hd(L("The SILAVU <em>collection</em>", "קולקציית <em>SILAVU</em>"), he, "")}${s(W.alead, "p")}</div>${COLS.map(([k, n, w]) => `<div data-h="${k}" hidden>${s(W.sigc, "p", "ck")}<h1>${n}</h1>${s(w, "p")}</div>`).join("")}</section>
 <div class="cats g" role="group" ${a(W.kindw)}>${CATS.map(([k, n]) => `<button type="button" data-f="${k}" aria-pressed="${!k}" ${de(n)}>${esc(t(n))}</button>`).join("")}</div>
 <div class="fbar g"><div><button type="button" class="fb" data-rgopen aria-haspopup="dialog">${s(W.filter)}${IC.filter}<em hidden></em></button><div class="be"><span class="ct" aria-live="polite"><span class="rgn">${PIECES.length}</span> ${s(L("piece", "תכשיט"), "span", "c1").replace("<span", "<span hidden")}${s(L("pieces", "תכשיטים"), "span", "c2")}</span>${theme}</div></div></div>
+${sets}
 <ul class="gr g">${cards.join("\n")}<li class="no" hidden>${s(W.anone, "p")}<button type="button" data-rgall ${de(W.aall)}>${esc(t(W.aall))}</button></li></ul>
 <nav class="mb" ${a(W.jew)}><button type="button" data-rgmenu>${IC.menu}${s(W.menu)}</button><button type="button" data-rgopen aria-haspopup="dialog">${IC.filter}${s(W.filter)}</button><a href="https://wa.me/972534308866" target="_blank" rel="noopener noreferrer" class="rgwa">${IC.wa}<span>WhatsApp</span></a><a href="${site}?for=viewing#concierge">${IC.cal}${s(W.viewing)}</a></nav>
 </main>
