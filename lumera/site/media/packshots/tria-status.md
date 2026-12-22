@@ -33,5 +33,5 @@ blonde, or a young Israeli / Mediterranean look (olive skin, dark wavy hair); al
 gives the same face every time. Ring: Israeli look. Necklace: blonde.
 Earrings, design change (owner, 22 Dec): between the stones there must be a short straight gold bar, as in the ring, bangle and
 necklace, not chain links, so the set is consistent. All five earring photos are of the link design and wait to be replaced.
-Ring worn, second round (Israeli look): four rejected on the stones (two rounds, four stones, or a pear that is not a pear).
-Kept until a better one: the T-shirt photo. Old necklace worn photo: original/tria-necklace-rg-worn-v1.jpg.
+Ring worn: third round (Israeli look, 100mm macro lens, hand close to the camera): stones right in all four; the kept one has the ring
+on the ring finger. Lesson: worn ring needs the hand large in the frame. Earlier worn photos: original/tria-{ring,necklace}-rg-worn-v1.jpg.
