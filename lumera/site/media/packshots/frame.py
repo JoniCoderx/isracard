@@ -63,7 +63,7 @@ out = np.clip(canvas, 0, 255).astype(np.uint8).tobytes()
 def enc(args, path):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OUT}x{OUT}", "-i", "-"] + args + [path], input=out, check=True)
 
-enc(["-q:v", "2"], f"{outdir}/{name}-2048.jpg")
+enc(["-q:v", "1", "-pix_fmt", "yuvj444p"], f"{outdir}/{name}-2048.jpg")
 for w in (640, 900, 1254):
-    enc(["-vf", f"scale={w}:{w}:flags=lanczos", "-c:v", "libwebp", "-quality", "88"], f"{outdir}/{name}-{w}.webp")
+    enc(["-vf", f"scale={w}:{w}:flags=lanczos", "-c:v", "libwebp", "-quality", "90"], f"{outdir}/{name}-{w}.webp")
 print(name, "bg", bg.round(1).tolist(), "piece", pw, "x", ph, "scale", round(s, 3))

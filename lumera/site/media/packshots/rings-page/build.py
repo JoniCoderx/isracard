@@ -126,8 +126,8 @@ SYMB
 <script>
 {
 const T={
-en:{note:"Design test. Yellow and rose of VOW and DUET are temporary colour previews.",menu:"Menu",design:"Design yours",about:"About",guide:"The Jewelry Guide",book:"Book a private viewing",viewing:"Viewing",h1:"Rings",lead:"The SILAVU signature, engagement rings and diamond bands, in 18K white, yellow and rose gold. Each one is made to order.",jew:"Jewelry",filter:"Filter",clear:"Clear",foot:"SILAVU · Dubai · Tel Aviv",por:"Price on request",gold:"Gold",stone:"Stone",ct:n=>n+(n==1?" ring":" rings"),show:n=>"Show "+n,ed:"MUSE, in rose gold",disc:"Discover",mk:"Or one made only for you",mkn:"A ring of your own",mkm:"Private viewing",mkb:"Book a viewing",none:"No ring matches this choice yet.",w:"White gold",y:"Yellow gold",o:"Rose gold",lang:"עברית"},
-he:{note:"טסט עיצוב. הצהוב והרוז של VOW ו־DUET הם הדמיית צבע זמנית.",menu:"תפריט",design:"עצבו בעצמכם",about:"אודות",guide:"מדריך התכשיטים",book:"פגישה פרטית",viewing:"פגישה",h1:"טבעות",lead:"חתימת SILAVU, טבעות אירוסין וטבעות יהלומים, בזהב לבן, צהוב ורוז 18K. כל טבעת נוצרת לפי הזמנה.",jew:"תכשיטים",filter:"סינון",clear:"ניקוי",foot:"SILAVU · דובאי · תל אביב",por:"המחיר לפי בקשה",gold:"זהב",stone:"אבן",ct:n=>n==1?"טבעת אחת":n+" טבעות",show:n=>"הצגת "+(n==1?"טבעת אחת":n+" טבעות"),ed:"MUSE, בזהב רוז",disc:"לגלות",mk:"או אחת שנוצרת רק בשבילכם",mkn:"טבעת משלכם",mkm:"פגישה פרטית",mkb:"לתיאום פגישה",none:"אין עדיין טבעת שמתאימה לבחירה הזו.",w:"זהב לבן",y:"זהב צהוב",o:"זהב רוז",lang:"English"}};
+en:{note:"Design test. DUET is complete in three golds. The other rings are waiting for their photos.",menu:"Menu",design:"Design yours",about:"About",guide:"The Jewelry Guide",book:"Book a private viewing",viewing:"Viewing",h1:"Rings",lead:"The SILAVU signature, engagement rings and diamond bands, in 18K white, yellow and rose gold. Each one is made to order.",jew:"Jewelry",filter:"Filter",clear:"Clear",foot:"SILAVU · Dubai · Tel Aviv",por:"Price on request",gold:"Gold",stone:"Stone",ct:n=>n+(n==1?" ring":" rings"),show:n=>"Show "+n,ed:"MUSE, in rose gold",disc:"Discover",mk:"Or one made only for you",mkn:"A ring of your own",mkm:"Private viewing",mkb:"Book a viewing",none:"No ring matches this choice yet.",w:"White gold",y:"Yellow gold",o:"Rose gold",lang:"עברית"},
+he:{note:"טסט עיצוב. DUET מוכנה בשלושה צבעים. שאר הטבעות מחכות לתמונות.",menu:"תפריט",design:"עצבו בעצמכם",about:"אודות",guide:"מדריך התכשיטים",book:"פגישה פרטית",viewing:"פגישה",h1:"טבעות",lead:"חתימת SILAVU, טבעות אירוסין וטבעות יהלומים, בזהב לבן, צהוב ורוז 18K. כל טבעת נוצרת לפי הזמנה.",jew:"תכשיטים",filter:"סינון",clear:"ניקוי",foot:"SILAVU · דובאי · תל אביב",por:"המחיר לפי בקשה",gold:"זהב",stone:"אבן",ct:n=>n==1?"טבעת אחת":n+" טבעות",show:n=>"הצגת "+(n==1?"טבעת אחת":n+" טבעות"),ed:"MUSE, בזהב רוז",disc:"לגלות",mk:"או אחת שנוצרת רק בשבילכם",mkn:"טבעת משלכם",mkm:"פגישה פרטית",mkb:"לתיאום פגישה",none:"אין עדיין טבעת שמתאימה לבחירה הזו.",w:"זהב לבן",y:"זהב צהוב",o:"זהב רוז",lang:"English"}};
 const S={oval:["Oval","אובל"],pear:["Pear","טיפה"],marquise:["Marquise","מרקיזה"],round:["Round","עגול"],baguette:["Baguette","באגט"],sapphire:["Pink sapphire","ספיר ורוד"]};
 /* id, slug, metals (first is shown first), stone, name of the piece in each language */
 const R=[
@@ -146,7 +146,7 @@ const base=()=>"https://jonicoderx.github.io/isracard/test73/"+(L=="he"?"he/":""
 const H={home:()=>base(),all:()=>base()+"jewellery/",build:()=>base()+"#build",about:()=>base()+"about/",guide:()=>"https://jonicoderx.github.io/isracard/guide73/"+(L=="he"?"he/":""),view:()=>base()+"?for=viewing#concierge"};
 const metal=r=>{const p=pick[r[0]];if(p)return p;for(const m of r[2])if(F.gold.has(m))return m;return r[2][0]};
 const list=()=>R.filter(r=>(!F.gold.size||[...r[2]].some(m=>F.gold.has(m)))&&(!F.stone.size||F.stone.has(r[3])));
-function card(r){const t=T[L],m=metal(r),nm=r[0].toUpperCase(),u=base()+"jewellery/"+r[1]+"/",d=r[L=="he"?5:4];
+function card(r){const t=T[L],m=metal(r),nm=r[0].toUpperCase(),u=r[0]=="duet"?"duet.html#"+m:base()+"jewellery/"+r[1]+"/",d=r[L=="he"?5:4];
 return `<li class="c" data-id="${r[0]}"><a class="ph" href="${u}" tabindex="-1" aria-hidden="true"><img class="a" src="${file(r[0],m)}" alt="" width="900" height="900"><img class="on${m==r[2][0]&&r[0]!="vow"||r[0]=="vow"&&m=="y"?" ok":""}" src="i/${r[0]}-on.webp" alt="" loading="lazy" width="900" height="900"></a><h2 class="nm"><a href="${u}">${nm}</a></h2><p class="ds">${d}</p><p class="mt">${t[m]}</p><div class="sw" role="group" aria-label="${t.gold}">${[...r[2]].map(k=>`<button data-m="${k}" aria-pressed="${k==m}" aria-label="${nm}, ${t[k]}" title="${t[k]}"><i class="${k}"></i></button>`).join("")}</div><p class="pr">${t.por}</p></li>`}
 function grid(){const t=T[L],l=list(),on=F.gold.size+F.stone.size;
 const ed=`<li class="ed"><img src="i/hero.webp" alt="" width="1254" height="1254"><div><h2>${t.ed}</h2><a class="bt" href="${base()}jewellery/muse-marquise-diamond-ring/">${t.disc}</a></div></li>`;
@@ -162,7 +162,7 @@ function lang(){const t=T[L];document.documentElement.lang=L;document.documentEl
 $$("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);$$("[data-h]").forEach(e=>e.href=H[e.dataset.h]());$$(".lg").forEach(e=>e.textContent=t.lang);$$("[data-close].x").forEach(e=>e.setAttribute("aria-label",L=="he"?"סגירה":"Close"));grid();filt()}
 /* a colour is loaded before it is shown, then the two pictures cross-fade */
 function swap(li,r,m){pick[r[0]]=m;const ph=li.querySelector(".ph"),old=ph.querySelector(".a"),im=new Image;im.width=im.height=900;im.alt="";im.className="a go";im.src=file(r[0],m);
-li.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m));li.querySelector(".mt").textContent=T[L][m];
+li.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m));li.querySelector(".mt").textContent=T[L][m];if(r[0]=="duet")li.querySelectorAll("a").forEach(a=>a.href="duet.html#"+m);
 const on=ph.querySelector(".on");on.classList.toggle("ok",m==(r[0]=="vow"?"y":r[2][0]));
 im.decode().catch(()=>{}).then(()=>{if(pick[r[0]]!=m)return;old.after(im);im.offsetWidth;im.classList.remove("go");setTimeout(()=>ph.querySelectorAll(".a").forEach(x=>x!=im&&x.remove()),320)})}
 let back;
@@ -182,3 +182,50 @@ lang();
 }
 </script>'''.replace('SYMB',sym)
 open('rings/page/index.html','w').write(page)
+css=page[page.index('<style>')+7:page.index('</style>')]
+hd=page[page.index('<header class="hd g">'):page.index('<main>')].replace('<button data-open="ms" data-t="menu"></button>','<a href="index.html" data-t="h1"></a>')
+duet='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SILAVU DUET</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600&family=Jost:wght@300;400;500&display=swap"><style>'''+css+'''
+.pg{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:clamp(28px,4.5vw,72px);padding-block:26px 90px;align-items:start}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sl{position:relative;aspect-ratio:1;background:var(--tile);overflow:hidden}.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .28s ease}.sl img.go{opacity:0}
+.sl:first-child{grid-column:1/-1}
+.nf{position:sticky;top:calc(100px + env(safe-area-inset-top,0px))}
+.nf h1{letter-spacing:.06em;margin:18px 0 6px}.nf .d1{font-size:19px;margin:0;color:#2c2926}
+.nf .cr{margin-top:0}
+.gd{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}.gd p{margin:0 0 12px}.gd p b{font-weight:500}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g3 button{border:1px solid var(--line);padding:12px 6px 10px;font-size:14.5px;display:grid;justify-items:center;gap:8px;transition:border-color .16s ease}
+.g3 button[aria-pressed=true]{border-color:var(--ink)}.g3 i{width:24px;height:24px;border-radius:50%}
+.sp{margin:26px 0 0;display:grid}.sp div{display:flex;justify-content:space-between;gap:16px;padding-block:12px;border-bottom:1px solid var(--line)}.sp dt{color:var(--mut)}.sp dd{margin:0;text-align:end}
+.act{display:grid;gap:10px;margin-top:26px}.act .bt{min-height:54px}.bt.l{border:1px solid var(--ink)}
+.dots{display:none}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr);gap:18px;padding:0 0 100px}.gal{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.sl{flex:0 0 100%;scroll-snap-align:start}.nf{position:static;padding-inline:16px}.dots{display:flex;justify-content:center;gap:2px;margin-top:4px}.dots button{width:26px;height:30px;display:grid;place-items:center}.dots i{width:6px;height:6px;border-radius:50%;background:#cfcbc5;transition:background .16s ease}.dots .cur i{background:var(--ink)}.gd{margin-top:20px}}
+</style></head><body>'''+sym+hd+'''<main class="pg g"><div><div class="gal" id="gal" tabindex="0"></div><div class="dots" id="dots"></div></div>
+<div class="nf"><div class="cr"><a data-h="home">SILAVU</a><i></i><a href="index.html" data-t="h1"></a><i></i><b>DUET</b></div><h1>DUET</h1><p class="d1" data-t="nm"></p>
+<div class="gd"><p><b data-t="gold"></b> · <span id="gn" aria-live="polite"></span></p><div class="g3" id="g3"></div></div>
+<dl class="sp"><div><dt data-t="sk"></dt><dd data-t="sv"></dd></div><div><dt data-t="mk"></dt><dd data-t="mv"></dd></div><div><dt data-t="pk"></dt><dd data-t="pv"></dd></div></dl>
+<div class="act"><a class="bt k" id="wa" target="_blank" rel="noopener" data-t="ask"></a><a class="bt l" data-h="view" data-t="book"></a></div></div></main>
+<script>{
+const T={en:{h1:"Rings",design:"Design yours",about:"About",book:"Book a private viewing",nm:"Two pear diamonds, tip to tip",gold:"Gold",w:"White gold",y:"Yellow gold",r:"Rose gold",sk:"Stones",sv:"Two pear-shaped diamonds",mk:"Metal",mv:"18K gold",pk:"Price",pv:"On request",ask:"Ask about DUET",lang:"עברית",v:["three-quarter view","worn on the hand","from above","close up","side view"],m:g=>"Hello SILAVU, I'm interested in DUET in "+g.toLowerCase()+"."},
+he:{h1:"טבעות",design:"עצבו בעצמכם",about:"אודות",book:"פגישה פרטית",nm:"שני יהלומי טיפה, קצה מול קצה",gold:"זהב",w:"זהב לבן",y:"זהב צהוב",r:"זהב רוז",sk:"אבנים",sv:"שני יהלומי טיפה",mk:"מתכת",mv:"זהב 18K",pk:"מחיר",pv:"לפי בקשה",ask:"שאלה על DUET",lang:"English",v:["שלושה רבעים","ענודה על היד","מלמעלה","תקריב","מהצד"],m:g=>"שלום SILAVU, אשמח לשמוע על DUET ב"+g+"."}};
+const V=["34","worn","top","macro","side"],$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L="en",G={w:"w",y:"y",o:"r",r:"r"}[location.hash.slice(1)]||"w";try{const v=localStorage.getItem("rings-lang")||navigator.language.slice(0,2);if(v=="he")L="he"}catch(e){}
+const f=(g,v)=>"i/duet-"+g+"g-"+v+"-1254.webp";
+const base=()=>"https://jonicoderx.github.io/isracard/test73/"+(L=="he"?"he/":""),H={home:()=>base(),build:()=>base()+"#build",about:()=>base()+"about/",view:()=>base()+"?for=viewing#concierge"};
+const gal=$("#gal");
+gal.innerHTML=V.map((v,i)=>'<div class="sl"><img src="'+f(G,v)+'" width="1254" height="1254"'+(i>1?' loading="lazy"':'')+'></div>').join("");
+$("#dots").innerHTML=V.map((v,i)=>'<button data-i="'+i+'"><i></i></button>').join("");
+$("#g3").innerHTML=["w","y","r"].map(k=>'<button data-m="'+k+'"><i class="'+(k=="r"?"o":k)+'"></i><span data-t="'+k+'"></span></button>').join("");
+const at=()=>{const c=gal.getBoundingClientRect(),n=$$(".sl").findIndex(s=>Math.abs(s.getBoundingClientRect().left-c.left)<c.width/2);$$("#dots button").forEach((b,i)=>{b.classList.toggle("cur",i==n);b.setAttribute("aria-label",T[L].v[i])})};
+const words=()=>{const t=T[L];$("#gn").textContent=t[G];$$("#g3 button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==G));$$(".sl img:last-child").forEach((x,i)=>x.alt="SILAVU DUET, "+t[G]+", "+t.v[i]);$("#wa").href="https://wa.me/972534308866?text="+encodeURIComponent(t.m(t[G]))};
+const lang=()=>{const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L=="he"?"rtl":"ltr";$$("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);$$("[data-h]").forEach(e=>e.href=H[e.dataset.h]());$$(".lg").forEach(e=>e.textContent=t.lang);words();at()};
+/* the whole gallery changes gold together, and the reader stays on the same view */
+let turn=0;const gold=async g=>{G=g;const me=++turn;words();history.replaceState(null,"","#"+(g=="r"?"o":g));
+const n=V.map(v=>{const i=new Image;i.width=i.height=1254;i.className="go";i.src=f(g,v);return i});await Promise.all(n.map(i=>i.decode().catch(()=>{})));if(me!=turn)return;
+$$(".sl").forEach((s,k)=>s.append(n[k]));gal.offsetWidth;n.forEach(i=>i.classList.remove("go"));words();setTimeout(()=>me==turn&&$$(".sl").forEach((s,k)=>[...s.children].forEach(x=>x!=n[k]&&x.remove())),320)};
+document.addEventListener("click",e=>{const q=s=>e.target.closest(s);let b;if(b=q("[data-m]")){if(b.dataset.m!=G)gold(b.dataset.m)}else if(b=q("[data-i]"))$$(".sl")[b.dataset.i].scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"});else if(q(".lg")){L=L=="he"?"en":"he";try{localStorage.setItem("rings-lang",L)}catch(e){}lang()}});
+gal.addEventListener("scroll",at,{passive:true});lang();
+addEventListener("load",()=>setTimeout(()=>["w","y","r"].forEach(g=>g!=G&&V.forEach(v=>{new Image().src=f(g,v)})),600));
+}</script></body></html>'''
+open('rings/page/duet.html','w').write(duet)

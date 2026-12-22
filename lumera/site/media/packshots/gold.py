@@ -1,0 +1,60 @@
+"""Yellow and rose gold from the white-gold photo, by code only: no AI, no cost, nothing redrawn.
+Each view has its metal and its stones traced once (masks_<piece>.py); only the metal takes the gold's colour, by its
+own brightness, so shape, light, shadow and stones stay the white photo's own.
+usage: python3 -I gold.py <masks file> <view> <white original> <out dir> <piece>  -> <piece>-{yg,rg}-<view>.png"""
+import sys,subprocess,runpy,numpy as np
+mf,view,src,out,piece=sys.argv[1:6]; V=runpy.run_path(mf)["VIEWS"][view]; N=2048
+im=np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-i",src,"-f","rawvideo","-pix_fmt","rgb24","-"]),np.uint8).reshape(N,N,3).astype(np.float32)
+bg=np.median(np.concatenate([im[:48].reshape(-1,3),im[:,:48].reshape(-1,3)]),0)
+def box(a,r):
+    if r<1:return a
+    for ax in(0,1):
+        p=[(0,0),(0,0)];p[ax]=(r+1,r);c=np.cumsum(np.pad(a,p,mode="edge"),axis=ax,dtype=np.float64);n=2*r+1
+        a=(c[n:]-c[:-n])/n if ax==0 else (c[:,n:]-c[:,:-n])/n
+    return a.astype(np.float32)
+def spline(P,k=8):
+    P=np.array(P,float);n=len(P);o=[]
+    for i in range(n):
+        a,b,c,d=P[i-1],P[i],P[(i+1)%n],P[(i+2)%n]
+        for t in np.arange(k)/k:o.append(.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3))
+    return np.array(o)
+def poly(P,o,s,smooth):
+    Q=(spline(P) if smooth else np.array(P,float))/s+np.array(o)
+    x0,y0=np.maximum(np.floor(Q.min(0)).astype(int)-1,0);x1,y1=np.minimum(np.ceil(Q.max(0)).astype(int)+2,N)
+    m=np.zeros((N,N),np.float32)
+    if x1<=x0 or y1<=y0:return m
+    Y,X=np.mgrid[y0:y1,x0:x1].astype(np.float32);ins=np.zeros(X.shape,bool);n=len(Q)
+    for i in range(n):
+        (ax,ay),(bx,by)=Q[i],Q[(i+1)%n]
+        if ay==by:continue
+        ins^=((Y>=min(ay,by))&(Y<max(ay,by))&(X<(Y-ay)*(bx-ax)/(by-ay)+ax))
+    m[y0:y1,x0:x1]=ins;return m
+metal=np.zeros((N,N),np.float32);stone=metal.copy();soft=metal.copy();cut=metal.copy()
+for kind,o,s,P in V["shapes"]:
+    a=poly(P,o,s,kind not in("claw","cut"))
+    if kind=="band":metal=np.maximum(metal,a)
+    elif kind=="cut":cut=np.maximum(cut,a)
+    elif kind=="soft":soft=np.maximum(soft,a)
+    elif kind=="stone":stone=np.maximum(stone,a);metal*=1-a
+    elif kind=="claw":metal=np.maximum(metal,a);stone*=1-a
+d=np.abs(im-bg).max(2)
+if V.get("gate",1):
+    # the traced edge is only a guide: within a few pixels of it, what differs from the background is metal
+    g=V.get("zone",6);u=np.maximum(metal,stone);b=box(u,g);core=(b>.985);zone=(b>.012)&~core;lo,hi=V.get("edge",(8,24))
+    keep=(np.where(core,1,np.where(zone,np.clip((box(d,1)-lo)/(hi-lo),0,1),0))*(1-stone)*(1-cut)).astype(np.float32)
+else:
+    n=V.get("grow",0);keep=((box(metal,n)>.02) if n else metal>0).astype(np.float32)*(1-stone)
+a=box(box(keep.astype(np.float32),1),V.get("feather",1))
+if soft.any():  # out-of-focus metal: a wide soft edge, led by how far it stands from the background
+    f=box(box(box(soft,14),14),14);g=np.clip((box(box(d,9),9)-3)/13,0,1);c0=np.clip((f-.8)/.18,0,1);a=np.maximum(a,np.maximum(np.clip(f*1.25,0,1)*g,c0)*(1-box(np.maximum(metal,stone),2)))
+L=im@np.array([.299,.587,.114],np.float32)/255*V.get("gain",1)
+# metal colour by brightness: black stays black, the body takes the gold, the brightest glints go almost white
+TONES={"rg":[(0,0,0),(120,70,53),(223,166,144),(255,243,236)],"yg":[(0,0,0),(114,76,28),(219,175,100),(255,247,226)]}
+# what a warm ring gives back: a little of its colour in the stone beside it
+glow=box(box(a,V.get("glow",10)),V.get("glow",10))*stone*V.get("warm",.35)
+for m,t in TONES.items():
+    q=np.stack([np.interp(L,[0,.36,.76,1],[k[i] for k in t]) for i in range(3)],-1)
+    body=np.array(t[2],np.float32);cast=body/(body@np.array([.299,.587,.114]))
+    base=im*(1+(cast-1)*(glow*np.clip(1.25-L,0,1))[...,None])
+    r=(base*(1-a[...,None])+q*a[...,None]).clip(0,255)
+    subprocess.run(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{N}x{N}","-i","-",f"{out}/{piece}-{m}-{view}.png"],input=(r+.5).clip(0,255).astype(np.uint8).tobytes(),check=True)
