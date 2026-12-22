@@ -50,6 +50,7 @@ else:
 a=box(box(keep.astype(np.float32),1),V.get("feather",1))
 if soft.any():  # out-of-focus metal: a wide soft edge, led by how far it stands from the background
     f=box(box(box(soft,14),14),14);g=np.clip((box(box(d,9),9)-3)/13,0,1);c0=np.clip((f-.8)/.18,0,1);a=np.maximum(a,np.maximum(np.clip(f*1.25,0,1)*g,c0)*(1-box(np.maximum(metal,stone),2)))
+    a=np.maximum(a,c0*(1-box(stone,2)))  # no seam where the sharp and the soft tracing overlap
 L=im@np.array([.299,.587,.114],np.float32)/255*V.get("gain",1)
 if not V.get("white") and V.get("gate",1):  # studio views: paper, shadow and diamonds are colourless; a little of the fire stays
     g=(im@np.array([.299,.587,.114],np.float32))[...,None];im=g+(im-g)*(.3+.25*stone[...,None])
