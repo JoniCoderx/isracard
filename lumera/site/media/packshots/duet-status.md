@@ -2,9 +2,10 @@
 White gold:
 - 3/4 upright: done, 8d08c13216d84ad69e312bbd492410ee, framed in duet/duet-wg-34-*
 - top view: done, passes the recipe check, 48632860879a46ad80e43c222204bc7a, framed in duet/duet-wg-top-*
-- worn on model: REJECTED, ec24700fd879449ebb3431caacc93802. The left diamond floats on the finger, joined to
-  nothing, and the pears point along the finger instead of around it. New quote
-  efd484a2-7c25-4a3c-83ae-42813ee9c6a7 ($0.0768), waiting for the owner's approval.
+- worn on model, first try: REJECTED, ec24700fd879449ebb3431caacc93802 (a diamond joined to nothing)
+- worn on model, second try: 6448fd84892444b6a994926a45e9dfa4 (asset_546dc7d89193b4b80392dc6c1bfb382d). The ring's
+  construction is right, but it is wider than the finger and its left side reaches over the little finger.
+  A fit-only correction is quoted; check atlas_list_predictions and the owner's answer before running it.
 - macro: done, passes the recipe check, 8665cf8a78bf4d47a2485fb1057fe879, in duet/duet-wg-macro-* (macro.py, not frame.py)
 - side profile: done, passes the recipe check, d5052488ecd24fcf9291277bf80899f1, framed in duet/duet-wg-side-*
 
