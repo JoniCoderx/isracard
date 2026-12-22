@@ -10,7 +10,8 @@ White gold:
 - side profile: done, passes the recipe check, d5052488ecd24fcf9291277bf80899f1, framed in duet/duet-wg-side-*
 
 The owner rejected the hand-in-hair model style (22 Dec 2026): the worn photo is to be remade in the bold style, see
-vow-status.md.
+vow-status.md. Quoted: 29377ec5-65bc-4d55-9a4d-8ab5aa317f34 (the VOW model photo with DUET on it); check
+atlas_list_predictions and the owner's answer before running it.
 
 White gold: all five views exist, worn to be remade. duet/original/ holds the untouched 2048x2048 files exactly as Atlas delivered them (never resize
 or re-encode these), plus duet-wg-worn-neutral.png, the worn photo with the warm tint taken off the band, lossless.
