@@ -18,6 +18,7 @@ Rule for every piece: 7 graduated round diamonds + 1 diagonal marquise with two 
 | piece | main | others |
 |---|---|---|
 | bangle | 34 (ksanmxo16B), 7+1 counted | macro (BhYS0HwoQR), worn on white, blonde model (rgCWQeDxtc): done |
-| earrings | front (s7FVERRl8e), mirrored pair, 7+1 in each | 34, side, macro, worn to make |
-| necklace | design fixed (iGSawKQ3uK, original/sillage-necklace-rg-design.jpg): flat, both ends tapered, 7+1; too large in the frame, front being remade smaller | macro, worn to make |
+| earrings | front (s7FVERRl8e), 7+1 in each | 34 (5jhG5gMKxe), side (KLvzKiKkqp), macro (O6roJwTynm): done. worn: to make |
+| necklace | front (O6ro712ynm), flat pendant, 7+1; design source original/sillage-necklace-rg-design.jpg | macro (Xmngdu4Bfo): done. worn: first round rejected, run with the earrings picture as reference by mistake, the pendant changed |
 New designs: the goldsmith should confirm they can be made.
+soft_shadow.py: run after flat.py when a macro's shadow comes out ragged; it only replaces what lies under the piece.
