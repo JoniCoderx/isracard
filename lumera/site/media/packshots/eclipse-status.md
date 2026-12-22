@@ -17,4 +17,7 @@ Processing: 2048 copy -> `rose_match.py` (gold colour to the SILLAGE rose) -> `f
 | Earrings side | Cqd2PCREEy | done |
 | Earrings macro | jUueY0qLD0 | done, 9 + 1. A seam line in the plain gold was polished away locally. Untouched photo: `original/eclipse-rg-earrings-macro-source.jpg` |
 | Earring worn | UP5IM21wny | done, 9 + 1. The earring came out about 14 mm wide, so it was made smaller locally to about 6.5 mm and the lobe behind it was rebuilt; the photo was cropped around the ear. Untouched photo: `original/eclipse-rg-earrings-worn-source.jpg` |
-| Necklace, bracelet | | to do |
+| Necklace front | p8AwyqJehw | done, 16 + 1 |
+| Necklace macro | cp6LSjI0eP | done, 16 + 1 |
+| Necklace worn | BhYyNZ5oQR | done, 16 + 1. The pendant came out near 20 mm, so it was made smaller locally (to about two thirds, near the 12 mm target). Untouched photo: `original/eclipse-rg-necklace-worn-source.jpg` |
+| Bracelet | | to do |
