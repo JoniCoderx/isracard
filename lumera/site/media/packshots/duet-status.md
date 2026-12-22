@@ -4,17 +4,16 @@ White gold:
 - top view: done, passes the recipe check, 48632860879a46ad80e43c222204bc7a, framed in duet/duet-wg-top-*
 - worn on model, first try: REJECTED, ec24700fd879449ebb3431caacc93802 (a diamond joined to nothing)
 - worn on model, second try: REJECTED, 6448fd84892444b6a994926a45e9dfa4 (ring wider than the finger)
-- worn on model: done, 61270edc521b49cda846352010b93fbc (fit-only edit of the second try), then worn_neutral.py took a
-  warm tint off the band; in duet/duet-wg-worn-*
+- worn on model, hand in hair: REJECTED by the owner (style), 61270edc521b49cda846352010b93fbc (fit-only edit of the second try), then worn_neutral.py took a
+  warm tint off the band; in duet/original/rejected/
 - macro: done, passes the recipe check, 8665cf8a78bf4d47a2485fb1057fe879, in duet/duet-wg-macro-* (macro.py, not frame.py)
 - side profile: done, passes the recipe check, d5052488ecd24fcf9291277bf80899f1, framed in duet/duet-wg-side-*
 
-The owner rejected the hand-in-hair model style (22 Dec 2026): the worn photo is to be remade in the bold style, see
-vow-status.md. Quoted: 29377ec5-65bc-4d55-9a4d-8ab5aa317f34 (the VOW model photo with DUET on it); check
-atlas_list_predictions and the owner's answer before running it.
+- worn, hand on a bare shoulder (style chosen by the owner for DUET): done, 4b244fb057534538b245adb3bd41b52d,
+  duet/original/duet-wg-worn.jpg and duet/duet-wg-worn-*. The quote for DUET on the VOW photo was cancelled, not run.
 
-White gold: all five views exist, worn to be remade. duet/original/ holds the untouched 2048x2048 files exactly as Atlas delivered them (never resize
-or re-encode these), plus duet-wg-worn-neutral.png, the worn photo with the warm tint taken off the band, lossless.
+White gold is COMPLETE. duet/original/ holds the untouched 2048x2048 files exactly as Atlas delivered them (never resize
+or re-encode these).
 
 Rose / yellow: STOPPED by the owner in this session (22 Dec 2026); they are made in another session. The three open rose
 quotes were cancelled. Already there: the 3/4 view in both colours (AI rose e8e19b428f8c469793d9e95e391ce61d).
