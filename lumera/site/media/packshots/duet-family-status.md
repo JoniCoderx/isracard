@@ -19,3 +19,7 @@ diamonds per motif, claws, gap or join as in the main photo) before they are sav
 Worn photos (use the -whitebg files) done for earrings, necklace and bangle (Magnific, Seedream 5 Flash at 2k, 35 credits each, main photo as the only
 reference): two diamonds, claws, join and gap as in the main photos. The earring lies level and its front stone reaches past
 the lobe; the owner may prefer it smaller or upright. Still to make: macro and second angle for the three.
+
+Macro photos done for the three (Seedream 5 Flash, 35 credits each): two diamonds, claws, join, chain rings and the bangle's
+open gap as in the main photos. Magnific is down to 20 credits. Still to make: the second angle for the three (earrings
+three-quarter with the post, whole necklace from above, bangle from above).
