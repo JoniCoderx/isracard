@@ -128,7 +128,7 @@ const setOf = (r) => (SETS.find((e) => e.pieces.includes(r)) || { pieces: [] }).
 const V0 = (r) => (r.views || V5)[0], ALT = (r, v) => (r.vw && r.vw[v]) || VIEW[v];
 const CATS = [["", L("All", "הכל")], ["rings", L("Rings", "טבעות")], ["bracelets", L("Bracelets", "צמידים")], ["earrings", L("Earrings", "עגילים")], ["necklaces", L("Necklaces", "שרשראות")], ["tennis", L("Tennis", "צמידי טניס")], ["engagement", L("Engagement", "אירוסין")]];
 /* banners whose piece first enters its own element (film_water.py, film_elements.py), and the second in which the name is written, wide and phone: the entry is played once, its last picture is the loop's first */
-const DIVE = { duet: [2.3, 3.3], icon: [2.2, 2.4], tria: [2.3, 3.2], sillage: [2.4, 2.8], eclipse: [3.3, 3.3] };
+const DIVE = { duet: [1, 1.1], icon: [1.1, 1.1], tria: [1, 1.1], sillage: [1.1, 1.1], eclipse: [1.8, 1.8] };
 for (const k of Object.keys(DIVE)) if (!fs.existsSync(new URL(`../../public/p73/art/${k}-d-in.mp4`, import.meta.url))) delete DIVE[k];   /* until its films are there, the banner stays as it was */
 const COLS = [["icon", "ICON", L("One SILAVU knot: a ring, a bracelet, a necklace and earrings", "קשר אחד של SILAVU: טבעת, צמיד, שרשרת ועגילים")], ["duet", "DUET", L("Two pear diamonds: a ring, a bracelet, a necklace and earrings", "שני יהלומי טיפה: טבעת, צמיד, שרשרת ועגילים")], ["tria", "TRIA", L("Three shapes. One story.", "שלוש צורות. סיפור אחד.")], ["sillage", "SILLAGE", L("A trail of light.", "שובל של אור.")], ["eclipse", "ÉCLIPSE", L("One open circle, half in diamonds.", "עיגול אחד פתוח, חציו יהלומים.")]];
 const STONE = [["oval", L("Oval", "אובל")], ["pear", L("Pear", "טיפה")], ["marquise", L("Marquise", "מרקיזה")], ["round", L("Round", "עגול")], ["emerald", L("Emerald cut", "אמרלד")], ["baguette", L("Baguette", "בגט")], ["sapphire", L("Pink sapphire", "ספיר ורוד")]];
@@ -206,9 +206,9 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 .set .sp1 img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0;transition:opacity .2s ease}
 .set .sp1 .m{display:none}.set .sp1 .dim{opacity:.35}
 .set .sw{margin-top:14px}
-.art{grid-column:1/-1;position:relative;overflow:hidden;overflow:clip;view-timeline:--art block;border-radius:18px;background:#0b0a0a;aspect-ratio:2400/700;margin-top:26px;isolation:isolate}
+.art{grid-column:1/-1;position:relative;overflow:hidden;overflow:clip;view-timeline:--art block;border-radius:18px;background:#0b0a0a;aspect-ratio:2400/640;margin-top:26px;isolation:isolate}
 .art .pn{position:absolute;inset:0;margin:0}
-.art .mv{position:absolute;inset:-14.3% 0;display:block}.art .mv:has(.vin){inset:-8% 0}
+.art .mv{position:absolute;inset:-14.3% 0;display:block}.art .mv:has(.vin){inset:-13.4% 0}@media(min-width:761px){.gr>.art .mv:has(.vin){animation-name:artmv2!important}}
 .art .vin{display:none}.art.dive .mv{background:#070b10}.art.dive picture{visibility:hidden}.art.dive video{transition:none}.art.dive .vin{display:block;opacity:1;z-index:1}.art.dive .vin.bye{opacity:0;transition:opacity .55s linear}
 @media(min-width:761px){.art .mv:not(:has(.vin)):has([data-src*="eclipse"]){inset:-10.5% 0 -18.1%}}.art:first-child{margin-top:0}
 .art img,.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
@@ -239,12 +239,13 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 @media(min-width:761px){.gr>.art div{animation:arttx linear both;animation-timeline:--art}}}}
 @keyframes artin{from{transform:scale(.90)}to{transform:none}}
 @keyframes artmv{from{transform:translate3d(0,-6.5%,0)}to{transform:translate3d(0,6.5%,0)}}
+@keyframes artmv2{from{transform:translate3d(0,-2.4%,0)}to{transform:translate3d(0,2.4%,0)}}
 @keyframes arttx{from{transform:translate3d(0,46px,0)}to{transform:translate3d(0,-26px,0)}}
 /* phones (the owner, 23 Dec 2026: "the smoothest, the most amazing, effects in the scroll"): a banner is the whole screen. It opens as it
    arrives, holds still while the film comes closer, and lets go; the pieces rise out of the page, and each turns to the hand that
    wears it as it passes. Transforms and fades only, tied to the scroll by the browser */
 @media(max-width:760px){@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
-.gr>.art{--H:104vw;aspect-ratio:auto;height:var(--H);margin-inline:calc(50% - 50vw);overflow:visible;background:none;border-radius:0;animation:none}
+.gr>.art{--H:96vw;aspect-ratio:auto;height:var(--H);margin-inline:calc(50% - 50vw);overflow:visible;background:none;border-radius:0;animation:none}
 .gr>.art:after{display:none}
 .gr>.art .pn{position:sticky;top:119px;inset-inline:auto;height:var(--H);overflow:hidden;overflow:clip;border-radius:24px;background:#0b0a0a;isolation:isolate;animation:pnin linear both;animation-timeline:--art;animation-range:entry 0% entry 62%;will-change:transform}
 .gr>.art .pn:after{content:"";position:absolute;inset:44% 0 0;background:linear-gradient(transparent,rgba(8,8,8,.66) 52%,rgba(8,8,8,.86));pointer-events:none}
@@ -524,11 +525,11 @@ function meet(){if(over)return;if(i.paused){meet.on=0;return}var d=i.duration-i.
 function melt(){if(ok)return;ok=1;l.classList.add("ok");var n=Math.max(0,(i.duration-i.currentTime-.62)*1000);setTimeout(function(){i.classList.add("bye");setTimeout(off,650)},n)}
 l.addEventListener("playing",function(){l.requestVideoFrameCallback?l.requestVideoFrameCallback(melt):setTimeout(melt,80)},{once:true});setTimeout(melt,1600);l.currentTime=0;go(l)}
 function first(){if(!i.getAttribute("src")){i.preload="auto";get(i,k+"-in")}if(!l.getAttribute("src")){l.preload="auto";get(l,k)}}l.first=first;
-new IntersectionObserver(function(es){i.big=es[es.length-1].intersectionRatio>=.55;if(i.big&&l.dive)l.dive()},{threshold:[0,.55]}).observe(b);
+new IntersectionObserver(function(es){i.big=es[es.length-1].intersectionRatio>=.35;if(i.big&&l.dive)l.dive()},{threshold:[0,.35]}).observe(b);
 l.dive=function(){if(!stop&&l.seen&&!i.big&&i.currentTime<.05){first();return}if(stop||!l.seen){i.pause();clearTimeout(t);t=0;return}first();if(!t&&i.currentTime<.05)t=setTimeout(function(){if(i.currentTime<.05)end()},4500);var p=i.play();if(p&&p.catch)p.catch(function(e){if(e.name==="NotAllowedError")end()})};
-i.addEventListener("timeupdate",function(){if(i.currentTime>+i.getAttribute("data-t").split(",")[k==="m"?1:0])tell();if(!meet.on&&!over&&i.duration-i.currentTime<1.8){meet.on=1;meet()}});i.addEventListener("ended",function(){if(!over)end()})});
+i.addEventListener("timeupdate",function(){if(i.currentTime>+i.getAttribute("data-t").split(",")[k==="m"?1:0])tell();if(!meet.on&&!over&&i.duration-i.currentTime<1.8){meet.on=1;meet()}});i.addEventListener("ended",function(){if(!over)end()});if(b===Q(".rg .gr>.art"))first()});
 /* a film is fetched a screen before it is reached, so it is already moving when it arrives */
-var U=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var v=e.target;U.unobserve(v);if(v.dive)v.first();else if(!v.getAttribute("src")){v.preload="auto";get(v,matchMedia("(max-width:760px)").matches?"m":"d")}})},{rootMargin:"90% 0px"});V.forEach(function(v){U.observe(v)});
+var U=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var v=e.target;U.unobserve(v);if(v.dive)v.first();else if(!v.getAttribute("src")){v.preload="auto";get(v,matchMedia("(max-width:760px)").matches?"m":"d")}})},{rootMargin:"220% 0px"});V.forEach(function(v){U.observe(v)});
 /* dust in the collection's own gold follows the mouse over its film. Drawn by the graphics chip, at the screen's own rate, only while the mouse moves there and until the last grain fades */
 ${DUST}
 A(".rg .art").forEach(function(b){var u=b.querySelector("video").getAttribute("data-src"),p=b.querySelector(".pn"),puff=dust(p,/duet/.test(u)?[.80,.88,1]:/tria|eclipse/.test(u)?[1,.72,.58]:[1,.78,.42],b.querySelector(".mv"),function(){return stop}),h=b.querySelector("h1,h2"),t=h.textContent,small=matchMedia("(max-width:760px)").matches;
