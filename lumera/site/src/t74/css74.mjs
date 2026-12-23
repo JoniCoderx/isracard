@@ -4,32 +4,34 @@ export const CSS_PAGES = `
 .rg svg [pathLength]{stroke-dasharray:1}
 /* the bar that stays: five symbols, the collection on the screen lit, and under it a line that fills as its film plays */
 .fbar>div:has(.j74){display:grid;grid-template-columns:1fr auto 1fr}.fbar>div:has(.j74) .fb{justify-self:start}.fbar>div:has(.j74) .be{justify-self:end}
-.j74{display:flex;align-self:stretch;gap:clamp(4px,1.2vw,22px)}
+/* one order in every language, ICON first, from left to right */
+.j74{direction:ltr;display:flex;align-self:stretch;gap:clamp(4px,1.2vw,22px)}
 .j74 a{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;direction:ltr;min-height:56px;padding-inline:10px;color:var(--ink);opacity:.5;transition:opacity .2s ease}
 .j74 span{display:grid;place-items:center;width:32px;height:32px}
 .j74 svg{width:32px;height:32px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 .j74 .k{width:21px;height:24px;fill:currentColor;stroke:none}.j74 .gem{fill:var(--bg)}
 .j74 b{font:400 13px/1 Jost,sans-serif;letter-spacing:.12em}
-.j74 i{position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%}[dir=rtl] .j74 i{transform-origin:100% 50%}
+.j74 i{position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%}
 .j74 [aria-current]{opacity:1}.j74 [aria-current] i{transform:scaleX(var(--q,1))}
 @media(hover:hover) and (pointer:fine){.j74 a:hover{opacity:1}}
 @media(max-width:1000px) and (min-width:761px){.j74 b{display:none}}
 /* a collection's film. It has no clock of its own: the scroll moves it, down forward and up back */
 html body .rg .f74{margin:26px 0 0;text-align:start}html body .rg .gr>.f74:first-of-type{margin-top:0}
-.st74,.h74{position:relative;aspect-ratio:2400/640;border-radius:18px;overflow:hidden;overflow:clip;background:#07060a;color:#fff;isolation:isolate}.h74{margin-top:14px}.h74[hidden]{display:none!important}
+.f74{--H:clamp(420px,calc(100svh - 172px),1100px);height:calc(var(--H) + 88svh)}.still74 .f74{height:var(--H)}
+.st74,.h74{position:relative;border-radius:18px;overflow:hidden;overflow:clip;background:#07060a;color:#fff;isolation:isolate}.st74{position:sticky;top:150px;height:var(--H)}.h74{margin-top:14px;height:clamp(400px,64svh,820px)}.h74[hidden]{display:none!important}
 .fr74{position:absolute;inset:0}.fr74 picture{display:block;position:absolute;inset:0}
 .fr74 img,.fr74 canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;border-radius:0;margin:0}
-.fr74 canvas{visibility:hidden}.fr74.ok canvas{visibility:visible}
-.fr74:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(7,6,10,.8),rgba(7,6,10,.6) 24%,rgba(7,6,10,0) 54%)}
+.fr74 canvas{opacity:0;transition:opacity .35s ease-out}.fr74.ok canvas{opacity:1}
+.fr74:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(7,6,10,.5),rgba(7,6,10,.34) 22%,rgba(7,6,10,0) 46%)}
 .ft74{position:absolute;z-index:1;right:5.5%;top:50%;transform:translate3d(0,-50%,0);max-width:44%;display:grid;justify-items:end;text-align:right}
 [dir=rtl] .ft74{justify-items:start}
 .ft74 svg{overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;display:block}
-.ft74 svg{width:62px;height:62px;stroke-width:1.75;margin-bottom:10px}.ft74 .k{width:46px;height:53px;fill:currentColor;stroke:none;margin-bottom:16px}.ft74 .gem{fill:#0b0a0f}
+.ft74 svg{width:clamp(62px,3.8vw,112px);height:clamp(62px,3.8vw,112px);stroke-width:1.75;margin-bottom:10px}.ft74 .k{width:clamp(46px,2.8vw,82px);height:clamp(53px,3.2vw,94px);fill:currentColor;stroke:none;margin-bottom:16px}.ft74 .gem{fill:#0b0a0f}
 /* the symbol is drawn by the same scroll */
 .f74 .ft74 [pathLength]{stroke-dashoffset:calc(1 - var(--q,1))}.f74 .ft74 .k{clip-path:inset(calc(100% - 100%*var(--q,1)) 0 0 0)}
-html body .rg .ft74>:is(h1,h2){font:300 clamp(38px,4.6vw,76px)/1 Jost,Assistant,sans-serif;letter-spacing:.12em;margin:0 -.12em 0 0;color:#fff;text-transform:none}
+html body .rg .ft74>:is(h1,h2){font:300 clamp(38px,4.4vw,124px)/1 Jost,Assistant,sans-serif;letter-spacing:.12em;margin:0 -.12em 0 0;color:#fff;text-transform:none}
 html[data-ns] body .rg .ft74>:is(h1,h2){margin:0}
-html body .rg .ft74 p{font-weight:300;font-size:clamp(17px,1.55vw,24px);line-height:1.4;margin:10px 0 0;color:#fff;max-width:none}
+html body .rg .ft74 p{font-weight:300;font-size:clamp(17px,1.5vw,34px);line-height:1.4;margin:10px 0 0;color:#fff;max-width:none}
 .rg .ft74 a{display:inline-flex;align-items:center;min-height:46px;padding:8px 26px;margin-top:18px;border:1px solid rgba(255,255,255,.7);border-radius:14px;font-size:16px;color:#fff;transition:background-color .15s ease,color .15s ease,transform .15s ease-out}
 .rg .ft74 a:active{transform:scale(.97)}.ft74 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(hover:hover) and (pointer:fine){.rg .ft74 a:hover{background:#fff;color:#0b0a0d}}
@@ -43,10 +45,9 @@ html body .rg .ft74 p{font-weight:300;font-size:clamp(17px,1.55vw,24px);line-hei
 /* the film fills the screen between the bars and stays there while it plays under the finger */
 html body .rg .f74{--H:clamp(440px,calc(100svh - 193px),600px);height:calc(var(--H) + 62svh);margin:14px calc(50% - 50vw) 0}
 .still74 .f74{height:var(--H)!important}
-.st74{position:sticky;top:127px;height:var(--H);aspect-ratio:auto;border-radius:22px;background:#050407}
-.h74{aspect-ratio:auto;height:clamp(440px,calc(100svh - 210px),560px);background:#050407}
-.st74 .fr74,.h74 .fr74{inset:0 0 auto;aspect-ratio:1080/1036}
-.fr74:after{background:linear-gradient(rgba(5,4,7,0) 46%,rgba(5,4,7,.7) 74%,#050407 98%)}
+.st74{top:127px;border-radius:22px;background:#050407}
+.h74{height:clamp(440px,calc(100svh - 210px),560px);background:#050407}
+.fr74:after{background:linear-gradient(rgba(5,4,7,0) 44%,rgba(5,4,7,.62) 70%,rgba(5,4,7,.90) 100%)}
 .ft74,[dir=rtl] .ft74{inset:auto 0 0;transform:none;max-width:none;justify-items:center;text-align:center;padding:0 16px 24px}
 .ft74 svg{width:66px;height:66px;margin-bottom:4px}.ft74 .k{width:48px;height:55px;margin-bottom:12px}
 html body .rg .ft74>:is(h1,h2){font-size:42px;margin:0;padding-left:.12em}html[data-ns] body .rg .ft74>:is(h1,h2){padding:0}
