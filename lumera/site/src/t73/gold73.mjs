@@ -247,10 +247,47 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 .gr>.art .mv{inset:0;transform-origin:50% 34%;animation:pnmv linear both;animation-timeline:--art;animation-range:cover 0% cover 92%;will-change:transform}
 .gr>.art div{bottom:8%;animation:pntx linear both;animation-timeline:--art;animation-range:exit 8% exit 62%}
 .gr>.art h2{font-size:clamp(54px,18vw,86px)}
-.gr>.c[data-id]{view-timeline:--c block;animation:crise linear both;animation-timeline:view(block);animation-range:entry 0% entry 82%}
-.gr>.c[data-id].r2{animation-range:entry 12% entry 100%}
-.gr>.c[data-id] .ph img.on{display:block;opacity:0;animation:cworn linear both;animation-timeline:--c;animation-range:cover 0% cover 100%}
-.gr>.c[data-id] .ph:after{content:"";position:absolute;inset:-20% -60%;pointer-events:none;background:linear-gradient(105deg,transparent 44%,rgba(255,246,222,.75) 50%,transparent 56%);transform:translate3d(-45%,0,0)}.gr>.c[data-id].gl .ph:after{animation:cglint 1.25s cubic-bezier(.4,0,.2,1) .1s both}}}}
+:is(.gr,.mo ul)>.c[data-id]{view-timeline:--c block;animation:crise linear both;animation-timeline:view(block);animation-range:entry 0% entry 82%}
+:is(.gr,.mo ul)>.c[data-id].r2{animation-range:entry 12% entry 100%}
+:is(.gr,.mo ul)>.c[data-id] .ph img.on{display:block;opacity:0;animation:cworn linear both;animation-timeline:--c;animation-range:cover 0% cover 100%}
+:is(.gr,.mo ul)>.c[data-id] .ph:after{content:"";position:absolute;inset:-20% -60%;pointer-events:none;background:linear-gradient(105deg,transparent 44%,rgba(255,246,222,.75) 50%,transparent 56%);transform:translate3d(-45%,0,0)}:is(.gr,.mo ul)>.c[data-id].gl .ph:after{animation:cglint 1.25s cubic-bezier(.4,0,.2,1) .1s both}}}}
+/* a piece's own page on phones: its pictures stay while the page slides over them, each view turns as it is swiped; then the
+   worn picture opens to the whole screen and comes in to the jewel itself (--x --y: where it sits in that picture) */
+.wn{display:none}
+@media(max-width:760px){
+.wn{display:block;position:relative;--H:min(calc(100svh - 62px),128vw);height:var(--H);background:var(--bg)}
+.wn .pn{position:sticky;top:62px;height:var(--H);margin:0;overflow:hidden;overflow:clip;border-radius:24px;background:#0b0a0a;isolation:isolate}
+.wn .mv{position:absolute;inset:0 0 auto;height:78%;display:block;transform-origin:50% var(--y)}
+.wn.lo .mv{top:-20%;height:92%}   /* worn low on the neck: the picture is lifted clear of the words */
+.wn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x) 50%}
+.wn .pn:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,rgba(11,10,10,.62) 68%,#0b0a0a 78%);pointer-events:none}.wn.lo .pn:after{background:linear-gradient(transparent 60%,rgba(11,10,10,.72) 67%,#0b0a0a 71.5%)}
+.wn .tx{position:absolute;z-index:1;inset:auto 0 0;display:grid;justify-items:center;text-align:center;padding:0 20px 24px;color:#f6f0e4}
+.wn b{font:300 clamp(40px,13.6vw,64px)/1 Jost,Assistant,sans-serif;letter-spacing:.14em;padding-left:.14em}
+.wn p{margin:10px 0 16px;font-size:18px;font-weight:300;line-height:1.35;color:#ddd3c0}
+.wn a{display:inline-flex;align-items:center;min-height:46px;padding:8px 26px;border:1px solid rgba(246,240,228,.55);border-radius:13px;font-size:15px;color:#f6f0e4}.wn a:active{background:#f6f0e4;color:#0d0c0b}.wn a:focus-visible{outline:2px solid #f6f0e4;outline-offset:3px}
+.wn canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wn .lt{display:inline-block}.wn.wr .lt{opacity:0}.wn.wr.on .lt{animation:artlt 1.05s cubic-bezier(.2,.75,.2,1) calc(var(--i)*70ms) both}
+.wn.wr :is(p,a){opacity:0;transform:translate3d(0,16px,0);transition:opacity .3s ease,transform .3s ease}.wn.wr.on :is(p,a){opacity:1;transform:none;transition:opacity .9s ease .5s,transform .9s cubic-bezier(.2,.8,.2,1) .5s}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.pg.g{padding-bottom:0;gap:0}.pg>div:first-child{position:sticky;top:62px;z-index:0}
+.pg>.nf{position:relative;top:auto;z-index:1;background:var(--bg);border-radius:26px 26px 0 0;padding-block:20px 56px}
+.pg .gal{animation:pgback linear both;animation-timeline:scroll(root block);animation-range:0 110vw}
+.sl{view-timeline:--s inline;--d:1}.sl:dir(rtl){--d:-1}
+.sl :is(button,video){animation:pgturn linear both;animation-timeline:--s;animation-range:cover 0% cover 100%}
+/* Chromium measures a sideways timeline wrongly in a right-to-left page (the picture stayed turned away): there only Safari turns them */
+.sl:dir(rtl) :is(button,video){animation:none}@supports (font:-apple-system-body){.sl:dir(rtl) :is(button,video){animation:pgturn linear both;animation-timeline:--s;animation-range:cover 0% cover 100%}}
+.sp div{animation:pgrow linear both;animation-timeline:view(block);animation-range:entry 0% entry 190%}
+.wn{view-timeline:--w block}
+.wn .pn{animation:pnin linear both;animation-timeline:--w;animation-range:entry 0% entry 62%;will-change:transform}
+.wn .mv{animation:pgfly linear both;animation-timeline:--w;animation-range:entry 40% exit 60%;will-change:transform}
+.wn .tx{animation:pntx linear both;animation-timeline:--w;animation-range:exit 12% exit 62%}
+.st p{view-timeline:--t block}.st p .lw{opacity:.14;animation:pgword linear both;animation-timeline:--t;animation-range:cover calc(16% + var(--k)*34%) cover calc(24% + var(--k)*34%)}
+}}}
+@keyframes pgback{to{transform:scale(.9);opacity:.25}}
+@keyframes pgturn{0%{transform:perspective(900px) rotateY(calc(var(--d)*-42deg)) scale(.8);opacity:.1}50%{transform:none;opacity:1}100%{transform:perspective(900px) rotateY(calc(var(--d)*42deg)) scale(.8);opacity:.1}}
+@keyframes pgrow{from{transform:translate3d(0,26px,0);opacity:0}to{transform:none;opacity:1}}
+@keyframes pgfly{from{transform:scale(1)}to{transform:scale(1.5)}}
+@keyframes pgword{to{opacity:1}}
 @keyframes pnin{from{transform:scale(.80) rotateX(9deg)}to{transform:none}}
 @keyframes pnmv{from{transform:scale(1)}to{transform:scale(1.24)}}
 @keyframes pntx{from{transform:none;opacity:1}to{transform:translate3d(0,-70px,0);opacity:0}}
@@ -492,6 +529,8 @@ else if(q("[data-rgopen]"))open();else if(q(".rgs .cl,.rg [data-rgall]")){F={gol
 else if(q("[data-rgmenu]")){var m=document.getElementById("menuBtn");if(m)m.click()}});
 document.addEventListener("keydown",function(e){if(!sheet.classList.contains("op"))return;if(e.key==="Escape")close();if(e.key==="Tab"){var f=A("button",sheet),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 })();`;
+/* where the jewel sits in its worn picture, in percent. CADENCE waits for a picture of the right bracelet */
+const JEWEL = { arc: [53, 50], aura: [56, 40], blush: [48, 43], dbangle: [50, 50], dear: [51, 64], dneck: [51, 69], duet: [37, 66], ebrac: [48, 51], eclipse: [51, 53], eear: [53, 52], eneck: [47, 83], icon: [35, 47], lbangle: [41, 61], lear: [41, 47], lneck: [51, 75], moment: [48, 53], muse: [62, 57], promise: [43, 55], sillage: [57, 71], soul: [50, 72], tbangle: [48, 69], tear: [34, 22], tneck: [54, 61], tria: [56, 60], vow: [57, 57] };
 const JS_RING = `(function(){${JS_THEME}
 var A=function(s,r){return[].slice.call((r||document).querySelectorAll(s))},Q=function(s){return document.querySelector(s)},M=Q(".rg"),gal=Q(".rg .gal"),sl=A(".sl",gal),dots=A(".rg .dots button"),P=M.getAttribute("data-p"),P0=P,ID=M.getAttribute("data-sel"),N={white:"w",yellow:"y",rose:"r"},NAME={w:"white",y:"yellow",r:"rose"},turn=0;
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -503,6 +542,7 @@ function seen(s){return s.offsetParent!==null}
 function kind(k,quiet){if(!M.hasAttribute("data-s")||M.getAttribute("data-s")===k)return;M.setAttribute("data-s",k);P=k==="p"?P0+"plain-":P0;A("[data-s2]",M).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-s2")===k)});var v=sl.filter(seen);if(v.length%2&&k==="p")v[v.length-1].classList.add("wide");else sl.forEach(function(s){if(s.hasAttribute("data-v"))s.classList.remove("wide")});if(!seen(sl[Math.max(0,dots.findIndex(function(d){return d.classList.contains("cur")}))]))gal.scrollLeft=0;gold(M.getAttribute("data-g"),true,true);if(!quiet)put();at()}
 function gold(g,quiet,again){if(!again&&M.getAttribute("data-g")===g)return;M.setAttribute("data-g",g);A("[data-m]",M).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-m")===g)});
 if(!quiet)put();
+A(".wn img",M).forEach(function(im){set(im,g,"worn")});
 A(".mo .c",M).forEach(function(c){var p=c.getAttribute("data-p");[["img.a",c.getAttribute("data-v")],["img.on","worn"]].forEach(function(k){var im=c.querySelector(k[0]);im.srcset=[640,900,1254].map(function(w){return p+g+"-"+k[1]+"-"+w+".webp "+w+"w"}).join(", ");im.src=p+g+"-"+k[1]+"-900.webp"});A("a",c).forEach(function(a){a.href=a.href.split("#")[0]+(g==="w"?"":"#"+NAME[g])})});
 var me=++turn,pics=sl.filter(function(s){return s.hasAttribute("data-v")&&seen(s)}).map(function(s){var o=s.querySelector("img:not(.go)"),n=new Image;n.alt=o.alt;n.width=n.height=1254;n.sizes=o.sizes;n.className="go";set(n,g,s.getAttribute("data-v"));return[s,n]});
 Promise.all(pics.map(function(p){return p[1].decode?p[1].decode().catch(function(){}):0})).then(function(){if(me!==turn)return;pics.forEach(function(p){p[0].querySelector("button").append(p[1]);p[1].offsetWidth;p[1].classList.remove("go")});setTimeout(function(){if(me===turn)pics.forEach(function(p){A("img",p[0]).forEach(function(x){if(x!==p[1])x.remove()})})},320)})}
@@ -522,6 +562,15 @@ if(q('a[href*="#concierge"]'))try{sessionStorage.setItem("silavu-gold73",JSON.st
 /* the film loads and plays only while it is on screen */
 var v=gal.querySelector("video");if(v&&"IntersectionObserver"in window)new IntersectionObserver(function(es){var on=es[es.length-1].isIntersecting;if(on&&!v.getAttribute("src"))v.src=v.getAttribute(innerWidth<900?"data-src-sm":"data-src");if(on&&!reduce){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()},{threshold:.4}).observe(v);
 function hash(){var h=location.hash.slice(1).split("-"),g=N[h[h.length-1]];if(h[0]==="plain")kind("p",true);else if(g)kind("d",true);if(g)gold(g,true)}hash();addEventListener("hashchange",hash);
+/* phones: the name is written out of gold dust over the worn picture, a finger leaves gold behind it, the story lights up word by word */
+if(!matchMedia("(max-width:760px) and (prefers-reduced-motion:no-preference)").matches||!("IntersectionObserver"in window))return;
+${DUST}
+var gl=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){gl.unobserve(e.target);e.target.classList.add("gl")}})},{threshold:.75});A(".mo .c",M).forEach(function(c){gl.observe(c)});
+A(".st p",M).forEach(function(p){var w=p.textContent.trim().split(" "),n=w.length;p.textContent="";w.forEach(function(t,i){var s=document.createElement("span");s.className="lw";s.style.setProperty("--k",(i/n).toFixed(3));s.textContent=t;p.append(s,i<n-1?" ":"")})});
+var b=Q(".rg .wn");if(!b)return;var p=b.querySelector(".pn"),puff=dust(p,[1,.78,.42],b.querySelector(".mv"),function(){return false}),h=b.querySelector("b"),run=0,on=0;b.classList.add("wr");
+setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){puff(0,0,0,0,0)})},900);
+new IntersectionObserver(function(es){es.forEach(function(e){var r=e.intersectionRatio;if(r>.6&&!on){on=1;var id=++run;b.classList.add("on");setTimeout(function(){if(id!==run)return;var P=p.getBoundingClientRect(),k=p.offsetWidth/P.width;[].forEach.call(h.children,function(l,i){var q=l.getBoundingClientRect();setTimeout(function(){if(on&&id===run)puff((q.left-P.left+q.width/2)*k,(q.top-P.top+q.height*.5)*k,46,q.width*k,q.height*.6*k)},i*70)})},30)}else if(r<.12&&on){on=0;run++;b.classList.remove("on")}})},{threshold:[0,.12,.6,.7]}).observe(p);
+["touchstart","touchmove"].forEach(function(t){p.addEventListener(t,function(e){if(e.target.closest("a"))return;var f=e.touches[0],P=p.getBoundingClientRect(),k=p.offsetWidth/P.width,s=t==="touchstart";puff((f.clientX-P.left)*k,(f.clientY-P.top)*k,s?60:9,s?54:30,s?54:30)},{passive:true})});
 })();`;
 
 function tools(he, up) {
@@ -639,7 +688,8 @@ function ringPage(x, r, he) {
   const al = (v) => L(`SILAVU ${full(r).en}, ${ALT(r, v).en}`, FULL[r.id] ? `${full(r).he} של SILAVU, ${ALT(r, v).he}` : `SILAVU ${r.name}, ${ALT(r, v).he}`), n = views.length + (r.film ? 1 : 0), odd = n % 2;
   const slides = views.map((v, i) => `<li class="sl${odd && i === (r.wide ?? n - 1) ? " wide" : ""}${gone(v)}" data-v="${v}"><button type="button" ${a(W.enlarge)}><img ${set(r.id, "w", v)} sizes="(min-width: 861px) 30vw, 100vw" width="1254" height="1254" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" alt="${esc(t(al(v)))}" data-alt-he="${esc(al(v).he)}"></button></li>`);
   if (r.film) { const g = GOLD.find((q) => q[0] === r.film[2])[1], cap = L(`Film, in ${g.en.toLowerCase()}`, `סרט, ב${g.he}`); slides.push(`<li class="sl film${odd ? " wide" : ""}${pl ? " vd" : ""}"><video muted loop playsinline preload="none" poster="${up}${r.film[1]}" data-src="${up}${r.film[0]}" data-src-sm="${up}${r.film[3] || r.film[0]}" aria-label="SILAVU ${full(r).en}"></video>${s(cap)}</li>`); }
-  const pill = s(W.gold, "b");
+  const pill = s(W.gold, "b"), J = views.includes("worn") && JEWEL[r.id], go = get(/<p class="pp69alt">[\s\S]*?(<a [\s\S]*?<\/a>)/, "viewing link")[1].replace(/ class="[^"]*"/, "");
+  const wn = J ? `<section class="wn${J[1] > 65 ? " lo" : ""}${gone("worn")}" style="--x:${J[0]}%;--y:${J[1]}%"><figure class="pn"><span class="mv"><img ${set(r.id, "w", "worn")} sizes="125vw" width="1254" height="1254" alt="" loading="lazy" decoding="async"></span><div class="tx"><b dir="ltr" aria-hidden="true">${[...full(r).en.split(" ")[0]].map((c, i) => `<span class="lt" style="--i:${i}">${c}</span>`).join("")}</b>${both(s(r.kind, "p", "kd"), pl ? s(pl.kind, "p", "kd") : "")}${go}</div></figure></section>` : "";
   const main = `<main class="rg" id="main" data-g="w" data-sel="${r.sel || r.id}"${pl ? ' data-s="d"' : ""} data-p="${up}p73/g/${r.id}-">
 <div class="pg g"><div><ul class="gal" tabindex="0" aria-label="${esc(t(full(r)))}">${slides.join("")}</ul><div class="dots">${slides.map((_, i) => `<button type="button" data-i="${i}" aria-label="${i + 1}"${i ? (gone(views[i] || "film") ? ' class="vd"' : "") : ' class="cur"'}><i></i></button>`).join("")}</div></div>
 <div class="nf"><div class="cx"><nav class="cr" aria-label="Breadcrumb"><a href="${site}">SILAVU</a><i></i>${ring ? `<a href="${site}jewellery/rings/" ${de(W.rings)}>${esc(t(W.rings))}</a>` : `<a href="${site}jewellery/?c=${cat[0]}" ${de(cat[1])}>${esc(t(cat[1]))}</a>`}<i></i>${s(full(r), "b")}</nav>${theme}</div>
@@ -649,6 +699,7 @@ ${pl ? `<div class="gd"><p>${s(W.dia, "b")}</p><div class="g3 g2" role="group" $
 <dl class="sp">${facts}</dl>
 ${ring ? cta.replace(/<\/a><a class="rs73"/, () => `</a>${alt}<a class="rs73"`) : cta.replace(/<a class="rs73"[\s\S]*?<\/a>/, "").replace("</a>", () => "</a>" + alt)}
 ${note}</div></div>
+${wn}
 ${story ? `<section class="st g"><svg viewBox="0 0 875 1000" aria-hidden="true"><use href="#symb"/></svg>${story}</section>` : ""}
 ${setOf(r).length ? `<section class="mo se g">${s(W.set, "h2")}<ul>${setOf(r).filter((q) => q !== r).map((q, i) => card(q, i, he, up, true)).join("")}</ul></section>` : ""}
 <section class="mo g">${s(W.more, "h2")}<ul>${(ring ? GOLD_RINGS : PIECES).filter((q) => q !== r && !setOf(r).includes(q)).slice(0, 6).map((q, i) => card(q, i, he, up, true)).join("")}</ul><p class="go">${ring ? `<a class="bt k" href="${site}jewellery/rings/" ${de(W.all)}>${esc(t(W.all))}</a>` : `<a class="bt k" href="${site}jewellery/" ${de(W.aall)}>${esc(t(W.aall))}</a>`}</p></section>
