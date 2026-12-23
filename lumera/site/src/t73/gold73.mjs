@@ -127,6 +127,8 @@ const rest = (cards) => ` s${4 - ((cards.length + 3) % 4)}${cards.length % 2 ? "
 const setOf = (r) => (SETS.find((e) => e.pieces.includes(r)) || { pieces: [] }).pieces;
 const V0 = (r) => (r.views || V5)[0], ALT = (r, v) => (r.vw && r.vw[v]) || VIEW[v];
 const CATS = [["", L("All", "הכל")], ["rings", L("Rings", "טבעות")], ["bracelets", L("Bracelets", "צמידים")], ["earrings", L("Earrings", "עגילים")], ["necklaces", L("Necklaces", "שרשראות")], ["tennis", L("Tennis", "צמידי טניס")], ["engagement", L("Engagement", "אירוסין")]];
+/* banners whose piece first enters its own element (film_water.py): the entry is played once, its last picture is the loop's first */
+const DIVE = { duet: 1 };
 const COLS = [["icon", "ICON", L("One SILAVU knot: a ring, a bracelet, a necklace and earrings", "קשר אחד של SILAVU: טבעת, צמיד, שרשרת ועגילים")], ["duet", "DUET", L("Two pear diamonds: a ring, a bracelet, a necklace and earrings", "שני יהלומי טיפה: טבעת, צמיד, שרשרת ועגילים")], ["tria", "TRIA", L("Three shapes. One story.", "שלוש צורות. סיפור אחד.")], ["sillage", "SILLAGE", L("A trail of light.", "שובל של אור.")], ["eclipse", "ÉCLIPSE", L("One open circle, half in diamonds.", "עיגול אחד פתוח, חציו יהלומים.")]];
 const STONE = [["oval", L("Oval", "אובל")], ["pear", L("Pear", "טיפה")], ["marquise", L("Marquise", "מרקיזה")], ["round", L("Round", "עגול")], ["emerald", L("Emerald cut", "אמרלד")], ["baguette", L("Baguette", "בגט")], ["sapphire", L("Pink sapphire", "ספיר ורוד")]];
 const W = { rings: L("Rings", "טבעות"), jew: L("Jewelry", "תכשיטים"), gold: L("Gold", "זהב"), stone: L("Stone", "אבן"), filter: L("Filter", "סינון"), clear: L("Clear", "ניקוי"), show: L("Show the rings", "הצגת הטבעות"), por: L("Price on request", "מחיר לפי בקשה"),
@@ -203,9 +205,10 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 .set .sp1 img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0;transition:opacity .2s ease}
 .set .sp1 .m{display:none}.set .sp1 .dim{opacity:.35}
 .set .sw{margin-top:14px}
-.art{grid-column:1/-1;position:relative;overflow:hidden;overflow:clip;view-timeline:--art block;border-radius:18px;background:#0b0a0a;aspect-ratio:2400/840;margin-top:26px;isolation:isolate}
+.art{grid-column:1/-1;position:relative;overflow:hidden;overflow:clip;view-timeline:--art block;border-radius:18px;background:#0b0a0a;aspect-ratio:2400/700;margin-top:26px;isolation:isolate}
 .art .pn{position:absolute;inset:0;margin:0}
-.art .mv{position:absolute;inset:-14.3% 0;display:block}
+.art .mv{position:absolute;inset:-14.3% 0;display:block}.art .mv:has(.vin){inset:-8% 0}
+.art .vin{display:none}.art.dive .mv{background:#070b10}.art.dive picture{visibility:hidden}.art.dive video{transition:none}.art.dive .vin{display:block;opacity:1;z-index:1}
 @media(min-width:761px){.art .mv:has([data-src*="eclipse"]){inset:-10.5% 0 -18.1%}}.art:first-child{margin-top:0}
 .art img,.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
 .art video{opacity:0;transition:opacity .6s ease}.art video.ok{opacity:1}
@@ -234,13 +237,13 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 .art .mv{animation:artmv linear both;animation-timeline:--art}
 @media(min-width:761px){.gr>.art div{animation:arttx linear both;animation-timeline:--art}}}}
 @keyframes artin{from{transform:scale(.90)}to{transform:none}}
-@keyframes artmv{from{transform:translate3d(0,-7.5%,0)}to{transform:translate3d(0,7.5%,0)}}
+@keyframes artmv{from{transform:translate3d(0,-6.5%,0)}to{transform:translate3d(0,6.5%,0)}}
 @keyframes arttx{from{transform:translate3d(0,46px,0)}to{transform:translate3d(0,-26px,0)}}
 /* phones (the owner, 23 Dec 2026: "the smoothest, the most amazing, effects in the scroll"): a banner is the whole screen. It opens as it
    arrives, holds still while the film comes closer, and lets go; the pieces rise out of the page, and each turns to the hand that
    wears it as it passes. Transforms and fades only, tied to the scroll by the browser */
 @media(max-width:760px){@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
-.gr>.art{--H:min(calc(100svh - 184px),156vw);aspect-ratio:auto;height:calc(var(--H) + 42svh);margin-inline:calc(50% - 50vw);overflow:visible;background:none;border-radius:0;animation:none}
+.gr>.art{--H:104vw;aspect-ratio:auto;height:var(--H);margin-inline:calc(50% - 50vw);overflow:visible;background:none;border-radius:0;animation:none}
 .gr>.art:after{display:none}
 .gr>.art .pn{position:sticky;top:119px;inset-inline:auto;height:var(--H);overflow:hidden;overflow:clip;border-radius:24px;background:#0b0a0a;isolation:isolate;animation:pnin linear both;animation-timeline:--art;animation-range:entry 0% entry 62%;will-change:transform}
 .gr>.art .pn:after{content:"";position:absolute;inset:44% 0 0;background:linear-gradient(transparent,rgba(8,8,8,.66) 52%,rgba(8,8,8,.86));pointer-events:none}
@@ -289,7 +292,7 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 @keyframes pgfly{from{transform:scale(1)}to{transform:scale(1.5)}}
 @keyframes pgword{to{opacity:1}}
 @keyframes pnin{from{transform:scale(.80) rotateX(9deg)}to{transform:none}}
-@keyframes pnmv{from{transform:scale(1)}to{transform:scale(1.24)}}
+@keyframes pnmv{from{transform:scale(1)}to{transform:scale(1.12)}}
 @keyframes pntx{from{transform:none;opacity:1}to{transform:translate3d(0,-70px,0);opacity:0}}
 @keyframes crise{from{transform:perspective(900px) translate3d(0,70px,0) rotateX(-22deg) scale(.88);opacity:.2}to{transform:none;opacity:1}}
 @keyframes cworn{0%,60%{opacity:0}70%,100%{opacity:1}}
@@ -502,20 +505,28 @@ function put(){if(!chips.length)return;try{var u=new URL(location.href);u.search
 if(chips.length)try{var U=new URL(location.href).searchParams,c0=U.get("c")||"",k0=U.get("collection")||"";if(/^(moment|soul|aura|knot)$/.test(k0))k0="icon";if(A('.rg [data-h="'+k0+'"]').length)F.col=k0;if(!F.col&&chips.some(function(b){return b.getAttribute("data-f")===c0}))F.cat=c0;if(F.cat||F.col){apply();var cb=chips.filter(function(b){return b.getAttribute("aria-pressed")==="true"})[0];if(cb)cb.parentNode.scrollLeft+=cb.getBoundingClientRect().left-cb.parentNode.getBoundingClientRect().left-24}}catch(e){}
 /* the collections' films: fetched and played only while seen, never for reduced motion or data saving; one button stops them all */
 (function(){if(!("IntersectionObserver"in window)||!matchMedia("(max-width:760px) and (prefers-reduced-motion:no-preference)").matches)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);e.target.classList.add("gl")}})},{threshold:.75});A(".rg .gr>.c[data-id]").forEach(function(c){o.observe(c)})})();
-(function(){var V=A(".rg .art video"),H=A(".rg .hold"),N=navigator.connection,stop=false;if(!V.length||!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion:reduce)").matches||(N&&N.saveData))return;H.forEach(function(b){b.hidden=false});
+(function(){var V=A(".rg .art video:not(.vin)"),H=A(".rg .hold"),N=navigator.connection,stop=false;if(!V.length||!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion:reduce)").matches||(N&&N.saveData))return;H.forEach(function(b){b.hidden=false});
 /* the finer file where the machine unpacks it by itself (HEVC, 10 bit), the common one elsewhere or if that fails */
 var X=document.createElement("video").canPlayType('video/mp4; codecs="hvc1.2.4.L153.B0"')==="probably"?"-hevc":"";
 function get(v,k){v.muted=true;v.addEventListener("error",function(){if(/-hevc/.test(v.src)){v.src=v.getAttribute("data-src")+k+".mp4";if(v.seen&&!stop)v.play().catch(function(){})}});v.src=v.getAttribute("data-src")+k+X+".mp4"}
-function go(v){if(stop||!v.seen){v.pause();return}var k=matchMedia("(max-width:760px)").matches?"m":"d";if(!v.getAttribute("src"))get(v,k);var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function go(v){if(v.dive){v.dive();return}if(stop||!v.seen){v.pause();return}var k=matchMedia("(max-width:760px)").matches?"m":"d";if(!v.getAttribute("src"))get(v,k);var p=v.play();if(p&&p.catch)p.catch(function(){})}
 var O=new IntersectionObserver(function(es){es.forEach(function(e){e.target.seen=e.isIntersecting;go(e.target)})},{threshold:.2});V.forEach(function(v){v.addEventListener("playing",function(){v.classList.add("ok")});O.observe(v)});
+/* the entry: the clean deep is there from the first moment, the piece goes in once the banner is really on the screen, and the loop takes
+   over on the entry's own last picture. If a film cannot play (a phone saving its battery) or is too slow, the still picture is shown */
+A(".rg .art .vin").forEach(function(i){var b=i.closest(".art"),l=b.querySelector("video:not(.vin)"),k=matchMedia("(max-width:760px)").matches?"m":"d",t=0,over=0;i.poster=i.getAttribute("data-src")+k+"-in.webp";b.classList.add("dive");
+function end(still){if(over)return;over=1;clearTimeout(t);l.dive=null;b.told=1;b.dispatchEvent(new Event("told"));function off(){b.classList.remove("dive");i.pause();i.removeAttribute("src");i.load()}if(still)off();else{l.addEventListener("playing",function(){l.classList.add("ok");l.requestVideoFrameCallback?l.requestVideoFrameCallback(off):setTimeout(off,60)},{once:true});setTimeout(off,1500)}go(l)}
+function first(){if(!i.getAttribute("src")){i.preload="auto";get(i,k+"-in")}if(!l.getAttribute("src")){l.preload="auto";get(l,k)}}l.first=first;
+l.dive=function(){if(stop||!l.seen){i.pause();clearTimeout(t);t=0;return}first();if(!t&&i.currentTime<.05)t=setTimeout(function(){if(i.currentTime<.05)end(1)},4500);var p=i.play();if(p&&p.catch)p.catch(function(e){if(e.name==="NotAllowedError")end(1)})};
+i.addEventListener("timeupdate",function(){if(!b.told&&i.currentTime>(k==="m"?3.3:2.3)){b.told=1;b.dispatchEvent(new Event("told"))}});i.addEventListener("ended",function(){end()})});
 /* a film is fetched a screen before it is reached, so it is already moving when it arrives */
-var U=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var v=e.target;U.unobserve(v);if(!v.getAttribute("src")){v.preload="auto";get(v,matchMedia("(max-width:760px)").matches?"m":"d")}})},{rootMargin:"90% 0px"});V.forEach(function(v){U.observe(v)});
+var U=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var v=e.target;U.unobserve(v);if(v.dive)v.first();else if(!v.getAttribute("src")){v.preload="auto";get(v,matchMedia("(max-width:760px)").matches?"m":"d")}})},{rootMargin:"90% 0px"});V.forEach(function(v){U.observe(v)});
 /* dust in the collection's own gold follows the mouse over its film. Drawn by the graphics chip, at the screen's own rate, only while the mouse moves there and until the last grain fades */
 ${DUST}
 A(".rg .art").forEach(function(b){var u=b.querySelector("video").getAttribute("data-src"),p=b.querySelector(".pn"),puff=dust(p,/duet/.test(u)?[.80,.88,1]:/tria|eclipse/.test(u)?[1,.72,.58]:[1,.78,.42],b.querySelector(".mv"),function(){return stop}),h=b.querySelector("h1,h2"),t=h.textContent,small=matchMedia("(max-width:760px)").matches;
 h.setAttribute("aria-label",t);h.textContent="";Array.from(t).forEach(function(c,i){var e=document.createElement("span");e.className="lt";e.setAttribute("aria-hidden","true");e.style.setProperty("--i",i);e.textContent=c;h.appendChild(e)});b.classList.add("wr");
 /* the dust is made ready while the page is quiet, one banner at a time, never in the middle of a scroll */setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){puff(0,0,0,0,0)})},500+260*(dust.k=(dust.k||0)+1));
-var run=0;new IntersectionObserver(function(es){es.forEach(function(e){var r=e.intersectionRatio;if(r>.6&&!b.on){b.on=1;var id=++run;b.classList.add("on");setTimeout(function(){if(id!==run)return;var P=p.getBoundingClientRect(),k=p.offsetWidth/P.width;[].forEach.call(h.children,function(l,i){var q=l.getBoundingClientRect();setTimeout(function(){if(b.on&&id===run)puff((q.left-P.left+q.width/2)*k,(q.top-P.top+q.height*.5)*k,small?46:80,q.width*k,q.height*.6*k)},i*70)})},30)}else if(r<.12&&b.on){b.on=0;run++;b.classList.remove("on")}})},{threshold:[0,.12,.6,.7]}).observe(p);
+var run=0;function write(){if(b.classList.contains("dive")&&!b.told)return;b.on=1;var id=++run;b.classList.add("on");setTimeout(function(){if(id!==run)return;var P=p.getBoundingClientRect(),k=p.offsetWidth/P.width;[].forEach.call(h.children,function(l,i){var q=l.getBoundingClientRect();setTimeout(function(){if(b.on&&id===run)puff((q.left-P.left+q.width/2)*k,(q.top-P.top+q.height*.5)*k,small?46:80,q.width*k,q.height*.6*k)},i*70)})},30)}
+b.addEventListener("told",function(){if(b.r>.6&&!b.on)write()});new IntersectionObserver(function(es){es.forEach(function(e){var r=e.intersectionRatio;b.r=r;if(r>.6&&!b.on)write();else if(r<.12&&b.on){b.on=0;run++;b.classList.remove("on")}})},{threshold:[0,.12,.6,.7]}).observe(p);
 /* a finger on the banner leaves gold behind it; the page still scrolls */
 p.addEventListener("touchmove",function(e){var f=e.touches[0],P=p.getBoundingClientRect(),k=p.offsetWidth/P.width;puff((f.clientX-P.left)*k,(f.clientY-P.top)*k,9,30,30)},{passive:true});p.addEventListener("touchstart",function(e){var f=e.touches[0],P=p.getBoundingClientRect(),k=p.offsetWidth/P.width;if(!e.target.closest("a,button"))puff((f.clientX-P.left)*k,(f.clientY-P.top)*k,60,54,54)},{passive:true})});
 H.forEach(function(b){b.addEventListener("click",function(){stop=!stop;H.forEach(function(h){h.setAttribute("aria-pressed",stop)});V.forEach(go)})})})();
@@ -637,7 +648,7 @@ function allPage(x, he) {
   cards.splice(22, 0, `<li class="ed"><img ${set("aura", "y", "worn")} sizes="(min-width: 1101px) 45vw, 100vw" alt="" width="1254" height="1254" loading="lazy" decoding="async"><div>${s(W.aura, "h2")}<a class="bt" href="${site}jewellery/aura-diamond-earrings/#yellow" ${de(W.disc)}>${esc(t(W.disc))}</a></div></li>`);
   cards.push(`<li class="c mk${rest(cards)}"><a class="ph" href="${site}#build" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 875 1000"><use href="#symb"/></svg>${s(W.amk)}</a>${s(W.amkn, "h2", "nm")}<p class="go"><a class="bt k" href="${site}#build" ${de(W.design)}>${esc(t(W.design))}</a></p></li>`);
   /* the film of a collection: above its pieces, and at the top of its own view */
-  const film = (k, n, top) => { const f = `${up}p73/art/${k}-`; return `<figure class="pn"><span class="mv"><picture><source media="(max-width:760px)" srcset="${f}m.webp" width="1080" height="1296"><img src="${f}d.webp" width="2400" height="1080" alt="" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="${f}"></video></span><div>${top ? `<h1 dir="ltr">${n}</h1>` : `<h2 id="art-${k}" dir="ltr">${n}</h2>`}${s(ARTS[k], "p")}${top ? "" : `<a id="go-${k}" href="${site}jewellery/?collection=${k}" aria-labelledby="go-${k} art-${k}" ${de(W.dcol)}>${esc(t(W.dcol))}</a>`}</div><button type="button" class="hold" aria-pressed="false" hidden ${a(W.still)}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="q" d="M9 6l9 6-9 6z"/></svg></button></figure>`; };
+  const film = (k, n, top) => { const f = `${up}p73/art/${k}-`; return `<figure class="pn"><span class="mv"><picture><source media="(max-width:760px)" srcset="${f}m.webp" width="1080" height="${DIVE[k] ? 1124 : 1296}"><img src="${f}d.webp" width="2400" height="${DIVE[k] ? 812 : 1080}" alt="" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="${f}"></video>${DIVE[k] ? `<video class="vin" muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="${f}"></video>` : ""}</span><div>${top ? `<h1 dir="ltr">${n}</h1>` : `<h2 id="art-${k}" dir="ltr">${n}</h2>`}${s(ARTS[k], "p")}${top ? "" : `<a id="go-${k}" href="${site}jewellery/?collection=${k}" aria-labelledby="go-${k} art-${k}" ${de(W.dcol)}>${esc(t(W.dcol))}</a>`}</div><button type="button" class="hold" aria-pressed="false" hidden ${a(W.still)}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="q" d="M9 6l9 6-9 6z"/></svg></button></figure>`; };
   /* after the count above, so the last row still closes; from the end, so the places hold */
   cards.splice(20, 0, `<li class="oth">${s(W.more, "h2")}</li>`);
   COLS.map(([k, n], i) => [k, n, i * 4]).reverse().forEach(([k, n, at]) => { if (PIECES[at].col !== k || PIECES[at + 3].col !== k) throw new Error("test73 gold: the pieces of " + k); cards.splice(at, 0, `<li class="art">${film(k, n)}</li>`); });
