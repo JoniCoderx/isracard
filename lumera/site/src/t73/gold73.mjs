@@ -249,8 +249,8 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 .gr>.art .pn{position:sticky;top:119px;inset-inline:auto;height:var(--H);overflow:hidden;overflow:clip;border-radius:24px;background:#0b0a0a;isolation:isolate;animation:pnin linear both;animation-timeline:--art;animation-range:entry 0% entry 62%;will-change:transform}
 .gr>.art .pn:after{content:"";position:absolute;inset:44% 0 0;background:linear-gradient(transparent,rgba(8,8,8,.66) 52%,rgba(8,8,8,.86));pointer-events:none}
 .gr>.art .mv{inset:0;transform-origin:50% 34%;animation:pnmv linear both;animation-timeline:--art;animation-range:cover 0% cover 92%;will-change:transform}
-.gr>.art div{bottom:8%;animation:pntx linear both;animation-timeline:--art;animation-range:exit 8% exit 62%}
-.gr>.art h2{font-size:clamp(54px,18vw,86px)}
+.gr>.art div{bottom:4.5%;animation:pntx linear both;animation-timeline:--art;animation-range:exit 8% exit 62%}
+.gr>.art h2{font-size:clamp(44px,13vw,64px)}.gr>.art p{margin:6px 0 13px;font-size:17px}
 :is(.gr,.mo ul)>.c[data-id]{view-timeline:--c block;animation:crise linear both;animation-timeline:view(block);animation-range:entry 0% entry 82%}
 :is(.gr,.mo ul)>.c[data-id].r2{animation-range:entry 12% entry 100%}
 :is(.gr,.mo ul)>.c[data-id] .ph img.on{display:block;opacity:0;animation:cworn linear both;animation-timeline:--c;animation-range:cover 0% cover 100%}
@@ -524,7 +524,8 @@ function meet(){if(over)return;if(i.paused){meet.on=0;return}var d=i.duration-i.
 function melt(){if(ok)return;ok=1;l.classList.add("ok");var n=Math.max(0,(i.duration-i.currentTime-.62)*1000);setTimeout(function(){i.classList.add("bye");setTimeout(off,650)},n)}
 l.addEventListener("playing",function(){l.requestVideoFrameCallback?l.requestVideoFrameCallback(melt):setTimeout(melt,80)},{once:true});setTimeout(melt,1600);l.currentTime=0;go(l)}
 function first(){if(!i.getAttribute("src")){i.preload="auto";get(i,k+"-in")}if(!l.getAttribute("src")){l.preload="auto";get(l,k)}}l.first=first;
-l.dive=function(){if(stop||!l.seen){i.pause();clearTimeout(t);t=0;return}first();if(!t&&i.currentTime<.05)t=setTimeout(function(){if(i.currentTime<.05)end()},4500);var p=i.play();if(p&&p.catch)p.catch(function(e){if(e.name==="NotAllowedError")end()})};
+new IntersectionObserver(function(es){i.big=es[es.length-1].intersectionRatio>=.55;if(i.big&&l.dive)l.dive()},{threshold:[0,.55]}).observe(b);
+l.dive=function(){if(!stop&&l.seen&&!i.big&&i.currentTime<.05){first();return}if(stop||!l.seen){i.pause();clearTimeout(t);t=0;return}first();if(!t&&i.currentTime<.05)t=setTimeout(function(){if(i.currentTime<.05)end()},4500);var p=i.play();if(p&&p.catch)p.catch(function(e){if(e.name==="NotAllowedError")end()})};
 i.addEventListener("timeupdate",function(){if(i.currentTime>+i.getAttribute("data-t").split(",")[k==="m"?1:0])tell();if(!meet.on&&!over&&i.duration-i.currentTime<1.8){meet.on=1;meet()}});i.addEventListener("ended",function(){if(!over)end()})});
 /* a film is fetched a screen before it is reached, so it is already moving when it arrives */
 var U=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var v=e.target;U.unobserve(v);if(v.dive)v.first();else if(!v.getAttribute("src")){v.preload="auto";get(v,matchMedia("(max-width:760px)").matches?"m":"d")}})},{rootMargin:"90% 0px"});V.forEach(function(v){U.observe(v)});
