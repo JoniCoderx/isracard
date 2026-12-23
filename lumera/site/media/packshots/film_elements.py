@@ -120,10 +120,10 @@ FPS_=60;gn=np.random.default_rng(3).normal(0,.004,(H,W,1)).astype(np.float32)
 if ST_:
     for f in ST_:cv2.imwrite(f'{OUT}/s-{who}-{k}-{f}.png',frame(f-NI).astype(np.uint8))
 else:
-    for n,fr in((k+'-in',range(-NI,0)),(k,range(NL))):
+    for n,fr in((k+'-in',range(-NI,0)),(k,[*range(NL-60,NL),*range(NL-60)])):      # the loop's file begins a second before the entry ends: the page melts the one into the other
         if PART and (PART=='in')!=n.endswith('-in'):continue
         o_=f'{OUT}/{who}-{n}';cr=('26','27') if n.endswith('in') else ('23','25');pr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr48le','-s',f'{W}x{H}','-r','60','-i','-','-map','0','-c:v','libx265','-preset','medium','-crf',cr[0],'-x265-params','log-level=error:aq-mode=3:pools=1','-pix_fmt','yuv420p10le','-tag:v','hvc1','-movflags','+faststart',o_+'-hevc.mp4','-map','0','-c:v','libx264','-preset','medium','-threads','1','-crf',cr[1],'-x264-params','aq-mode=3','-pix_fmt','yuv420p','-movflags','+faststart',o_+'.mp4'],stdin=subprocess.PIPE)
         for F in fr:
             c=frame(F);pr.stdin.write((c*257).astype(np.uint16).tobytes())
-            if F in(0,-NI):cv2.imwrite(f'{OUT}/{who}-{n}.png',c.astype(np.uint8))
+            if F in(0,-NI) and (F or not n.endswith('in')):cv2.imwrite(f'{OUT}/{who}-{n}.png',c.astype(np.uint8))
         pr.stdin.close();pr.wait()

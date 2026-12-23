@@ -209,7 +209,7 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 .art{grid-column:1/-1;position:relative;overflow:hidden;overflow:clip;view-timeline:--art block;border-radius:18px;background:#0b0a0a;aspect-ratio:2400/700;margin-top:26px;isolation:isolate}
 .art .pn{position:absolute;inset:0;margin:0}
 .art .mv{position:absolute;inset:-14.3% 0;display:block}.art .mv:has(.vin){inset:-8% 0}
-.art .vin{display:none}.art.dive .mv{background:#070b10}.art.dive picture{visibility:hidden}.art.dive video{transition:none}.art.dive .vin{display:block;opacity:1;z-index:1}
+.art .vin{display:none}.art.dive .mv{background:#070b10}.art.dive picture{visibility:hidden}.art.dive video{transition:none}.art.dive .vin{display:block;opacity:1;z-index:1}.art.dive .vin.bye{opacity:0;transition:opacity .55s linear}
 @media(min-width:761px){.art .mv:not(:has(.vin)):has([data-src*="eclipse"]){inset:-10.5% 0 -18.1%}}.art:first-child{margin-top:0}
 .art img,.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
 .art video{opacity:0;transition:opacity .6s ease}.art video.ok{opacity:1}
@@ -515,10 +515,17 @@ var O=new IntersectionObserver(function(es){es.forEach(function(e){e.target.seen
 /* the entry: the clean deep is there from the first moment, the piece goes in once the banner is really on the screen, and the loop takes
    over on the entry's own last picture. If a film cannot play (a phone saving its battery) or is too slow, the still picture is shown */
 A(".rg .art .vin").forEach(function(i){var b=i.closest(".art"),l=b.querySelector("video:not(.vin)"),k=matchMedia("(max-width:760px)").matches?"m":"d",t=0,over=0;i.poster=i.getAttribute("data-src")+k+"-in.webp";b.classList.add("dive");
-function end(still){if(over)return;over=1;clearTimeout(t);l.dive=null;b.told=1;b.dispatchEvent(new Event("told"));function off(){b.classList.remove("dive");i.pause();i.removeAttribute("src");i.load()}if(still)off();else{l.addEventListener("playing",function(){l.classList.add("ok");l.requestVideoFrameCallback?l.requestVideoFrameCallback(off):setTimeout(off,60)},{once:true});setTimeout(off,1500)}go(l)}
+/* no cut between the two films: the loop's file begins one second before the entry's end, so it is started under the entry a second early,
+   both run together, and the entry melts away over it */
+function tell(){if(!b.told){b.told=1;b.dispatchEvent(new Event("told"))}}
+function off(){if(over>1)return;over=2;b.classList.remove("dive");i.pause();setTimeout(function(){i.removeAttribute("src");i.load()},4000)}
+function end(){if(over)return;over=1;clearTimeout(t);l.dive=null;tell();off();go(l)}
+function meet(){if(over)return;if(i.paused){meet.on=0;return}var d=i.duration-i.currentTime;if(d>1.03){requestAnimationFrame(meet);return}over=1;clearTimeout(t);l.dive=null;tell();var ok=0;
+function melt(){if(ok)return;ok=1;l.classList.add("ok");var n=Math.max(0,(i.duration-i.currentTime-.62)*1000);setTimeout(function(){i.classList.add("bye");setTimeout(off,650)},n)}
+l.addEventListener("playing",function(){l.requestVideoFrameCallback?l.requestVideoFrameCallback(melt):setTimeout(melt,80)},{once:true});setTimeout(melt,1600);l.currentTime=0;go(l)}
 function first(){if(!i.getAttribute("src")){i.preload="auto";get(i,k+"-in")}if(!l.getAttribute("src")){l.preload="auto";get(l,k)}}l.first=first;
-l.dive=function(){if(stop||!l.seen){i.pause();clearTimeout(t);t=0;return}first();if(!t&&i.currentTime<.05)t=setTimeout(function(){if(i.currentTime<.05)end(1)},4500);var p=i.play();if(p&&p.catch)p.catch(function(e){if(e.name==="NotAllowedError")end(1)})};
-i.addEventListener("timeupdate",function(){if(!b.told&&i.currentTime>+i.getAttribute("data-t").split(",")[k==="m"?1:0]){b.told=1;b.dispatchEvent(new Event("told"))}});i.addEventListener("ended",function(){end()})});
+l.dive=function(){if(stop||!l.seen){i.pause();clearTimeout(t);t=0;return}first();if(!t&&i.currentTime<.05)t=setTimeout(function(){if(i.currentTime<.05)end()},4500);var p=i.play();if(p&&p.catch)p.catch(function(e){if(e.name==="NotAllowedError")end()})};
+i.addEventListener("timeupdate",function(){if(i.currentTime>+i.getAttribute("data-t").split(",")[k==="m"?1:0])tell();if(!meet.on&&!over&&i.duration-i.currentTime<1.8){meet.on=1;meet()}});i.addEventListener("ended",function(){if(!over)end()})});
 /* a film is fetched a screen before it is reached, so it is already moving when it arrives */
 var U=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var v=e.target;U.unobserve(v);if(v.dive)v.first();else if(!v.getAttribute("src")){v.preload="auto";get(v,matchMedia("(max-width:760px)").matches?"m":"d")}})},{rootMargin:"90% 0px"});V.forEach(function(v){U.observe(v)});
 /* dust in the collection's own gold follows the mouse over its film. Drawn by the graphics chip, at the screen's own rate, only while the mouse moves there and until the last grain fades */
