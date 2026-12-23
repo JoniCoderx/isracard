@@ -5,7 +5,7 @@ export const JS_F74 = `(function(){"use strict";
 var A=function(s,r){return[].slice.call((r||document).querySelectorAll(s))},M=function(q){return matchMedia(q).matches},small=M("(max-width:760px)"),TOP=small?138:150,J=A(".j74 a"),hold=0,
 calm=M("(prefers-reduced-motion:reduce)"),still=!("IntersectionObserver"in window),
 /* ?why on the address says on the page itself what the phone could and could not do */
-Y_=/[?&]why/.test(location.search)?document.body.appendChild(document.createElement("pre")):null,why=function(t){if(Y_){Y_.style.cssText="position:fixed;z-index:99999;left:8px;right:8px;bottom:70px;margin:0;padding:10px;background:#000c;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;pointer-events:none;direction:ltr;text-align:left";Y_.textContent+=t+"\\n"}};
+Y_=/[?&]why/.test(location.search)?document.body.appendChild(document.createElement("pre")):null,why=function(t){if(Y_){Y_.style.cssText="position:fixed;z-index:99999;left:8px;right:8px;bottom:70px;margin:0;padding:10px;background:#000c;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;pointer-events:none;direction:ltr;text-align:left";Y_.appendChild(document.createTextNode(t+"\\n"))}};
 /* which collection is on the screen */
 var at="",where=function(){var v=innerHeight,k="";A(".h74").forEach(function(h){if(h.offsetParent)k=h.getAttribute("data-h")});if(!k)A(".gr>.oth").forEach(function(l){if(l.offsetParent&&l.getBoundingClientRect().top<v*.55)k=l.getAttribute("data-k")||""});if(hold)k=hold;if(k===at)return;at=k;J.forEach(function(a){a.getAttribute("data-j")===k?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")})};
 where();addEventListener("scroll",where,{passive:true});document.addEventListener("click",function(){setTimeout(where,60)});
