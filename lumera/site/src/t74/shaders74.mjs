@@ -53,7 +53,7 @@ float z=zc(fr),dive=sm(19.,47.,fr);w0=mix(mix(-.25,-.15,M),mix(.08,.15,M)+.5483*
 vec2 c=vec2(cx,w0+z*S*.5),F=c+vec2(.004,-.002)*S,q0=q;q=cam(q,F);
 float yn=edge(q0.x),s=q0.y-yn,wet=sm(.0025,-.0025,s);if(fr<20.)wet=0.;float lens=exp(-s*s*2600.)*sm(20.,24.,fr);vec2 bend=vec2(0.,-s*lens*1.35);q+=bend;
 vec3 over=vec3(0),un_=vec3(0);float front=0.;
-if(wet<1.){vec2 b=vec2((q.x-cx)*2./S,(q.y-w0)*2./S),v=vec2((b.x-.588)/4.9+.5,.5-(b.y-.35)/2.8);vec2 vc=clamp(v,vec2(.0015),vec2(.9985));
+if(wet<1.){vec2 b=vec2((q.x-cx)*2./S,(q.y-w0)*2./S),v=vec2(M>.5?b.x/2.5+.5:(b.x-.588)/4.9+.5,.5-(b.y-.35)/2.8);vec2 vc=clamp(v,vec2(.0015),vec2(.9985));
  over=texture(P,vec2(vc.x,vc.y*.6667)).rgb;front=texture(P,vec2(vc.x,.6667+clamp(vc.y,.004,.996)*.3333)).g;over*=exp(-max(v.y-1.,0.)*3.-max(-v.y,0.)*1.5-max(v.x-1.,0.)*1.2);
  over=mix(over,tone(bokeh(sky(q,c),q0,vec3(.05,.13,.30))*1.25),sm(.05,.75,near_()));}
 /* under the surface */
@@ -199,7 +199,7 @@ float low(vec2 x){return .0165*rip(x)+.026*n2(x*1.4+2.);}
 /* the grains: each a stone of its own, with its own colour, tilt and glint */
 vec4 grain(vec2 x,out vec3 tl){vec2 g=x*mix(400.,540.,M)+vec2(n2(x*90.),n2(x*90.+7.))*.8,id=floor(g),b=fract(g);float d1=9.,h=0.;vec2 bd=vec2(0);for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 o=vec2(i,j),r=o+vec2(h2(id+o),h2(id+o+47.))*.9+.05-b;float k=h2(id+o+91.);float d=dot(r,r)*(.75+.6*k);if(d<d1){d1=d;h=k;bd=r;}}
  float dm=sqrt(d1);tl=vec3(-bd*1.55+(vec2(h2(vec2(h*77.,3.)),h2(vec2(h*31.,9.)))-.5)*.95,dm);vec3 c=mix(vec3(.47,.290,.170),vec3(.66,.455,.290),h2(vec2(h*13.,1.)));float q=h2(vec2(h*57.,5.));c=q>.95?vec3(.82,.72,.60):q<.05?vec3(.27,.165,.11):c;return vec4(c*(.70+.30*sm(.85,.15,dm)),h);}
-void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float W=R.x/R.y,S=mix(1.16,.76*min(1.,W/.75),M);vec2 c=vec2(mix(-.16*W,0.,M),mix(.005,.200,M)),F=c+vec2(.0,.018)*S,q0=q;q=cam(q,F);
+void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float W=R.x/R.y,S=mix(1.16,.70*min(1.,W/.75),M);vec2 c=vec2(mix(-.16*W,0.,M),mix(.005,.218,M)),F=c+vec2(.0,.018)*S,q0=q;q=cam(q,F);
 vec2 u=uvj(q,c,A,S);float op=sm(.03,.70,p);
 /* how much sand is still on it: the wind works from the left */
 float fr=(q.x-c.x)*.62+(q.y-c.y)*.22+.16*(n2(q*5.+3.)-.5)+.10*(n2(q*17.)-.5);float cv=mix(.108,-.020,sm(-.34,.34,op*1.62-.52-fr));
