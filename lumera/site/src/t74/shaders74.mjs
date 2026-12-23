@@ -9,6 +9,8 @@ float n2(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*f*(f*(f*6.-15.)+10.);return mi
 float fb(vec2 q){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n2(q);q=mat2(1.6,1.2,-1.2,1.6)*q+7.;a*=.5;}return s;}
 /* the photograph: A its own centre, c where that is on the stage, S its size in stage heights */
 vec2 uvj(vec2 q,vec2 c,vec2 A,float S){return A+vec2(q.x-c.x,c.y-q.y)/S;}
+/* the piece hangs: it comes nearer and swings on its chain, less and less, until it is still */
+vec2 hang(vec2 q,vec2 c,float a){float t=a*sin(p*11.+.9)*pow(1.-p,1.35),k=mix(1.16,1.,sm(0.,.85,p));vec2 v=c+vec2(0.,.95);q=c+(q-c)*k;float C=cos(t),N_=sin(t);q-=v;return v+vec2(C*q.x+N_*q.y,C*q.y-N_*q.x);}
 vec4 jw(vec2 u,float b){u=(u*2048.+vec2(300,600))/2648.;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return vec4(0);return texture(J,u,b);}
 /* a clean star of light */
 float star(vec2 d,float s){d/=s;float r=length(d);return exp(-r*r*9.)*1.2+.05/(.05+r*r*14.)*exp(-r*1.6)+(exp(-abs(d.y)*46.)*exp(-abs(d.x)*2.6)+exp(-abs(d.x)*46.)*exp(-abs(d.y)*3.4))*.55;}
@@ -83,9 +85,9 @@ col+=g*(acc*.62+soft*.040)*br;float hy=cur(hd,0.);vec2 hp=vec2(d.x-hd,(d.y-hy));
 col+=g*hv*(.0011/(dot(hp*vec2(.42,1.7),hp*vec2(.42,1.7))+.0011)+.045*exp(-length(hp)*4.))*sm(-1.2,-.9,hd);
 /* fine dust carried along */
 vec2 dg=vec2(d.x-hd*.12,d.y)*R.y/16.;vec2 id=floor(dg);float s=h2(id);if(s>.955){vec2 o=fract(dg)-.5-(vec2(h1(s*71.),h1(s*33.))-.5)*.7;float yy=abs(d.y)/(.05+.26*pow(abs(d.x),1.55));col+=g*exp(-dot(o,o)*130.)*(s-.955)*26.*br*sm(1.25,.4,yy);}
-vec2 u=uvj(q,c,A,S);vec4 j=jw(u,-.4);float L=dot(j.rgb,vec3(.33));float near=exp(-pow((d.x-hd)*2.1,2.)),lit=sm(hd+.30,hd-.35,d.x);
+vec2 hq=hang(q,c,.10),u=uvj(hq,c,A,S);vec4 j=jw(u,-.4);float L=dot(j.rgb,vec3(.33));float near=exp(-pow((d.x-hd)*2.1,2.)),lit=sm(hd+.30,hd-.35,d.x);
 col=lay(col*1.25,j,vec3(1.04,1.,.95)*(.030+.70*lit+.55*near+.10*af),vec3(1.,.95,.86)*pow(L,6.)*near*.6);
-vec2 m=vec2(.097,.0)*S;float gl=sm(.62,.80,p);col=scr(col,w*.85*(star(q-c-m,.11)*gl*(.8+.2*sin(p*38.))+star(q-c-vec2(-.085,-.052)*S,.05)*sm(.5,.6,p)*(1.-sm(.72,.86,p))));
+vec2 m=vec2(.097,.0)*S;float gl=sm(.62,.80,p);col=scr(col,w*.85*(star(hq-c-m,.11)*gl*(.8+.2*sin(p*38.))+star(hq-c-vec2(-.085,-.052)*S,.05)*sm(.5,.6,p)*(1.-sm(.72,.86,p))));
 fin(col,f);}`;
 /* TRIA: three shapes of light, one after another, and then one story */
 export const TRIA = `
@@ -108,35 +110,35 @@ li+=(vec3(1.,.7,.58)*(exp(-max(s1,0.)*9.)*a+exp(-max(s2,0.)*9.)*b+exp(-max(s3,0.
 /* a bright, thin edge, as a lens leaves */
 li+=vec3(1.,.86,.74)*(exp(-abs(s1+sf)/.003)*a+exp(-abs(s2+sf)/.003)*b+exp(-abs(s3+sf)/.003)*e)*.34;
 /* the shadow of the piece on the wall behind it */
-vec2 u=uvj(q,c,A,S);float sh=0.;sh+=jw(u+vec2(-.022,-.040),4.2).a*.55+jw(u+vec2(-.022,-.040),5.6).a*.45;li*=1.-.72*sh;
+vec2 hq=hang(q,c,.09),u=uvj(hq,c,A,S);float sh=0.;sh+=jw(u+vec2(-.022,-.040),4.2).a*.55+jw(u+vec2(-.022,-.040),5.6).a*.45;li*=1.-.72*sh;
 vec3 col=wall*(1.-.5*sh)+al*li;
 vec4 j=jw(u,-.4);float L=dot(j.rgb,vec3(.33));float x=(u.x-A.x);float w1=exp(-pow((x+.235)*6.5,2.)),w2=exp(-pow((x+.022)*6.5,2.)),w3=exp(-pow((x-.195)*6.5,2.));float on=w1*a+w2*b+w3*e;float al_=(a+b+e)/3.;
 float fl=w1*sm(.16,.26,p)*(1.-sm(.30,.44,p))+w2*sm(.38,.48,p)*(1.-sm(.52,.66,p))+w3*sm(.60,.70,p)*(1.-sm(.74,.88,p));
 col=lay(col*1.35,j,vec3(1.04,1.,.97)*(.045+.52*al_+.34*min(on,1.)+.35*fl),vec3(1.,.95,.90)*pow(L,6.)*(fl*.55+.12*j1));
-col=scr(col,vec3(1.,.95,.90)*.85*(star(q-c-vec2(-.245,.012)*S,.08)*fl*w1+star(q-c-vec2(-.045,.028)*S,.09)*fl*w2+star(q-c-vec2(.18,.015)*S,.08)*fl*w3+star(q-c-vec2(.055,-.022)*S,.11)*sm(.86,1.,p)));
+col=scr(col,vec3(1.,.95,.90)*.85*(star(hq-c-vec2(-.245,.012)*S,.08)*fl*w1+star(hq-c-vec2(-.045,.028)*S,.09)*fl*w2+star(hq-c-vec2(.18,.015)*S,.08)*fl*w3+star(hq-c-vec2(.055,-.022)*S,.11)*sm(.86,1.,p)));
 fin(col,f);}`;
 /* ICON, the ground alone: it does not change, so it is found once for a size, and each frame only lights it */
 export const GROUND = `
 float dune(vec2 x){vec2 w=x+vec2(.55*n2(x*.42+3.),.35*n2(x*.37+9.));float a=w.x*.62+w.y*.86;float t=fract(a*.30+.35*n2(x*.21));float r=t<.70?sm(0.,1.,t/.70):1.-sm(0.,1.,(t-.70)/.30);r=mix(r,r*r,.4);float amp=.35+.65*n2(x*.23+5.);return r*amp*.62+.35*n2(x*.16+2.);}
 float hgt(vec2 x){return dune(x);}
-void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;vec3 ro=vec3(1.75,1.46,.70),rd=normalize(vec3(q.x,q.y-.10,1.25));O=vec4(0);float t=.6,hit=0.,lt=t;vec3 P;float dh=0.;
+void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;vec3 ro=vec3(1.75,1.46,.70),rd=normalize(vec3(q.x,q.y-.10,1.25));O=uvec4(0u);float t=.6,hit=0.,lt=t;vec3 P;float dh=0.;
 if(rd.y<.10){for(int i=0;i<96;i++){P=ro+rd*t;dh=P.y-hgt(P.xz);if(dh<.0007*t){hit=1.;break;}lt=t;t+=max(dh*.42,.004*t);if(t>26.)break;}
 if(hit>0.){for(int i=0;i<6;i++){float m=.5*(lt+t);P=ro+rd*m;if(P.y<hgt(P.xz))t=m;else lt=m;}P=ro+rd*t;
  float e=.0016*t+.003;vec3 n=normalize(vec3(hgt(P.xz-vec2(e,0))-hgt(P.xz+vec2(e,0)),2.*e,hgt(P.xz-vec2(0,e))-hgt(P.xz+vec2(0,e))));
- O=vec4(n,t);}}}`;
+ O=floatBitsToUint(vec4(n,t));}}}`;
 /* ICON: clean dunes at the first light of day */
 export const ICON = `
 const vec2 A=vec2(.488,.521);
 float dune(vec2 x){vec2 w=x+vec2(.55*n2(x*.42+3.),.35*n2(x*.37+9.));float a=w.x*.62+w.y*.86;float t=fract(a*.30+.35*n2(x*.21));float r=t<.70?sm(0.,1.,t/.70):1.-sm(0.,1.,(t-.70)/.30);r=mix(r,r*r,.4);float amp=.35+.65*n2(x*.23+5.);return r*amp*.62+.35*n2(x*.16+2.);}
 float hgt(vec2 x){return dune(x);}
-uniform sampler2D N;
+uniform highp usampler2D N;
 float rip(vec2 x){vec2 w=x+vec2(n2(x*1.7),n2(x*1.9+4.))*.28;float a=(w.x*.95+w.y*.32)*46.;return sin(a+1.4*sin(a*.5+n2(x*3.)*4.));}
 void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float S=mix(1.16,.80*min(1.,R.x/R.y/.75),M),W=R.x/R.y;vec2 c=vec2(mix(-.16*W,0.,M),mix(.005,.185,M));
 float up=sm(.0,.82,p);float el=mix(-.05,.165,up);vec3 sun=normalize(vec3(mix(-.66,-.58,up),el,.80));
 vec3 ro=vec3(1.75,1.46,.70),rd=normalize(vec3(q.x,q.y-.10,1.25));
 float hz=max(rd.y,0.);float sa=max(dot(rd,sun),0.);vec3 lo=mix(vec3(.050,.013,.010),vec3(.62,.235,.085),up),hi=mix(vec3(.004,.004,.009),vec3(.060,.048,.060),up);
 vec3 sky=mix(lo,hi,1.-exp(-hz*5.5))*.62;sky+=vec3(1.,.50,.18)*pow(sa,14.)*.42*(.25+up)+vec3(1.,.78,.48)*(sm(.0355,.0300,length(q-vec2(0,.10)-sun.xy/sun.z*1.25))*7.+pow(sa,900.)*1.1)*sm(-.05,-.02,el);
-vec3 col=sky;vec4 gb=texelFetch(N,ivec2(f),0);
+vec3 col=sky;vec4 gb=uintBitsToFloat(texelFetch(N,ivec2(f),0));
 if(gb.w>0.){float t=gb.w;vec3 n=gb.xyz,P=ro+rd*t;{
  float rf=exp(-t*.42)*sm(.35,.9,n.y);float g=rip(P.xz)*.17*rf;n=normalize(n+vec3(g*.95,0,g*.32));
  float sd=1.;float s=.03;for(int i=0;i<26;i++){vec3 q2=P+sun*s;float h=q2.y-hgt(q2.xz);sd=min(sd,14.*h/s);if(h<0.||s>5.)break;s+=clamp(h*.6,.03,.35);}sd=sm(0.,1.,clamp(sd,0.,1.));
@@ -144,10 +146,10 @@ if(gb.w>0.){float t=gb.w;vec3 n=gb.xyz,P=ro+rd*t;{
  vec3 lc=mix(vec3(1.5,.50,.16),vec3(1.75,1.02,.56),up);col=al*(amb+lc*df*sm(-.05,.05,el));col+=al*vec3(1.,.55,.3)*pow(max(1.-dot(n,-rd),0.),4.)*.10*up;
  float gr=h2(floor(P.xz*900./(1.+t*2.)));col+=vec3(1.,.8,.5)*step(.9975,gr)*df*.5*exp(-t*.9);
  col=mix(col,sky,1.-exp(-pow(t*.062,2.)*1.5));}}
-vec2 u=uvj(q,c,A,S);
+vec2 hq=hang(q,c,.13),u=uvj(hq,c,A,S);
 /* a quiet, darker air behind the piece, so nothing competes with it */
 float ha=exp(-dot(q-c,q-c)*7.);col*=1.-.30*ha*up;
 vec4 j=jw(u,-.4);float L=dot(j.rgb,vec3(.33));float ln=sm(-.35,.35,(q.y-c.y)+(-(q.x-c.x))*.35+mix(-.75,.85,sm(.08,.70,p)));float ed=ln*(1.-ln)*4.;
 col=lay(col*1.12,j,mix(vec3(.050,.040,.046),vec3(.90,.86,.82),ln)*mix(.85,1.,up)+ed*vec3(.55,.34,.18),vec3(1.,.88,.66)*pow(L,6.)*(ed*.7+.10*ln*up));
-col=scr(col,vec3(1.,.93,.80)*.85*(star(q-c-vec2(-.10,.17)*S,.09)*sm(.42,.52,p)*(1.-sm(.62,.78,p))+star(q-c-vec2(.062,.062)*S,.12)*sm(.70,.88,p)+star(q-c-vec2(-.079,-.145)*S,.06)*sm(.56,.66,p)*(1.-sm(.80,.92,p))));
+col=scr(col,vec3(1.,.93,.80)*.85*(star(hq-c-vec2(-.10,.17)*S,.09)*sm(.42,.52,p)*(1.-sm(.62,.78,p))+star(hq-c-vec2(.062,.062)*S,.12)*sm(.70,.88,p)+star(hq-c-vec2(-.079,-.145)*S,.06)*sm(.56,.66,p)*(1.-sm(.80,.92,p))));
 fin(col,f);}`;
