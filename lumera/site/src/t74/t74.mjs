@@ -1,14 +1,14 @@
-/* /test74/ (23 Dec 2026): test73 with the collections shown as one slider: five films that run forward and back
-   (public/p74), chosen by the house's five symbols, and quieter hovers and scroll effects.
+/* /test74/ (23 Dec 2026): test73 with a film above each collection on the jewellery page that the reader's own scroll
+   performs, forward and back (public/p74), the house's five symbols, and quieter hovers and scroll effects.
    It is made from test73's finished pages, which are only read. Style sheets and scripts that hold no test73 address are
    shared with test73 and not copied (the site is close to the host's size limit). */
 import fs from "node:fs";
 import path from "node:path";
-import { CSS_D74, CSS_PAGES, CSS_HOME } from "./css74.mjs";
-import { JS_D74 } from "./js74.mjs";
+import { CSS_PAGES, CSS_HOME } from "./css74.mjs";
+import { JS_F74 } from "./js74.mjs";
 
 const A = "test73", B = "test74";
-const COLS = [["icon", "ICON"], ["duet", "DUET"], ["tria", "TRIA"], ["sillage", "SILLAGE"], ["eclipse", "ÉCLIPSE"]], FIRST = 1;
+const COLS = [["icon", "ICON"], ["duet", "DUET"], ["tria", "TRIA"], ["sillage", "SILLAGE"], ["eclipse", "ÉCLIPSE"]];
 
 /* each collection's own shape, in one line weight. ICON is the house knot itself (#symb), never redrawn */
 const pear = '<path pathLength="1" d="M31.4 30.6C26.6 23.2 20.4 19.6 14.2 21.4A9.3 9.3 0 0 0 11.8 38.3C18.4 42.2 26 39 31.4 30.6z"/>';
@@ -20,8 +20,8 @@ const SYM = {
   eclipse: line('<circle cx="32" cy="32" r="22"/><path d="M36.5 10.6a19 19 0 0 0 .3 42.4"/><circle class="gem" cx="43" cy="43" r="6"/><circle cx="43" cy="43" r="2.5"/>'),
 };
 const sym = k => k === "icon" ? '<svg class="k" viewBox="0 0 875 1000" aria-hidden="true" focusable="false"><use href="#symb"/></svg>' : `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">${SYM[k]}</svg>`;
-const film = (k, p, eager) => `<picture><source media="(max-width:760px)" srcset="${p}${k}-m.jpg" width="810" height="778"><img src="${p}${k}-d.jpg" width="1920" height="512" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture><video data-v="${p}${k}-" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`;
-const HOLD = t => `<button type="button" class="ho74" aria-pressed="false" hidden ${t}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="q" d="M9 6l9 6-9 6z"/></svg></button>`;
+/* the film's place: a still of its first moment, and the canvas the scroll draws on. The frames are in <k>-<d|m>.bin */
+const film = (k, p, eager) => `<div class="fr74" data-b="${p}${k}-"><picture><source media="(max-width:760px)" srcset="${p}${k}-m.webp" width="1080" height="1036"><img src="${p}${k}-d.webp" width="2400" height="640" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture><canvas aria-hidden="true"></canvas></div>`;
 
 const one = (x, re, to, what) => { if (!re.test(x)) throw new Error("test74: not found: " + what); return x.replace(re, to); };
 
@@ -29,45 +29,34 @@ const one = (x, re, to, what) => { if (!re.test(x)) throw new Error("test74: not
 function words(x) { const W = {};
   for (const [k] of COLS) { const m = x.match(new RegExp(`<li class="art">(?:(?!</li>)[\\s\\S])*?<h2 id="art-${k}"[\\s\\S]*?</li>`)); if (!m) throw new Error("test74: words of " + k);
     W[k] = { p: m[0].match(/<p [\s\S]*?<\/p>/)[0], a: m[0].match(/<a [^>]*>/)[0], t: m[0].match(/<a [^>]*>([\s\S]*?)<\/a>/)[1] }; }
-  W.nav = x.match(/<nav class="jump"[^>]*?(aria-label="[^"]*" data-he-label="[^"]*")/)[1]; W.hold = x.match(/class="hold"[^>]*?(aria-label="[^"]*" data-he-label="[^"]*")/)[1]; return W; }
+  W.nav = x.match(/<nav class="jump"[^>]*?(aria-label="[^"]*" data-he-label="[^"]*")/)[1]; return W; }
 
-const slider = (W, p, H, link = a => a) => `<div class="fi74">${COLS.map(([k], i) => `<div class="s74${i === FIRST ? " on" : ""}">${film(k, p, 0)}</div>`).join("")}${HOLD(W.hold)}</div>
-<div class="di74" role="group" ${W.nav}>${COLS.map(([k, n], i) => `<button type="button"${i === FIRST ? ' aria-current="true"' : ""}><span>${sym(k)}</span><b dir="ltr">${n}</b></button>`).join("")}</div>
-<div class="tx74">${COLS.map(([k, n], i) => `<div${i === FIRST ? ' class="on"' : ""}><${H} id="art-${k}" dir="ltr">${n}</${H}>${W[k].p}${link(W[k].a)}${W[k].t}</a></div>`).join("")}</div>`;
+const symbols = W => `<nav class="j74 g" data-h="" ${W.nav}>${COLS.map(([k, n]) => `<a href="#art-${k}"><span>${sym(k)}</span><b dir="ltr">${n}</b></a>`).join("")}</nav>`;
 
-/* the jewellery page: one slider instead of five wide films, and a small sign before each collection's pieces */
+/* the jewellery page: above each collection its film, which moves only with the scroll; on the film the collection's symbol,
+   name and line; under it the pieces */
 function listing(x) {
   const W = words(x), p = x.match(/srcset="((?:\.\.\/)+)p73\/art\//)[1] + "p74/";
   x = one(x, /<nav class="jump"[\s\S]*?<\/nav>/, "", "jump links");
-  for (const [k, n] of COLS) {
-    x = one(x, new RegExp(`<li class="art">(?:(?!</li>)[\\s\\S])*?<h2 id="art-${k}"[\\s\\S]*?</li>`), () => `<li class="oth c74"><h2>${W[k].a.replace(/ (?:id|aria-labelledby|data-en|data-he)="[^"]*"/g, "")}${sym(k)}<span dir="ltr">${n}</span></a></h2></li>`, "banner " + k);
-    x = one(x, new RegExp(`<div data-h="${k}" class="art" hidden>[\\s\\S]*?</figure></div>`), () => `<div data-h="${k}" class="h74" hidden><div class="s74 on">${film(k, p, 0)}</div><div class="ht74"><h1 dir="ltr">${n}</h1>${W[k].p}</div>${HOLD(W.hold)}</div>`, "header " + k); }
+  COLS.forEach(([k, n], i) => {
+    x = one(x, new RegExp(`<li class="art">(?:(?!</li>)[\\s\\S])*?<h2 id="art-${k}"[\\s\\S]*?</li>`), () => `<li class="oth f74" data-k="${k}"><div class="st74">${film(k, p, !i)}<div class="ft74">${sym(k)}<h2 id="art-${k}" dir="ltr">${n}</h2>${W[k].p}${W[k].a}${W[k].t}</a></div></div></li>`, "banner " + k);
+    x = one(x, new RegExp(`<div data-h="${k}" class="art" hidden>[\\s\\S]*?</figure></div>`), () => `<div data-h="${k}" class="h74" hidden>${film(k, p, 0)}<div class="ft74">${sym(k)}<h1 dir="ltr">${n}</h1>${W[k].p}</div></div>`, "header " + k); });
   if (/class="art"/.test(x)) throw new Error("test74: a banner is left");
-  return one(x, /<div class="cats g"/, m => `<div class="g" data-h=""><section class="d74" ${W.nav}>${slider(W, p, "h2")}</section></div>\n${m}`, "category row");
-}
-
-/* the home: the same slider in the Collections section, in place of the three pictures, and a lighter category row */
-function home(x, W) {
-  const i = x.indexOf('<section id="collection"'), j = x.indexOf("</section>", i); if (i < 0 || j < 0) throw new Error("test74: Collections section");
-  let s = x.slice(i, j); const h2 = s.match(/<h2 class="c14h"[\s\S]*?<\/h2>/), all = s.match(/<a class="c15all"[\s\S]*?<\/a>/), nav = s.match(/<nav class="c16nav"[\s\S]*?<\/nav>/); if (!h2 || !all || !nav) throw new Error("test74: Collections parts");
-  const full = h2[0].match(/<span class="c73d"([^>]*)>([\s\S]*?)<\/span>/);
-  s = s.slice(0, s.indexOf(">") + 1) + `\n<div class="w74"><h2 class="hh74" id="c14h"${full[1]}>${full[2]}</h2>\n<div class="d74" role="group" ${W.nav}>${slider(W, "p74/", "h3", a => a.replace(/(?:\.\.\/)+/, ""))}</div>\n${nav[0]}\n${all[0]}</div>\n`;
-  return x.slice(0, i) + s + x.slice(j);
+  return one(x, /<div class="cats g"/, m => `${symbols(W)}\n${m}`, "category row");
 }
 
 export async function t74({ outDir }) {
   const from = path.join(outDir, A), to = path.join(outDir, B);
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
   const move = x => x.split(A + "\\/").join(B + "\\/").replace(/test73\/(?![\w\/.-]+\.(?:css|js)\b)/g, B + "/");
-  const js = new Map(), css = x => x.replace(/<\/head>/, () => `<style id="css74">${x.includes('id="rg73js"') ? CSS_D74 + CSS_PAGES : CSS_D74 + CSS_HOME}</style></head>`);
-  const run = x => x.replace(/<\/body>/, () => `<script id="js74">${JS_D74}</script></body>`);
+  const js = new Map(), css = (x, c) => x.replace(/<\/head>/, () => `<style id="css74">${c}</style></head>`);
+  const run = x => x.replace(/<\/body>/, () => `<script id="js74">${JS_F74}</script></body>`);
   let n = 0, bytes = 0;
-  const W = {}; for (const L of ["", "he/", "ar/"]) W[L] = words(fs.readFileSync(path.join(from, L, "jewellery/index.html"), "utf8"));
   for (const f of walk(from)) { const rel = path.relative(from, f).replace(/\\/g, "/"); if (!rel.endsWith(".html") || rel === "old.html") continue;
     let x = fs.readFileSync(f, "utf8");
-    if (/^(?:he\/|ar\/)?jewellery\/index\.html$/.test(rel)) x = run(css(listing(x)));
-    else if (/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = run(css(home(x, W[rel.replace("index.html", "")])));
-    else if (x.includes('id="rg73js"')) x = css(x).replace(/<section class="wn[^"]*"[\s\S]*?<\/section>/, "");
+    if (/^(?:he\/|ar\/)?jewellery\/index\.html$/.test(rel)) x = run(css(listing(x), CSS_PAGES));
+    else if (/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = css(x, CSS_HOME);
+    else if (x.includes('id="rg73js"')) x = css(x, CSS_PAGES).replace(/<section class="wn[^"]*"[\s\S]*?<\/section>/, "");
     x = move(x);
     /* scripts that hold test73's own addresses are written again with test74's; the rest stay shared */
     x = x.replace(/test73\/((?:[\w-]+\/)*[\w.-]+\.js)\b/g, (m, r) => { if (!js.has(r)) { const s = path.join(from, r); js.set(r, fs.existsSync(s) && fs.readFileSync(s, "utf8").includes(A) ? 1 : 0); } return js.get(r) ? `${B}/${r}` : m; });

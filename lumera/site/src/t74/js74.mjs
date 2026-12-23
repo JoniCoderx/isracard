@@ -1,24 +1,34 @@
-/* the slider: a film loads and plays only while it is the chosen one and on the screen */
-export const JS_D74 = `(function(){"use strict";
-var A=function(s,r){return[].slice.call((r||document).querySelectorAll(s))},M=function(q){return matchMedia(q).matches},N=navigator.connection,small=M("(max-width:760px)"),still=M("(prefers-reduced-motion:reduce)")||!!(N&&N.saveData),stop=false,H=A(".ho74");
-/* where films do not play, the piece is shown settled, not the first moment of its film */
-function settle(v){if(v.st)return;v.st=1;var p=v.previousElementSibling,b=v.getAttribute("data-v");p.querySelector("source").srcset=b+"m-s.jpg";p.querySelector("img").src=b+"d-s.jpg";v.classList.remove("ok")}
-function go(v){if(!v.want||!v.seen||stop){v.pause();return}if(!v.getAttribute("src")){v.muted=true;v.preload="auto";v.src=v.getAttribute("data-v")+(small?"m":"d")+".mp4"}var p=v.play();if(p&&p.catch)p.catch(function(e){if(e.name==="NotAllowedError"&&!v.classList.contains("ok"))settle(v)})}
-var V=A(".s74 video");V.forEach(function(v){v.want=v.parentNode.classList.contains("on");if(still)settle(v);else v.addEventListener("playing",function(){v.classList.add("ok")})});
-if(!still&&"IntersectionObserver"in window){var O=new IntersectionObserver(function(es){es.forEach(function(e){A("video",e.target).forEach(function(v){v.seen=e.isIntersecting&&e.intersectionRatio>=.3;go(v)})})},{threshold:[0,.3]});A(".fi74,.h74").forEach(function(f){O.observe(f)});
-H.forEach(function(b){b.hidden=false;b.addEventListener("click",function(){stop=!stop;H.forEach(function(h){h.setAttribute("aria-pressed",stop)});V.forEach(go)})})}
-A(".d74").forEach(function(R){var d=R.querySelector(".di74"),F=R.querySelector(".fi74"),B=A("button",d),S=A(".s74",R),T=A(".tx74>div",R),at=S.map(function(s){return s.classList.contains("on")}).indexOf(true),raf=0,tm=0,aim=-1,dial=function(){return d.scrollWidth>d.clientWidth+4};
-function pick(i){if(i===at||!S[i])return;var o=at;at=i;R.classList.add("rdy");
-B.forEach(function(b,j){j===i?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current")});T.forEach(function(t,j){t.classList.toggle("on",j===i)});
-var n=S[i].querySelector("video");S.forEach(function(s,j){s.classList.remove("was");if(j===o)s.classList.add("was");s.classList.toggle("on",j===i)});
-clearTimeout(tm);tm=setTimeout(function(){S.forEach(function(s,j){s.classList.remove("was");if(j!==at)s.querySelector("video").pause()})},560);
-S.forEach(function(s,j){s.querySelector("video").want=j===i});if(!still){try{if(n.getAttribute("src"))n.currentTime=0}catch(e){}go(n)}}
-function paint(){raf=0;if(!dial())return;var r=d.getBoundingClientRect(),c=r.left+r.width/2,best=0,m=1e9;B.map(function(b){return b.getBoundingClientRect()}).forEach(function(q,j){var x=Math.abs(q.left+q.width/2-c),p=Math.max(0,1-x/q.width);B[j].style.setProperty("--p",(p*p*(3-2*p)).toFixed(3));if(x<m){m=x;best=j}});if(m<44&&(aim<0||aim===best)){aim=-1;pick(best)}}
-function to(i,now){i=Math.max(0,Math.min(B.length-1,i));if(!dial()){pick(i);return}aim=i;var r=d.getBoundingClientRect(),q=B[i].getBoundingClientRect();d.scrollBy({left:q.left+q.width/2-r.left-r.width/2,behavior:now||still?"instant":"smooth"})}
-d.addEventListener("scroll",function(){raf=raf||requestAnimationFrame(paint)},{passive:true});B.forEach(function(b,i){b.addEventListener("click",function(){to(i)})});
-["touchstart","pointerdown","wheel"].forEach(function(t){d.addEventListener(t,function(){aim=-1},{passive:true})});d.addEventListener("keydown",function(e){var s={ArrowLeft:-1,ArrowRight:1}[e.key];if(!s)return;e.preventDefault();if(getComputedStyle(d).direction==="rtl")s=-s;var i=Math.max(0,Math.min(B.length-1,at+s));to(i);B[i].focus({preventScroll:true})});
-/* a swipe on the film itself also moves to the next one */
-var x0=null,y0=0;F.addEventListener("touchstart",function(e){x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});F.addEventListener("touchend",function(e){if(x0===null)return;var t=e.changedTouches[0],x=t.clientX-x0,y=t.clientY-y0;x0=null;if(Math.abs(x)<44||Math.abs(x)<1.4*Math.abs(y))return;var s=x<0?1:-1;if(getComputedStyle(d).direction==="rtl")s=-s;to(at+s)},{passive:true});
-function home(){to(at,true);paint()}home();requestAnimationFrame(home);var w=innerWidth;addEventListener("resize",function(){if(innerWidth!==w){w=innerWidth;home()}});addEventListener("load",home);
-/* a hidden slider (a collection is open) is centred again when it comes back */if("ResizeObserver"in window)new ResizeObserver(function(){if(d.clientWidth)home()}).observe(d)});
+/* the collections' films, drawn frame by frame. A .bin holds one film: the number of frames, each frame's length, each
+   frame's place in the film's own time (all 32-bit), then the pictures (webp). Pictures are unpacked off the main thread, a few
+   before and after the one on screen, and let go behind it, so a phone never holds a whole film unpacked */
+export const JS_F74 = `(function(){"use strict";
+var A=function(s,r){return[].slice.call((r||document).querySelectorAll(s))},M=function(q){return matchMedia(q).matches},N=navigator.connection,small=M("(max-width:760px)"),k=small?"m":"d",
+still=M("(prefers-reduced-motion:reduce)")||!!(N&&N.saveData)||!window.createImageBitmap||!("IntersectionObserver"in window),F={};
+A('.j74 a').forEach(function(a){a.addEventListener("click",function(e){var t=document.getElementById(a.getAttribute("href").slice(1));if(!t)return;e.preventDefault();var l=t.closest(".f74"),y=l.getBoundingClientRect().top+scrollY-(small?127:158);scrollTo({top:y,behavior:still?"auto":"smooth"})})});
+function settle(f){var b=f.getAttribute("data-b");f.querySelector("source").srcset=b+"m-s.webp";f.querySelector("img").src=b+"d-s.webp"}
+if(still){document.documentElement.classList.add("still74");A(".fr74").forEach(settle);return}
+/* one film */
+function Film(f){var c=f.querySelector("canvas"),x=c.getContext("2d",{alpha:false}),P=[],T=[],n=0,want=0,dir=1,shown=-1,B={},busy={},run=0,asked=0,o={el:f,near:false,n:0,T:T};
+function draw(){if(!n)return;var best=-1,d=1e9;for(var i in B){var q=Math.abs(i-want);if(q<d){d=q;best=+i}}if(best<0||best===shown)return;var b=B[best];if(c.width!==b.width){c.width=b.width;c.height=b.height}x.drawImage(b,0,0);shown=best;if(!o.ok){o.ok=1;f.classList.add("ok")}}
+function fill(){if(!n||!o.near)return;for(var s=0;s<=14&&run<4;s++){[want+s*dir,s<=6?want-s*dir:-1].forEach(function(i){if(i<0||i>=n||B[i]||busy[i]||run>=4)return;busy[i]=1;run++;createImageBitmap(P[i]).then(function(b){run--;delete busy[i];if(Math.abs(i-want)>18||!o.near){b.close();fill();return}B[i]=b;draw();fill()},function(){run--;delete busy[i]})})}
+for(var i in B)if(Math.abs(i-want)>18&&+i!==shown){B[i].close();delete B[i]}}
+o.at=function(i){i=Math.max(0,Math.min(n-1,Math.round(i)));if(i!==want){dir=i>want?1:-1;want=i}draw();fill()};
+o.load=function(){if(asked)return;asked=1;fetch(f.getAttribute("data-b")+k+".bin").then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return b.slice(0,4).arrayBuffer().then(function(h){var m=new Uint32Array(h)[0];return b.slice(4,4+8*m).arrayBuffer().then(function(h){var u=new Uint32Array(h),y=4+8*m;for(var i=0;i<m;i++){P.push(b.slice(y,y+u[i],"image/webp"));y+=u[i];T.push(u[m+i]/100)}n=o.n=m;kick()})})}).catch(function(){settle(f)})};
+o.free=function(){for(var i in B)if(+i!==shown){B[i].close();delete B[i]}};return o}
+var S=A(".f74").map(function(l,i){return{l:l,st:l.querySelector(".st74"),f:Film(l.querySelector(".fr74")),cur:-1,to:0,first:!i}}),H=A(".h74").map(function(h){return{h:h,f:Film(h.querySelector(".fr74")),t:0,on:false}});
+/* how far the scroll has brought each film */
+function goal(s){var r=s.l.getBoundingClientRect(),v=innerHeight,a,b;if(!r.height)return-1;
+if(small){a=v*.5;b=127-(r.height-s.st.offsetHeight)*.86}else{a=v*.74;b=Math.max(150,(v-r.height)*.34)}
+var y0=r.top+scrollY;if(y0<a)a=Math.max(y0,b+140);return Math.max(0,Math.min(1,(a-r.top)/(a-b)))}
+var raf=0,last=0;function kick(){if(!raf){last=0;raf=requestAnimationFrame(tick)}}
+function tick(t){raf=0;var dt=last?Math.min(60,t-last):16,go=false;last=t;
+S.map(function(s){return s.f.near?goal(s):-1}).forEach(function(g,i){var s=S[i];if(g<0)return;if(s.cur<0)s.cur=g;else s.cur+=(g-s.cur)*(1-Math.exp(-dt/70));if(Math.abs(g-s.cur)<.0015)s.cur=g;else go=true;
+s.st.style.setProperty("--q",Math.min(1,s.cur*1.25).toFixed(3));if(s.f.n)s.f.at((s.first?.16+.84*s.cur:s.cur)*(s.f.n-1))});
+/* a collection's own page has nothing to scroll past: there the film runs by itself, stays, and runs back */
+H.forEach(function(h){if(!h.on||!h.f.n)return;go=true;h.t+=dt/1000;var T=h.f.T,a=T[0],L=(T[T.length-1]-a)/24,w=2.6,c=h.t%(2*L+w+.7),e=c<L?c:c<L+w?L:c<2*L+w?2*L+w-c:0,q=a+e*24,i=0;while(i<T.length-1&&T[i+1]<=q)i++;h.f.at(i)});
+if(go)raf=requestAnimationFrame(tick)}
+addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);
+var O=new IntersectionObserver(function(es){es.forEach(function(e){var f=S.concat(H).filter(function(q){return q.f.el===e.target})[0].f;f.near=e.isIntersecting;if(f.near){f.load();kick()}else f.free()})},{rootMargin:"110% 0px"});
+S.concat(H).forEach(function(q){O.observe(q.f.el)});
+var V=new IntersectionObserver(function(es){es.forEach(function(e){H.forEach(function(h){if(h.h===e.target){h.on=e.isIntersecting;if(h.on)kick()}})})},{threshold:.2});H.forEach(function(h){V.observe(h.h)});
 })();`;
