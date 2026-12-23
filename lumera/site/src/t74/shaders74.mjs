@@ -57,9 +57,9 @@ vec4 moment(sampler2D y,sampler2D c,vec2 v){float l=texture(y,v).r;vec3 q=textur
 float w0,cx;
 /* the line of the water on the lens */
 float edge(float x){float a=sm(21.,33.,fr),n=x-cx;float w=.012*sin(x*4.3+T*1.1+fr*.12)+.008*sin(x*9.7-T*1.7-fr*.2)+.004*sin(x*21.+T*2.6)+.014*(n2(vec2(x*3.+fr*.05,T*.5))-.5);
- return mix(-.66,w0,a)+.16*sm(.70,.84,p)+w*(1.+1.2*sm(22.,28.,fr)*sm(46.,34.,fr))+.10*a*(1.-a)*cos(n*3.4+fr*.1);}
+ return mix(-.66,w0,a)+.17*sm(.64,.74,p)+w*(1.+1.2*sm(22.,28.,fr)*sm(46.,34.,fr))+.10*a*(1.-a)*cos(n*3.4+fr*.1);}
 void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float W=R.x/R.y;zE=.30;S=mix(1.02,.76*min(1.,W/.75),M);cx=mix(-.16*W,0.,M);
-float z=zc(fr),dive=sm(19.,47.,fr);w0=mix(mix(-.25,-.15,M),mix(.08,.15,M)+.5483*S,dive);
+float z=zc(fr),dive=sm(19.,47.,fr);w0=mix(mix(-.25,-.15,M),mix(.08,mix(.045,.165,sm(.70,.84,p)),M)+.5483*S,dive);
 vec2 c=vec2(cx,w0+z*S*.5),F=c+vec2(.004,-.002)*S,q0=q;q=cam(q,F);
 float yn=edge(q0.x),s=q0.y-yn,wet=sm(.0025,-.0025,s);if(fr<20.)wet=0.;float lens=exp(-s*s*2600.)*sm(20.,24.,fr);vec2 bend=vec2(0.,-s*lens*1.35);q+=bend;
 vec3 over=vec3(0),un_=vec3(0);float front=0.;
@@ -75,7 +75,7 @@ float dp=max(yn-q0.y,0.),ct=0.,clear=sm(.72,.93,p);vec2 u=uvj(q,c,A,S);
 #ifdef LOW
 if(fr<20.){O=vec4(tone(bokeh(sky(q,c),q0,vec3(.05,.13,.30))*1.25),1);O1=vec4(0);return;}
 {float y=q0.y;un_=mix(vec3(.0006,.0024,.0085),vec3(.0040,.0270,.0720),sm(-.62,.80,y+.10*sin(q0.x*1.4)));un_+=vec3(.010,.052,.105)*exp(-length((q0-vec2(cx-.05,.42))*vec2(.75,1.))*2.6);
- vec2 L=q0-vec2(cx-.22,1.25);float an=L.x/max(-L.y,.05);float ray=n2(vec2(an*7.+T*.05,T*.11))*n2(vec2(an*17.-T*.07,3.+T*.08));ray=pow(ray,1.5)*2.6;un_+=vec3(.020,.078,.135)*ray*sm(-.75,.55,y)*exp(-abs(an)*.9);
+ vec2 L=q0-vec2(cx-.22,1.25);float an=L.x/max(-L.y,.05);float ray=n2(vec2(an*7.+T*.05,T*.11))*n2(vec2(an*17.-T*.07,3.+T*.08));ray=pow(ray,1.5)*2.6;un_+=vec3(.028,.105,.170)*ray*sm(-.75,.55,y)*exp(-abs(an)*.9);
  un_+=vec3(.045,.15,.24)*net(vec2(q0.x*.34+2.,exp(-dp*2.2)*.9)+.03*T*.2,T*.35)*exp(-dp*7.)*.8;un_*=mix(1.,.55,sm(.25*W,.5*W,q0.x)*(1.-M));
  /* the air it dragged down: a white storm that boils up to the surface and thins out */
  float up=(fr-20.)*.016+max(p-.74,0.)*2.6;vec2 a=q0-c;float wd=(.36+.10*sin(a.y*5.+up*3.))*S+.10*max(a.y,0.);float env=exp(-pow(a.x/wd,2.)*1.3)*sm(-.34*S-.05,.02,a.y+.12*clear)*(1.-clear);
@@ -114,9 +114,9 @@ float zc(float f){float t=(max(f,4.)-8.)*.0125;return t<0.?.36-9.5*t:.36-1.4567*
 float w0,cx,S;
 /* the line of the water on the lens */
 float edge(float x){float a=sm(21.,33.,fr),n=x-cx;float w=.012*sin(x*4.3+T*1.1+fr*.12)+.008*sin(x*9.7-T*1.7-fr*.2)+.004*sin(x*21.+T*2.6)+.014*(n2(vec2(x*3.+fr*.05,T*.5))-.5);
- return mix(-.66,w0,a)+.16*sm(.70,.84,p)+w*(1.+1.2*sm(22.,28.,fr)*sm(46.,34.,fr))+.10*a*(1.-a)*cos(n*3.4+fr*.1);}
+ return mix(-.66,w0,a)+.17*sm(.64,.74,p)+w*(1.+1.2*sm(22.,28.,fr)*sm(46.,34.,fr))+.10*a*(1.-a)*cos(n*3.4+fr*.1);}
 out vec3 vq;out float va;
-void main(){float k=float(gl_InstanceID),W=R.x/R.y;S=mix(1.02,.76*min(1.,W/.75),M);cx=mix(-.16*W,0.,M);w0=mix(mix(-.25,-.15,M),mix(.08,.15,M)+.5483*S,sm(19.,47.,fr));vec2 c=vec2(cx,w0+zc(fr)*S*.5),o=vec2(0);float r=0.;va=1.;float lf=max(p-.72,0.),up=(fr-20.)*.010+lf*1.5;
+void main(){float k=float(gl_InstanceID),W=R.x/R.y;S=mix(1.02,.76*min(1.,W/.75),M);cx=mix(-.16*W,0.,M);w0=mix(mix(-.25,-.15,M),mix(.08,mix(.045,.165,sm(.70,.84,p)),M)+.5483*S,sm(19.,47.,fr));vec2 c=vec2(cx,w0+zc(fr)*S*.5),o=vec2(0);float r=0.;va=1.;float lf=max(p-.72,0.),up=(fr-20.)*.010+lf*1.5;
 if(k<1700.){float s_=h1(k*.37+5.),h=h1(k*.71+2.),sp=.70+.65*h1(k*.13+8.);r=(.0012+.0066*pow(s_,2.)+.015*pow(s_,11.))*mix(1.,.9,M);float x=(h1(k*.53+1.)+h1(k*.91+3.)-1.);o.x=c.x+x*(.86*S+.10);
  float y=fract(h1(k*.29+7.)+up*sp*.62+T*(.020+r*3.));o.y=-.56+y*1.2;o.x+=.014*sin(o.y*14.+T*.7+k)+.02*sin(o.y*5.+up*9.+k);vec2 z=(o-c-vec2(0.,.06+lf*.55))/vec2(.46*S+.06,.40+lf*.7);float ms=exp(-dot(z,z)*1.4)*sm(23.,30.,fr)*mix(1.25,.30,sm(.74,1.,p))+K*.7*exp(-dot(o-c,o-c)*7.);r*=sm(h,h+.10,ms);}
 else if(k<1776.){k-=1700.;float x=(h1(k+1.)-.5)*.80,hh=h1(k+13.);r=(.0036+.0095*hh+.032*pow(hh,7.))*mix(1.,.85,M);float ti=k<50.?.55+.12*h1(k+3.):.72+.26*h1(k+3.),t=max(p-ti,0.),drag=(k<50.?1.:.25)*(.06+.24*h1(k+33.))*(1.-exp(-t*30.)),u_=t*(.55+r*40.)+t*t*(1.6+r*30.)-drag;
@@ -134,7 +134,7 @@ void main(){vec2 n=vq.xy;float l=length(n),w=min(vq.z,.6),a=sm(1.+w*.3,1.-w,l)*v
 /* ÉCLIPSE: the sky happens inside the ring. The last light breaks out exactly at the diamond */
 export const ECLIPSE = `
 const vec2 A=vec2(.527,.542);const vec2 ST=vec2(.685,.713);
-void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float S=mix(1.12,.54*min(1.,R.x/R.y/.75),M);vec2 c=vec2(mix(-.16*R.x/R.y,0.,M),mix(0.,.235,M));
+void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float up=sm(.66,.84,p),S=mix(1.12,mix(.74,.54,up)*min(1.,R.x/R.y/.75),M);vec2 c=vec2(mix(-.16*R.x/R.y,0.,M),mix(0.,mix(.05,.235,up),M));
 vec2 F=c+vec2(ST.x-A.x,A.y-ST.y)*S;q=cam(q,F);float rs=.185*S,cv=sm(.0,.66,p),out_=sm(.74,1.,p);vec2 dg=normalize(vec2(ST.x-A.x,A.y-ST.y));vec2 sc=c,mc=c+mix(dg*-2.25*rs,vec2(0),1.-pow(1.-cv,1.55))-dg*rs*.055*out_;
 vec2 d=q-sc;float r=length(d),rm=length(q-mc);float dk=sm(1.9*rs,.0,length(mc-sc));float tot=sm(.985,1.,dk);
 /* sky: dusk falls as the moon covers the sun */
@@ -173,11 +173,11 @@ fin(col,f);}
 export const SILLAGE = `
 const vec2 A=vec2(.503,.662);
 float cur(float x,float k){return (.012*sin(x*2.6-T*.46+k*2.2)+.006*sin(x*5.8-T*.83+k*5.))*sm(.12,.9,abs(x))+.058*sin(x*4.6-.55)*exp(-x*x*1.1)+k*(.030+.26*pow(abs(x),1.55))*(1.+.12*sin(x*3.+k*4.))+.05*x*sm(.2,1.6,abs(x));}
-void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float S=mix(1.42,.93*min(1.,R.x/R.y/.75),M),W=R.x/R.y;vec2 c=vec2(mix(-.16*W,0.,M),mix(-.005,.155,M));vec2 F=c+vec2(.093,.022)*S;vec2 q0=q;q=cam(q,F);vec2 d=q-c;d/=mix(1.,.62,M);
+void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float up=sm(.44,.62,p),S=mix(1.42,.735*min(1.,R.x/R.y/.75),M),W=R.x/R.y;vec2 c=vec2(mix(-.16*W,0.,M),mix(-.005,mix(.035,.165,up),M));vec2 F=c+vec2(.093,.022)*S;vec2 q0=q;q=cam(q,F);vec2 d=q-c;d/=mix(vec2(1.),vec2(.40,.74),M);
 float hd=mix(-1.25,2.6,sm(.02,.92,p)*.5+.5*p),af=sm(.45,1.,p);
-vec3 col=vec3(.0025,.0065,.0055)+vec3(.010,.042,.034)*exp(-dot(d*vec2(.75,1.25),d*vec2(.75,1.25))*2.2)*(.35+.65*sm(0.,.6,p));
+vec3 col=mix(vec3(.0025,.0065,.0055),vec3(.0030,.0120,.0100),M)+mix(vec3(.010,.042,.034),vec3(.018,.082,.064),M)*exp(-dot(d*vec2(.75,1.25),d*vec2(.75,1.25))*2.2)*(.35+.65*sm(0.,.6,p));
 float fd=sm(hd+.02,hd-.10,d.x),tl=exp(-max(hd-d.x,0.)*1.15);float br=fd*(tl*1.+.20*af),rn=af*(exp(-pow(mod(d.x-T*.30,2.9)-1.45,2.)*9.)+.6*exp(-pow(mod(d.x-T*.47+1.1,3.7)-1.85,2.)*26.));br+=rn*.85+K*af*1.2*exp(-pow(d.x+1.1-(1.-K)*2.8,2.)*8.);vec3 g=vec3(1.,.80,.50),w=vec3(1.,.95,.86);
-float px=1.2/R.y/mix(1.,.62,M),acc=0.,soft=0.;
+float px=1.2/R.y/mix(1.,.74,M),acc=0.,soft=0.;
 #ifdef LOW
 for(int i=0;i<34;i++){float a=float(i),k=(a-16.5)/16.5;float y=cur(d.x,k);float dy=(cur(d.x+.004,k)-y)/.004;float ds=abs(d.y-y)/sqrt(1.+dy*dy);float th=px*(.55+.5*h1(a));float it=.25+.75*h1(a+7.);it*=.62+.38*sin(d.x*(2.+3.*h1(a+3.))+a*2.);soft+=it*.0011/(ds*ds*9.+.0016);}O=vec4(vec3(sqrt(soft/26.)),1);O1=vec4(sqrt(bokeh(vec3(0),q0,vec3(.16,.13,.055))),1);}
 #else
@@ -191,6 +191,7 @@ col+=g*hv*(.0011/(dot(hp*vec2(.42,1.7),hp*vec2(.42,1.7))+.0011)+.045*exp(-length
 vec2 dg=vec2(d.x-hd*.12-T*.022,d.y)*R.y/16.;vec2 id=floor(dg);float s=h2(id);if(s>.955){vec2 o=fract(dg)-.5-(vec2(h1(s*71.),h1(s*33.))-.5)*.7;float yy=abs(d.y)/(.05+.26*pow(abs(d.x),1.55));col+=g*exp(-dot(o,o)*130.)*(s-.955)*26.*br*(.7+.5*sin(T*1.9+s*900.))*sm(1.25,.4,yy);}
 vec2 hq=hang(q,c,.05),u=uvj(hq,c,A,S);vec4 j=jw(u,dof(q,F));float L=dot(j.rgb,vec3(.33));float near=exp(-pow((d.x-hd)*2.1,2.)),lit=sm(hd+.30,hd-.35,d.x);
 {vec3 bk=texture(B1,f/R).rgb;col=col*mix(1.,.30,near_())+bk*bk;}
+{vec2 m=vec2(u.x,2.*(A.y+.17)-u.y);if(m.y<u.y){float mf=exp(-(u.y-A.y-.17)*3.4)*sm(0.,.05,u.y-A.y-.17);vec2 wv=vec2(.004*sin(u.y*70.+T*.9),0.);vec4 rm=jw(m+wv,2.6);col+=pow(rm.rgb,vec3(2.2))*rm.a*mf*af*M*.20*mix(1.,.28,up);}}
 col=lay(col*1.25,j,vec3(1.04,1.,.95)*(.62*near_()+.030+.70*lit+.55*near+.10*af+.34*rn*exp(-abs(d.y)*2.)),vec3(1.,.95,.86)*pow(L,6.)*near*.6+fire(u,p*22.+T*1.15,.06+.55*near_()+.5*lit+.4*near+hand(q))+j.rgb*hand(q)*.12);
 vec2 m=vec2(.097,.0)*S;float gl=sm(.62,.80,p);col=scr(col,w*.85*(star(hq-c-m,.11)*gl*(.8+.2*sin(p*38.+T*1.1))+star(hq-c-vec2(-.085,-.052)*S,.05)*sm(.5,.6,p)*(1.-sm(.72,.86,p))));
 fin(col,f);}
@@ -207,10 +208,10 @@ float rho(float th,float w){float c=cos(th),s=sin(th);float o=1./max(max(abs(c)/
 /* a small studio around the reader: three soft windows and a warm floor */
 vec3 room(vec3 r){float a=sm(.55,.98,dot(r,normalize(vec3(-.5,.8,.35)))),b=sm(.72,.97,dot(r,normalize(vec3(.85,.25,.45)))),d=sm(.80,.99,dot(r,normalize(vec3(-.2,-.75,.6))));return vec3(.030,.011,.012)+vec3(1.,.90,.84)*a*1.5+vec3(1.,.64,.50)*b*1.1+vec3(1.,.42,.34)*d*.7+vec3(.16,.050,.045)*(.5+.5*r.y);}
 vec3 band(float sd,vec2 dir,float w,float lt,float tw){float t=clamp(sd/w,-1.,1.);if(abs(sd)>w)return vec3(0);vec3 n=normalize(vec3(dir*t*1.15,sqrt(max(1.-t*t,0.))+.12));vec3 r=reflect(vec3(0,0,-1),n);float c=cos(tw),s=sin(tw);r.xy=mat2(c,-s,s,c)*r.xy;return (room(r)*vec3(1.,.66,.53)+vec3(.050,.022,.017))*lt;}
-void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y,q0=q;float W=R.x/R.y,S=mix(.98,.72*min(1.,W/.75),M);vec2 c=vec2(mix(-.16*W,0.,M),mix(-.01,.15,M));
+void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y,q0=q;float W=R.x/R.y,up=sm(.60,.80,p),S=mix(.98,.625*min(1.,W/.75),M);vec2 c=vec2(mix(-.16*W,-.018,M),mix(-.01,mix(.05,.185,up),M));
 float fl=sm(.0,.66,p),arr=sm(.44,.70,p);vec2 vp=mix(vec2(0.,mix(0.,.08,M)),c,sm(.10,.62,p));vec3 col=vec3(0);float px=1.5/R.y;
 #ifdef LOW
-{vec2 d=(q-c)/S;vec3 sp=vec3(0);for(int i=0;i<14;i++){float n=float(i),an=h1(n+3.)*6.28+T*(.05+.05*h1(n+9.))*(h1(n)>.5?1.:-1.),rr=.30+.75*h1(n+21.);vec2 x=d-vec2(cos(an),sin(an)*.62)*rr;float t2=an+.9*sin(T*.11+n);x=mat2(cos(t2),-sin(t2),sin(t2),cos(t2))*x;vec2 z=vec2(.050+.075*h1(n+5.),.009+.014*h1(n+6.));float w=exp(-pow(abs(x.x/z.x),4.));vec3 o=vec3((x.y+z.y*.75)/z.y,x.y/z.y,(x.y-z.y*.75)/z.y);sp+=exp(-o*o*1.6)*w*(.35+.65*pow(.5+.5*sin(T*.5+n*2.4),2.));}O=vec4(sqrt(min(sp,4.)*.25),1);O1=vec4(0);}}
+{vec2 d=(q-c)/S;vec3 sp=vec3(0);for(int i=0;i<14;i++){float n=float(i),an=h1(n+3.)*6.28+T*(.05+.05*h1(n+9.))*(h1(n)>.5?1.:-1.),rr=.30+.75*h1(n+21.);vec2 x=d-vec2(cos(an)*mix(1.,.62,M),sin(an)*mix(.62,1.05,M)-.12*M)*rr;float t2=an+.9*sin(T*.11+n);x=mat2(cos(t2),-sin(t2),sin(t2),cos(t2))*x;vec2 z=vec2(.050+.075*h1(n+5.),.009+.014*h1(n+6.));float w=exp(-pow(abs(x.x/z.x),4.));vec3 o=vec3((x.y+z.y*.75)/z.y,x.y/z.y,(x.y-z.y*.75)/z.y);sp+=exp(-o*o*1.6)*w*(.35+.65*pow(.5+.5*sin(T*.5+n*2.4),2.));}O=vec4(sqrt(min(sp,4.)*.25),1);O1=vec4(0);}}
 #else
 /* the hall */
 float hall=1.-sm(.55,.74,p);vec2 h=q-vp;float r0=length(h),th=atan(h.y,h.x)+.30*(1.-fl)*sin(p*5.);float tv=fl*fl*(3.-2.*fl)*15.+p*4.+T*.06;
@@ -229,11 +230,11 @@ if(hall>0.){float D=.46,w=0.,z=1.,ro=1.;for(int i=0;i<4;i++){ro=rho(th,w);z=D*ro
  /* the light at the end */
  float lg=exp(-r0*mix(9.,3.2,fl));col+=vec3(1.,.80,.70)*(pow(lg,1.5)*mix(.75,.62,sm(.0,.45,p)));col*=mix(1.,1.-sm(.55,.74,p),1.);}
 /* the end of the hall: a quiet rose room */
-float k=S;vec2 d=(q-c)/S;vec3 wall=vec3(.0050,.0018,.0022)+vec3(.050,.0160,.0170)*exp(-dot(d*vec2(.7,1.),d*vec2(.7,1.))*1.5);col+=wall*sm(.50,.76,p);
+float k=S;vec2 d=(q-c)/S;vec3 wall=vec3(.0070,.0024,.0028)+mix(vec3(.066,.0205,.0205),vec3(.105,.0300,.0280),M)*exp(-dot(d*vec2(.7,1.),d*vec2(.7,1.))*1.5);col+=wall*sm(.50,.76,p);
 /* three rings come from behind the reader and settle around the three stones */
 float a=sm(.50,.76,p),b=sm(.56,.83,p),e=sm(.62,.90,p);vec3 gl=vec3(0);
 /* a stone in the light throws its colours on the wall; they wander */
-{float en=sm(.66,.92,p);if(en>0.){vec3 sp=texture(B0,f/R).rgb;sp*=sp*4.;col+=sp*vec3(1.,.72,.86)*.040*en;}}
+{float en=sm(.66,.92,p);if(en>0.){vec3 sp=texture(B0,f/R).rgb;sp*=sp*4.;col+=sp*vec3(1.,.72,.86)*mix(.070,.105,M)*en;}}
 {float z1=1.+pow(1.-a,2.2)*9.,z2=1.+pow(1.-b,2.2)*9.,z3=1.+pow(1.-e,2.2)*9.;vec2 p1=vec2(-.295,-.072),p2=vec2(0.,-.011),p3=vec2(.292,.100);mat2 rt=mat2(.945,-.326,.326,.945);vec2 x1=rt*(d-p1)/z1,x2=rt*(d-p2)/z2,x3=rt*(d-p3)/z3;
  #define SD1(v) circ(v,.152)
  #define SD2(v) oct(v,vec2(.205,.150),.068)
@@ -247,6 +248,7 @@ float a=sm(.50,.76,p),b=sm(.56,.83,p),e=sm(.62,.90,p);vec3 gl=vec3(0);
 float zj=1.+pow(1.-sm(.02,.70,p),2.4)*11.;vec2 qj=c+(q-vp-(c-vp)*0.)*zj;if(zj<1.0001)qj=q;vec2 hq=hang(qj,c,.035),u=uvj(hq,c,A,S);
 vec4 j=jw(u,-.5+log2(zj)*0.);j.a*=mix(1.,sm(-.27,.06,u.y),sm(1.0,1.5,zj));float L=dot(j.rgb,vec3(.33));float near=sm(12.,2.,zj);col*=1.-.45*sm(.55,.85,p)*jw(u+vec2(-.016,-.034),4.4).a;
 float sw=exp(-pow((u.x-mix(-.2,1.25,sm(.62,1.,p)))*4.5,2.))+.62*sm(.9,1.,p)*exp(-pow((mod(u.x-T*.16,2.4)-1.2)*4.5,2.));
+{vec2 m=vec2(u.x,2.*(A.y+.30)-u.y);if(m.y<u.y){float mf=exp(-(u.y-A.y-.30)*3.4)*sm(0.,.05,u.y-A.y-.30);vec2 wv=vec2(.004*sin(u.y*70.+T*.9),0.);vec4 rm=jw(m+wv,2.6);col+=pow(rm.rgb,vec3(2.2))*rm.a*mf*sm(.62,.80,p)*M*.20*mix(1.,.28,up);}}
 col=lay(col*1.2,j,vec3(1.04,1.,.97)*(mix(.30,.74,near)+.30*sw),vec3(1.,.95,.90)*pow(L,6.)*(sw*.6+.06)+fire(u,p*22.+T*1.15,.40*near+.5*sw+hand(q))+j.rgb*hand(q)*.12);
 col=scr(col,vec3(1.,.95,.90)*.85*(star(hq-c-vec2(-.10,.045)*S,.13)*sm(.30,.42,p)*(1.-sm(.54,.68,p))+star(hq-c-vec2(-.33,-.045)*S,.09)*sm(.70,.76,p)*(1.-sm(.80,.88,p))+star(hq-c-vec2(.27,.135)*S,.09)*sm(.80,.86,p)*(1.-sm(.90,.97,p))+star(hq-c-vec2(.095,.055)*S,.13)*sm(.92,1.,p)));
 fin(col,f);}
@@ -260,7 +262,7 @@ float rip(vec2 x){vec2 w=x+vec2(n2(x*1.9+3.),n2(x*2.3+11.))*.30+vec2(n2(x*6.),n2
 float low(vec2 x){return .0165*rip(x)+.026*n2(x*1.4+2.);}
 /* the grains: a tile of sand made once (GRAIN), each stone with its own colour, tilt and glint */
 vec4 grain(vec2 x,out vec3 tl){vec4 t=texture(P,x*mix(400.,540.,M)/80.,-.9);tl=vec3((t.xy-.5)*4.,t.z*1.25);float h=t.a;vec3 c=mix(vec3(.47,.290,.170),vec3(.66,.455,.290),fract(h*7.));c=mix(c,vec3(.82,.72,.60),sm(.92,.97,h));c=mix(c,vec3(.27,.165,.11),sm(.08,.03,h));return vec4(c*(.70+.30*sm(.85,.15,tl.z)),h);}
-void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float W=R.x/R.y,S=mix(1.16,.66*min(1.,W/.75),M);vec2 c=vec2(mix(-.16*W,0.,M),mix(.005,.226,M)),F=c+vec2(.0,.018)*S,q0=q;q=cam(q,F);
+void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float W=R.x/R.y,up=sm(.42,.60,p),S=mix(1.16,mix(.90,.66,up)*min(1.,W/.75),M);vec2 c=vec2(mix(-.16*W,0.,M),mix(.005,mix(.045,.226,up),M)),F=c+vec2(.0,.018)*S,q0=q;q=cam(q,F);
 vec2 u=uvj(q,c,A,S);float op=sm(.03,.70,p);
 /* how much sand is still on it: the wind works from the left */
 
@@ -284,8 +286,8 @@ float A3=jw(u,3.4).a,al=jw(u,1.).a;float jh=.088*sm(.0,.80,A3);vec2 dh=(b0.xy-.5
 vec3 n=normalize(vec3(-dh*1.55+tl.xy*.62,1.));vec3 n0=normalize(vec3(-dh*1.55,1.));
 /* the shade the piece throws, soft with distance */
 vec2 so=vec2(-.030,-.017)*sm(.05,-.02,cv);float js=max(jw(u+so*.45,2.2).a*.95,max(jw(u+so,3.0).a*.85,jw(u+so*1.7,3.8).a*.55));js*=sm(.075,-.005,cv);
-float df=max(dot(n,sun),0.)*mix(.10,1.,sh)*(1.-.88*js),dw=.5+.5*n0.z;vec3 sc=mix(vec3(1.55,.86,.42),vec3(1.78,1.26,.82),op);
-vec3 col=gr.rgb*(sc*df+mix(vec3(.085,.058,.062),vec3(.125,.092,.092),op)*dw*(1.-.55*js));
+float df=max(dot(n,sun),0.)*mix(.10,1.,sh)*(1.-.88*js),dw=.5+.5*n0.z;vec3 sc=mix(vec3(2.15,1.30,.70),vec3(1.86,1.32,.86),op);
+vec3 col=gr.rgb*(sc*df+mix(vec3(.150,.098,.082),vec3(.135,.100,.096),op)*dw*(1.-.55*js));
 /* here and there a grain catches the sun */
 vec3 hv=normalize(sun+vec3(.12*sin(T*.4+gr.w*40.),0.,1.));col+=vec3(1.,.86,.62)*pow(max(dot(n,hv),0.),60.)*step(.80,gr.w)*sh*(1.-js)*(.7+.8*op);
 col+=gr.rgb*vec3(.5,.26,.11)*pow(1.-n0.z,1.5)*.25;
