@@ -31,7 +31,8 @@ function words(x) { const W = {};
     W[k] = { p: m[0].match(/<p [\s\S]*?<\/p>/)[0], a: m[0].match(/<a [^>]*>/)[0], t: m[0].match(/<a [^>]*>([\s\S]*?)<\/a>/)[1] }; }
   W.nav = x.match(/<nav class="jump"[^>]*?(aria-label="[^"]*" data-he-label="[^"]*")/)[1]; return W; }
 
-const symbols = W => `<nav class="j74 g" data-h="" ${W.nav}>${COLS.map(([k, n]) => `<a href="#art-${k}"><span>${sym(k)}</span><b dir="ltr">${n}</b></a>`).join("")}</nav>`;
+/* the five symbols live in the bar that stays on the screen: they say which collection the reader is in, and lead to each */
+const symbols = W => `<nav class="j74" ${W.nav}>${COLS.map(([k, n]) => `${W[k].a.replace(/ (?:id|aria-labelledby|data-en|data-he)="[^"]*"/g, "").replace(">", ` data-j="${k}" aria-label="${n}">`)}<span>${sym(k)}</span><b dir="ltr" aria-hidden="true">${n}</b><i></i></a>`).join("")}</nav>`;
 
 /* the jewellery page: above each collection its film, which moves only with the scroll; on the film the collection's symbol,
    name and line; under it the pieces */
@@ -42,7 +43,7 @@ function listing(x) {
     x = one(x, new RegExp(`<li class="art">(?:(?!</li>)[\\s\\S])*?<h2 id="art-${k}"[\\s\\S]*?</li>`), () => `<li class="oth f74" data-k="${k}"><div class="st74">${film(k, p, !i)}<div class="ft74">${sym(k)}<h2 id="art-${k}" dir="ltr">${n}</h2>${W[k].p}${W[k].a}${W[k].t}</a></div></div></li>`, "banner " + k);
     x = one(x, new RegExp(`<div data-h="${k}" class="art" hidden>[\\s\\S]*?</figure></div>`), () => `<div data-h="${k}" class="h74" hidden>${film(k, p, 0)}<div class="ft74">${sym(k)}<h1 dir="ltr">${n}</h1>${W[k].p}</div></div>`, "header " + k); });
   if (/class="art"/.test(x)) throw new Error("test74: a banner is left");
-  return one(x, /<div class="cats g"/, m => `${symbols(W)}\n${m}`, "category row");
+  return one(x, /(<div class="fbar g"><div>[\s\S]*?<\/button>)(<div class="be">)/, (m, b, e) => b + symbols(W) + e, "the bar");
 }
 
 export async function t74({ outDir }) {

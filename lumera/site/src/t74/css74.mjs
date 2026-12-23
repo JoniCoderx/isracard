@@ -2,14 +2,18 @@
 export const CSS_PAGES = `
 .rg .in{padding-block:34px 14px}
 .rg svg [pathLength]{stroke-dasharray:1}
-/* the five symbols: a way to each collection */
-.j74{display:flex;justify-content:center;gap:clamp(22px,4vw,64px);margin-block:4px 6px}.j74[hidden]{display:none}
-.j74 a{display:flex;align-items:center;gap:11px;direction:ltr;min-height:52px;color:var(--ink);transition:opacity .15s ease}
-.j74 span{display:grid;place-items:center;width:36px;height:36px}
-.j74 svg,.ft74 svg{width:36px;height:36px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
-.j74 .k{width:24px;height:28px;fill:currentColor;stroke:none}.j74 .gem{fill:var(--bg)}
-.j74 b{font:400 14px/1 Jost,sans-serif;letter-spacing:.14em}
-@media(hover:hover) and (pointer:fine){.j74:hover a:not(:hover){opacity:.45}}
+/* the bar that stays: five symbols, the collection on the screen lit, and under it a line that fills as its film plays */
+.fbar>div:has(.j74){display:grid;grid-template-columns:1fr auto 1fr}.fbar>div:has(.j74) .fb{justify-self:start}.fbar>div:has(.j74) .be{justify-self:end}
+.j74{display:flex;align-self:stretch;gap:clamp(4px,1.2vw,22px)}
+.j74 a{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;direction:ltr;min-height:56px;padding-inline:10px;color:var(--ink);opacity:.5;transition:opacity .2s ease}
+.j74 span{display:grid;place-items:center;width:32px;height:32px}
+.j74 svg{width:32px;height:32px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.j74 .k{width:21px;height:24px;fill:currentColor;stroke:none}.j74 .gem{fill:var(--bg)}
+.j74 b{font:400 13px/1 Jost,sans-serif;letter-spacing:.12em}
+.j74 i{position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%}[dir=rtl] .j74 i{transform-origin:100% 50%}
+.j74 [aria-current]{opacity:1}.j74 [aria-current] i{transform:scaleX(var(--q,1))}
+@media(hover:hover) and (pointer:fine){.j74 a:hover{opacity:1}}
+@media(max-width:1000px) and (min-width:761px){.j74 b{display:none}}
 /* a collection's film. It has no clock of its own: the scroll moves it, down forward and up back */
 html body .rg .f74{margin:26px 0 0;text-align:start}html body .rg .gr>.f74:first-of-type{margin-top:0}
 .st74,.h74{position:relative;aspect-ratio:2400/640;border-radius:18px;overflow:hidden;overflow:clip;background:#07060a;color:#fff;isolation:isolate}.h74{margin-top:14px}.h74[hidden]{display:none!important}
@@ -19,6 +23,7 @@ html body .rg .f74{margin:26px 0 0;text-align:start}html body .rg .gr>.f74:first
 .fr74:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(7,6,10,.8),rgba(7,6,10,.6) 24%,rgba(7,6,10,0) 54%)}
 .ft74{position:absolute;z-index:1;right:5.5%;top:50%;transform:translate3d(0,-50%,0);max-width:44%;display:grid;justify-items:end;text-align:right}
 [dir=rtl] .ft74{justify-items:start}
+.ft74 svg{overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;display:block}
 .ft74 svg{width:62px;height:62px;stroke-width:1.75;margin-bottom:10px}.ft74 .k{width:46px;height:53px;fill:currentColor;stroke:none;margin-bottom:16px}.ft74 .gem{fill:#0b0a0f}
 /* the symbol is drawn by the same scroll */
 .f74 .ft74 [pathLength]{stroke-dashoffset:calc(1 - var(--q,1))}.f74 .ft74 .k{clip-path:inset(calc(100% - 100%*var(--q,1)) 0 0 0)}
@@ -30,7 +35,11 @@ html body .rg .ft74 p{font-weight:300;font-size:clamp(17px,1.55vw,24px);line-hei
 @media(hover:hover) and (pointer:fine){.rg .ft74 a:hover{background:#fff;color:#0b0a0d}}
 @media(max-width:760px){
 .rg .in{padding-block:22px 8px}
-.j74{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding-inline:8px;margin-block:0 4px}.j74 a{flex-direction:column;justify-content:center;gap:6px;min-height:74px}.j74 b{font-size:11px;letter-spacing:.06em}
+/* the bar on phones: symbols, and the name of the one you are in */
+.fbar>div:has(.j74){grid-template-columns:44px minmax(0,1fr) 44px;gap:0}.fbar>div:has(.j74) :is(.ct,.th .tb,.th .tw,.fb>span){position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fbar>div:has(.j74) :is(.fb,.th){min-width:44px;justify-content:center}.fbar>div:has(.j74) .be{gap:0}
+.j74{gap:0;width:100%;justify-content:center}.j74 a{flex:1 1 0;max-width:58px;min-width:0;flex-direction:column;gap:3px;padding:0;min-height:56px;opacity:.55}.j74 span{width:28px;height:28px}.j74 svg{width:28px;height:28px}.j74 .k{width:19px;height:22px}
+.j74 b{font-size:9.5px;letter-spacing:.05em}.j74 i{left:6px;right:6px}
 /* the film fills the screen between the bars and stays there while it plays under the finger */
 html body .rg .f74{--H:clamp(440px,calc(100svh - 193px),600px);height:calc(var(--H) + 62svh);margin:14px calc(50% - 50vw) 0}
 .still74 .f74{height:var(--H)!important}
