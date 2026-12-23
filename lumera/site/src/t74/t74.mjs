@@ -52,6 +52,22 @@ function listing(x) {
   return one(x, /(<div class="fbar g"><div>[\s\S]*?<\/button>)(<div class="be">)/, (m, b, e) => b + symbols(W) + e, "the bar");
 }
 
+/* photographs made again for test74 (public/p74/g): the same names as in p73/g, so every place that names one is sent there.
+   The page's own scripts build the names as they go; they ask g74() */
+const NEW74 = "(?:(?:dneck|tneck|lneck|eneck|lear|tear|dear|eear|tria|tbangle|lbangle|dbangle|ebrac|eclipse)-[wyr]-worn|(?:dneck|tneck)-[wyr]-close|eear-[wyr]-(?:front|macro|34|side)|(?:lneck|tria|tbangle)-[wyr]-macro)";
+const G74 = `function g74(p,g,v){var u=p+g+"-"+v;return/\\/p73\\/g\\/${NEW74}$/.test(u)?u.replace("/p73/g/","/p74/g/"):u}`;
+function photos(x) {
+  x = x.replace(new RegExp(`/p73/g/(${NEW74}-(?:640|900|1254)\\.webp)`, "g"), "/p74/g/$1");
+  if (!/id="rg73js"/.test(x)) return x;
+  let n = 0; const put = (a, b) => { x = x.split(a).join((n += x.split(a).length - 1, b)); };
+  put('p+g+"-"+v+"-"+w+".webp "', 'g74(p,g,v)+"-"+w+".webp "'); put('p+g+"-"+v+"-900.webp"', 'g74(p,g,v)+"-900.webp"');
+  put('P+g+"-"+v+"-"+w+".webp "', 'g74(P,g,v)+"-"+w+".webp "'); put('P+g+"-"+v+"-900.webp"', 'g74(P,g,v)+"-900.webp"');
+  put('p+g+"-"+k[1]+"-"+w+".webp "', 'g74(p,g,k[1])+"-"+w+".webp "'); put('p+g+"-"+k[1]+"-900.webp"', 'g74(p,g,k[1])+"-900.webp"');
+  put('P+M.getAttribute("data-g")+"-"+pics[bi].getAttribute("data-v")+"-1254.webp"', 'g74(P,M.getAttribute("data-g"),pics[bi].getAttribute("data-v"))+"-1254.webp"');
+  if (n < 2) throw new Error("test74: the photographs' names in the script (" + n + ")");
+  return x.replace(/<\/head>/, () => `<script>${G74}</script></head>`);
+}
+
 export async function t74({ outDir }) {
   new Function(JS_F74); /* a script that does not parse stops the build here, not the page there */
   const from = path.join(outDir, A), to = path.join(outDir, B);
@@ -65,7 +81,7 @@ export async function t74({ outDir }) {
     if (/^(?:he\/|ar\/)?jewellery\/index\.html$/.test(rel)) x = run(css(listing(x), CSS_PAGES));
     else if (/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = css(x, CSS_HOME).replace(/import\("(\.\/3d\/[^"]+)"\)/g, (m, u) => `import(new URL("${u}",document.baseURI).href)`); /* Safari looks for it beside the page, not at the base */
     else if (x.includes('id="rg73js"')) x = css(x, CSS_PAGES).replace(/<section class="wn[^"]*"[\s\S]*?<\/section>/, "");
-    x = move(x);
+    x = photos(move(x));
     /* scripts that hold test73's own addresses are written again with test74's; the rest stay shared */
     x = x.replace(/test73\/((?:[\w-]+\/)*[\w.-]+\.js)\b/g, (m, r) => { if (!js.has(r)) { const s = path.join(from, r); js.set(r, fs.existsSync(s) && fs.readFileSync(s, "utf8").includes(A) ? 1 : 0); } return js.get(r) ? `${B}/${r}` : m; });
     const d = path.join(to, rel); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, x); n++; bytes += Buffer.byteLength(x); }
