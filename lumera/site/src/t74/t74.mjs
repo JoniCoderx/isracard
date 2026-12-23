@@ -53,6 +53,7 @@ function listing(x) {
 }
 
 export async function t74({ outDir }) {
+  new Function(JS_F74); /* a script that does not parse stops the build here, not the page there */
   const from = path.join(outDir, A), to = path.join(outDir, B);
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
   const move = x => x.split(A + "\\/").join(B + "\\/").replace(/test73\/(?![\w\/.-]+\.(?:css|js)\b)/g, B + "/");
