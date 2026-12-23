@@ -35,7 +35,7 @@ html[data-ns] body .d74 .tx74>div>:is(h2,h3),html[data-ns] body .h74 .ht74>h1{ma
 @media(max-width:760px){
 .fi74{aspect-ratio:810/778}
 .fi74:after{inset:auto 0 -1px;height:46%;background:linear-gradient(rgba(7,6,10,0),rgba(7,6,10,.68) 58%,#07060a)}
-.di74{display:flex;justify-content:flex-start;height:104px;margin-top:-17%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - 52px);touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.di74{display:flex;justify-content:flex-start;height:104px;margin-top:-28%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - 52px);touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
 .di74::-webkit-scrollbar{display:none}
 .di74 button{flex:0 0 104px;max-width:none;scroll-snap-align:center}.di74 b,.di74 button:after{display:none}
 .di74 span{width:84px;height:84px;opacity:calc(.75 + .25*var(--p,0))!important;transform:scale(calc(.52 + .48*var(--p,0)))!important;transition:none;will-change:transform}
@@ -92,6 +92,16 @@ ${C} .w74 .c73sh,${C} .w74 .c16nav .c16ln,${C} .w74 .c16nav .c16it.c16soon{displ
 ${C} .w74 .c16nav .c16w{font-size:15px!important;line-height:1.2!important;color:#fff!important;-webkit-text-fill-color:#fff!important;white-space:nowrap;margin:0!important;position:static!important}
 ${C} .w74 .c15all{display:flex!important;width:max-content!important;max-width:100%;min-height:44px!important;height:auto!important;margin:4px auto 0!important;align-items:center;gap:12px;position:relative!important;inset:auto!important;justify-self:auto!important}
 @media(hover:hover) and (pointer:fine){${C} .w74 .c16nav .c16it{transition:opacity .15s ease}${C} .w74 .c16nav:has(a:hover) a:not(:hover){opacity:.5}}
-@media(max-width:760px){${C} .w74{width:100%}${C} .w74 .d74{border-radius:0}${C} .w74 .hh74{margin:0 16px 16px!important;font-size:27px!important}
-${C} .w74 .c16nav{justify-content:flex-start!important;gap:0 24px!important;overflow-x:auto!important;scrollbar-width:none;padding-inline:16px!important;margin-top:10px!important}${C} .w74 .c16nav::-webkit-scrollbar{display:none}}
+@media(max-width:760px){${C} .w74{width:100%}${C} .w74 .hh74{margin:0 16px 6px!important;font-size:27px!important}
+/* no box on phones: the film comes out of the page's own black and goes back into it */
+${C} .w74 .d74{border-radius:0;background:none}
+${C} .w74 .fi74:after{inset:0 0 -1px;height:auto;background:linear-gradient(#000,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 50%,rgba(0,0,0,.72) 76%,#000 97%)}
+${C} .w74 .tx74{padding-bottom:14px}
+/* all five kinds in sight, none cut at the edge */
+${C} .w74 .c16nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;padding-inline:8px!important;margin-top:8px!important}
+${C} .w74 .c16nav .c16it{flex-direction:column!important;justify-content:center!important;gap:7px!important;height:66px!important}
+${C} .w74 .c16nav .c16w{font-size:14px!important;letter-spacing:0!important;text-transform:none!important}
+@media(max-width:374px){${C} .w74 .c16nav .c16w{font-size:12.5px!important}}
+/* the box: its three dots sat under the floating button */
+#pdots{display:none!important}}
 `;
