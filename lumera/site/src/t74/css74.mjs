@@ -17,7 +17,7 @@ export const CSS_PAGES = `
 @media(max-width:1000px) and (min-width:761px){.j74 b{display:none}}
 /* a collection's film. It has no clock of its own: the scroll moves it, down forward and up back */
 html body .rg .f74{margin:26px calc(-1*var(--gut)) 0;text-align:start}html body .rg .gr>.f74:first-of-type{margin-top:0}
-.f74{--H:max(420px,calc(100svh - 142px));height:calc(var(--H) + 260svh)}.f74[data-k=duet]{height:calc(var(--H) + 380svh)}.still74 .f74{height:var(--H)}
+.f74{--H:max(420px,calc(100svh - 142px));height:calc(var(--H) + 260svh)}.f74[data-k=duet]{height:calc(var(--H) + 380svh)}.f74:is([data-k=tria],[data-k=icon]){height:calc(var(--H) + 340svh)}.still74 .f74{height:var(--H)}
 .st74,.h74{position:relative;border-radius:18px;overflow:hidden;overflow:clip;background:#07060a;color:#fff;isolation:isolate}.st74{position:sticky;top:142px;height:var(--H);border-radius:0}.h74{margin-top:14px;height:clamp(400px,64svh,820px)}.h74[hidden]{display:none!important}
 .fr74{position:absolute;inset:0}.fr74 picture{display:block;position:absolute;inset:0}
 .fr74 img,.fr74 canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;border-radius:0;margin:0}
@@ -30,7 +30,9 @@ html body .rg .f74{margin:26px calc(-1*var(--gut)) 0;text-align:start}html body 
 /* the symbol is drawn by the same scroll */
 .f74 .ft74 [pathLength]{stroke-dashoffset:calc(1 - var(--q,1))}/* the name comes once the piece has been seen whole */
 .f74 .ft74>:is(h1,h2,p,a),.h74 .ft74>:is(h1,p){--a:clamp(0,calc((var(--q,1) - var(--d,.2))*3.4),1);opacity:var(--a);transform:translate3d(0,calc((1 - var(--a))*26px),0)}.ft74>p{--d:.42}.ft74>a{--d:.62}
-.f74 .ft74 .k{clip-path:inset(calc(100% - 100%*var(--q,1)) 0 0 0)}
+/* the symbol opens from its own middle, out of a soft light into a sharp line */
+.f74 .ft74>svg,.h74 .ft74>svg{--g:clamp(0,calc(var(--q,1)*1.9),1);opacity:var(--g);transform:scale(calc(1.22 - .22*var(--g)));filter:blur(calc((1 - var(--g))*9px)) drop-shadow(0 0 calc((1 - var(--g))*22px + 5px) rgba(255,246,230,calc(.75 - .5*var(--g))));will-change:transform,opacity,filter}
+.f74 .ft74>.k,.h74 .ft74>.k{-webkit-mask-image:radial-gradient(circle at 50% 46%,#000 calc(var(--g)*130% - 45%),transparent calc(var(--g)*130%));mask-image:radial-gradient(circle at 50% 46%,#000 calc(var(--g)*130% - 45%),transparent calc(var(--g)*130%))}
 html body .rg .ft74>:is(h1,h2){font:300 clamp(38px,4.4vw,124px)/1 Jost,Assistant,sans-serif;letter-spacing:.12em;margin:0 -.12em 0 0;color:#fff;text-transform:none}
 html[data-ns] body .rg .ft74>:is(h1,h2){margin:0}
 html body .rg .ft74 p{font-weight:300;font-size:clamp(17px,1.5vw,34px);line-height:1.4;margin:10px 0 0;color:#fff;max-width:none}
@@ -46,7 +48,7 @@ html body .rg .ft74 p{font-weight:300;font-size:clamp(17px,1.5vw,34px);line-heig
 .j74 b{font-size:9.5px;letter-spacing:.05em}.j74 i{left:6px;right:6px}
 /* the film fills the screen between the bars and stays there while it plays under the finger */
 html body .rg .f74{--H:clamp(440px,calc(100svh - 178px),700px);height:calc(var(--H) + var(--pin,230svh));margin:14px calc(50% - 50vw) 0}
-html body .rg .f74[data-k=duet]{--pin:330svh}.still74 .f74{height:var(--H)!important}
+html body .rg .f74[data-k=duet]{--pin:330svh}html body .rg .f74:is([data-k=tria],[data-k=icon]){--pin:300svh}.still74 .f74{height:var(--H)!important}
 .st74{top:120px;border-radius:0;background:#050407}
 .h74{height:clamp(440px,calc(100svh - 210px),560px);background:#050407}
 .fr74:after{background:linear-gradient(rgba(5,4,7,0) 44%,rgba(5,4,7,.62) 70%,rgba(5,4,7,.90) 100%)}
