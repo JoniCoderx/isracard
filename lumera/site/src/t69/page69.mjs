@@ -183,5 +183,8 @@ export async function preview69({ outDir, PIECES, ABOUT, markDefs, markUse, root
   /* test73: the pages around its home, and its guide preview, from what was just written (test69's files untouched) */
   if (!process.env.T73_SKIP) try { const { post73 } = await import("../t73/page73.mjs"); await post73({ outDir, root }); }
   catch (e) { console.warn("test73 pages skipped: " + e.message); }
+  /* test74: test73's finished pages with the collections' slider (src/t74); test73 is only read */
+  if (!process.env.T74_SKIP) try { const { t74 } = await import("../t74/t74.mjs"); await t74({ outDir }); }
+  catch (e) { console.warn("test74 skipped: " + e.message); }
   console.log("preview written: test69 jewellery, pieces, about (" + (css.length / 1024 | 0) + " KB of shared chrome)");
 }
