@@ -354,7 +354,7 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 #ppcta .sh69b svg{width:18px;height:18px}
 #ppcta .rs73{order:3;color:var(--ink)!important;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;border:0!important;font-size:15px!important;letter-spacing:0!important;padding:11px 0!important;margin:0!important;justify-self:start}
 .ppnote{margin:16px 0 0!important;color:var(--mut)!important;font-size:14px!important;letter-spacing:0!important;text-align:start!important}
-@media(hover:hover){.c:hover .on.ok{opacity:1}.bt:hover{background:#e9dfcc}.bt.k:hover,#ppcta .btn.solid:hover{background:#3a332a!important;color:#fff!important}.g3 button:hover{border-color:var(--mut)}.pp69alt a:hover{background:var(--ink)!important;color:var(--bg)!important}#ppcta .sh69b:hover{border-color:var(--ink)!important}}
+@media(hover:hover){.c:hover .on.ok{opacity:1}.bt:hover{background:#e9dfcc}.bt.k:hover,#ppcta .btn.solid:hover{background:#3a332a!important;color:#fff!important}.g3 button:not([aria-pressed=true]):hover{border-color:var(--mut)}.fb,.th,#ppcta .rs73{transition:opacity .16s ease}.fb:hover,.th:hover,#ppcta .rs73:hover{opacity:.6}.pp69alt a:hover{background:var(--ink)!important;color:var(--bg)!important}#ppcta .sh69b:hover{border-color:var(--ink)!important}}
 @media(max-width:1100px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}.ed{grid-column:1/-1;grid-row:auto;aspect-ratio:16/10;min-height:0}.mo ul{grid-template-columns:repeat(3,minmax(0,1fr))}.pg{gap:36px}}
 @media(max-width:999px){.fbar{top:62px}}
 @media(max-width:860px){

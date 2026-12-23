@@ -64,6 +64,18 @@ html body .chan.chan .chip:not([hidden]){flex:none;padding-inline:13px!important
 @media(max-width:480px){html[lang=ar] body .chan.chan .chip:before{display:none}}
 @media(max-width:350px){html[lang=ar] body .chan.chan .chip[data-ch=Email]{font-size:0!important;gap:0;width:44px}html[lang=ar] body .chan.chan .chip[data-ch=Email]:before{display:block}}
 @media(max-width:389px){html body .chan.chan .k{font-size:12.5px!important}html body .chan.chan .chip:not([hidden]){padding-inline:10px!important;font-size:12.5px!important}}`;
+/* buttons and links put right (the owner, 23 Dec 2026): the send arrow was two loose pieces, a line and a head, and came apart; it is one
+   drawing now. In Hebrew and Arabic "all jewelry" turned its arrow around under the mouse */
+const AR = mark("<path d='M1 12h21M16.500 6.500 22 12l-5.500 5.500'/>").replace("1.4", "1.1");
+const CSS_FIX = `html[dir=rtl] body #enquire#enquire #cform #csend#csend,html[dir=rtl] body #enquire#enquire #cform #csend#csend:hover{font-size:16px!important;letter-spacing:.04em!important}
+html body #enquire#enquire #cform #csend::before{display:none!important}
+html body #enquire#enquire #cform #csend#csend::after{content:""!important;display:block!important;position:absolute!important;top:50%!important;bottom:auto!important;left:auto!important;right:30px!important;width:24px!important;height:24px!important;margin:-12px 0 0!important;border:0!important;color:inherit!important;background:currentColor!important;-webkit-mask:${AR} center/contain no-repeat!important;mask:${AR} center/contain no-repeat!important;transform:none!important;translate:none!important;animation:none!important;transition:transform .2s cubic-bezier(.2,.8,.2,1)!important}
+html[dir=rtl] body #enquire#enquire #cform #csend#csend::after{left:30px!important;right:auto!important;transform:scaleX(-1)!important}
+@media(hover:hover){html body #enquire#enquire #cform #csend#csend:hover::after{transform:translateX(5px)!important}html[dir=rtl] body #enquire#enquire #cform #csend#csend:hover::after{transform:translateX(-5px) scaleX(-1)!important}}
+html[dir=rtl] body .c15 .c15all.c15all:hover>i,html[dir=rtl] body .c15 .c15all.c15all:focus-visible>i{transform:translateX(-4px) scaleX(-1)!important}
+.mka .btn.solid:before,.mka .btn.solid .x-sheen{display:none!important}`;
+const CSS_GFIX = `.g-cta:hover{color:#0d0c0b!important;-webkit-text-stroke:.35px currentColor}.g73-back:hover{text-decoration:none;color:#fff3d6}
+@media(hover:hover){.g73-nav>summary,.lg73t.lg73g{transition:border-color .16s ease,color .16s ease}.g73-nav>summary:hover,.lg73t.lg73g:hover{border-color:rgba(255,255,255,.6);color:#fff}}`;
 /* the call button leaves the page with its own markup, so no script can bring it back */
 const noCall = (x) => x.replace(/\s*<button [^>]*data-ch="Call"[^>]*>[^<]*<\/button>/g, "");
 export function sitePage(x, { lang, R, js }) {
@@ -75,7 +87,7 @@ export function sitePage(x, { lang, R, js }) {
   x = feat73(x, lang === "he");
   x = must(x, /<script>window\.__alt69=[\s\S]*?<\/script>/, () => langHead(lang), "language script");
   x = hreflang3(x);
-  x = must(x, /<\/head>/, () => langCss(R) + heFont(R) + `<style id="x73css">${min(CSS_SOCIAL + CSS_FEAT + CSS_STAGE + CSS_CHAN)}</style></head>`, "head");
+  x = must(x, /<\/head>/, () => langCss(R) + heFont(R) + `<style id="x73css">${min(CSS_SOCIAL + CSS_FEAT + CSS_STAGE + CSS_CHAN + CSS_FIX)}</style></head>`, "head");
   x = must(x, /<\/body>/, () => featJs() + `<script src="${R}test73/${js}" defer></script></body>`, "body");
   return x;
 }
@@ -84,7 +96,7 @@ export function guidePage(x, { lang, R, js }) {
   if (!/class="g-lang"/.test(x)) return x;
   x = must(x, /<meta charset="utf-8">/, (m) => m + "\n" + langHead(lang), "guide head");
   x = hreflang3(x);
-  x = must(x, /<\/head>/, () => langCss(R) + "</head>", "guide head end");
+  x = must(x, /<\/head>/, () => langCss(R) + `<style>${min(CSS_GFIX)}</style></head>`, "guide head end");
   x = must(x, /<\/body>/, () => `<script src="${R}test73/${js}" defer></script></body>`, "guide body");
   return x;
 }
