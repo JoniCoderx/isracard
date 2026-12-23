@@ -30,9 +30,10 @@ html body .rg .f74{margin:26px calc(-1*var(--gut)) 0;text-align:start}html body 
 /* the symbol is drawn by the same scroll */
 .f74 .ft74 [pathLength]{stroke-dashoffset:calc(1 - var(--q,1))}/* the name comes once the piece has been seen whole */
 .f74 .ft74>:is(h1,h2,p,a),.h74 .ft74>:is(h1,p){--a:clamp(0,calc((var(--q,1) - var(--d,.2))*3.4),1);opacity:var(--a);transform:translate3d(0,calc((1 - var(--a))*26px),0)}.ft74>p{--d:.42}.ft74>a{--d:.62}
-/* the symbol opens from its own middle, out of a soft light into a sharp line */
-.f74 .ft74>svg,.h74 .ft74>svg{--g:clamp(0,calc(var(--q,1)*1.9),1);opacity:var(--g);transform:scale(calc(1.22 - .22*var(--g)));filter:blur(calc((1 - var(--g))*9px)) drop-shadow(0 0 calc((1 - var(--g))*22px + 5px) rgba(255,246,230,calc(.75 - .5*var(--g))));will-change:transform,opacity,filter}
-.f74 .ft74>.k,.h74 .ft74>.k{-webkit-mask-image:radial-gradient(circle at 50% 46%,#000 calc(var(--g)*130% - 45%),transparent calc(var(--g)*130%));mask-image:radial-gradient(circle at 50% 46%,#000 calc(var(--g)*130% - 45%),transparent calc(var(--g)*130%))}
+/* the symbol opens from its own middle. Only cheap properties: it runs together with the stage */
+.f74 .ft74>svg,.h74 .ft74>svg{--g:clamp(0,calc(var(--q,1)*1.9),1);opacity:var(--g);transform:scale(calc(1.16 - .16*var(--g)));will-change:transform,opacity}
+.f74 .ft74>.k,.h74 .ft74>.k{clip-path:circle(calc(var(--g)*78%) at 50% 46%)}
+.st74,.h74{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 html body .rg .ft74>:is(h1,h2){font:300 clamp(38px,4.4vw,124px)/1 Jost,Assistant,sans-serif;letter-spacing:.12em;margin:0 -.12em 0 0;color:#fff;text-transform:none}
 html[data-ns] body .rg .ft74>:is(h1,h2){margin:0}
 html body .rg .ft74 p{font-weight:300;font-size:clamp(17px,1.5vw,34px);line-height:1.4;margin:10px 0 0;color:#fff;max-width:none}
