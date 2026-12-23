@@ -1,7 +1,7 @@
 /* five worlds, computed on the reader's own graphics chip at the screen's own resolution. The piece is its photograph */
 export const HEAD = `#version 300 es
 precision highp float;precision highp sampler2D;
-uniform vec2 R,V;uniform float p,T,M,C;uniform sampler2D J,P,P2,FW,B0,B1;uniform float fr,K;uniform vec3 H;uniform vec4 fw;
+uniform vec2 R,V;uniform float p,T,M,C;uniform sampler2D J,P,P2,Q1,Q2,FW,B0,B1;uniform float fr,K;uniform vec3 H;uniform vec4 fw;
 /* each world is drawn in two goes. LOW: everything soft (haze, corona, currents, the lie of the sand) on a small sheet. Then the
    screen itself, at its full sharpness: the piece, the grains, the lines */
 #ifdef LOW
@@ -18,7 +18,7 @@ float fb(vec2 q){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n2(q);q=mat2(1.6,1.2,
 vec2 uvj(vec2 q,vec2 c,vec2 A,float S){return A+vec2(q.x-c.x,c.y-q.y)/S;}
 /* the piece hangs: it comes nearer and swings on its chain, less and less, until it is still */
 vec2 hang(vec2 q,vec2 c,float a){float t=a*sin(p*8.+.9)*pow(1.-p,1.35),k=1.;vec2 v=c+vec2(0.,.95);q=c+(q-c)*k;float C=cos(t),N_=sin(t);q-=v;return v+vec2(C*q.x+N_*q.y,C*q.y-N_*q.x);}
-vec4 jw(vec2 u,float b){u=(u*2048.+vec2(300,600))/2648.;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return vec4(0);return texture(J,u,b);}
+vec4 jw(vec2 u,float b){u=(u*2048.+vec2(300,600))/2648.;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return vec4(0);vec4 t=texture(J,u,b);t.rgb/=max(t.a,.004);return t;}
 /* the camera begins inside the stone and draws back, slowly, until the whole piece and its world are there */
 float zE=.80;float zm(){float e=1.-sm(0.,zE,C);return 1.+mix(2.1,1.7,M)*e*e*(.55+.45*e);}
 vec2 cam(vec2 q,vec2 F){float Z=zm(),k=clamp((Z-1.)/1.7,0.,1.);k=k*k*(3.-2.*k);vec2 P=mix(F,vec2(mix(-.10*R.x/R.y,0.,M),mix(0.,.10,M)),k);return F+(q-P)/Z;}
@@ -46,13 +46,18 @@ vec3 sky(vec2 q,vec2 c){float g=exp(-pow(length((q-c-vec2(0,.02))*vec2(.62,1.)),
 float net(vec2 u,float t){vec2 a=mod(u*6.28318,6.28318)-250.,i=a;float c=1.;for(int n=0;n<4;n++){float k=t*(1.-3.5/float(n+1));i=a+vec2(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));c+=1./length(vec2(a.x*.005/sin(i.x+k),a.y*.005/cos(i.y+k)));}c=1.17-pow(c/4.,1.4);return clamp(pow(abs(c),8.),0.,1.6);}
 /* where the piece is above the water, in the fluid's own measure, at frame f */
 float zc(float f){float t=(max(f,4.)-8.)*.0125;return t<0.?.36-9.5*t:.36-1.4567*(1.-exp(-6.*t));}
+float S;
 /* the chain goes on past the photograph, link after link */
-vec4 jx(vec2 u,float b){vec2 dx=dFdx(u),dy=dFdy(u);if(u.x<.42)u+=ceil(max(-.20-u.y,0.)/.0586)*vec2(.00994,.0586);else if(u.x>.80)u+=ceil(max(max(-.20-u.y,0.)/.0596,(u.x-1.08)/.0335))*vec2(-.0335,.0596);
- vec2 v=(u*2048.+vec2(300,600))/2648.;if(v.x<0.||v.x>1.||v.y<0.||v.y>1.)return vec4(0);float k=exp2(b)*2048./2648.;return textureGrad(J,v,dx*k,dy*k);}
-float w0,cx,S;
+vec4 jx(vec2 u,float b){if(u.x<.42)u+=ceil(max(-.20-u.y,0.)/.06035025)*vec2(.0102344,.06035025);else if(u.x>.80)u+=ceil(max(max(-.20-u.y,0.)/.05908203,(u.x-1.08)/.03369141))*vec2(-.03369141,.05908203);
+ vec2 v=(u*2048.+vec2(300,600))/2648.;if(v.x<0.||v.x>1.||v.y<0.||v.y>1.)return vec4(0);
+ /* how fine a copy to read is known from the camera, so the joins of the chain leave no trace */
+ float l=log2(float(textureSize(J,0).x)*.773414/(S*zm()*R.y));vec4 t=textureLod(J,v,max(l+b*.9-.05,0.));t.rgb/=max(t.a,.004);return t;}
+/* a moment of water: its light at full size, its colour at half, and which water stands before the piece */
+vec4 moment(sampler2D y,sampler2D c,vec2 v){float l=texture(y,v).r;vec3 q=texture(c,v).rgb;q.rg-=.50196;return vec4(l+1.402*q.g,l-.344136*q.r-.714136*q.g,l+1.772*q.r,q.b);}
+float w0,cx;
 /* the line of the water on the lens */
 float edge(float x){float a=sm(21.,33.,fr),n=x-cx;float w=.012*sin(x*4.3+T*1.1+fr*.12)+.008*sin(x*9.7-T*1.7-fr*.2)+.004*sin(x*21.+T*2.6)+.014*(n2(vec2(x*3.+fr*.05,T*.5))-.5);
- return mix(-.66,w0,a)+w*(1.+1.2*sm(22.,28.,fr)*sm(46.,34.,fr))+.10*a*(1.-a)*cos(n*3.4+fr*.1);}
+ return mix(-.66,w0,a)+.16*sm(.70,.84,p)+w*(1.+1.2*sm(22.,28.,fr)*sm(46.,34.,fr))+.10*a*(1.-a)*cos(n*3.4+fr*.1);}
 void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float W=R.x/R.y;zE=.30;S=mix(1.02,.76*min(1.,W/.75),M);cx=mix(-.16*W,0.,M);
 float z=zc(fr),dive=sm(19.,47.,fr);w0=mix(mix(-.25,-.15,M),mix(.08,.15,M)+.5483*S,dive);
 vec2 c=vec2(cx,w0+z*S*.5),F=c+vec2(.004,-.002)*S,q0=q;q=cam(q,F);
@@ -61,8 +66,8 @@ vec3 over=vec3(0),un_=vec3(0);float front=0.;
 #ifndef LOW
 if(wet<1.){vec2 b=vec2((q.x-cx)*2./S,(q.y-w0)*2./S),v=vec2(M>.5?b.x/2.5+.5:(b.x-.588)/4.9+.5,.5-(b.y-.35)/2.8);vec2 vc=clamp(v,vec2(.0015),vec2(.9985));
  /* between two solved moments the water is carried along its own flow, so it runs without a step however slow the scroll */
- vec2 ft=(floor(fw.zw+.5)+clamp(vc,vec2(.012,.02),vec2(.988,.98)))/vec2(8.,6.);vec2 mv=(texture(FW,ft).rg-.50196)*.12;mv.x*=mix(1.,1.9617,M);float t=fw.x;vec2 va=clamp(vc-mv*t,vec2(.0015),vec2(.9985)),vb=clamp(vc+mv*(1.-t),vec2(.0015),vec2(.9985));
- over=mix(texture(P,vec2(va.x,va.y*.6667)).rgb,texture(P2,vec2(vb.x,vb.y*.6667)).rgb,t);front=mix(texture(P,vec2(va.x,.6667+clamp(va.y,.004,.996)*.3333)).g,texture(P2,vec2(vb.x,.6667+clamp(vb.y,.004,.996)*.3333)).g,t);over*=exp(-max(v.y-1.,0.)*3.-max(-v.y,0.)*1.5-max(v.x-1.,0.)*1.2);
+ vec2 ft=(floor(fw.zw+.5)+clamp(vc,vec2(.012,.02),vec2(.988,.98)))/vec2(8.,6.);vec2 mv=(texture(FW,ft).rg-.50196)*mix(.12,.24,M);mv.x*=mix(1.,1.9617,M);float t=fw.x;vec2 va=clamp(vc-mv*t,vec2(.0015),vec2(.9985)),vb=clamp(vc+mv*(1.-t),vec2(.0015),vec2(.9985));
+ vec4 mw=mix(moment(P,Q1,va),moment(P2,Q2,vb),t);over=mw.rgb;front=mw.a;
  {float nk=sm(.05,.75,near_());if(nk>0.)over=mix(over,texture(B0,f/R).rgb,nk);}}
 #endif
 /* under the surface */
@@ -109,7 +114,7 @@ float zc(float f){float t=(max(f,4.)-8.)*.0125;return t<0.?.36-9.5*t:.36-1.4567*
 float w0,cx,S;
 /* the line of the water on the lens */
 float edge(float x){float a=sm(21.,33.,fr),n=x-cx;float w=.012*sin(x*4.3+T*1.1+fr*.12)+.008*sin(x*9.7-T*1.7-fr*.2)+.004*sin(x*21.+T*2.6)+.014*(n2(vec2(x*3.+fr*.05,T*.5))-.5);
- return mix(-.66,w0,a)+w*(1.+1.2*sm(22.,28.,fr)*sm(46.,34.,fr))+.10*a*(1.-a)*cos(n*3.4+fr*.1);}
+ return mix(-.66,w0,a)+.16*sm(.70,.84,p)+w*(1.+1.2*sm(22.,28.,fr)*sm(46.,34.,fr))+.10*a*(1.-a)*cos(n*3.4+fr*.1);}
 out vec3 vq;out float va;
 void main(){float k=float(gl_InstanceID),W=R.x/R.y;S=mix(1.02,.76*min(1.,W/.75),M);cx=mix(-.16*W,0.,M);w0=mix(mix(-.25,-.15,M),mix(.08,.15,M)+.5483*S,sm(19.,47.,fr));vec2 c=vec2(cx,w0+zc(fr)*S*.5),o=vec2(0);float r=0.;va=1.;float lf=max(p-.72,0.),up=(fr-20.)*.010+lf*1.5;
 if(k<1700.){float s_=h1(k*.37+5.),h=h1(k*.71+2.),sp=.70+.65*h1(k*.13+8.);r=(.0012+.0066*pow(s_,2.)+.015*pow(s_,11.))*mix(1.,.9,M);float x=(h1(k*.53+1.)+h1(k*.91+3.)-1.);o.x=c.x+x*(.86*S+.10);
@@ -129,7 +134,7 @@ void main(){vec2 n=vq.xy;float l=length(n),w=min(vq.z,.6),a=sm(1.+w*.3,1.-w,l)*v
 /* ÉCLIPSE: the sky happens inside the ring. The last light breaks out exactly at the diamond */
 export const ECLIPSE = `
 const vec2 A=vec2(.527,.542);const vec2 ST=vec2(.685,.713);
-void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float S=mix(1.12,.61*min(1.,R.x/R.y/.75),M);vec2 c=vec2(mix(-.16*R.x/R.y,0.,M),mix(0.,.212,M));
+void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float S=mix(1.12,.54*min(1.,R.x/R.y/.75),M);vec2 c=vec2(mix(-.16*R.x/R.y,0.,M),mix(0.,.235,M));
 vec2 F=c+vec2(ST.x-A.x,A.y-ST.y)*S;q=cam(q,F);float rs=.185*S,cv=sm(.0,.66,p),out_=sm(.74,1.,p);vec2 dg=normalize(vec2(ST.x-A.x,A.y-ST.y));vec2 sc=c,mc=c+mix(dg*-2.25*rs,vec2(0),1.-pow(1.-cv,1.55))-dg*rs*.055*out_;
 vec2 d=q-sc;float r=length(d),rm=length(q-mc);float dk=sm(1.9*rs,.0,length(mc-sc));float tot=sm(.985,1.,dk);
 /* sky: dusk falls as the moon covers the sun */
@@ -255,7 +260,7 @@ float rip(vec2 x){vec2 w=x+vec2(n2(x*1.9+3.),n2(x*2.3+11.))*.30+vec2(n2(x*6.),n2
 float low(vec2 x){return .0165*rip(x)+.026*n2(x*1.4+2.);}
 /* the grains: a tile of sand made once (GRAIN), each stone with its own colour, tilt and glint */
 vec4 grain(vec2 x,out vec3 tl){vec4 t=texture(P,x*mix(400.,540.,M)/80.,-.9);tl=vec3((t.xy-.5)*4.,t.z*1.25);float h=t.a;vec3 c=mix(vec3(.47,.290,.170),vec3(.66,.455,.290),fract(h*7.));c=mix(c,vec3(.82,.72,.60),sm(.92,.97,h));c=mix(c,vec3(.27,.165,.11),sm(.08,.03,h));return vec4(c*(.70+.30*sm(.85,.15,tl.z)),h);}
-void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float W=R.x/R.y,S=mix(1.16,.70*min(1.,W/.75),M);vec2 c=vec2(mix(-.16*W,0.,M),mix(.005,.218,M)),F=c+vec2(.0,.018)*S,q0=q;q=cam(q,F);
+void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float W=R.x/R.y,S=mix(1.16,.66*min(1.,W/.75),M);vec2 c=vec2(mix(-.16*W,0.,M),mix(.005,.226,M)),F=c+vec2(.0,.018)*S,q0=q;q=cam(q,F);
 vec2 u=uvj(q,c,A,S);float op=sm(.03,.70,p);
 /* how much sand is still on it: the wind works from the left */
 

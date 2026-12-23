@@ -12,7 +12,7 @@ export const CSS_PAGES = `
 .j74 .k{width:21px;height:24px;fill:currentColor;stroke:none}.j74 .gem{fill:var(--bg)}
 .j74 b{font:400 13px/1 Jost,sans-serif;letter-spacing:.12em}
 .j74 i{position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%}
-.j74 [aria-current]{opacity:1}.j74 [aria-current] i{transform:scaleX(var(--q,1))}
+.j74 [aria-current]{opacity:1}.j74 [aria-current] i{transform:scaleX(var(--w,0))}
 @media(hover:hover) and (pointer:fine){.j74 a:hover{opacity:1}}
 @media(max-width:1000px) and (min-width:761px){.j74 b{display:none}}
 /* a collection's film. It has no clock of its own: the scroll moves it, down forward and up back */
@@ -27,12 +27,21 @@ html body .rg .f74{margin:26px calc(-1*var(--gut)) 0;text-align:start}html body 
 [dir=rtl] .ft74{justify-items:start}
 .ft74 svg{overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;display:block}
 .ft74 svg{width:clamp(62px,3.8vw,112px);height:clamp(62px,3.8vw,112px);stroke-width:1.75;margin-bottom:10px}.ft74 .k{width:clamp(46px,2.8vw,82px);height:clamp(53px,3.2vw,94px);fill:currentColor;stroke:none;margin-bottom:16px}.ft74 .gem{fill:#0b0a0f}
-/* the symbol is drawn by the same scroll */
-.f74 .ft74 [pathLength]{stroke-dashoffset:calc(1 - var(--q,1))}/* the name comes once the piece has been seen whole */
-.f74 .ft74>:is(h1,h2,p,a),.h74 .ft74>:is(h1,p){--a:clamp(0,calc((var(--q,1) - var(--d,.2))*3.4),1);opacity:var(--a);transform:translate3d(0,calc((1 - var(--a))*26px),0)}.ft74>p{--d:.42}.ft74>a{--d:.62}
-/* the symbol opens from its own middle. Only cheap properties: it runs together with the stage */
-.f74 .ft74>svg,.h74 .ft74>svg{--g:clamp(0,calc(var(--q,1)*1.9),1);opacity:var(--g);transform:scale(calc(1.16 - .16*var(--g)));will-change:transform,opacity}
-.f74 .ft74>.k,.h74 .ft74>.k{clip-path:circle(calc(var(--g)*78%) at 50% 46%)}
+/* the name is written once the piece has been seen whole: the symbol draws itself, the letters arrive one after the other, the line is
+   uncovered in the direction it is read. The scroll only says when; the browser's own compositor does the moving */
+.go74 .ft74 [pathLength]{stroke-dashoffset:1;transition:stroke-dashoffset .3s ease}.go74 .on74 .ft74 [pathLength]{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s cubic-bezier(.3,.6,.2,1) .05s}
+.go74 .ft74>svg{opacity:0;transform:scale(1.12);transition:opacity .25s ease,transform .25s ease}.go74 .on74 .ft74>svg{opacity:1;transform:none;transition:opacity .7s ease,transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.go74 .ft74>.k{clip-path:circle(0% at 50% 46%)}.go74 .on74 .ft74>.k{clip-path:circle(80% at 50% 46%);transition:opacity .5s ease,transform 1.3s cubic-bezier(.2,.8,.2,1),clip-path 1.2s cubic-bezier(.4,.1,.2,1)}
+.ft74>:is(h1,h2) span{display:inline-block}
+.go74 .ft74>:is(h1,h2) span{opacity:0;transform:translate3d(0,.32em,0);transition:opacity .2s ease,transform .2s ease}.go74 .on74 .ft74>:is(h1,h2) span{opacity:1;transform:none;transition:opacity .5s ease calc(.35s + var(--i)*85ms),transform .8s cubic-bezier(.2,.8,.2,1) calc(.35s + var(--i)*85ms)}
+.go74 .ft74>p{opacity:0;clip-path:inset(-10% 100% -10% 0);transition:opacity .2s ease,clip-path 0s .2s}[dir=rtl] .ft74>p{--x:1}.go74[dir=rtl] .ft74>p,.go74 [dir=rtl] .ft74>p{clip-path:inset(-10% 0 -10% 100%)}.go74 .on74 .ft74>p,.go74[dir=rtl] .on74 .ft74>p,.go74 [dir=rtl] .on74 .ft74>p{opacity:1;clip-path:inset(-10% 0 -10% 0);transition:opacity .3s ease .85s,clip-path 1.1s cubic-bezier(.4,.1,.2,1) .85s}
+.go74 .ft74>a{opacity:0;pointer-events:none;transform:translate3d(0,14px,0)}.go74 .ft74>a:focus-visible,.go74 .on74 .ft74>a{opacity:1;pointer-events:auto;transform:none}.go74 .on74 .ft74>a{transition:opacity .5s ease 1.35s,transform .7s cubic-bezier(.2,.8,.2,1) 1.35s,background-color .15s ease,color .15s ease}
+/* the button that ends the scroll scenes */
+.rg .q74{position:absolute;z-index:2;left:22px;bottom:20px;display:inline-flex;align-items:center;gap:9px;min-height:44px;min-width:44px;padding:0 16px 0 11px;border:1px solid rgba(255,255,255,.42);border-radius:14px;background:rgba(8,7,11,.34);color:#fff;font:400 14px/1 Jost,Assistant,sans-serif;cursor:pointer;transition:background-color .15s ease,transform .15s ease-out;-webkit-tap-highlight-color:transparent}
+.q74 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.q74 .p2,.quiet74 .q74 .p1{display:none}.quiet74 .q74 .p2{display:block}
+.rg .q74:active{transform:scale(.96)}.q74:focus-visible{outline:2px solid #fff;outline-offset:3px}@media(hover:hover) and (pointer:fine){.rg .q74:hover{background:rgba(8,7,11,.66)}}
+.still74 .q74{display:none!important}
+html.quiet74 body .rg .f74{height:var(--H)!important;margin-bottom:0}
 .st74,.h74{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 html body .rg .ft74>:is(h1,h2){font:300 clamp(38px,4.4vw,124px)/1 Jost,Assistant,sans-serif;letter-spacing:.12em;margin:0 -.12em 0 0;color:#fff;text-transform:none}
 html[data-ns] body .rg .ft74>:is(h1,h2){margin:0}
@@ -42,15 +51,18 @@ html body .rg .ft74 p{font-weight:300;font-size:clamp(17px,1.5vw,34px);line-heig
 @media(hover:hover) and (pointer:fine){.rg .ft74 a:hover{background:#fff;color:#0b0a0d}}
 @media(max-width:760px){
 .rg .in{padding-block:22px 8px}
+.fbar:has(.j74){box-shadow:0 -7px 0 var(--bg)}
 /* the bar on phones: symbols, and the name of the one you are in */
 .fbar>div:has(.j74){grid-template-columns:44px minmax(0,1fr) 44px;gap:0}.fbar>div:has(.j74) :is(.ct,.th .tb,.th .tw,.fb>span){position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .fbar>div:has(.j74) :is(.fb,.th){min-width:44px;justify-content:center}.fbar>div:has(.j74) .be{gap:0}
 .j74{gap:0;width:100%;justify-content:center}.j74 a{flex:1 1 0;max-width:58px;min-width:0;flex-direction:column;gap:3px;padding:0;min-height:56px;opacity:.55}.j74 span{width:28px;height:28px}.j74 svg{width:28px;height:28px}.j74 .k{width:19px;height:22px}
 .j74 b{font-size:9.5px;letter-spacing:.05em}.j74 i{left:6px;right:6px}
 /* the film fills the screen between the bars and stays there while it plays under the finger */
-html body .rg .f74{--H:clamp(440px,calc((100svh - 178px)*.94),660px);height:calc(var(--H) + var(--pin,185svh));margin:14px calc(50% - 50vw) 0}
+html body .rg .f74{--H:clamp(430px,calc(50svh + 50lvh - 222px),640px);height:calc(var(--H) + var(--pin,185svh));margin:14px calc(50% - 50vw) 0}
 html body .rg .f74[data-k=duet]{--pin:290svh}html body .rg .f74:is([data-k=tria],[data-k=icon]){--pin:245svh}.still74 .f74{height:var(--H)!important}
-.st74{top:120px;border-radius:0;background:#050407}
+/* on a phone a stage is a card, like the photographs under it: the same margin, the same corners */
+.st74{top:131px;margin-inline:16px;border-radius:16px;background:#050407}.h74{border-radius:16px}
+.rg .q74{left:12px;bottom:26px;width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}.q74 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .h74{height:clamp(440px,calc(100svh - 210px),560px);background:#050407}
 .fr74:after{background:linear-gradient(rgba(5,4,7,0) 44%,rgba(5,4,7,.62) 70%,rgba(5,4,7,.90) 100%)}
 .ft74,[dir=rtl] .ft74{inset:auto 0 0;transform:none;max-width:none;justify-items:center;text-align:center;padding:0 16px 24px}
@@ -65,10 +77,7 @@ html body .rg .ft74 p{font-size:19px;margin-top:7px}.rg .ft74 a{min-height:48px;
 /* the pieces only rise a little as they arrive; no turning, no picture changing by itself */
 :is(.gr,.mo ul)>.c[data-id] .ph img.on{display:none!important}
 :is(.gr,.mo ul)>.c[data-id] .ph:after{content:none!important}
-@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
-:is(.gr,.mo ul)>.c[data-id],:is(.gr,.mo ul)>.c[data-id].r2{animation:rise74 linear both!important;animation-timeline:view(block)!important;animation-range:entry 0% entry 45%!important}
-.pg .gal,.sl :is(button,video),.sp div,.st p .lw{animation:none!important}.st p .lw{opacity:1!important}}}}
-@keyframes rise74{from{transform:translate3d(0,22px,0);opacity:.25}to{transform:none;opacity:1}}
+:is(.gr,.mo ul)>.c[data-id],:is(.gr,.mo ul)>.c[data-id].r2,.pg .gal,.sl :is(button,video),.sp div,.st p .lw{animation:none!important}.st p .lw{opacity:1!important}}
 `;
 
 const C = "html body section#collection#collection.c14col.c15";

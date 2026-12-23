@@ -23,6 +23,12 @@ const sym = k => k === "icon" ? '<svg class="k" viewBox="0 0 875 1000" aria-hidd
 /* the film's place: a still of its first moment, and the canvas the scroll draws on. The piece's photograph is <k>-p.webp */
 const film = (k, p, eager) => `<div class="fr74" data-b="${p}${k}-"><picture><source media="(max-width:760px)" srcset="${p}${k}-m.webp" width="1080" height="1300"><img src="${p}${k}-d.webp" width="2400" height="1180" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture><canvas aria-hidden="true"></canvas></div>`;
 
+/* the name, letter by letter; for a screen reader and a search engine it stays one word */
+const name = (n, h, id) => `<${h}${id} dir="ltr" aria-label="${n}">${[...n].map((c, i) => `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join("")}</${h}>`;
+/* for whoever wants the banners only: one button on each stage ends the scroll scenes, and brings them back */
+const QUIET = { en: ["Pause effects", "Play effects"], he: ["עצירת אפקטים", "הפעלת אפקטים"], ar: ["إيقاف المؤثرات", "تشغيل المؤثرات"] };
+const quiet = x => { const t = QUIET[(x.match(/<html[^>]*?\blang="(\w\w)/) || [])[1]] || QUIET.en; return `<button class="q74" type="button" aria-pressed="false" aria-label="${t[0]}" data-a="${t[0]}" data-b="${t[1]}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="p1" d="M9 6.5v11M15 6.5v11"/><path class="p2" d="M9 6.2v11.6l9-5.8z"/></svg><span>${t[0]}</span></button>`; };
+
 const one = (x, re, to, what) => { if (!re.test(x)) throw new Error("test74: not found: " + what); return x.replace(re, to); };
 
 /* the words each page already has for the five collections, in its own language */
@@ -37,11 +43,11 @@ const symbols = W => `<nav class="j74" ${W.nav}>${COLS.map(([k, n]) => `${W[k].a
 /* the jewellery page: above each collection its film, which moves only with the scroll; on the film the collection's symbol,
    name and line; under it the pieces */
 function listing(x) {
-  const W = words(x), p = x.match(/srcset="((?:\.\.\/)+)p73\/art\//)[1] + "p74/";
+  const W = words(x), p = x.match(/srcset="((?:\.\.\/)+)p73\/art\//)[1] + "p74/", B_ = quiet(x);
   x = one(x, /<nav class="jump"[\s\S]*?<\/nav>/, "", "jump links");
   COLS.forEach(([k, n], i) => {
-    x = one(x, new RegExp(`<li class="art">(?:(?!</li>)[\\s\\S])*?<h2 id="art-${k}"[\\s\\S]*?</li>`), () => `<li class="oth f74" data-k="${k}"><div class="st74">${film(k, p, !i)}<div class="ft74">${sym(k)}<h2 id="art-${k}" dir="ltr">${n}</h2>${W[k].p}${W[k].a}${W[k].t}</a></div></div></li>`, "banner " + k);
-    x = one(x, new RegExp(`<div data-h="${k}" class="art" hidden>[\\s\\S]*?</figure></div>`), () => `<div data-h="${k}" class="h74" hidden>${film(k, p, 0)}<div class="ft74">${sym(k)}<h1 dir="ltr">${n}</h1>${W[k].p}</div></div>`, "header " + k); });
+    x = one(x, new RegExp(`<li class="art">(?:(?!</li>)[\\s\\S])*?<h2 id="art-${k}"[\\s\\S]*?</li>`), () => `<li class="oth f74" data-k="${k}"><div class="st74">${film(k, p, !i)}<div class="ft74">${sym(k)}${name(n, "h2", ` id="art-${k}"`)}${W[k].p}${W[k].a}${W[k].t}</a></div>${B_}</div></li>`, "banner " + k);
+    x = one(x, new RegExp(`<div data-h="${k}" class="art" hidden>[\\s\\S]*?</figure></div>`), () => `<div data-h="${k}" class="h74" hidden>${film(k, p, 0)}<div class="ft74">${sym(k)}${name(n, "h1", "")}${W[k].p}</div></div>`, "header " + k); });
   if (/class="art"/.test(x)) throw new Error("test74: a banner is left");
   return one(x, /(<div class="fbar g"><div>[\s\S]*?<\/button>)(<div class="be">)/, (m, b, e) => b + symbols(W) + e, "the bar");
 }
