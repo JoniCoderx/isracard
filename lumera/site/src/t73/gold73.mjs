@@ -204,6 +204,7 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 .set .sp1 .m{display:none}.set .sp1 .dim{opacity:.35}
 .set .sw{margin-top:14px}
 .art{grid-column:1/-1;position:relative;overflow:hidden;overflow:clip;view-timeline:--art block;border-radius:18px;background:#0b0a0a;aspect-ratio:2400/840;margin-top:26px;isolation:isolate}
+.art .pn{position:absolute;inset:0;margin:0}
 .art .mv{position:absolute;inset:-14.3% 0;display:block}
 @media(min-width:761px){.art .mv:has([data-src*="eclipse"]){inset:-10.5% 0 -18.1%}}.art:first-child{margin-top:0}
 .art img,.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
@@ -222,6 +223,11 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 @media(max-width:760px){.jump{gap:0 22px;margin-top:14px}.jump a{font-size:14px;letter-spacing:.12em}.gr>.art{scroll-margin-top:132px}.in .art h1{font-size:clamp(38px,13.6vw,58px);margin-inline:0;padding-left:.14em}.in .art p{font-size:19px;margin:10px 0 0}}
 .art canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media(hover:hover) and (pointer:fine){.art a:hover{border-color:#f6f0e4}}
+/* a banner's name is written once it is on screen, each letter out of a little of its own gold (dust73.mjs) */
+.art .lt{display:inline-block}.art.wr .lt{opacity:0}.art.wr :is(p,a){opacity:0;transform:translate3d(0,16px,0);transition:opacity .3s ease,transform .3s ease}
+.art.wr.on .lt{animation:artlt 1.05s cubic-bezier(.2,.75,.2,1) calc(var(--i)*70ms) both}
+.art.wr.on :is(p,a){opacity:1;transform:none;transition:opacity .9s ease .5s,transform .9s cubic-bezier(.2,.8,.2,1) .5s,background-color .2s ease,color .2s ease}.art.wr.on a{transition-delay:.72s,.72s,0s,0s}
+@keyframes artlt{0%{opacity:0;transform:translate3d(0,.34em,0) scale(.94);color:#ffe6ad}45%{opacity:1;color:#f3cd84}100%{opacity:1;transform:none;color:#f6f0e4}}
 /* the scroll moves them, drawn by the browser itself at the screen's own rate: a banner comes forward as it arrives, the film slides slower than its frame, the words a little faster */
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
 .gr>.art{animation:artin linear both;animation-timeline:view(block);animation-range:entry 0% cover 45%}
@@ -230,6 +236,27 @@ h1{font:400 clamp(34px,4vw,50px)/1.08 Jost,Assistant,sans-serif;margin:0 0 14px;
 @keyframes artin{from{transform:scale(.90)}to{transform:none}}
 @keyframes artmv{from{transform:translate3d(0,-7.5%,0)}to{transform:translate3d(0,7.5%,0)}}
 @keyframes arttx{from{transform:translate3d(0,46px,0)}to{transform:translate3d(0,-26px,0)}}
+/* phones (the owner, 23 Dec 2026: "the smoothest, the most amazing, effects in the scroll"): a banner is the whole screen. It opens as it
+   arrives, holds still while the film comes closer, and lets go; the pieces rise out of the page, and each turns to the hand that
+   wears it as it passes. Transforms and fades only, tied to the scroll by the browser */
+@media(max-width:760px){@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.gr>.art{--H:min(calc(100svh - 184px),156vw);aspect-ratio:auto;height:calc(var(--H) + 42svh);margin-inline:calc(50% - 50vw);overflow:visible;background:none;border-radius:0;animation:none}
+.gr>.art:after{display:none}
+.gr>.art .pn{position:sticky;top:119px;inset-inline:auto;height:var(--H);overflow:hidden;overflow:clip;border-radius:24px;background:#0b0a0a;isolation:isolate;animation:pnin linear both;animation-timeline:--art;animation-range:entry 0% entry 62%;will-change:transform}
+.gr>.art .pn:after{content:"";position:absolute;inset:44% 0 0;background:linear-gradient(transparent,rgba(8,8,8,.66) 52%,rgba(8,8,8,.86));pointer-events:none}
+.gr>.art .mv{inset:0;transform-origin:50% 34%;animation:pnmv linear both;animation-timeline:--art;animation-range:cover 0% cover 92%;will-change:transform}
+.gr>.art div{bottom:8%;animation:pntx linear both;animation-timeline:--art;animation-range:exit 8% exit 62%}
+.gr>.art h2{font-size:clamp(54px,18vw,86px)}
+.gr>.c[data-id]{view-timeline:--c block;animation:crise linear both;animation-timeline:view(block);animation-range:entry 0% entry 82%}
+.gr>.c[data-id].r2{animation-range:entry 12% entry 100%}
+.gr>.c[data-id] .ph img.on{display:block;opacity:0;animation:cworn linear both;animation-timeline:--c;animation-range:cover 0% cover 100%}
+.gr>.c[data-id] .ph:after{content:"";position:absolute;inset:-20% -60%;pointer-events:none;background:linear-gradient(105deg,transparent 44%,rgba(255,246,222,.75) 50%,transparent 56%);transform:translate3d(-45%,0,0)}.gr>.c[data-id].gl .ph:after{animation:cglint 1.25s cubic-bezier(.4,0,.2,1) .1s both}}}}
+@keyframes pnin{from{transform:scale(.80) rotateX(9deg)}to{transform:none}}
+@keyframes pnmv{from{transform:scale(1)}to{transform:scale(1.24)}}
+@keyframes pntx{from{transform:none;opacity:1}to{transform:translate3d(0,-70px,0);opacity:0}}
+@keyframes crise{from{transform:perspective(900px) translate3d(0,70px,0) rotateX(-22deg) scale(.88);opacity:.2}to{transform:none;opacity:1}}
+@keyframes cworn{0%,60%{opacity:0}70%,100%{opacity:1}}
+@keyframes cglint{from{transform:translate3d(-45%,0,0)}to{transform:translate3d(45%,0,0)}}
 .oth{grid-column:1/-1;margin-top:34px;text-align:center}.oth h2{font:300 clamp(24px,2.5vw,34px)/1.15 Jost,Assistant,sans-serif;letter-spacing:var(--t1);text-transform:uppercase;margin:0;color:var(--ink)}
 @media(max-width:760px){.art .mv{inset:-8.5% 0}.art{aspect-ratio:1200/1440;border-radius:14px;margin-top:14px}.art:after{inset:40% 0 0;background:linear-gradient(transparent,rgba(8,8,8,.74) 48%,rgba(8,8,8,.86))}.art div{inset-inline:0;right:0;left:0;bottom:7%;max-width:none;text-align:center;padding-inline:20px}.art h2{font-size:clamp(38px,13.6vw,58px);margin-inline:0;padding-left:.14em}.art p{font-size:19px;margin:10px 0 18px}.art .hold{left:auto;right:6px;bottom:auto;top:6px}}
 @media(max-width:760px){.set{padding-block:18px 0}.set .sp1{aspect-ratio:1;border-radius:14px}.set .sp1 .d{display:none}.set .sp1 .m{display:block}}
@@ -398,11 +425,13 @@ h3{font-size:12px;font-weight:400;letter-spacing:var(--t2);text-transform:upperc
 `;
 /* a small nester: every selector is put under the root (& is the root itself) */
 function scope(css, root) {
+  /* keyframes are lifted out first: their from/to/percent steps are not selectors, and prefixed they would never run */
+  const kf = []; css = css.replace(/@keyframes [\w-]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, (m) => (kf.push(m), ""));
   let out = "", i = 0;
   const block = (src) => src.replace(/([^{}]+)\{([^{}]*)\}/g, (m, sel, body) => sel.trim().split(/,(?![^(]*\))/).map((s) => { s = s.trim(); return s.startsWith("&") ? root + s.slice(1) : root + " " + s; }).join(",") + "{" + body + "}");
   const re = /@media[^{]*\{/g; let m;
   while ((m = re.exec(css))) { out += block(css.slice(i, m.index)); let d = 1, j = re.lastIndex; while (d) { const c = css[j++]; if (c === "{") d++; else if (c === "}") d--; } out += m[0] + block(css.slice(re.lastIndex, j - 1)) + "}"; i = re.lastIndex = j; }
-  return (out + block(css.slice(i))).replace(/\n+/g, "");
+  return (out + block(css.slice(i)) + kf.join("")).replace(/\n+/g, "");
 }
 const PAGE_CSS = scope(CSS + HOUSE, "html body .rg") + scope(SHEET + SHEETH, "html body .rgs")
   + "html body.rgp{background:#fff}html body.rgp:before,html body.rgp:after{display:none}"
@@ -418,7 +447,7 @@ const HEAD = `<script id="rg73h">try{if(localStorage.getItem("silavu-rings-bg")=
 /* what runs on the pages. No words are written by it: every language's words are already in the page */
 const JS_THEME = `var H=document.documentElement;document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".rg .th");if(!b)return;var d=H.getAttribute("data-rg")!=="dark";d?H.setAttribute("data-rg","dark"):H.removeAttribute("data-rg");b.setAttribute("aria-pressed",d);try{localStorage.setItem("silavu-rings-bg",d?"dark":"light")}catch(x){}});[].forEach.call(document.querySelectorAll(".rg .th"),function(b){b.setAttribute("aria-pressed",H.getAttribute("data-rg")==="dark")});`;
 const JS_LIST = `(function(){${JS_THEME}
-var A=function(s,r){return[].slice.call((r||document).querySelectorAll(s))},Q=function(s){return document.querySelector(s)},cards=A(".rg .c[data-id]"),F={gold:"",stone:[],cat:"",col:""},chips=A(".rg .cats button"),sheet=Q(".rgs"),back=null;
+var A=function(s,r){return[].slice.call((r||document).querySelectorAll(s))},Q=function(s){return document.querySelector(s)},cards=A(".rg .c[data-id]").map(function(c,i){if(i%2)c.classList.add("r2");return c}),F={gold:"",stone:[],cat:"",col:""},chips=A(".rg .cats button"),sheet=Q(".rgs"),back=null;
 function src(im,p,g,v){im.srcset=[640,900,1254].map(function(w){return p+g+"-"+v+"-"+w+".webp "+w+"w"}).join(", ");im.src=p+g+"-"+v+"-900.webp"}
 /* a colour is loaded before it is shown, then the two pictures cross-fade */
 function paint(c,g){if(c.getAttribute("data-g")===g)return;c.setAttribute("data-g",g);var p=c.getAttribute("data-p"),ph=c.querySelector(".ph"),old=ph.querySelector(".a"),im=new Image;im.alt="";im.width=im.height=1254;im.sizes=old.sizes;im.className="a go";src(im,p,g,c.getAttribute("data-v"));
@@ -435,6 +464,7 @@ A(".rgs [data-k]").forEach(function(b){var v=b.getAttribute("data-v");b.setAttri
 function put(){if(!chips.length)return;try{var u=new URL(location.href);u.searchParams.delete("c");u.searchParams.delete("collection");if(F.col)u.searchParams.set("collection",F.col);else if(F.cat)u.searchParams.set("c",F.cat);history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}}
 if(chips.length)try{var U=new URL(location.href).searchParams,c0=U.get("c")||"",k0=U.get("collection")||"";if(/^(moment|soul|aura|knot)$/.test(k0))k0="icon";if(A('.rg [data-h="'+k0+'"]').length)F.col=k0;if(!F.col&&chips.some(function(b){return b.getAttribute("data-f")===c0}))F.cat=c0;if(F.cat||F.col){apply();var cb=chips.filter(function(b){return b.getAttribute("aria-pressed")==="true"})[0];if(cb)cb.parentNode.scrollLeft+=cb.getBoundingClientRect().left-cb.parentNode.getBoundingClientRect().left-24}}catch(e){}
 /* the collections' films: fetched and played only while seen, never for reduced motion or data saving; one button stops them all */
+(function(){if(!("IntersectionObserver"in window)||!matchMedia("(max-width:760px) and (prefers-reduced-motion:no-preference)").matches)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);e.target.classList.add("gl")}})},{threshold:.75});A(".rg .gr>.c[data-id]").forEach(function(c){o.observe(c)})})();
 (function(){var V=A(".rg .art video"),H=A(".rg .hold"),N=navigator.connection,stop=false;if(!V.length||!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion:reduce)").matches||(N&&N.saveData))return;H.forEach(function(b){b.hidden=false});
 /* the finer file where the machine unpacks it by itself (HEVC, 10 bit), the common one elsewhere or if that fails */
 var X=document.createElement("video").canPlayType('video/mp4; codecs="hvc1.2.4.L153.B0"')==="probably"?"-hevc":"";
@@ -445,7 +475,12 @@ var O=new IntersectionObserver(function(es){es.forEach(function(e){e.target.seen
 var U=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var v=e.target;U.unobserve(v);if(!v.getAttribute("src")){v.preload="auto";get(v,matchMedia("(max-width:760px)").matches?"m":"d")}})},{rootMargin:"90% 0px"});V.forEach(function(v){U.observe(v)});
 /* dust in the collection's own gold follows the mouse over its film. Drawn by the graphics chip, at the screen's own rate, only while the mouse moves there and until the last grain fades */
 ${DUST}
-if(matchMedia("(hover:hover) and (pointer:fine)").matches)A(".rg .art").forEach(function(b){var u=b.querySelector("video").getAttribute("data-src");dust(b,/duet/.test(u)?[.80,.88,1]:/tria|eclipse/.test(u)?[1,.72,.58]:[1,.78,.42],b.querySelector(".mv"),function(){return stop})});
+A(".rg .art").forEach(function(b){var u=b.querySelector("video").getAttribute("data-src"),p=b.querySelector(".pn"),puff=dust(p,/duet/.test(u)?[.80,.88,1]:/tria|eclipse/.test(u)?[1,.72,.58]:[1,.78,.42],b.querySelector(".mv"),function(){return stop}),h=b.querySelector("h1,h2"),t=h.textContent,small=matchMedia("(max-width:760px)").matches;
+h.setAttribute("aria-label",t);h.textContent="";Array.from(t).forEach(function(c,i){var e=document.createElement("span");e.className="lt";e.setAttribute("aria-hidden","true");e.style.setProperty("--i",i);e.textContent=c;h.appendChild(e)});b.classList.add("wr");
+/* the dust is made ready while the page is quiet, one banner at a time, never in the middle of a scroll */setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){puff(0,0,0,0,0)})},500+260*(dust.k=(dust.k||0)+1));
+var run=0;new IntersectionObserver(function(es){es.forEach(function(e){var r=e.intersectionRatio;if(r>.6&&!b.on){b.on=1;var id=++run;b.classList.add("on");setTimeout(function(){if(id!==run)return;var P=p.getBoundingClientRect(),k=p.offsetWidth/P.width;[].forEach.call(h.children,function(l,i){var q=l.getBoundingClientRect();setTimeout(function(){if(b.on&&id===run)puff((q.left-P.left+q.width/2)*k,(q.top-P.top+q.height*.5)*k,small?46:80,q.width*k,q.height*.6*k)},i*70)})},30)}else if(r<.12&&b.on){b.on=0;run++;b.classList.remove("on")}})},{threshold:[0,.12,.6,.7]}).observe(p);
+/* a finger on the banner leaves gold behind it; the page still scrolls */
+p.addEventListener("touchmove",function(e){var f=e.touches[0],P=p.getBoundingClientRect(),k=p.offsetWidth/P.width;puff((f.clientX-P.left)*k,(f.clientY-P.top)*k,9,30,30)},{passive:true});p.addEventListener("touchstart",function(e){var f=e.touches[0],P=p.getBoundingClientRect(),k=p.offsetWidth/P.width;if(!e.target.closest("a,button"))puff((f.clientX-P.left)*k,(f.clientY-P.top)*k,60,54,54)},{passive:true})});
 H.forEach(function(b){b.addEventListener("click",function(){stop=!stop;H.forEach(function(h){h.setAttribute("aria-pressed",stop)});V.forEach(go)})})})();
 function open(){back=document.activeElement;sheet.classList.add("op");sheet.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";sheet.querySelector(".x").focus({preventScroll:true})}
 function close(){if(!sheet.classList.contains("op"))return;sheet.classList.remove("op");sheet.setAttribute("aria-hidden","true");document.body.style.overflow="";if(back)back.focus({preventScroll:true})}
@@ -553,7 +588,7 @@ function allPage(x, he) {
   cards.splice(22, 0, `<li class="ed"><img ${set("aura", "y", "worn")} sizes="(min-width: 1101px) 45vw, 100vw" alt="" width="1254" height="1254" loading="lazy" decoding="async"><div>${s(W.aura, "h2")}<a class="bt" href="${site}jewellery/aura-diamond-earrings/#yellow" ${de(W.disc)}>${esc(t(W.disc))}</a></div></li>`);
   cards.push(`<li class="c mk${rest(cards)}"><a class="ph" href="${site}#build" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 875 1000"><use href="#symb"/></svg>${s(W.amk)}</a>${s(W.amkn, "h2", "nm")}<p class="go"><a class="bt k" href="${site}#build" ${de(W.design)}>${esc(t(W.design))}</a></p></li>`);
   /* the film of a collection: above its pieces, and at the top of its own view */
-  const film = (k, n, top) => { const f = `${up}p73/art/${k}-`; return `<span class="mv"><picture><source media="(max-width:760px)" srcset="${f}m.webp" width="1080" height="1296"><img src="${f}d.webp" width="2400" height="1080" alt="" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="${f}"></video></span><div>${top ? `<h1 dir="ltr">${n}</h1>` : `<h2 id="art-${k}" dir="ltr">${n}</h2>`}${s(ARTS[k], "p")}${top ? "" : `<a id="go-${k}" href="${site}jewellery/?collection=${k}" aria-labelledby="go-${k} art-${k}" ${de(W.dcol)}>${esc(t(W.dcol))}</a>`}</div><button type="button" class="hold" aria-pressed="false" hidden ${a(W.still)}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="q" d="M9 6l9 6-9 6z"/></svg></button>`; };
+  const film = (k, n, top) => { const f = `${up}p73/art/${k}-`; return `<figure class="pn"><span class="mv"><picture><source media="(max-width:760px)" srcset="${f}m.webp" width="1080" height="1296"><img src="${f}d.webp" width="2400" height="1080" alt="" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="${f}"></video></span><div>${top ? `<h1 dir="ltr">${n}</h1>` : `<h2 id="art-${k}" dir="ltr">${n}</h2>`}${s(ARTS[k], "p")}${top ? "" : `<a id="go-${k}" href="${site}jewellery/?collection=${k}" aria-labelledby="go-${k} art-${k}" ${de(W.dcol)}>${esc(t(W.dcol))}</a>`}</div><button type="button" class="hold" aria-pressed="false" hidden ${a(W.still)}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="q" d="M9 6l9 6-9 6z"/></svg></button></figure>`; };
   /* after the count above, so the last row still closes; from the end, so the places hold */
   cards.splice(20, 0, `<li class="oth">${s(W.more, "h2")}</li>`);
   COLS.map(([k, n], i) => [k, n, i * 4]).reverse().forEach(([k, n, at]) => { if (PIECES[at].col !== k || PIECES[at + 3].col !== k) throw new Error("test73 gold: the pieces of " + k); cards.splice(at, 0, `<li class="art">${film(k, n)}</li>`); });
