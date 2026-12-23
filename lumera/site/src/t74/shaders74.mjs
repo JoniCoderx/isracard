@@ -29,31 +29,58 @@ vec3 lay(vec3 c,vec4 j,vec3 l,vec3 g){c=tone(c);vec3 k=j.rgb;k=mix(k,k*k*(3.-2.*
 vec3 scr(vec3 c,vec3 a){a=max(a,0.);return c+a*(1.-min(c,1.)*.75);}
 void fin(vec3 c,vec2 f){c+=(h2(f+fract(T)*7.)+h2(f+3.7)-1.)/255.;O=vec4(c,1);}
 `;
-/* DUET: still black water. The piece comes down until it almost touches itself; one drop falls */
+/* DUET: still black water. The piece comes down, touches it, and the water closes over it: we go under with it, into bubbles and light */
 export const DUET = `
 const vec2 A=vec2(.487,.53);const vec2 TIP=vec2(.735,.704);
 vec3 sky(vec2 q,vec2 c){float g=exp(-pow(length((q-c-vec2(0,.02))*vec2(.62,1.)),2.)*3.4);return vec3(.0010,.0022,.0052)+vec3(.0055,.0165,.0400)*g+vec3(.020,.048,.090)*pow(g,4.)*.55;}
-void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float S=mix(1.02,.76*min(1.,R.x/R.y/.75),M),cx=mix(-.16*R.x/R.y,0.,M),yh=mix(-.02,.02,M),yc=mix(-.185,-.055,M);
-float dn=sm(0.,.46,p),gap=mix(mix(.30,.20,M),.010,dn)+.018*sm(.62,1.,p);vec2 tip=vec2((TIP.x-A.x)*S,-(TIP.y-A.y)*S);vec2 c=vec2(cx,yc+gap-tip.y);
-vec2 F=c+vec2(.004,-.002)*S;vec2 q0=q;q=cam(q,F);vec2 lc=vec2(cx,mix(.16,.22,M));vec3 col=sky(q,lc);
-float dp=clamp((p-.44)/.10,0.,1.),dy=yc+gap*(1.-dp*dp),tr=max(p-.54,0.)/.46;vec2 w=vec2(cx+tip.x,yc);
-if(q.y<yh){float d=max(yh-q.y,1e-4),z=1./d,zc=1./(yh-yc);vec2 P=vec2((q.x-w.x)*z,(z-zc)*.55)/zc;float r=length(P);vec2 dir=P/max(r,1e-3);
- float front=2.3*pow(tr,.75),g=0.;
- if(tr>0.){float k=mix(46.,24.,tr);float env=exp(-pow((r-front*.80)/(.07+front*.34),2.))*sm(front+.10,front-.02,r)*(1.-.45*tr)/(1.+r*.7);g=sin((r-front)*k)*env*1.5;}
- vec2 W=vec2(q.x*z,z)*1.;float am=(n2(vec2(q.x*z*1.1+T*.05,z*2.2-T*.12))-.5)*.10+(n2(vec2(q.x*z*2.7-T*.07,z*5.-T*.2))-.5)*.05;
- vec2 n=dir*g*1.15+vec2(am*.5,am);float fr=mix(.92,.42,sm(0.,.34,d));
- vec2 o=vec2(n.x*.055,n.y*.080)*(.35+d*2.2);
- vec3 rf=sky(vec2(q.x+o.x*1.5,2.*yh-q.y+o.y*2.6),lc);
- rf+=vec3(.10,.19,.32)*pow(max(n.y*.9+.02,0.),1.6)*exp(-pow((q.x-lc.x)*1.05,2.)*2.)*1.6;rf*=1.-.75*max(-n.y,0.)*sm(.0,.1,d);
+/* the net of light that water throws on what is under it */
+float net(vec2 u,float t){vec2 a=mod(u*6.28318,6.28318)-250.,i=a;float c=1.;for(int n=0;n<4;n++){float k=t*(1.-3.5/float(n+1));i=a+vec2(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));c+=1./length(vec2(a.x*.005/sin(i.x+k),a.y*.005/cos(i.y+k)));}c=1.17-pow(c/4.,1.4);return clamp(pow(abs(c),8.),0.,1.6);}
+float edge(float x,float cx){float hit=clamp((p-.40)/.34,0.,1.);float w=.010*sin(x*4.3+T*1.1)+.006*sin(x*9.7-T*1.7)+.003*sin(x*21.+T*2.6);float n=x-cx;float t=clamp((p-.36)/.46,0.,1.),y=t+.13*sin(6.2832*(t-.43)+3.1416)-.055,m=sqrt(n*n+.006);return mix(-.70,.92,y)+w*(.4+.6*sm(0.,.12,t))+.050*exp(-n*n*9.)*sin(hit*17.)*(1.-hit)*(1.-hit)-.022*exp(-m*4.)*sin(m*24.-hit*30.)*(1.-hit)*sm(0.,.08,hit);}
+/* air in water: dark at its rim, the light of the surface gathered above and below */
+void bub(inout vec3 col,vec2 q,vec2 o,float r,float a){vec2 n=(q-o)/r;float l=length(n);if(l>1.)return;float e=sm(.55,1.,l);float w=fwidth(l)*1.5+.02;vec3 c=col*(1.10-.62*e)+vec3(.020,.055,.10)*(1.-e)*.6;
+c+=vec3(.75,.92,1.)*(pow(max(dot(n,vec2(-.38,.925)),0.),7.)*sm(.62,.86,l)*sm(1.,.93,l)*.85+pow(max(dot(n,vec2(.30,-.954)),0.),5.)*sm(.70,.92,l)*sm(1.,.95,l)*.30);c+=vec3(1.)*exp(-dot(n-vec2(-.34,.42),n-vec2(-.34,.42))*46.)*.85;col=mix(col,c,sm(1.,1.-w,l)*a);}
+void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float S=mix(1.02,.76*min(1.,R.x/R.y/.75),M),W=R.x/R.y,cx=mix(-.16*W,0.,M),yh=mix(-.02,.02,M),yc=mix(-.185,-.055,M);
+float dn=sm(0.,.42,p),un=sm(.42,.74,p),gap=mix(mix(.30,.20,M),-.012,dn)+mix(.10,.085,M)*un;vec2 tip=vec2((TIP.x-A.x)*S,-(TIP.y-A.y)*S);vec2 c=vec2(cx,yc+gap-tip.y);
+vec2 F=c+vec2(.004,-.002)*S,q0=q;q=cam(q,F);vec2 lc=vec2(cx,mix(.16,.22,M));vec2 w=vec2(cx+tip.x,yc);
+/* the line of the water on the lens */
+float yn=edge(q0.x,cx),s=q0.y-yn,wet=sm(.0025,-.0025,s),px=1.5/R.y;float lens=exp(-s*s*2600.);vec2 bend=vec2(0.,-s*lens*1.35);q+=bend/zm();
+vec3 col=vec3(0);float tr=clamp((p-.375)/.42,0.,1.);
+if(wet<1.){col=sky(q,lc);if(q.y<yh){float d=max(yh-q.y,1e-4),z=1./d,zc=1./(yh-yc);vec2 P=vec2((q.x-w.x)*z,(z-zc)*.55)/zc;float r=length(P);vec2 dir=P/max(r,1e-3);
+ float front=2.6*pow(tr,.7),g=0.;if(tr>0.){float k=mix(46.,24.,tr);float env=exp(-pow((r-front*.72)/(.08+front*.42),2.))*sm(front+.10,front-.02,r)*(1.-.45*tr)/(1.+r*.7);g=sin((r-front)*k)*env*1.5;}
+ float am=(n2(vec2(q.x*z*1.1+T*.05,z*2.2-T*.12))-.5)*.10+(n2(vec2(q.x*z*2.7-T*.07,z*5.-T*.2))-.5)*.05;
+ vec2 n=dir*g*1.15+vec2(am*.5,am);float fr=mix(.92,.42,sm(0.,.34,d));vec2 o=vec2(n.x*.055,n.y*.080)*(.35+d*2.2);
+ vec3 rf=sky(vec2(q.x+o.x*1.5,2.*yh-q.y+o.y*2.6),lc);rf+=vec3(.10,.19,.32)*pow(max(n.y*.9+.02,0.),1.6)*exp(-pow((q.x-lc.x)*1.05,2.)*2.)*1.6;rf*=1.-.75*max(-n.y,0.)*sm(.0,.1,d);
  vec2 m=vec2(q.x+o.x*.42,2.*yc-q.y+o.y*.42);vec4 k=vec4(0);float bl=(.0015+.020*sm(.02,.36,yc-q.y));for(int i=0;i<9;i++){float a=(float(i)-4.)/4.;vec4 e=jw(uvj(m+vec2(a*bl*.22*(fract(a*7.3)-.5)*2.,a*bl),c,A,S),1.);k+=vec4(e.rgb*e.a,e.a)/9.;}k.rgb=pow(k.rgb/max(k.a,1e-3),vec3(2.2));float fall=exp(-max(yc-q.y,0.)*1.6);
- col=mix(col,rf*vec3(.86,.95,1.05)*fr,sm(0.,.012,d));col=mix(col,k.rgb*vec3(.46,.66,.95)*.36*fall+col*.4,k.a*.92*fall*sm(-.004,.004,yc-q.y+gap));
- float cn=exp(-pow(r/.10,2.));col+=vec3(.35,.5,.7)*cn*exp(-tr*26.)*step(1e-4,tr)*.5;}
-vec2 u=uvj(q,c,A,S);vec4 j=jw(u,dof(q,F));float L=dot(j.rgb,vec3(.33));float sw=exp(-pow((q.x-cx+.60-1.35*sm(.02,.98,p))*2.0+(q.y-c.y)*.7,2.)*2.2);
-col=bokeh(col,q0,vec3(.05,.13,.30));
-col=lay(col*1.25,j,vec3(.88,.95,1.06)*(.86*.50+.44*sw+.16*dn+.34*sm(.70,1.,p)*(1.-sw)),vec3(.95,1.,1.08)*pow(L,7.)*sw*.40+fire(u,p*22.+T*.55,(.45+.5*sw)*max(sm(1.15,.85,length(mat2(.966,-.259,.259,.966)*(u-vec2(.31,.515))/vec2(.150,.088))),sm(1.15,.85,length(mat2(.985,-.174,.174,.985)*(u-vec2(.63,.583))/vec2(.165,.105))))));
-/* the drop: a small lens of light */
-if(p>.38&&dp<1.){float gr=sm(.38,.44,p);vec2 dq=q-vec2(w.x,mix(yc+gap-.004*gr,dy,step(.001,dp)));float ds=length(dq*vec2(1.,.82))/(.0068*gr+1e-4);float b=sm(1.,.82,ds);vec3 dc=mix(vec3(.10,.20,.32),vec3(.75,.9,1.),pow(clamp(.5-dq.y/.014,0.,1.),2.))+star(dq-vec2(-.002,.003),.006)*.8;col=mix(col,dc,b);}
-vec2 g1=c+vec2(-.17,.05)*S,g2=c+vec2(.12,-.045)*S;col=scr(col,vec3(.9,1.,1.15)*.8*(star(q-g1,.075)*pow(sw,2.)*sm(.3,.5,p)*(1.-sm(.72,.9,p))+star(q-g2,.105)*sm(.62,.82,p)*(.75+.25*sin(p*30.))));
+ col=mix(col,rf*vec3(.86,.95,1.05)*fr,sm(0.,.012,d));col=mix(col,k.rgb*vec3(.46,.66,.95)*.36*fall+col*.4,k.a*.92*fall*sm(-.004,.004,yc-q.y+max(gap,0.)));}
+ col=bokeh(col,q0,vec3(.05,.13,.30))*1.25;}
+/* under the surface */
+float dp=max(yn-q0.y,0.);vec2 u=uvj(q,c,A,S);float ct=0.;
+if(wet>0.){float y=q0.y;vec3 un_=mix(vec3(.0006,.0024,.0085),vec3(.0040,.0270,.0720),sm(-.62,.80,y+.10*sin(q0.x*1.4)));un_+=vec3(.010,.052,.105)*exp(-length((q0-vec2(cx-.05,.42))*vec2(.75,1.))*2.6);
+ vec2 L=q0-vec2(cx-.22,1.25);float an=L.x/max(-L.y,.05);float ray=n2(vec2(an*7.+T*.05,T*.11))*n2(vec2(an*17.-T*.07,3.+T*.08));ray=pow(ray,1.5)*2.6;un_+=vec3(.020,.078,.135)*ray*sm(-.75,.55,y)*exp(-abs(an)*.9);
+ un_+=vec3(.045,.15,.24)*net(vec2(q0.x*.34+2.,exp(-dp*2.2)*.9)+.03*T*.2,T*.35)*exp(-dp*7.)*.8;un_*=mix(1.,.55,sm(.25*W,.5*W,q0.x)*(1.-M));
+ un_+=vec3(.10,.30,.38)*exp(-dp*60.)*.55;vec2 wb=vec2(sin(q.y*26.+T*1.6),cos(q.x*22.-T*1.3))*.0011*(1.+3.*exp(-dp*9.));u=mix(u,uvj(q+wb,c,A,S),wet);ct=net(q*vec2(.85,.85)/S*1.05+vec2(T*.012,T*.02),T*.45);col=mix(col,un_,wet);}
+vec4 j=jw(u,dof(q,F));float Lm=dot(j.rgb,vec3(.33));float sw=exp(-pow((q.x-cx+.60-1.35*sm(.02,.98,p))*2.0+(q.y-c.y)*.7,2.)*2.2);
+/* the shade of the piece in the water behind it */
+col*=1.-.38*wet*jw(u+vec2(-.02,-.05),4.6).a;
+vec3 dry=vec3(.88,.95,1.06)*(.42+.30*sw+.12*dn),wat=vec3(.70,.93,1.08)*(.34+.20*sm(.3,-.35,-(q.y-c.y))+1.5*ct*exp(-dp*.25)+.10*sw);
+float st=max(sm(1.15,.85,length(mat2(.966,-.259,.259,.966)*(u-vec2(.31,.515))/vec2(.150,.088))),sm(1.15,.85,length(mat2(.985,-.174,.174,.985)*(u-vec2(.63,.583))/vec2(.165,.105))));
+col=lay(col,j,mix(dry,wat,wet),mix(vec3(.95,1.,1.08)*pow(Lm,7.)*sw*.40,vec3(.62,.92,1.)*pow(Lm,4.)*(ct*.55+.05),wet)+fire(u,p*22.+T*.55,(.45+.5*sw)*st*mix(1.,.85,wet)));
+/* bubbles. The plunge drags air down with it: it spreads all around the piece, hangs for a moment, and climbs */
+if(p>.40){float pl=sm(.55,.66,p),lf=max(p-.60,0.);
+ /* the veil: hundreds of fine ones */
+ if(pl>0.&&s<0.){vec2 z=(q0-c-vec2(0.,.02+lf*.55))/vec2(.43*S+.06,.25+lf*.75);float ms=exp(-dot(z,z)*1.5)*pl*(1.-.58*sm(.76,.98,p))*sm(0.,-.05,s);
+  for(int l=0;l<4;l++){float k=float(l),sc=17.+k*15.;vec2 g=(q0-vec2(.012*sin(q0.y*14.+T*.7+k*2.),lf*(1.35-.16*k)+T*(.040-.006*k)))*sc+k*17.3;vec2 id=floor(g),b=fract(g);float h=h2(id+k*31.);if(h<ms*1.05){float r=(.08+.30*pow(h2(id+5.),2.2));vec2 o=.5+(vec2(h2(id+9.),h2(id+13.))-.5)*(1.-2.*r-.06);bub(col,b,o,r,.92);}}}
+ /* the ones you can follow with the eye */
+ for(int i=0;i<76;i++){float k=float(i),x=(h1(k+1.)-.5)*.74,hh=h1(k+13.);float r=(.0034+.0085*hh+.026*pow(hh,8.))*mix(1.,.85,M),ti=(i<52?.545+.11*h1(k+3.):.66+.34*h1(k+3.)),t=max(p-ti,0.);
+  float drag=(i<52?1.:.25)*(.05+.20*h1(k+33.))*(1.-exp(-t*34.)),up_=t*(.55+r*40.)+t*t*(1.6+r*30.)-drag;
+  vec2 o=c+vec2(x*(1.+.45*(1.-exp(-t*22.))*(i<52?1.:0.)),-.17*x+(h1(k+7.)-.45)*.15)*S+vec2(sin(t*(9.+30.*h1(k+5.))+k*2.1+T*.5)*(.006+r*.7)*min(t*16.,1.)+(h1(k+23.)-.5)*t*.20,up_);
+  if(abs(q0.x-o.x)>r*1.15||abs(q0.y-o.y)>r*1.15)continue;float yy=edge(o.x,cx);if(p<ti)r*=sm(-.01,-.07,o.y-yy)*sm(.44,.55,p)*(.35+.65*sm(ti-.12,ti,p))+.0001;if(o.y>yy-r*.6||r<.0009)continue;bub(col,q0,o,r,1.);}
+ /* and a fine stream that never quite stops */
+ float on=sm(.56,.72,p);for(int i=0;i<22;i++){float k=float(i)+90.,v=.045+.05*h1(k+2.),r=.0018+.0062*pow(h1(k+4.),2.);float ph=fract(h1(k)+T*v);vec2 o=vec2(c.x+(h1(k+9.)-.5)*.62*S+sin(ph*26.+k)*.008,c.y+(h1(k+12.)-.5)*.10*S+ph*.9);if(o.y<.6)bub(col,q0,o,r*sm(0.,.06,ph),on);}}
+/* the line itself: thin, bright, dark just beneath */
+if(p>.34&&yn<.7){float ln=exp(-pow(s/.0022,2.));col=scr(col,vec3(.55,.80,.95)*ln*.55*(.5+.5*exp(-pow((q0.x-cx)*1.3,2.))));col*=1.-.42*exp(-pow((s+.0095)/.0060,2.));}
+/* light */
+vec2 g1=c+vec2(-.17,.05)*S,g2=c+vec2(.12,-.045)*S;col=scr(col,vec3(.9,1.,1.15)*.8*(star(q-g1,.075)*pow(sw,2.)*sm(.2,.32,p)*(1.-sm(.40,.5,p))+star(q-g2,.105)*sm(.80,.95,p)*(.75+.25*sin(T*1.3))));
 fin(col,f);}`;
 /* ÉCLIPSE: the sky happens inside the ring. The last light breaks out exactly at the diamond */
 export const ECLIPSE = `

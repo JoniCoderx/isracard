@@ -17,7 +17,7 @@ export const CSS_PAGES = `
 @media(max-width:1000px) and (min-width:761px){.j74 b{display:none}}
 /* a collection's film. It has no clock of its own: the scroll moves it, down forward and up back */
 html body .rg .f74{margin:26px calc(-1*var(--gut)) 0;text-align:start}html body .rg .gr>.f74:first-of-type{margin-top:0}
-.f74{--H:max(420px,calc(100svh - 142px));height:calc(var(--H) + 260svh)}.still74 .f74{height:var(--H)}
+.f74{--H:max(420px,calc(100svh - 142px));height:calc(var(--H) + 260svh)}.f74[data-k=duet]{height:calc(var(--H) + 380svh)}.still74 .f74{height:var(--H)}
 .st74,.h74{position:relative;border-radius:18px;overflow:hidden;overflow:clip;background:#07060a;color:#fff;isolation:isolate}.st74{position:sticky;top:142px;height:var(--H);border-radius:0}.h74{margin-top:14px;height:clamp(400px,64svh,820px)}.h74[hidden]{display:none!important}
 .fr74{position:absolute;inset:0}.fr74 picture{display:block;position:absolute;inset:0}
 .fr74 img,.fr74 canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;border-radius:0;margin:0}
@@ -45,8 +45,8 @@ html body .rg .ft74 p{font-weight:300;font-size:clamp(17px,1.5vw,34px);line-heig
 .j74{gap:0;width:100%;justify-content:center}.j74 a{flex:1 1 0;max-width:58px;min-width:0;flex-direction:column;gap:3px;padding:0;min-height:56px;opacity:.55}.j74 span{width:28px;height:28px}.j74 svg{width:28px;height:28px}.j74 .k{width:19px;height:22px}
 .j74 b{font-size:9.5px;letter-spacing:.05em}.j74 i{left:6px;right:6px}
 /* the film fills the screen between the bars and stays there while it plays under the finger */
-html body .rg .f74{--H:clamp(440px,calc(100svh - 178px),700px);height:calc(var(--H) + 230svh);margin:14px calc(50% - 50vw) 0}
-.still74 .f74{height:var(--H)!important}
+html body .rg .f74{--H:clamp(440px,calc(100svh - 178px),700px);height:calc(var(--H) + var(--pin,230svh));margin:14px calc(50% - 50vw) 0}
+html body .rg .f74[data-k=duet]{--pin:330svh}.still74 .f74{height:var(--H)!important}
 .st74{top:120px;border-radius:0;background:#050407}
 .h74{height:clamp(440px,calc(100svh - 210px),560px);background:#050407}
 .fr74:after{background:linear-gradient(rgba(5,4,7,0) 44%,rgba(5,4,7,.62) 70%,rgba(5,4,7,.90) 100%)}
