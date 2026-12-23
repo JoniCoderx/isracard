@@ -71,6 +71,17 @@ html body .rg .f74[data-k=duet]{--pin:230svh}html body .rg .f74:is([data-k=tria]
 .ft74 svg{width:66px;height:66px;margin-bottom:4px}.ft74 .k{width:48px;height:55px;margin-bottom:12px}
 html body .rg .ft74>:is(h1,h2){font-size:42px;margin:0;padding-left:.12em}html[data-ns] body .rg .ft74>:is(h1,h2){padding:0}
 html body .rg .ft74 p{font-size:19px;margin-top:7px}.rg .ft74 a{min-height:48px;margin-top:15px;padding-inline:30px}}
+/* a tablet held upright has a phone's proportions: the words go under the piece */
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
+.fr74:after{background:linear-gradient(rgba(5,4,7,0) 46%,rgba(5,4,7,.45) 70%,rgba(5,4,7,.76) 100%)}
+.ft74,[dir=rtl] .ft74{inset:auto 0 0;transform:none;max-width:none;justify-items:center;text-align:center;padding:0 24px 44px}
+.ft74 svg{width:88px;height:88px}.ft74 .k{width:66px;height:75px}html body .rg .ft74>:is(h1,h2){font-size:64px;margin:0;padding-left:.12em}html body .rg .ft74 p{font-size:24px}.rg .ft74 a{margin-top:20px}.rg .q74{bottom:44px}}
+/* a phone on its side: the whole stage fits, the words stand beside the piece */
+@media(max-height:520px) and (orientation:landscape){html body .rg .f74{--H:max(190px,calc(100svh - 152px))}
+.fr74:after{background:linear-gradient(to left,rgba(7,6,10,.5),rgba(7,6,10,.3) 24%,rgba(7,6,10,0) 48%)}
+.ft74,[dir=rtl] .ft74{inset:50% 6% auto auto;transform:translate3d(0,-50%,0);max-width:46%;justify-items:end;text-align:right;padding:0}[dir=rtl] .ft74{justify-items:start}
+.ft74>svg{display:none!important}html body .rg .ft74>:is(h1,h2){font-size:34px}html body .rg .ft74 p{font-size:16px;margin-top:4px}.rg .ft74 a{margin-top:8px;min-height:44px}.rg .q74{bottom:12px}}
+@media(max-height:520px) and (max-width:760px) and (orientation:landscape){html body .rg .f74{--H:max(180px,calc(100svh - 204px))}}
 /* hovers: the worn picture comes in calmly, and not for a mouse that is only passing */
 .ph .on{transition:opacity .22s ease}
 @media(hover:hover) and (pointer:fine){.c:hover .ph .on.ok{opacity:1;transition:opacity .38s ease .07s}}

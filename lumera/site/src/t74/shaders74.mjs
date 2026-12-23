@@ -64,9 +64,9 @@ vec2 c=vec2(cx,w0+z*S*.5),F=c+vec2(.004,-.002)*S,q0=q;q=cam(q,F);
 float yn=edge(q0.x),s=q0.y-yn,wet=sm(.0025,-.0025,s);if(fr<20.)wet=0.;float lens=exp(-s*s*2600.)*sm(20.,24.,fr);vec2 bend=vec2(0.,-s*lens*1.35);q+=bend;
 vec3 over=vec3(0),un_=vec3(0);float front=0.;
 #ifndef LOW
-if(wet<1.){vec2 b=vec2((q.x-cx)*2./S,(q.y-w0)*2./S),v=vec2(M>.5?b.x/2.5+.5:(b.x-.588)/4.9+.5,.5-(b.y-.35)/2.8);vec2 vc=clamp(v,vec2(.0015),vec2(.9985));
+if(wet<1.){vec2 b=vec2((q.x-cx)*2./S,(q.y-w0)*2./S),v=vec2(fw.y>.5?b.x/2.5+.5:(b.x-.588)/4.9+.5,.5-(b.y-.35)/2.8);vec2 vc=clamp(v,vec2(.0015),vec2(.9985));
  /* between two solved moments the water is carried along its own flow, so it runs without a step however slow the scroll */
- vec2 ft=(floor(fw.zw+.5)+clamp(vc,vec2(.012,.02),vec2(.988,.98)))/vec2(8.,6.);vec2 mv=(texture(FW,ft).rg-.50196)*mix(.12,.24,M);mv.x*=mix(1.,1.9617,M);float t=fw.x;vec2 va=clamp(vc-mv*t,vec2(.0015),vec2(.9985)),vb=clamp(vc+mv*(1.-t),vec2(.0015),vec2(.9985));
+ vec2 ft=(floor(fw.zw+.5)+clamp(vc,vec2(.012,.02),vec2(.988,.98)))/vec2(8.,6.);vec2 mv=(texture(FW,ft).rg-.50196)*mix(.12,.24,fw.y);mv.x*=mix(1.,1.9617,fw.y);float t=fw.x;vec2 va=clamp(vc-mv*t,vec2(.0015),vec2(.9985)),vb=clamp(vc+mv*(1.-t),vec2(.0015),vec2(.9985));
  vec4 mw=mix(moment(P,Q1,va),moment(P2,Q2,vb),t);over=mw.rgb;front=mw.a;
  {float nk=sm(.05,.75,near_());if(nk>0.)over=mix(over,texture(B0,f/R).rgb,nk);}}
 #endif

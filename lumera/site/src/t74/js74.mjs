@@ -44,14 +44,14 @@ function fluid(b){if(FL||dead)return;var d=b.replace(/[^\\/]*$/,"")+(small?"dive
 ord.sort(function(a,b){var x=(a-W0)%4?1:0,y=(b-W0)%4?1:0;return x-y||a-b});
 function next(){if(!ord.length||dead)return;var k=ord.shift();send({k:"water",u:d+(k<10?"0":"")+k+".webp"},function(o){if(o.end)return;if(o.bad){if(++n<12)ord.push(k);return setTimeout(next,700)}var a=sheet(1,g.R8,o.w,o.h),c=sheet(6,g.RGBA8,o.cw,o.ch);fill(1,a,0,o.w,o.h,g.RED,o.Y);jobs.unshift(function(){fill(6,c,0,o.cw,o.ch,g.RGBA,o.C);F[k]=[a,c];if(!ord.length)why("water ready");kick()});next()})}
 send({k:"map",u:d+"flow.webp"},function(o){if(o.d){map=sheet(3,g.RGBA8,o.w,o.h);fill(3,map,0,o.w,o.h,g.RGBA,o.d)}});next();next();
-FL={at:function(f,o){var i=Math.min((W1-W0)/ST-1,Math.floor((f-W0)/ST)),k=W0+i*ST,x=F[k],y=F[k+ST];o.FW=map;if(x&&y&&map)o.fw=[(f-k)/ST,0,i%8,Math.floor(i/8)];
-else{var z=null,e=1e9;for(var q in F)if(Math.abs(q-f)<e){e=Math.abs(q-f);z=F[q]}if(!z)return false;x=y=z;o.fw=[0,0,0,0]}o.P=x[0];o.Q1=x[1];o.P2=y[0];o.Q2=y[1];return true}}}
+FL={at:function(f,o){var i=Math.min((W1-W0)/ST-1,Math.floor((f-W0)/ST)),k=W0+i*ST,x=F[k],y=F[k+ST];o.FW=map;if(x&&y&&map)o.fw=[(f-k)/ST,ST-1,i%8,Math.floor(i/8)];
+else{var z=null,e=1e9;for(var q in F)if(Math.abs(q-f)<e){e=Math.abs(q-f);z=F[q]}if(!z)return false;x=y=z;o.fw=[0,ST-1,0,0]}o.P=x[0];o.Q1=x[1];o.P2=y[0];o.Q2=y[1];return true}}}
 /* how sharply to draw. Q while the page moves, Z while it rests. Sharpness is given up only if that truly buys smoothness */
 var Q=1,Z=1,top_=(devicePixelRatio||1)<1.5&&!small?1.4:1,sum=0,cnt=0,before=0,vain=0,mv=0,rs=0,rc=0,lock=0,ld=0,tg=0;
 function size(q){if(!q.w||q.sm!==small){q.w=q.f.clientWidth;q.h_=q.f.clientHeight;q.sm=small}var W=q.w,h=q.h_;if(!W||!h)return false;var d=Math.min(devicePixelRatio||1,small?2.6:2)*(rs&&!small?Z:Q),m=small?2.4e6:rs&&Z>1?8.8e6:4.6e6;d=Math.min(d,Math.sqrt(m/(W*h)));q.X=Math.round(W*d);q.Y=Math.round(h*d);return true}
 function can(k){return !dead&&!BAD[k]&&PH[k]&&PH[k].ok&&R.ready(k)}
 var hand=[0,0,0],hot=0,K=0;
-function paint(q,C,t){if(!can(q.k)||!size(q))return false;var p=Math.max(0,Math.min(1,(C-.06)/.80)),o={C:C,p:p,T:3+p*5+(calm?0:(t||0)/1000%600),M:small?1:0,J:PH[q.k].t,X:q.X,Y:q.Y,K:q===act?K:0,H:q===act?hand:null,z:small?3.5:3};
+function paint(q,C,t){if(!can(q.k)||!size(q))return false;var p=Math.max(0,Math.min(1,(C-.06)/.80)),o={C:C,p:p,T:3+p*5+(calm?0:(t||0)/1000%600),M:q.w<q.h_*1.12?1:0,J:PH[q.k].t,X:q.X,Y:q.Y,K:q===act?K:0,H:q===act?hand:null,z:small?3.5:3};
 if(q.k==="duet"){if(!FL)return false;o.fr=fall(p);if(!FL.at(o.fr,o))return false}
 if(G.width!==q.X||G.height!==q.Y){G.width=q.X;G.height=q.Y}if(!R.draw(q.k,o))return false;q.C=C;if(!q.on){q.on=1;why(q.k+" drawn "+q.X+"x"+q.Y+" gl "+g.getError())}return true}
 /* the one drawing surface sits in the stage that is being watched. A stage that is only passing keeps a still of its last moment */

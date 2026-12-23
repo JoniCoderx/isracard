@@ -21,7 +21,7 @@ const SYM = {
 };
 const sym = k => k === "icon" ? '<svg class="k" viewBox="0 0 875 1000" aria-hidden="true" focusable="false"><use href="#symb"/></svg>' : `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">${SYM[k]}</svg>`;
 /* the film's place: a still of its first moment, and the canvas the scroll draws on. The piece's photograph is <k>-p.webp */
-const film = (k, p, eager) => `<div class="fr74" data-b="${p}${k}-"><picture><source media="(max-width:760px)" srcset="${p}${k}-m.webp" width="1080" height="1300"><img src="${p}${k}-d.webp" width="2400" height="1180" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture><canvas aria-hidden="true"></canvas></div>`;
+const film = (k, p, eager) => `<div class="fr74" data-b="${p}${k}-"><picture><source media="(max-width:760px),(max-width:1100px) and (orientation:portrait)" srcset="${p}${k}-m.webp" width="1080" height="1300"><img src="${p}${k}-d.webp" width="2400" height="1180" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture><canvas aria-hidden="true"></canvas></div>`;
 
 /* the name, letter by letter; for a screen reader and a search engine it stays one word */
 const name = (n, h, id) => `<${h}${id} dir="ltr" aria-label="${n}">${[...n].map((c, i) => `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join("")}</${h}>`;
@@ -62,7 +62,7 @@ export async function t74({ outDir }) {
   for (const f of walk(from)) { const rel = path.relative(from, f).replace(/\\/g, "/"); if (!rel.endsWith(".html") || rel === "old.html") continue;
     let x = fs.readFileSync(f, "utf8");
     if (/^(?:he\/|ar\/)?jewellery\/index\.html$/.test(rel)) x = run(css(listing(x), CSS_PAGES));
-    else if (/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = css(x, CSS_HOME);
+    else if (/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = css(x, CSS_HOME).replace(/import\("(\.\/3d\/[^"]+)"\)/g, (m, u) => `import(new URL("${u}",document.baseURI).href)`); /* Safari looks for it beside the page, not at the base */
     else if (x.includes('id="rg73js"')) x = css(x, CSS_PAGES).replace(/<section class="wn[^"]*"[\s\S]*?<\/section>/, "");
     x = move(x);
     /* scripts that hold test73's own addresses are written again with test74's; the rest stay shared */
