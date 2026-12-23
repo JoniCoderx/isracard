@@ -9,6 +9,7 @@
    Photographs: public/p73/g/<ring>-<w|y|r>-<view>-<640|900|1254>.webp, made in media/packshots (free recolouring of
    one white-gold photograph per view, so shape, light and background are the same in the three golds).
    The gold a visitor picked travels with the inquiry (inq73.mjs reads silavu-gold73). */
+import { DUST } from "./dust73.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { FULL } from "./name73.mjs";
@@ -443,22 +444,8 @@ var O=new IntersectionObserver(function(es){es.forEach(function(e){e.target.seen
 /* a film is fetched a screen before it is reached, so it is already moving when it arrives */
 var U=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var v=e.target;U.unobserve(v);if(!v.getAttribute("src")){v.preload="auto";get(v,matchMedia("(max-width:760px)").matches?"m":"d")}})},{rootMargin:"90% 0px"});V.forEach(function(v){U.observe(v)});
 /* dust in the collection's own gold follows the mouse over its film. Drawn by the graphics chip, at the screen's own rate, only while the mouse moves there and until the last grain fades */
-if(matchMedia("(hover:hover) and (pointer:fine)").matches)A(".rg .art").forEach(function(b){var u=b.querySelector("video").getAttribute("data-src"),C=/duet/.test(u)?[.80,.88,1]:/tria|eclipse/.test(u)?[1,.72,.58]:[1,.78,.42],MAX=1800,B=new Float32Array((MAX+1)*4),X=new Float32Array(MAX*8),n=0,cv,g,on=0,over=0,glow=0,lx=0,ly=0,tx=0,ty=0,vx=0,vy=0,R=1,w=0,h=0,last,L,T=0,res;
-function make(){cv=document.createElement("canvas");cv.setAttribute("aria-hidden","true");b.querySelector(".mv").after(cv);g=cv.getContext("webgl",{alpha:true,antialias:false,premultipliedAlpha:true});if(!g)return;
-function sh(t,s){var o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);g.attachShader(p,o)}var p=g.createProgram();sh(g.VERTEX_SHADER,"attribute vec4 a;uniform vec2 r;varying float v;varying float z;void main(){gl_Position=vec4(a.x/r.x*2.-1.,1.-a.y/r.y*2.,0.,1.);gl_PointSize=a.z;v=a.w;z=a.z;}");
-sh(g.FRAGMENT_SHADER,"precision mediump float;uniform vec3 c;varying float v;varying float z;void main(){float d=length(gl_PointCoord-.5)*2.;float s=z>90.?pow(max(1.-d,0.),2.2):exp(-d*d*5.)*(1.-smoothstep(.8,1.,d));vec3 k=z>90.?c:mix(c,vec3(1.),exp(-d*d*16.)*.75);gl_FragColor=vec4(k*s*v,0.);}");
-g.bindAttribLocation(p,0,"a");g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.enableVertexAttribArray(0);g.vertexAttribPointer(0,4,g.FLOAT,false,0,0);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);g.uniform3fv(g.getUniformLocation(p,"c"),C);res=g.getUniformLocation(p,"r")}
-function size(){var W=b.clientWidth,H=b.clientHeight,D=Math.min(2,window.devicePixelRatio||1);if(W===w&&H===h&&D===R)return;w=W;h=H;R=D;cv.width=Math.round(w*R);cv.height=Math.round(h*R);g.viewport(0,0,cv.width,cv.height);g.uniform2f(res,w,h)}
-/* the hand is followed by a soft spring, so the trail is one line whatever the mouse does */
-function draw(t){var s=Math.min(.034,Math.max(.001,(t-last)/1000));last=t;T+=s;vx+=((tx-lx)*95-vx*17)*s;vy+=((ty-ly)*95-vy*17)*s;var dx=vx*s,dy=vy*s,D=Math.hypot(dx,dy),k,i,j,f,e=Math.exp(-s*1.5),q=0;
-var m=over?Math.min(60,D*2.1+Math.random()):0;for(i=1;i<=m&&n<MAX;i++){k=Math.random();var o=Math.random()*6.283,z=Math.pow(Math.random(),2.1)*24;j=n++*8;X[j]=lx+dx*k+Math.cos(o)*z;X[j+1]=ly+dy*k+Math.sin(o)*z;X[j+2]=vx*.13+(Math.random()-.5)*22;X[j+3]=vy*.13+(Math.random()-.5)*20;X[j+4]=0;X[j+5]=.7+Math.random()*2;X[j+6]=Math.random()<.03?11:2.6+Math.random()*3.6;X[j+7]=Math.random()*6.283}lx+=dx;ly+=dy;
-glow+=((over&&D>.25?1:0)-glow)*(1-Math.exp(-s*4));
-for(i=0;i<n;i++){j=i*8;X[j+4]+=s;if(X[j+4]>=X[j+5]){n--;if(i<n)X.copyWithin(j,n*8,n*8+8);i--;continue}X[j+2]*=e;X[j+3]=X[j+3]*e+6*s;var x=X[j],y=X[j+1],h1=X[j+7];x+=(X[j+2]+Math.sin(y*.013+T*.9+h1*.35)*15)*s;y+=(X[j+3]+Math.cos(x*.012-T*.8+h1*.35)*12)*s;X[j]=x;X[j+1]=y;f=X[j+4]/X[j+5];B[q++]=x;B[q++]=y;B[q++]=X[j+6]*R;B[q++]=Math.min(1,f*8)*(1-f)*(.78+.22*Math.sin(X[j+4]*6+h1))}
-if(glow>.01){B[q++]=lx;B[q++]=ly;B[q++]=230*R;B[q++]=glow*.15}
-g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);if(q){g.bufferData(g.ARRAY_BUFFER,B.subarray(0,q),g.DYNAMIC_DRAW);g.drawArrays(g.POINTS,0,q/4)}
-if(n||glow>.01||over&&D>.02)requestAnimationFrame(draw);else on=0}
-b.addEventListener("pointermove",function(e){if(stop||e.pointerType!=="mouse")return;if(!cv)make();if(!g)return;size();var Z=b.getBoundingClientRect(),q=w/Z.width;tx=(e.clientX-Z.left)*q;ty=(e.clientY-Z.top)*q;if(!over){over=1;lx=tx;ly=ty;vx=vy=0}if(!on){on=1;last=performance.now()-8;requestAnimationFrame(draw)}});
-b.addEventListener("pointerleave",function(){over=0})});
+${DUST}
+if(matchMedia("(hover:hover) and (pointer:fine)").matches)A(".rg .art").forEach(function(b){var u=b.querySelector("video").getAttribute("data-src");dust(b,/duet/.test(u)?[.80,.88,1]:/tria|eclipse/.test(u)?[1,.72,.58]:[1,.78,.42],b.querySelector(".mv"),function(){return stop})});
 H.forEach(function(b){b.addEventListener("click",function(){stop=!stop;H.forEach(function(h){h.setAttribute("aria-pressed",stop)});V.forEach(go)})})})();
 function open(){back=document.activeElement;sheet.classList.add("op");sheet.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";sheet.querySelector(".x").focus({preventScroll:true})}
 function close(){if(!sheet.classList.contains("op"))return;sheet.classList.remove("op");sheet.setAttribute("aria-hidden","true");document.body.style.overflow="";if(back)back.focus({preventScroll:true})}
