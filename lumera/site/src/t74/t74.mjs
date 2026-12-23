@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { CSS_PAGES, CSS_HOME } from "./css74.mjs";
 import { JS_F74 } from "./js74.mjs";
+import { home74 } from "./home74.mjs";
 
 const A = "test73", B = "test74";
 const COLS = [["icon", "ICON"], ["duet", "DUET"], ["tria", "TRIA"], ["sillage", "SILLAGE"], ["eclipse", "ÉCLIPSE"]];
@@ -54,7 +55,7 @@ function listing(x) {
 
 /* photographs made again for test74 (public/p74/g): the same names as in p73/g, so every place that names one is sent there.
    The page's own scripts build the names as they go; they ask g74() */
-const NEW74 = "(?:(?:dneck|tneck|lneck|eneck|lear|tear|dear|eear|tria|tbangle|lbangle|dbangle|ebrac|eclipse)-[wyr]-worn|(?:dneck|tneck)-[wyr]-close|eear-[wyr]-(?:front|macro|34|side)|(?:lneck|tria|tbangle)-[wyr]-macro)";
+const NEW74 = "(?:(?:arc|aura|blush|cadence|duet|icon|icon-plain|moment|muse|promise|sillage|soul|vow|dneck|tneck|lneck|eneck|lear|tear|dear|eear|tria|tbangle|lbangle|dbangle|ebrac|eclipse)-[wyr]-worn|(?:dneck|tneck)-[wyr]-close|eear-[wyr]-(?:front|macro|34|side)|(?:lneck|tria|tbangle)-[wyr]-macro)";
 const G74 = `function g74(p,g,v){var u=p+g+"-"+v;return/\\/p73\\/g\\/${NEW74}$/.test(u)?u.replace("/p73/g/","/p74/g/"):u}`;
 function photos(x) {
   x = x.replace(new RegExp(`/p73/g/(${NEW74}-(?:640|900|1254)\\.webp)`, "g"), "/p74/g/$1");
@@ -79,7 +80,7 @@ export async function t74({ outDir }) {
   for (const f of walk(from)) { const rel = path.relative(from, f).replace(/\\/g, "/"); if (!rel.endsWith(".html") || rel === "old.html") continue;
     let x = fs.readFileSync(f, "utf8");
     if (/^(?:he\/|ar\/)?jewellery\/index\.html$/.test(rel)) x = run(css(listing(x), CSS_PAGES));
-    else if (/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = css(x, CSS_HOME).replace(/import\("(\.\/3d\/[^"]+)"\)/g, (m, u) => `import(new URL("${u}",document.baseURI).href)`); /* Safari looks for it beside the page, not at the base */
+    else if (/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = css(process.env.HOME74 ? home74(x, listing(fs.readFileSync(path.join(from, rel.replace("index.html", "jewellery/index.html")), "utf8")), { COLS, sym, src: (i, g, v) => `${new RegExp(`^${NEW74}$`).test(`${i}-${g}-${v}`) ? "p74" : "p73"}/g/${i}-${g}-${v}` }) : x, CSS_HOME).replace(/import\("(\.\/3d\/[^"]+)"\)/g, (m, u) => `import(new URL("${u}",document.baseURI).href)`); /* Safari looks for it beside the page, not at the base */
     else if (x.includes('id="rg73js"')) x = css(x, CSS_PAGES).replace(/<section class="wn[^"]*"[\s\S]*?<\/section>/, "");
     x = photos(move(x));
     /* scripts that hold test73's own addresses are written again with test74's; the rest stay shared */
