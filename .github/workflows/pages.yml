@@ -88,7 +88,14 @@ jobs:
           du -sh dist; find dist -type f | wc -l
           exit $rc
       - name: ImageMagick and ffmpeg for the crops and the film
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick ffmpeg
+        timeout-minutes: 8
+        # a slow package mirror once held the whole site back: give up on it and try again
+        run: |
+          for i in 1 2 3; do
+            sudo timeout -k 5 150 sh -c 'apt-get update -qq && apt-get install -y -qq imagemagick ffmpeg' && exit 0
+            sudo dpkg --configure -a || true
+          done
+          exit 1
       # The two portrait loops are what a phone actually downloads, and they
       # arrived at 3.3MB and 4.8MB — eight megabytes of background motion
       # before a single photograph. They are muted, looping and decorative, so
