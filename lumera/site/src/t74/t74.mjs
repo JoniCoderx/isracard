@@ -82,15 +82,19 @@ export async function t74({ outDir }) {
   const js = new Map(), css = (x, c) => x.replace(/<\/head>/, () => `<style id="css74">${c}</style></head>`);
   const run = x => x.replace(/<\/body>/, () => `<script id="js74">${JS_F74}</script></body>`);
   let n = 0, bytes = 0;
-  for (const f of walk(from)) { const rel = path.relative(from, f).replace(/\\/g, "/"); if (!rel.endsWith(".html") || rel === "old.html") continue;
+  const pages = walk(from).map(f => [f, 0]);
+  /* test75: only the new home page, in its three languages; everything it leads to is test74 */
+  for (const h of ["index.html", "he/index.html", "ar/index.html"]) if (fs.existsSync(path.join(from, h))) pages.push([path.join(from, h), 1]);
+  for (const [f, next] of pages) { const rel = path.relative(from, f).replace(/\\/g, "/"); if (!rel.endsWith(".html") || rel === "old.html") continue;
     let x = fs.readFileSync(f, "utf8");
     if (/^(?:he\/|ar\/)?jewellery\/index\.html$/.test(rel)) x = run(css(listing(x), CSS_PAGES));
-    else if (/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = css(process.env.HOME74 === "2" ? up74(x, listing(fs.readFileSync(path.join(from, rel.replace("index.html", "jewellery/index.html")), "utf8")), { COLS, src: (i, g, v) => `${new RegExp(`^${NEW74}$`).test(`${i}-${g}-${v}`) ? "p74" : "p73"}/g/${i}-${g}-${v}` }) : process.env.HOME74 ? home74(x, listing(fs.readFileSync(path.join(from, rel.replace("index.html", "jewellery/index.html")), "utf8")), { COLS, sym, src: (i, g, v) => `${new RegExp(`^${NEW74}$`).test(`${i}-${g}-${v}`) ? "p74" : "p73"}/g/${i}-${g}-${v}` }) : x, CSS_HOME).replace(/import\("(\.\/3d\/[^"]+)"\)/g, (m, u) => `import(new URL("${u}",document.baseURI).href)`); /* Safari looks for it beside the page, not at the base */
+    else if (/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = css(next || process.env.HOME74 === "2" ? up74(x, listing(fs.readFileSync(path.join(from, rel.replace("index.html", "jewellery/index.html")), "utf8")), { COLS, src: (i, g, v) => `${new RegExp(`^${NEW74}$`).test(`${i}-${g}-${v}`) ? "p74" : "p73"}/g/${i}-${g}-${v}` }) : process.env.HOME74 ? home74(x, listing(fs.readFileSync(path.join(from, rel.replace("index.html", "jewellery/index.html")), "utf8")), { COLS, sym, src: (i, g, v) => `${new RegExp(`^${NEW74}$`).test(`${i}-${g}-${v}`) ? "p74" : "p73"}/g/${i}-${g}-${v}` }) : x, CSS_HOME).replace(/import\("(\.\/3d\/[^"]+)"\)/g, (m, u) => `import(new URL("${u}",document.baseURI).href)`); /* Safari looks for it beside the page, not at the base */
     else if (x.includes('id="rg73js"')) x = css(x, CSS_PAGES).replace(/<section class="wn[^"]*"[\s\S]*?<\/section>/, "");
     x = photos(move(x));
     /* scripts that hold test73's own addresses are written again with test74's; the rest stay shared */
     x = x.replace(/test73\/((?:[\w-]+\/)*[\w.-]+\.js)\b/g, (m, r) => { if (!js.has(r)) { const s = path.join(from, r); js.set(r, fs.existsSync(s) && fs.readFileSync(s, "utf8").includes(A) ? 1 : 0); } return js.get(r) ? `${B}/${r}` : m; });
-    const d = path.join(to, rel); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, x); n++; bytes += Buffer.byteLength(x); }
+    if (next) x = x.replace(/test74\/((?:he|ar)\/)?(?=["#])/g, "test75/$1");
+    const d = path.join(next ? path.join(outDir, "test75") : to, rel); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, x); n++; bytes += Buffer.byteLength(x); }
   for (const [r, own] of js) if (own) { const d = path.join(to, r), x = move(fs.readFileSync(path.join(from, r), "utf8")); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, x); bytes += Buffer.byteLength(x); }
   console.log(`test74: ${n} pages, ${[...js.values()].filter(Boolean).length} scripts, ${(bytes / 1048576).toFixed(1)} MB`);
 }
