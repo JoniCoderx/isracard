@@ -32,8 +32,6 @@ vec3 fire(vec2 u,float ph,float s){vec4 t=jw(u,1.),b=jw(u,4.6);float L=dot(t.rgb
 float hand(vec2 q){return H.z*exp(-dot(q-H.xy,q-H.xy)*11.);}
 /* a clean star of light */
 float star(vec2 d,float s){d/=s;float r=length(d);return exp(-r*r*9.)*1.2+.05/(.05+r*r*14.)*exp(-r*1.6)+(exp(-abs(d.y)*46.)*exp(-abs(d.x)*2.6)+exp(-abs(d.x)*46.)*exp(-abs(d.y)*3.4))*.55;}
-/* the answer to a touch: grains of light thrown from the finger. x from the finger, t since it (0 to 1), g how they fall */
-vec3 burst(vec2 x,float t,float N,float v,float g,vec3 a,vec3 b){vec3 o=vec3(0);x.y+=g*t*t;for(int l=0;l<3;l++){float L=float(l),n=N+L*7.,an=(atan(x.y,x.x)/6.28318+.5)*n+L*.37;for(int i=-1;i<=1;i++){float k=mod(floor(an)+float(i),n)+L*61.,A_=(floor(an)+float(i)+.2+.6*h1(k+2.)-L*.37)/n*6.28318-3.14159,rr=v*(.18+.82*h1(k+5.))*(1.-exp(-t*(2.6+2.*h1(k+9.)))),z=.0016+.0042*pow(h1(k+13.),4.);vec2 d=x-vec2(cos(A_),sin(A_))*rr;float w=exp(-dot(d,d)/(z*z))+.22*exp(-dot(d,d)/(z*z*14.));o+=mix(a,b,h1(k+21.))*w*(.45+.55*sin(t*34.+k*5.))*sm(1.,.45+.4*h1(k+17.),t);}}return o*sm(0.,.03,t);}
 vec3 tone(vec3 c){c=max(c,0.);c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(c,vec3(1./2.2));}
 vec3 lay(vec3 c,vec4 j,vec3 l,vec3 g){c=tone(c);vec3 k=j.rgb;k=mix(k,k*k*(3.-2.*k),.45);return mix(c,k*pow(max(l,0.),vec3(.4545))+g,j.a);}
 vec3 scr(vec3 c,vec3 a){a=max(a,0.);return c+a*(1.-min(c,1.)*.75);}
@@ -149,10 +147,10 @@ float s1=fb(v*2.1+vec2(3.+T*.035,x*.30-T*.10)),s2=fb(v*7.+vec2(x*.34-T*.17,9.+T*
 O=vec4((s1*1.25)*(.55+.9*s2)*(.72+.56*s3)*.6,s2,sqrt(sm(pr*.34+.012,0.,ex)*pow(fl_*1.55,3.)*.4),1);O1=vec4(tex);}
 #else
 vec4 b0=texture(B0,f/R);float s2=b0.g,tex=texture(B1,f/R).r;float lob=.62+.75*pow(abs(cos(an-.5)),1.6);
-float str=mix(1.,b0.r*3.3333,sm(1.,1.5,x))*lob*(1.+.9*K);float cr=(exp(-ex*9.)*1.9+exp(-ex*2.7)*.62+.10/(.35+ex*ex*2.2)*exp(-ex*.55))*mix(1.,str,.92);float mask=sm(rs*.988,rs*1.004,rm);
+float str=mix(1.,b0.r*3.3333,sm(1.,1.5,x))*lob*(1.+.4*K);float cr=(exp(-ex*9.)*1.9+exp(-ex*2.7)*.62+.10/(.35+ex*ex*2.2)*exp(-ex*.55))*mix(1.,str,.92)*(1.+.3*K*K);float mask=sm(rs*.988,rs*1.004,rm);
 col+=cr*vec3(1.,.93,.84)*pow(dk,11.)*mask*1.25;col+=vec3(1.,.28,.20)*exp(-ex*34.)*pow(dk,9.)*mask*.9*(.5+s2);
 /* tongues of fire that rise from the rim, lean over and sink */
-{col+=vec3(1.,.34,.16)*b0.b*b0.b*2.5*pow(dk,9.)*mask*2.6*sm(.0,.02,ex+.01);}
+{float fk=sm(0.,.12,1.-K)*pow(K,1.2);col+=vec3(1.,.34+.22*fk,.16+.10*fk)*b0.b*b0.b*2.5*pow(dk,9.)*mask*(2.6+9.*fk)*sm(.0,.02,ex+.01);}
 /* sparks carried away from it */
 if(dk>.7){for(int l=0;l<2;l++){float lk=float(l);vec2 pg=vec2((an+3.1416)*(14.+lk*10.)/6.28318,x*(3.2+lk*1.5)-T*(.34+.16*lk));vec2 pi_=floor(pg);pi_.x=mod(pi_.x,14.+lk*10.);float ph=h2(pi_+lk*37.+5.);if(ph>.70){vec2 po=fract(pg)-.5-(vec2(h2(pi_+11.),h2(pi_+23.))-.5)*.6;po*=vec2(6.28318*r/(14.+lk*10.),rs/(3.2+lk*1.5));col+=vec3(1.,.66,.36)*exp(-dot(po,po)*9.e4)*mask*pow(dk,8.)*exp(-ex*.55)*sm(1.02,1.25,x)*(1.1+.9*sin(T*2.4+ph*60.));}}}
 /* the sun itself */
@@ -166,9 +164,10 @@ vec2 bp=sc+dg*rs*.995;vec2 b=q-bp;float bl=out_;float br=length(b);
 col+=vec3(1.,.90,.74)*bl*.0011/(br*br+.0011);
 col=lay(col,j,li,vec3(1.,.95,.88)*pow(L,6.)*(rim*.35+out_*.8*exp(-ds*4.))+fire(u,p*22.+T*1.15,.30+.45*out_+hand(q))+j.rgb*hand(q)*.12);
 /* the diamond ring */
-float ry=0.;float ba=atan(b.y,b.x)+.10*sin(T*.21);bl*=1.+.10*sin(T*1.3)*sin(T*.47)+.45*K;ry=pow(abs(sin(ba*3.+.6)),26.)+.55*pow(abs(sin(ba*4.+1.9)),44.)+.35*pow(abs(cos(ba*7.)),60.);
+float ry=0.;float ba=atan(b.y,b.x)+.10*sin(T*.21);bl*=1.+.10*sin(T*1.3)*sin(T*.47)+.14*K;ry=pow(abs(sin(ba*3.+.6)),26.)+.55*pow(abs(sin(ba*4.+1.9)),44.)+.35*pow(abs(cos(ba*7.)),60.);
 col=scr(col,vec3(1.,.93,.82)*bl*(exp(-br*br*900.*(1.7-bl))*3.4+.0022/(br*br+.0022)*.95+ry*exp(-br*3.4)*.62*sm(0.,.05,br)));
-if(K>0.){float t=1.-K,e2=pow(K,1.5);vec2 x=q0-H.xy;float R1=1.2*(1.-exp(-t*2.4));vec3 w=exp(-pow((length(q-c)-R1+vec3(-1.,0.,1.)*(.002+.008*t))/(.005+.016*t),vec3(2.)));col=scr(col,w*vec3(1.,.86,.80)*e2*.6*sm(0.,.06,t));col=scr(col,burst(x,t,15.,.9,-.05,vec3(1.,.70,.38),vec3(1.,.93,.84))*1.9);col+=fire(u,t*40.,2.*e2);}
+/* a touch: a breath of the corona leaves the rim, torn as smoke is, and thins out into the dark */
+if(K>0.){float t=1.-K,e2=pow(K,1.3)*sm(0.,.08,t),R1=1.+3.6*(1.-exp(-t*1.7)),wd=.16+1.1*t,z=(x-R1)/wd;float tn=pow(clamp(b0.r*1.9,0.,1.6),1.6)*(.45+.9*s2),sh_=exp(-z*z)*(z<0.?1.:exp(-z*2.));col+=mix(vec3(1.,.72,.46),vec3(1.,.34,.16),sm(0.,.5,t))*sh_*tn*e2*mask*1.15*(1.-.6*j.a);col+=fire(u,t*28.,1.6*e2);}
 fin(col,f);}
 #endif
 `;
@@ -177,9 +176,11 @@ export const SILLAGE = `
 const vec2 A=vec2(.503,.662);
 float cur(float x,float k){return (.012*sin(x*2.6-T*.46+k*2.2)+.006*sin(x*5.8-T*.83+k*5.))*sm(.12,.9,abs(x))+.058*sin(x*4.6-.55)*exp(-x*x*1.1)+k*(.030+.26*pow(abs(x),1.55))*(1.+.12*sin(x*3.+k*4.))+.05*x*sm(.2,1.6,abs(x));}
 void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y;float up=sm(.44,.62,p),S=mix(1.42,.735*min(1.,R.x/R.y/.75),M),W=R.x/R.y;vec2 c=vec2(mix(-.16*min(W,2.15),0.,M),mix(-.005,mix(.035,.165,up),M));vec2 F=c+vec2(.093,.022)*S;vec2 q0=q;q=cam(q,F);vec2 d=q-c;d/=mix(vec2(1.),vec2(.40,.74),M);
-float hd=mix(-1.25,2.6,sm(.02,.92,p)*.5+.5*p),af=sm(.45,1.,p);
+float hd=mix(-1.25,2.6,sm(.02,.92,p)*.5+.5*p),af=sm(.45,1.,p),pl=0.;
+/* a touch plucks them: a wave runs along the threads both ways, with light on its crest */
+if(K>0.){float t=1.-K,x=abs(q0.x-H.x)/mix(1.,.55,M),y=q0.y-H.y,go=t*2.6,en=exp(-pow((x-go)/(.16+.34*t),2.)),near=exp(-y*y*mix(7.,16.,M));d.y-=(sin((x-go)*17.)*.085*en*sm(0.,.06,t)+.075*exp(-x*x*22.)*sin(t*30.)*exp(-t*6.))*pow(K,1.1)*near;pl=(en*1.5+.8*exp(-x*x*9.)*exp(-t*5.))*pow(K,.8)*near;}
 vec3 col=mix(vec3(.0025,.0065,.0055),vec3(.0030,.0120,.0100),M)+mix(vec3(.010,.042,.034),vec3(.018,.082,.064),M)*exp(-dot(d*vec2(.75,1.25),d*vec2(.75,1.25))*2.2)*(.35+.65*sm(0.,.6,p));
-float fd=sm(hd+.02,hd-.10,d.x),tl=exp(-max(hd-d.x,0.)*1.15);float br=fd*(tl*1.+.20*af),rn=af*(exp(-pow(mod(d.x-T*.30,2.9)-1.45,2.)*9.)+.6*exp(-pow(mod(d.x-T*.47+1.1,3.7)-1.85,2.)*26.));br+=rn*.85+K*af*3.4*exp(-pow(d.x+1.3-(1.-K)*3.4,2.)*7.);vec3 g=vec3(1.,.80,.50),w=vec3(1.,.95,.86);
+float fd=sm(hd+.02,hd-.10,d.x),tl=exp(-max(hd-d.x,0.)*1.15);float br=fd*(tl*1.+.20*af),rn=af*(exp(-pow(mod(d.x-T*.30,2.9)-1.45,2.)*9.)+.6*exp(-pow(mod(d.x-T*.47+1.1,3.7)-1.85,2.)*26.));br+=rn*.85+pl*2.2;vec3 g=vec3(1.,.80,.50),w=vec3(1.,.95,.86);
 float px=1.2/R.y/mix(1.,.74,M),acc=0.,soft=0.;
 #ifdef LOW
 for(int i=0;i<34;i++){float a=float(i),k=(a-16.5)/16.5;float y=cur(d.x,k);float dy=(cur(d.x+.004,k)-y)/.004;float ds=abs(d.y-y)/sqrt(1.+dy*dy);float th=px*(.55+.5*h1(a));float it=.25+.75*h1(a+7.);it*=.62+.38*sin(d.x*(2.+3.*h1(a+3.))+a*2.);soft+=it*.0011/(ds*ds*9.+.0016);}O=vec4(vec3(sqrt(soft/26.)),1);O1=vec4(sqrt(bokeh(vec3(0),q0,vec3(.16,.13,.055))),1);}
@@ -197,9 +198,7 @@ vec2 hq=hang(q,c,.05),u=uvj(hq,c,A,S);vec4 j=jw(u,dof(q,F));float L=dot(j.rgb,ve
 {vec2 m=vec2(u.x,2.*(A.y+.17)-u.y);if(m.y<u.y){float mf=exp(-(u.y-A.y-.17)*3.4)*sm(0.,.05,u.y-A.y-.17);vec2 wv=vec2(.004*sin(u.y*70.+T*.9),0.);vec4 rm=jw(m+wv,2.6);col+=pow(rm.rgb,vec3(2.2))*rm.a*mf*af*M*.20*mix(1.,.28,up);}}
 col=lay(col*1.25,j,vec3(1.04,1.,.95)*(.62*near_()+.030+.70*lit+.55*near+.10*af+.34*rn*exp(-abs(d.y)*2.)),vec3(1.,.95,.86)*pow(L,6.)*near*.6+fire(u,p*22.+T*1.15,.06+.55*near_()+.5*lit+.4*near+hand(q))+j.rgb*hand(q)*.12);
 vec2 m=vec2(.097,.0)*S;float gl=sm(.62,.80,p);col=scr(col,w*.85*(star(hq-c-m,.11)*gl*(.8+.2*sin(p*38.+T*1.1))+star(hq-c-vec2(-.085,-.052)*S,.05)*sm(.5,.6,p)*(1.-sm(.72,.86,p))));
-/* a touch: a comet leaves the finger, curls around the piece and is gone; its dust stays a moment longer */
-if(K>0.){float t=1.-K,e2=pow(K,1.4);vec2 x=q0-H.xy;vec3 a=vec3(0);for(int i=0;i<3;i++){float k=float(i),hd2=t*5.4-k*.22,rr=length(x)/S,an=atan(x.y,x.x)+k*2.0944,ph=an-6.28318*floor((an-hd2*1.6+6.28318)/6.28318)-hd2*1.6+6.28318;float R2=.09+.50*(1.-exp(-t*2.4))-.055*(6.28318-ph)*(.3+t);a+=mix(g,vec3(.55,1.,.80),k*.32)*exp(-pow((rr-R2)/(.0045+.004*k),2.))*exp(-(6.28318-ph)*1.15)*sm(0.,.10,6.28318-ph)*1.6+g*exp(-pow((rr-R2)/.035,2.))*exp(-(6.28318-ph)*1.4)*sm(0.,.16,6.28318-ph)*.16;}
- col=scr(col,a*e2*1.3*sm(0.,.04,t));col=scr(col,burst(x,t,15.,.85,.06,vec3(1.,.80,.45),vec3(.62,1.,.80))*1.8);col+=fire(u,t*40.,2.2*e2)+j.rgb*j.a*e2*.25;}
+if(K>0.){float t=1.-K,e2=pow(K,1.4);col+=fire(u,t*28.,1.8*e2)+j.rgb*j.a*(pl*.22+e2*.10);}
 fin(col,f);}
 #endif
 `;
@@ -217,7 +216,9 @@ vec3 band(float sd,vec2 dir,float w,float lt,float tw){float t=clamp(sd/w,-1.,1.
 void main(){vec2 f=gl_FragCoord.xy-V,q=(f-.5*R)/R.y,q0=q;float W=R.x/R.y,up=sm(.60,.80,p),S=mix(.98,.625*min(1.,W/.75),M);vec2 c=vec2(mix(-.16*min(W,2.15),-.018,M),mix(-.01,mix(.05,.185,up),M));
 float fl=sm(.0,.66,p),arr=sm(.44,.70,p);vec2 vp=mix(vec2(0.,mix(0.,.08,M)),c,sm(.10,.62,p));vec3 col=vec3(0);float px=1.5/R.y;
 #ifdef LOW
-{vec2 d=(q-c)/S;vec3 sp=vec3(0);for(int i=0;i<14;i++){float n=float(i),an=h1(n+3.)*6.28+T*(.05+.05*h1(n+9.))*(h1(n)>.5?1.:-1.),rr=.30+.75*h1(n+21.);vec2 x=d-vec2(cos(an)*mix(1.,.62,M),sin(an)*mix(.62,1.05,M)-.12*M)*rr;float t2=an+.9*sin(T*.11+n);x=mat2(cos(t2),-sin(t2),sin(t2),cos(t2))*x;vec2 z=vec2(.050+.075*h1(n+5.),.009+.014*h1(n+6.));float w=exp(-pow(abs(x.x/z.x),4.));vec3 o=vec3((x.y+z.y*.75)/z.y,x.y/z.y,(x.y-z.y*.75)/z.y);sp+=exp(-o*o*1.6)*w*(.35+.65*pow(.5+.5*sin(T*.5+n*2.4),2.));}O=vec4(sqrt(min(sp,4.)*.25),1);O1=vec4(0);}}
+{vec2 d=(q-c)/S;vec3 sp=vec3(0);for(int i=0;i<14;i++){float n=float(i),an=h1(n+3.)*6.28+T*(.05+.05*h1(n+9.))*(h1(n)>.5?1.:-1.),rr=.30+.75*h1(n+21.);vec2 x=d-vec2(cos(an)*mix(1.,.62,M),sin(an)*mix(.62,1.05,M)-.12*M)*rr;float t2=an+.9*sin(T*.11+n);x=mat2(cos(t2),-sin(t2),sin(t2),cos(t2))*x;vec2 z=vec2(.050+.075*h1(n+5.),.009+.014*h1(n+6.));float w=exp(-pow(abs(x.x/z.x),4.));vec3 o=vec3((x.y+z.y*.75)/z.y,x.y/z.y,(x.y-z.y*.75)/z.y);sp+=exp(-o*o*1.6)*w*(.35+.65*pow(.5+.5*sin(T*.5+n*2.4),2.));}O=vec4(sqrt(min(sp,4.)*.25),1);O1=vec4(0);
+ /* a touch: the stones break the light, and its pieces fly over the wall from under the finger */
+ if(K>0.){float t=1.-K;vec3 b=vec3(0);for(int i=0;i<26;i++){float n=float(i),an=n*2.39996+h1(n+51.)*.9,go=1.-exp(-t*(2.2+1.6*h1(n+63.))),rr=.10+(.35+.95*h1(n+57.))*go;vec2 x=q0-H.xy-vec2(cos(an),sin(an))*rr;float t2=an+.5*(h1(n+71.)-.5);x=mat2(cos(t2),-sin(t2),sin(t2),cos(t2))*x;vec2 z=vec2(.040+.120*h1(n+75.)*go,.007+.013*h1(n+76.))*(.6+.6*go);vec3 o=vec3(x.y+z.y*.8,x.y,x.y-z.y*.8)/z.y;b+=exp(-o*o*1.5)*exp(-pow(abs(x.x/z.x),3.))*(.35+.65*h1(n+81.));}O1=vec4(sqrt(min(b,4.)*.25*pow(K,1.2)*sm(0.,.05,t)),1);}}}
 #else
 /* the hall */
 float hall=1.-sm(.55,.74,p);vec2 h=q-vp;float r0=length(h),th=atan(h.y,h.x)+.30*(1.-fl)*sin(p*5.);float tv=fl*fl*(3.-2.*fl)*15.+p*4.+T*.06;
@@ -257,11 +258,10 @@ float sw=exp(-pow((u.x-mix(-.2,1.25,sm(.62,1.,p)))*4.5,2.))+.62*sm(.9,1.,p)*exp(
 {vec2 m=vec2(u.x,2.*(A.y+.30)-u.y);if(m.y<u.y){float mf=exp(-(u.y-A.y-.30)*3.4)*sm(0.,.05,u.y-A.y-.30);vec2 wv=vec2(.004*sin(u.y*70.+T*.9),0.);vec4 rm=jw(m+wv,2.6);col+=pow(rm.rgb,vec3(2.2))*rm.a*mf*sm(.62,.80,p)*M*.20*mix(1.,.28,up);}}
 col=lay(col*1.2,j,vec3(1.04,1.,.97)*(mix(.30,.74,near)+.30*sw),vec3(1.,.95,.90)*pow(L,6.)*(sw*.6+.06)+fire(u,p*22.+T*1.15,.40*near+.5*sw+hand(q))+j.rgb*hand(q)*.12);
 col=scr(col,vec3(1.,.95,.90)*.85*(star(hq-c-vec2(-.10,.045)*S,.13)*sm(.30,.42,p)*(1.-sm(.54,.68,p))+star(hq-c-vec2(-.33,-.045)*S,.09)*sm(.70,.76,p)*(1.-sm(.80,.88,p))+star(hq-c-vec2(.27,.135)*S,.09)*sm(.80,.86,p)*(1.-sm(.90,.97,p))+star(hq-c-vec2(.095,.055)*S,.13)*sm(.92,1.,p)));
-/* a touch: the three outlines run out from the finger as split light, and the stones answer with all their colours */
-if(K>0.){float t=1.-K,e2=pow(K,1.5),R1=1.15*(1.-exp(-t*2.6)),wd=.0035+.012*t;vec2 x=q0-H.xy;float s1=circ(x,R1*.62),s2=oct(x,vec2(1.,.74)*R1*.80,.34*R1*.80),s3=pear(x,R1*.74);vec3 dz=vec3(-1.,0.,1.)*(.0022+.0085*t);
- vec3 w1=exp(-pow((s1+dz)/wd,vec3(2.))),w2=exp(-pow((s2+dz)/wd,vec3(2.))),w3=exp(-pow((s3+dz)/wd,vec3(2.)));col=scr(col,(w1*.62+w2*.5+w3*.4)*vec3(1.,.84,.80)*e2*sm(0.,.05,t));
- col=scr(col,burst(x,t,15.,.95,.10,vec3(1.,.62,.48),vec3(.72,.86,1.))*2.);col=scr(col,vec3(1.,.72,.60)*exp(-dot(x,x)*26.)*pow(K,6.)*.8);
- col+=fire(u,t*46.,2.6*e2)+j.rgb*j.a*e2*.22;}
+/* a touch: the broken light, and one slow wave of the three outlines behind it */
+if(K>0.){float t=1.-K,e2=pow(K,1.5),R1=1.15*(1.-exp(-t*2.2)),wd=.010+.050*t;vec2 x=q0-H.xy;vec3 b=texture(B1,f/R).rgb;b*=b*4.;float s1=circ(x,R1*.62),s2=oct(x,vec2(1.,.74)*R1*.80,.34*R1*.80);
+ col+=(b*vec3(1.,.80,.90)*.75+vec3(1.,.52,.44)*(exp(-pow(s1/wd,2.))+exp(-pow(s2/wd,2.)))*.10*e2*sm(0.,.08,t))*(1.-.55*j.a);
+ col+=fire(u,t*30.,2.2*e2)+j.rgb*j.a*e2*.16;}
 fin(col,f);}
 #endif
 `;
@@ -281,6 +281,8 @@ vec2 u=uvj(q,c,A,S);float op=sm(.03,.70,p);
 float nz=.16*(n2(q*5.+3.)-.5)+.10*(n2(q*17.)-.5);
 #else
 vec4 b0=texture(B0,f/R),b1=texture(B1,f/R);float nz=(b1.a-.5)/3.,lo=b1.r/14.;
+/* a touch presses the sand: a hollow under the finger that fills again, and a low wave that runs from it. qg: where the grains were carried */
+vec2 qg=q,kh=vec2(0);if(K>0.){float t=1.-K;vec2 x=q0-H.xy;float r_=max(length(x),1e-3);x/=r_;r_*=1.+.14*(n2(q0*13.)-.5);float R1=.06+.95*(1.-exp(-t*2.1)),w=.030+.050*t,e_=pow(K,1.25)*sm(0.,.035,t),g1=(r_-R1)/w,wv=exp(-g1*g1),g2=r_/.085,cr=exp(-g2*g2);kh=x*(-2.*g1/w*wv*.0125*e_*exp(-R1*.9)+2.*g2/.085*cr*.030*e_-2.*((r_-.13)/.045)/.045*exp(-pow((r_-.13)/.045,2.))*.0085*e_);qg=q-x*(wv*.020+cr*.030)*e_;}
 #endif
 float fz=(q.x-c.x)*.62+(q.y-c.y)*.22+nz;float cv=mix(.108,-.020,sm(-.34,.34,op*1.62-.52-fz));
 vec3 sun=normalize(vec3(-.78,.40,mix(.20,.40,op)));
@@ -293,7 +295,7 @@ vec2 v=vec2(q.x*.95+q.y*.30,q.y*.95-q.x*.30);float tt=T*1.15+p*30.,na=n2(vec2(v.
 float sl=pow(n2(vec2(v.x*3.2-tt*2.1,v.y*15.+n2(v*4.+tt*.2)*2.4)),2.6)*n2(vec2(v.x*13.-tt*8.,v.y*150.));
 O=vec4(dh*.5+.5,sh,1);O1=vec4(low(q)*14.,pow(na,1.8)*(.45+1.1*nb*nb),sl,nz*3.+.5);}
 #else
-float A3=jw(u,3.4).a,al=jw(u,1.).a;float jh=.088*sm(.0,.80,A3);vec2 dh=(b0.xy-.5)*2.;float sh=b0.z;vec3 tl;vec4 gr=grain(q,tl);
+float A3=jw(u,3.4).a,al=jw(u,1.).a;float jh=.088*sm(.0,.80,A3);vec2 dh=(b0.xy-.5)*2.+kh;float sh=b0.z;vec3 tl;vec4 gr=grain(qg,tl);
 vec3 n=normalize(vec3(-dh*1.55+tl.xy*.62,1.));vec3 n0=normalize(vec3(-dh*1.55,1.));
 /* the shade the piece throws, soft with distance */
 vec2 so=vec2(-.030,-.017)*sm(.05,-.02,cv);float js=max(jw(u+so*.45,2.2).a*.95,max(jw(u+so,3.0).a*.85,jw(u+so*1.7,3.8).a*.55));js*=sm(.075,-.005,cv);
@@ -304,20 +306,34 @@ vec3 hv=normalize(sun+vec3(.12*sin(T*.4+gr.w*40.),0.,1.));col+=vec3(1.,.86,.62)*
 col+=gr.rgb*vec3(.5,.26,.11)*pow(1.-n0.z,1.5)*.25;
 float vg=dot((q0-vec2(mix(-.16*min(W,2.15),0.,M),.05))*vec2(.62,.9),(q0-vec2(mix(-.16*min(W,2.15),0.,M),.05))*vec2(.62,.9));col*=mix(1.,.10,sm(.08,1.05,vg))*.80;
 /* the wind: veils of sand low over the ground, and single grains in flight */
-float wi=1.0*K+sm(.02,.12,p)*(1.-sm(.60,.86,p)*(.52+.22*sin(T*.43)+.12*sin(T*1.07+1.)));if(wi>0.){vec2 v=vec2(q.x*.95+q.y*.30,q.y*.95-q.x*.30);float tt=T*1.15+p*30.,ve=b1.g*1.35;col+=gr.rgb*vec3(1.5,1.12,.78)*b1.b*wi*1.05*(.35+.65*op);col=mix(col,vec3(.62,.42,.26)*(.30+.55*op)*mix(1.,.3,sm(.2,1.1,vg)),clamp(ve*wi*.85,0.,.85));
+float wi=.35*K*K+sm(.02,.12,p)*(1.-sm(.60,.86,p)*(.52+.22*sin(T*.43)+.12*sin(T*1.07+1.)));if(wi>0.){vec2 v=vec2(q.x*.95+q.y*.30,q.y*.95-q.x*.30);float tt=T*1.15+p*30.,ve=b1.g*1.35;col+=gr.rgb*vec3(1.5,1.12,.78)*b1.b*wi*1.05*(.35+.65*op);col=mix(col,vec3(.62,.42,.26)*(.30+.55*op)*mix(1.,.3,sm(.2,1.1,vg)),clamp(ve*wi*.85,0.,.85));
  for(int l=0;l<3;l++){float k=float(l);vec2 g=vec2(v.x*(26.+k*14.)-tt*(9.+k*4.),v.y*(88.+k*46.));vec2 id=floor(g),b2=fract(g)-.5;float h=h2(id+k*19.);if(h>.90){b2-=vec2(h2(id+3.)-.5,h2(id+8.)-.5)*.5;float d=exp(-b2.x*b2.x*26.-b2.y*b2.y*60.);col+=vec3(1.,.70,.40)*d*wi*(h-.90)*4.2*(.5+.5*op);}}}
 /* the piece: seen where it stands higher than the sand; grains creep over its edge and some stay on it */
 float jit=(gr.w-.5)*.026*(1.-tl.z*.6)*sm(-.02,.03,cv+.012);float vis=al*sm(-.0025,.0025,jh-(cv+.012+.35*(lo-.030))+jit);float stay=step(.5,gr.w)*step(gr.w,.6)*sm(.62,.40,tl.z)*(1.-sm(.20,.40,p));vis*=1.-stay*sm(.2,.8,.5+nz*2.4+.25*(1.-op));
 vec4 j=jw(u,dof(q,F));j.a=vis;float L=dot(j.rgb,vec3(.33));float ln=sm(-.35,.35,(q.y-c.y)-(q.x-c.x)*.35+mix(-.55,.95,sm(.10,.66,p)));float ed=ln*(1.-ln)*4.;float ao=sm(.0,.055,jh-cv);
 col=lay(col*1.10,j,mix(vec3(.60,.48,.36),vec3(.94,.86,.76),ln)*mix(.55,1.,ao)+ed*vec3(.40,.26,.13),vec3(1.,.88,.66)*pow(L,6.)*(ed*.6+.14*ln)+fire(u,p*22.+T*1.15,.20+.42*ln+.3*ed+hand(q))*ao+j.rgb*hand(q)*.12);
 col=scr(col,vec3(1.,.93,.80)*.85*(star(q-c-vec2(-.10,.17)*S,.09)*sm(.60,.68,p)*(1.-sm(.74,.86,p))+star(q-c-vec2(.062,.062)*S,.12)*sm(.80,.95,p)*(.8+.2*sin(T*1.3))));
-/* a touch: the sand jumps from the finger and falls back, gold in the sun, and a sheen runs over the knot */
-if(K>0.){float t=1.-K,e2=pow(K,1.4);vec2 x=q0-H.xy;float r=length(x*vec2(1.,1.25)),R1=1.05*(1.-exp(-t*2.8));float wv=exp(-pow((r-R1)/(.030+.05*t),2.));col=scr(col,gr.rgb*vec3(2.6,1.75,1.0)*wv*e2*(1.-j.a)*(.5+1.2*step(.55,gr.w)));
- col=scr(col,burst(x,t,17.,.72,.62,vec3(1.,.74,.40),vec3(1.,.90,.68))*2.1);col=scr(col,burst(x*1.7+.01,t,13.,.80,.80,vec3(.95,.62,.32),vec3(1.,.82,.52))*1.5);
- col+=j.rgb*vec3(1.,.86,.60)*j.a*exp(-pow((u.x+u.y*.35-(-.1+t*2.2))*5.,2.))*.30*sm(0.,.1,K)*sm(0.,.1,t)+fire(u,t*40.,1.2*e2);}
+if(K>0.)col+=fire(u,(1.-K)*28.,1.2*pow(K,1.4));
 fin(col,f);}
 #endif
 `;
+/* the sand a finger throws up: each grain a small stone of its own, that rises toward the eye, falls back and leaves a shade where it lands */
+export const SANDV = `#version 300 es
+precision highp float;uniform vec2 R;uniform float p,T,M,K;uniform vec3 H;out vec4 q_;out vec3 c_;out float a_;
+#define sm(a,b,x) smoothstep(a,b,x)
+float h1(float n){return fract(sin(n*127.1)*43758.5453);}
+void main(){float N=1100.,k=float(gl_InstanceID),shade=k<N?1.:0.;k=mod(k,N);float W=R.x/R.y,t=(1.-K)*1.7,big=pow(h1(k+1.3),7.),an=h1(k+2.1)*6.28318,up=.35+.65*h1(k+3.7),life=(.38+.62*h1(k+4.9))*(1.-.25*big),x=t/life;
+if(x>=1.||x<=0.){gl_Position=vec4(2,2,0,1);return;}
+float far=(.05+.62*pow(h1(k+6.1),1.6))*mix(1.,.72,M),z=up*life*4.*x*(1.-x)*.30;vec2 dir=vec2(cos(an),sin(an))*(1.+.25*sin(an*5.+3.)),g=H.xy+dir*(.012+far*(1.-pow(1.-x,1.7)));
+float s=(.0011+.0016*h1(k+8.3)+.0042*big)*mix(1.,.95,M)*(1.+z*3.2);vec2 v=dir*far;float ln=1.+min(1.6,length(v)*1.4)*(1.-x);
+vec2 o=shade>.5?g+vec2(.78,-.40)*z*.55:g+vec2(0.,z*.55);float px=1./R.y;s=max(s,px*.75);
+vec2 e=vec2((gl_VertexID&1)*2-1,(gl_VertexID>>1)*2-1)*(shade>.5?1.6+z*9.:1.25),d=normalize(v+1e-5);if(shade>.5)ln=1.;vec2 w=d*e.x*ln+vec2(-d.y,d.x)*e.y;
+q_=vec4(e,shade,h1(k+9.9)*6.28);float h=h1(k+11.7);c_=mix(vec3(.40,.245,.140),vec3(.70,.49,.31),fract(h*7.));if(h>.90)c_=vec3(.86,.76,.62);if(h<.07)c_=vec3(.22,.135,.09);c_*=1.+.35*sm(0.,.25,z);
+a_=(shade>.5?.34/(1.+z*20.):1.)*sm(0.,.03,x)*sm(1.,.94,x);o+=w*s;gl_Position=vec4(o.x*2./W,o.y*2.,0,1);}`;
+export const SANDF = `#version 300 es
+precision highp float;in vec4 q_;in vec3 c_;in float a_;out vec4 O;
+void main(){vec2 n=q_.xy;float l=length(n);if(q_.z>.5){float a=exp(-l*l*1.5)*a_;O=vec4(vec3(.035,.018,.008)*a,1.-a);return;}
+float an=atan(n.y,n.x)+q_.w;l*=1.+.10*sin(an*3.)+.06*sin(an*5.+1.);float w=fwidth(l),a=smoothstep(1.+w,1.-w,l)*a_;if(a<.01)discard;vec3 m=normalize(vec3(n+.25*vec2(sin(q_.w),cos(q_.w)),.75));float d=max(dot(m,normalize(vec3(-.78,.40,.55))),0.);vec3 c=c_*(vec3(.20,.15,.12)+vec3(1.65,1.36,1.02)*d)+vec3(1.,.88,.66)*pow(max(dot(m,normalize(vec3(-.45,.25,1.))),0.),40.)*.35;c=pow(c*1.05,vec3(1./1.9));O=vec4(c*a,1.-a);}`;
 /* the sand itself, made once: 80 by 80 stones on a tile that repeats without a seam */
 export const GRAIN = `#version 300 es
 precision highp float;out vec4 O;uniform float N;
