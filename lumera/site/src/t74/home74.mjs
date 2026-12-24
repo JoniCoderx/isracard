@@ -68,7 +68,7 @@ ${H} .hd74{display:flex;align-items:center;justify-content:space-between;gap:20p
 .fi74{display:flex;gap:10px;padding:0 var(--g);height:clamp(480px,76svh,860px)}
 .fi74 a{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:18px;isolation:isolate;transition:flex-grow .75s var(--e)}
 .fi74 a.op{flex-grow:2.7}
-.fi74 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 1.2s var(--e)}
+.fi74 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 1.2s var(--e),object-position .75s var(--e)}
 .fi74 a:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,5,8,.78) 0%,rgba(6,5,8,.4) 26%,rgba(6,5,8,0) 52%)}
 .tx74{position:absolute;z-index:1;inset:auto 0 0;padding:0 18px 26px;display:grid;justify-items:center;text-align:center;color:#fff}
 .tx74 svg{width:52px;height:52px;stroke-width:1.75;margin-bottom:12px}.tx74 svg.kn{width:36px;height:41px;margin-block:5px 18px}.tx74 .gem{fill:#0b0a0f}
@@ -100,7 +100,7 @@ ${H} .hd74{display:flex;align-items:center;justify-content:space-between;gap:20p
 html.w74 body#top#top header.sh#header.scrolled,html.w74 body header.sh#header#header#header#header{background:#070707!important}
 ${H} :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(hover:hover) and (pointer:fine){.fi74 a:hover img,.wo74 a:hover img{transform:scale(1.035)}.fi74 u{transition:background-color .15s ease,color .15s ease}.fi74 a:hover u{background:#fff;color:#0b0a0d}.ph74:hover .o,.pn74 a:hover .o{opacity:1}.tb74 button:hover{opacity:1}.al74 a:hover{background:#333}.ro74:hover .rt74{animation-play-state:paused}}
-@media(min-width:901px){.fi74 a:not(.op) :is(em,u){position:absolute;opacity:0;visibility:hidden}.fi74 .op :is(em,u){transition:opacity .45s ease .25s}}
+@media(min-width:901px){.fi74 a:not(.op):is([data-k=tria],[data-k=sillage]) img{object-position:24% 0}.fi74 a:not(.op) :is(em,u){position:absolute;opacity:0;visibility:hidden}.fi74 .op :is(em,u){transition:opacity .45s ease .25s}}
 @media(max-width:900px){
 .fi74{height:auto;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);scrollbar-width:none;overscroll-behavior-x:contain}.fi74::-webkit-scrollbar{display:none}
 .fi74 a,.fi74 a.op{flex:0 0 min(78vw,400px);aspect-ratio:.79;scroll-snap-align:start;border-radius:16px}
