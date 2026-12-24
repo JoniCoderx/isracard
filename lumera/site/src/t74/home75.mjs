@@ -1,6 +1,6 @@
 /* the home page of test75, in the language of the collections page: a white page, round cards, the living worlds of the collections, and the
    pieces themselves in front. Order: the opening (the five worlds of js74, playing by themselves), what one can shop for, the wall of pieces
-   whose gold is changed with one touch, the five moving reels, and then the parts of the house's page that stay as they are, each as a round
+   whose gold is changed with one touch, the panther that comes for the ring as one scrolls, the five moving reels, and then the parts of the house's page that stay as they are, each as a round
    card on the white: the box, the studio, the gallery, the form, the foot. Its words come from the finished pages, in their own language */
 import { CSS_PAGES } from "./css74.mjs";
 import { JS_F74 } from "./js74.mjs";
@@ -10,8 +10,7 @@ const HASH = { w: "", y: "#yellow", r: "#rose" };
 /* a category, the piece that stands for it, and the view */
 const SHOP = { "/rings/": ["vow", "34"], "c=engagement": ["vow", "34"], "c=necklaces": ["lneck", "macro"], "c=earrings": ["tear", "front"], "c=bracelets": ["dbangle", "34"], "c=tennis": ["cadence", "side"] };
 /* the wall: piece, view, size on a computer (columns x rows), size on a phone, how near to bring it, where to look */
-const WALL = [["vow", "macro", "b", "b"], ["aura", "pair", "a", "a", 1.3], ["dneck", "worn", "t", "t", 0, 50], ["tear", "front", "a", "a", 1.25], ["tbangle", "34", "w", "w"], ["icon", "macro", "a", "a"], ["duet", "macro", "a", "a"],
-  ["eneck", "macro", "b", "b"], ["soul", "macro", "a", "a"], ["lear", "worn", "t", "t", 0, 40], ["lear", "front", "a", "a", 1.25], ["sillage", "macro", "w", "w"], ["dbangle", "34", "w", "w"]];
+const WALL = [["vow", "macro", "b", "b"], ["aura", "pair", "a", "a", 1.3], ["dneck", "worn", "t", "t", 0, 50], ["tear", "front", "a", "a", 1.25], ["tbangle", "34", "w", "w"], ["icon", "macro", "a", "a"], ["duet", "macro", "a", "a"]];
 const PIECE = { icon: ["macro"], soul: ["macro"], aura: ["pair", 1.3], moment: ["macro"], dneck: ["macro"], duet: ["macro"], dear: ["front", 1.2], dbangle: ["34"], tear: ["front", 1.35], tneck: ["macro"], tria: ["macro"], tbangle: ["34", 1.1], lear: ["front", 1.35], lneck: ["macro"], sillage: ["macro"], lbangle: ["34", 1.1], eneck: ["macro"], eclipse: ["macro"], ebrac: ["macro"], eear: ["front", 1.2] };
 const REEL = { icon: [["icon", 34], ["soul", 50], ["aura", 56], ["moment", 58]], duet: [["dneck", 40, "close"], ["duet", 32], ["dear", 52], ["dbangle", 50]], tria: [["tear", 32], ["tneck", 50, "close"], ["tria", 54], ["tbangle", 46]], sillage: [["lear", 40], ["lneck", 54], ["sillage", 58], ["lbangle", 40]], eclipse: [["eneck", 50], ["eclipse", 48], ["ebrac", 50], ["eear", 34]] };
 
@@ -32,12 +31,13 @@ export function home75(x, list, { COLS, src }) {
   const q = need(list.match(/<button class="q74"[^>]*data-a="([^"]*)" data-b="([^"]*)"/), "pause");
   /* the old film's parts stay, unseen and unloaded, because the page's scripts look for them */
   const inner = hero.slice(hero.indexOf(">") + 1, hero.lastIndexOf("</section>")).replace(/<h1[\s\S]*?<\/h1>/, "").replace(/\s(?:src|srcset|data-src[\w-]*|poster)="[^"]*"/g, "").replace(/<script[\s\S]*?<\/script>/g, "").replace('id="herovid"', 'id="herovid" data-src="p74/w/blank.mp4" data-src-m="p74/w/blank.mp4" data-src-m-lite="p74/w/blank.mp4" data-src-4k="p74/w/blank.mp4"').replace(" autoplay", "");
-  const top = hero.slice(0, hero.indexOf(">") + 1) + `<div class="rg up75"><div class="us74">${stages}<div class="ut74"><h1${h1[1]}>${h1[2]}</h1><p${lat}>${line[2].replace(/\s*<br/g, " <br")}</p></div><button id="mq75" type="button" aria-pressed="false" aria-label="${q[1]}" data-a="${q[1]}" data-b="${q[2]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M9 6.500v11M15 6.500v11"/><path class="p2" d="M9 6.200v11.600l9-5.800z"/></svg></button></div>${bar}</div><div hidden>${inner}</div></section>`;
+  const top = hero.slice(0, hero.indexOf(">") + 1) + `<div class="rg up75"><div class="us74">${stages}<div class="ut74"><h1${h1[1]}>${h1[2]}</h1><p${lat}>${line[2].replace(/\s*<br/g, " <br")}</p></div><button id="mq75" type="button" aria-pressed="false" aria-label="${q[1]}" data-a="${q[1]}" data-b="${q[2]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M9 6.500v11M15 6.500v11"/><path class="p2" d="M9 6.200v11.600l9-5.800z"/></svg></button><button type="button" class="go75 pv" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="go75 nx" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>${bar}</div><div hidden>${inner}</div></section>`;
 
   /* what one can shop for */
   const cats = [...col.matchAll(/<a class="c16it" href="([^"]*)"><span class="c73iw">(<svg[\s\S]*?<\/svg>)[\s\S]*?<span class="c16w"([^>]*)>([\s\S]*?)<\/span>/g)]; if (cats.length !== 5) throw new Error("home75: categories " + cats.length);
   const all = need(col.match(/<a class="c15all" href="([^"]*)"><span([^>]*)>([\s\S]*?)<\/span>/), "all");
-  const shop = `<ul class="sh75">${cats.map(c => { const k = need(Object.keys(SHOP).find(k => c[1].includes(k)), "category " + c[1]), [id, v] = SHOP[k]; return `<li><a href="${c[1]}"><i>${pic(src(id, "y", v), "(min-width:761px) 19vw, 44vw")}</i><span${c[3]}>${c[4]}</span></a></li>`; }).join("")}</ul>`;
+  const go = d => `<button type="button" class="go75 ${d}" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
+  const shop = `<div class="sl75"><ul class="sh75">${cats.map(c => { const k = need(Object.keys(SHOP).find(k => c[1].includes(k)), "category " + c[1]), [id, v] = SHOP[k]; return `<li><a href="${c[1]}"><i>${pic(src(id, "y", v), "(min-width:761px) 19vw, 44vw")}</i><span${c[3]}>${c[4]}</span></a></li>`; }).join("")}</ul>${go("nx")}</div>`;
 
   /* the wall */
   const tile = ([id, v, d, m, z, at]) => { const c = card(id), wn = v === "worn"; return `<li class="${d} m${m}${wn ? " wn" : ""}"><a href="${c.href}#yellow" data-h="${c.href}" data-u="${src(id, "@", v)}" data-w="${src(id, "w", v)}" data-y="${src(id, "y", v)}" data-r="${src(id, "r", v)}"><i style="${z ? `--z:${z};` : ""}${at ? `--at:${at}%` : ""}">${pic(src(id, "y", v), d === "b" || d === "w" ? "(min-width:761px) 48vw, 94vw" : "(min-width:761px) 24vw, 47vw", "", plain(c.name))}</i><span><b>${c.name}</b><small>${c.kind}</small></span></a></li>`; };
@@ -48,11 +48,8 @@ export function home75(x, list, { COLS, src }) {
   const one = (id, u, st, cl, again) => { const c = card(id); return `<a${cl} href="${c.href}#yellow"${again || cl ? ' tabindex="-1" aria-hidden="true"' : ""}>${pic(u, "(min-width:761px) 20vw, 66vw", st, again || cl ? "" : plain(c.name)).replace("-900.webp\" srcset", "-640.webp\" srcset")}<span><b>${c.name}</b><small>${c.kind}</small></span></a>`; };
   const shot = ([id, at, v], again) => { const [pv, z] = PIECE[id]; return one(id, src(id, "y", v || "worn"), `object-position:${at}% 50%`, "", again) + one(id, src(id, "y", pv), z ? `transform:scale(${z})` : "", ' class="pc"', again); };
   const reels = O.map(k => `<li><div class="rw75"><div class="rr74"><div>${REEL[k].map(s => shot(s)).join("")}</div><div aria-hidden="true">${REEL[k].map(s => shot(s, 1)).join("")}</div></div></div><a class="rn75" href="${link[k]}"><i>${sym(k)}</i><b dir="ltr">${NM[k]}</b></a></li>`).join("");
-  const mid = col.slice(0, col.indexOf(">") + 1).replace(/class="[^"]*"/, 'class="uc75"').replace(/aria-labelledby="[^"]*"/, `aria-label="${need(col.match(/<span class="c73d"[^>]*>([\s\S]*?)<\/span>/), "heading")[1]}"`) + `${shop}${wall}<ul class="re75">${reels}</ul></section>`;
-  x = x.replace(hero, () => top).replace(col, () => mid).replace(/<link rel="preload" as="image"[^>]*lumiere[^>]*>/g, "");
-  /* the old panther's stage goes with its films: every script that asks for it goes quiet without it */
-  x = x.replace(pan, "").replace(/(href="|home\+")[^"]*#pan54"/g, (m, a) => a.startsWith("href") ? `href="${card("vow").href}"` : m.replace("#pan54", "#collection"));
-
+  const mid = col.slice(0, col.indexOf(">") + 1).replace(/class="[^"]*"/, 'class="uc75"').replace(/aria-labelledby="[^"]*"/, `aria-label="${need(col.match(/<span class="c73d"[^>]*>([\s\S]*?)<\/span>/), "heading")[1]}"`) + `${shop}${wall}</section>${pan}<section id="worn75" class="uc75" aria-label="${T.pcs}"><div class="sl75" dir="ltr"><ul class="re75">${reels}</ul>${go("nx")}</div></section>`;
+  x = x.replace(pan, "").replace(hero, () => top).replace(col, () => mid).replace(/<link rel="preload" as="image"[^>]*lumiere[^>]*>/g, "");
   /* on a phone everything is one thumb away */
   const navl = need(bar.match(/<nav class="j74"([^>]*)>/), "bar label")[1], fab = need(x.match(/<a id="fab"([^>]*)>([^<]*)/), "fab"), bl = need(x.match(/<a href="#build"([^>]*)>([^<]*)<\/a>/), "design"), T_ = (m, s) => `<svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">${s}</svg><span${m[1].replace(/ (?:class|href|id)="[^"]*"/g, "")}>${m[2]}</span>`;
   const co = need(x.match(/<button type="button" class="n69t"[^>]*?(data-en="[^"]*" data-he="[^"]*")[^>]*>([^<]*)/), "collections");
@@ -62,7 +59,7 @@ export function home75(x, list, { COLS, src }) {
   return x.replace(/<\/head>/, () => `<style id="ucss75">${css}${CSS}</style></head>`).replace(/<\/body>/, () => `${dock}<script id="ujs75">${JS}</script><script id="js74">${JS_F74}</script></body>`);
 }
 
-const U = "html body section#hero#hero#hero", C = "html body section#collection.uc75";
+const U = "html body section#hero#hero#hero", C = "html body section:is(#collection,#worn75).uc75";
 const CSS = `
 html:root:root:root,html:root:root:root body,html:root:root:root body main.sm{background:#fff!important}html{--hh:76px;--sd:14px;--rr:clamp(34px,3.1vw,56px)}
 html body header.sh#header#header#header#header{background:#050505!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -96,6 +93,12 @@ ${C} .hd75 h2{font:300 clamp(44px,5.4vw,104px)/1 Jost,Assistant,sans-serif;lette
 @media(hover:hover) and (pointer:fine){.wa75 a:hover>i{transform:scale(1.04)}.sh75 a:hover img{transform:scale(1.06)}}
 .wa75 a:focus-visible,.sh75 a:focus-visible i,.re75 a:focus-visible{outline:2px solid #111;outline-offset:3px}
 .al75{text-align:center;padding-top:clamp(30px,3vw,52px)!important}.al75 a{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:0 54px;border-radius:999px;background:#0b0b0b;color:#fff!important;font-size:18px;transition:background-color .2s ease,transform .15s ease-out}.al75 a:active{transform:scale(.97)}@media(hover:hover){.al75 a:hover{background:#3a332c}}
+/* what can be slid says so: a round arrow on the side where there is more, and one small nudge when it is first seen */
+.go75{all:unset;box-sizing:border-box;position:absolute;z-index:6;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#111;box-shadow:0 6px 22px rgba(20,12,6,.2);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s ease,transform .15s ease-out}.go75:active{transform:scale(.94)}.go75 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+.us74 .go75{top:calc(50% - 26px);background:rgba(10,6,4,.34);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}.us74 .nx{right:22px}.us74 .pv{left:22px}@media(hover:hover){.us74 .go75:hover{background:rgba(10,6,4,.62)}}
+.sl75{position:relative}.sl75 .go75{display:none}
+#collection.uc75.uc75.uc75{padding-bottom:clamp(50px,5vw,90px)!important}#worn75.uc75.uc75.uc75{padding-top:0!important}
+html body section#pan54#pan54#pan54{margin:0 var(--sd)!important;border-radius:var(--rr);overflow:clip!important;background-color:#000}
 /* ---- the reels ---- */
 .re75{direction:ltr;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sd);padding-top:clamp(70px,8vw,150px)!important}.re75 li{min-width:0}.rw75{position:relative;height:clamp(460px,72svh,860px);overflow:hidden;overflow:clip;border-radius:var(--rr);background:#f5f5f5;contain:paint}
 .rr74{will-change:transform}.rr74>div{display:grid}.rr74 a{position:relative;display:block;height:calc(max(20vw,250px)*1.28);overflow:hidden;background:#ece8e3;color:#fff!important}.rr74 a.pc{height:calc(max(20vw,250px)*.98);background:#f5f5f5;color:#111!important}.rr74 img{width:100%;height:100%;object-fit:cover}
@@ -115,6 +118,7 @@ html body .ut74 h1{font-size:20vw;max-width:86vw;text-wrap:balance}html body .ut
 .hd75{display:grid;grid-template-columns:100%;justify-content:stretch;gap:20px;padding:64px 0 18px;text-align:center}.au75{width:100%}.au75 button{flex-direction:column;gap:7px;min-height:72px;padding:0 4px;font-size:15px}.au75 button i{width:24px;height:24px}.au75{border-radius:28px}.au75 button,.au75 em{border-radius:23px}
 .wa75{grid-template-columns:repeat(2,minmax(0,1fr));--nm:54px;grid-auto-rows:calc((100vw - var(--sd)*3)/2 + 34px)}.wa75 span{padding:0 18px 10px}.wa75 .wn span{padding-bottom:16px}.wa75 li:not(.b,.w) small{display:none}.wa75 :is(.b,.w){--nm:72px}.wa75 b{font-size:17px}.wa75 small{font-size:15px}
 .al75 a{width:100%;box-sizing:border-box}
+.go75{width:46px;height:46px}.us74 .go75{top:auto;bottom:31px}.us74 .nx{right:12px}.us74 .pv{left:12px}.sl75 .go75{display:grid;right:2px}html[dir=rtl] .sl75:not([dir]) .go75{right:auto;left:2px}html[dir=rtl] .sl75:not([dir]) .go75 svg{transform:scaleX(-1)}#collection .go75{top:calc(21.5vw - 12px)}#worn75 .go75{top:calc(64px + min(64vw,39svh) - 23px)}.sl75.end .go75{opacity:0;pointer-events:none}
 .re75{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--sd)*-1)!important;padding-inline:var(--sd)!important;scroll-padding:0 var(--sd);overscroll-behavior-x:contain;padding-top:64px!important}.re75::-webkit-scrollbar{display:none}.re75 li{flex:0 0 68vw;scroll-snap-align:start}.rw75{height:128vw;max-height:78svh}.rr74 a{height:86vw}.rr74 a.pc{height:66vw}.rn75{min-height:64px}
 html body section#enquire#enquire{padding-top:20px!important}
 html body #enquire#enquire :is(.egrid,.cbody,.cbody>div,.cf,.fields){grid-template-columns:minmax(0,1fr)!important}html[lang=ar] body #enquire#enquire .chan{flex-wrap:wrap!important}html[lang=ar] body #enquire#enquire .chan .k{flex:1 0 100%}html[lang=ar] #dk74#dk74 a{font-size:11.5px;line-height:1.1;text-align:center}
@@ -144,6 +148,13 @@ if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[e.len
 var x0=null,y0=0;box.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});box.addEventListener("touchend",function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0,v=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(d)>56&&Math.abs(d)>Math.abs(v)*1.6)go((at+(d<0?1:S.length-1))%S.length)},{passive:true});
 setTimeout(arm,800);mark();
 var tl=setInterval(function(){var b=B[0].lastElementChild;if(T.classList.contains("gone")||at)return clearInterval(tl);if(parseFloat(b.style.getPropertyValue("--w"))>.36)T.classList.add("gone")},120);
+/* the arrows, and the nudge */
+A(".us74 .go75").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();go((at+(b.classList.contains("nx")?1:S.length-1))%S.length)})});
+A(".sl75").forEach(function(w){var u=w.firstElementChild,b=w.lastElementChild,rt=getComputedStyle(u).direction==="rtl"?-1:1,told=false;
+function end(){w.classList.toggle("end",Math.abs(u.scrollLeft)>u.scrollWidth-u.clientWidth-24)}
+b.addEventListener("click",function(){var l=u.children;u.scrollBy({left:l[1].offsetLeft-l[0].offsetLeft,behavior:calm?"auto":"smooth"})});
+u.addEventListener("scroll",end,{passive:true});addEventListener("resize",end);end();
+if(!calm&&u.animate&&window.IntersectionObserver){var io=new IntersectionObserver(function(e){if(!e[e.length-1].isIntersecting||told)return;told=true;io.disconnect();if(u.scrollWidth-u.clientWidth<40||u.scrollLeft)return;A("li",u).forEach(function(l){if(l.parentNode===u)l.animate([{transform:"none"},{transform:"translateX("+-44*rt+"px)",offset:.45},{transform:"none"}],{duration:1100,delay:350,easing:"cubic-bezier(.4,0,.2,1)"})})},{threshold:.6});io.observe(b)}});
 /* the gold: the new pictures are brought first, then the change runs over the wall from the hand outwards */
 var wall=document.querySelector(".wa75"),au=document.querySelector(".au75"),L=A("a",wall),HS={w:"",y:"#yellow",r:"#rose"},turn=0;
 function set(im,u){im.srcset=u+"-640.webp 640w, "+u+"-900.webp 900w, "+u+"-1254.webp 1254w";im.src=u+"-900.webp"}
