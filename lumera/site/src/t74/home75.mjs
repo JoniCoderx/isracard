@@ -1,8 +1,9 @@
 /* the home page of test75. White, quiet, classic: she stands before a white plaster wall in the sun with the house's knot on it as a shadow,
    and the page waits for a film of a piece in her place. Below, the pieces as in the collection itself: photograph, name, price, in the gold
    one chooses, in one row that slides. Then the five collections in one frame: one slides from one to the next and the one in front of the
-   reader comes alive. After what one can shop for, the panther has a moment of his own: the page goes dark, the header steps aside, his eyes
-   open, and only then he comes. Then the box, the studio, the gallery, the form and the foot. The words come from the finished pages */
+   reader comes alive. After what one can shop for, the panther, for whom the header steps aside; then the pieces on a white turntable that the
+   scroll turns, one after the other to the front; then the box that opens, the studio, the gallery, and the form and the foot, which run to the
+   edges. The words come from the finished pages */
 import { CSS_PAGES } from "./css74.mjs";
 import { JS_F74 } from "./js74.mjs";
 const need = (m, what) => { if (!m) throw new Error("home75: " + what); return m; };
@@ -10,6 +11,8 @@ const W = { en: { pcs: "The pieces", gold: "Gold", w: "White gold", y: "Yellow g
 const HASH = { w: "", y: "#yellow", r: "#rose" };
 /* the row of pieces: the piece and the view that shows it best */
 const ROW = [["vow", "34"], ["icon", "34"], ["tear", "front"], ["dneck", "front"], ["cadence", "side"], ["eclipse", "34"], ["sillage", "34"], ["tbangle", "34"], ["aura", "pair"], ["lear", "front"]];
+/* the turntable: piece, width against the others */
+const TURN = [["vow", .8], ["cadence", 1.3], ["icon", .7], ["tbangle", 1.3], ["tear", .8], ["eclipse", .98]];
 
 export function home75(x, list, { COLS, src }) {
   const ar = /<html[^>]*lang="ar"/.test(x), T = W[need(x.match(/<html[^>]*?\blang="(\w\w)/), "lang")[1]] || W.en, O = COLS.map(c => c[0]), NM = Object.fromEntries(COLS);
@@ -43,9 +46,10 @@ export function home75(x, list, { COLS, src }) {
   const item = ([id, v]) => { const c = card(id); return `<li><a href="${c.href}#yellow" data-h="${c.href}" ${["w", "y", "r"].map(g => `data-${g}="${set(id, v, g)}" data-n${g}="${set(id, "worn", g)}"`).join(" ")}><i>${im(id, v, "")}</i><u aria-hidden="true">${im(id, "worn", "")}</u><b>${c.name}</b><small>${c.kind}</small><em>${c.price}</em></a></li>`; };
   const go = d => `<button type="button" class="go75 ${d}" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
   const gold = `<div class="au75" role="group" aria-label="${T.gold}">${["y", "w", "r"].map(g => `<button type="button" data-m="${g}" aria-pressed="${g === "y"}"><i class="m${g}"></i><span>${T[g]}</span></button>`).join("")}<em aria-hidden="true"></em></div>`;
+  const spin = ([id, w]) => { const c = card(id), p = cl => `<img${cl} src="p74/r/${id}-480.webp" srcset="p74/r/${id}-480.webp 480w, p74/r/${id}-1080.webp 1080w" sizes="(min-width:761px) ${Math.round(w * 26)}vw, ${Math.round(w * 56)}vw" alt="" loading="lazy" decoding="async">`; return `<li style="--w:${w}"><a href="${c.href}#yellow" aria-label="${plain(c.name)}">${p("")}${p(' class="rf"')}</a></li>`; };
   const wall = `<div class="hd75"><h2>${T.pcs}</h2>${gold}<a class="al75" href="${all[1]}"><span${all[2]}>${all[3]}</span></a></div><div class="wa75 sl75" data-g="y"><ul>${ROW.map(item).join("")}</ul>${go("pv")}${go("nx")}</div>`;
 
-  const mid = col.slice(0, col.indexOf(">") + 1).replace(/class="[^"]*"/, 'class="uc75"').replace(/aria-labelledby="[^"]*"/, `aria-label="${need(col.match(/<span class="c73d"[^>]*>([\s\S]*?)<\/span>/), "heading")[1]}"`) + `${wall}</section><section id="worn75" class="uc75" aria-label="${plain(co[2])}"><h2 class="ch75"><span${co[1] ? " " + co[1] : ""}>${co[2]}</span></h2><div class="st75 rg" id="film75"><ul class="cs75" tabindex="-1">${stages}</ul>${go("pv")}${go("nx")}${pz("w75")}</div><div class="cb75">${bar}</div></section><section id="shop75" class="uc75" aria-label="${T.pcs}">${shop}</section><div id="pr75" aria-hidden="true"></div>${pan.replace('<div class="q54pin">', '<div class="q54pin"><div class="ey75" aria-hidden="true"><img src="p74/f/eyes.webp" width="1020" height="390" alt="" loading="lazy" decoding="async"></div>')}`;
+  const mid = col.slice(0, col.indexOf(">") + 1).replace(/class="[^"]*"/, 'class="uc75"').replace(/aria-labelledby="[^"]*"/, `aria-label="${need(col.match(/<span class="c73d"[^>]*>([\s\S]*?)<\/span>/), "heading")[1]}"`) + `${wall}</section><section id="worn75" class="uc75" aria-label="${plain(co[2])}"><h2 class="ch75"><span${co[1] ? " " + co[1] : ""}>${co[2]}</span></h2><div class="st75 rg" id="film75"><ul class="cs75" tabindex="-1">${stages}</ul>${go("pv")}${go("nx")}${pz("w75")}</div><div class="cb75">${bar}</div></section><section id="shop75" class="uc75" aria-label="${T.pcs}">${shop}</section>${pan}<section id="spin75" class="uc75" aria-label="${T.pcs}"><div class="sp75"><ul>${TURN.map(spin).join("")}</ul><div class="lb75">${TURN.map(([id], i) => { const c = card(id); return `<div${i ? "" : ' class="on"'}><b>${c.name}</b><small>${c.kind}</small></div>`; }).join("")}</div>${go("pv")}${go("nx")}</div></section>`;
   x = x.replace(pan, "").replace(hero, () => top).replace(col, () => mid).replace(/<link rel="preload" as="image"[^>]*lumiere[^>]*>/g, "");
   /* on a phone everything is one thumb away */
   const navl = need(bar.match(/<nav class="j74"([^>]*)>/), "bar label")[1], fab = need(x.match(/<a id="fab"([^>]*)>([^<]*)/), "fab"), bl = need(x.match(/<a href="#build"([^>]*)>([^<]*)<\/a>/), "design"), T_ = (m, s) => `<svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">${s}</svg><span${m[1].replace(/ (?:class|href|id)="[^"]*"/g, "")}>${m[2]}</span>`;
@@ -55,7 +59,7 @@ export function home75(x, list, { COLS, src }) {
   return x.replace(/<\/head>/, () => `<style id="ucss75">${css}${CSS}</style></head>`).replace(/<\/body>/, () => `${dock}<script id="ujs75">${JS}</script><script id="js74">${JS_F74}</script></body>`);
 }
 
-const U = "html body section#hero#hero#hero", C = "html body section:is(#collection,#worn75,#shop75).uc75";
+const U = "html body section#hero#hero#hero", C = "html body section:is(#collection,#worn75,#shop75,#spin75).uc75";
 const CSS = `
 html:root:root:root,html:root:root:root body,html:root:root:root body main.sm{background:#fff!important}html{--hh:76px;--sd:14px;--rr:clamp(34px,3.1vw,56px)}
 html body header.sh#header#header#header#header{background:#050505!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -112,18 +116,23 @@ html body .cs75 .h74{--rd:0px;--H:calc(100svh - var(--hh) - 104px);position:abso
 /* the five by name; the line under the name is the time its world has been playing */
 html body .cb75 .j74{all:unset;display:flex;justify-content:center;gap:clamp(18px,3.4vw,70px);height:104px;align-items:center}html body .cb75 .j74 a{all:unset;position:relative;display:flex;align-items:center;gap:12px;min-height:56px;color:#17120c;opacity:.5;cursor:pointer;transition:opacity .25s ease;-webkit-tap-highlight-color:transparent}.cb75 .j74 a[aria-current]{opacity:1!important}@media(hover:hover){.cb75 .j74 a:hover{opacity:.85!important}}.cb75 .j74 a:focus-visible{outline:2px solid #111!important;outline-offset:4px}
 html body .cb75 .j74 a b{font:400 clamp(16px,1.25vw,22px)/1 Jost,sans-serif;letter-spacing:.08em;color:inherit}.cb75 .j74 a svg{width:30px;height:30px;overflow:visible;filter:brightness(0)}.cb75 .j74 a>i{position:absolute;left:0;right:0;bottom:2px;height:1.500px;background:#17120c;transform:scaleX(var(--w,0));transform-origin:0 50%;opacity:1}html[dir=rtl] .cb75 .j74 a>i{transform-origin:100% 50%}.cb75 .j74 a:not([aria-current])>i{transform:scaleX(0)}.cb75 .j74 a>i:before,.cb75 .j74 a>i:after{content:none!important}
-/* ---- the panther's own moment: the page goes dark, the header steps aside, his eyes open ---- */
-#pr75{height:80svh;margin-bottom:0}html body section#pan54#pan54#pan54{height:328svh!important;margin:-80svh 0 0!important;position:relative;z-index:2}
-.ey75{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#000;pointer-events:none;opacity:var(--dk,1);transition:opacity .25s linear}.ey75 img{width:min(46vw,860px);height:auto;margin-bottom:16svh;clip-path:ellipse(60% calc(var(--ey,0)*60%) at 50% 48%);opacity:calc(var(--ey,0)*1.300);transform:scale(calc(1 + var(--nr,0)*.12));transition:clip-path .22s ease-out,opacity .22s ease-out}
+/* ---- the turntable: the scroll brings one piece after the other to the front ---- */
+#spin75.uc75.uc75.uc75.uc75{padding:0!important;background:#fff;overflow:visible;height:calc(100svh - var(--hh) + 6*30svh)}
+.sp75{--B:min(31vw,53svh);position:sticky;top:var(--hh);height:calc(100svh - var(--hh));min-height:440px;overflow:hidden;overflow:clip;background:linear-gradient(#fff,#f3f1ee 58%,#fff 92%);touch-action:pan-y}
+.sp75 ul{position:absolute;left:50%;top:69%;perspective:1600px}.sp75 li{position:absolute;left:0;bottom:0;width:calc(var(--B)*var(--w));margin-left:calc(var(--B)*var(--w)/-2)!important;transform-origin:50% 100%;will-change:transform,opacity}.sp75 li a{position:relative;display:block}.sp75 li img{width:100%;height:auto}
+.sp75 .rf{position:absolute;left:0;top:calc(100% - 3px);transform:scaleY(-1);opacity:.16;-webkit-mask-image:linear-gradient(0deg,#000,transparent 46%);mask-image:linear-gradient(0deg,#000,transparent 46%)}.sp75 li a:before{content:"";position:absolute;left:6%;right:6%;bottom:-4%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,48,32,.34),rgba(60,48,32,0))}
+.lb75{position:absolute;z-index:5;left:0;right:0;bottom:clamp(28px,6svh,64px);height:78px;pointer-events:none}.lb75 div{position:absolute;inset:0;display:grid;justify-items:center;align-content:end;gap:8px;opacity:0;transition:opacity .3s ease}.lb75 .on{opacity:1}${C} .lb75 b{font:300 clamp(34px,3.2vw,62px)/1 Jost,Assistant,sans-serif;color:#17120c}${C} .lb75 small{font-size:clamp(17px,1.25vw,23px);line-height:1.3;color:#5a5148}.sp75 li a:focus-visible{outline:2px solid #111;outline-offset:6px}
+/* ---- the panther's own moment: the header steps aside ---- */
 html body header.sh#header#header#header#header{transition:translate .5s cubic-bezier(.3,.7,.2,1)}html.pan75 body header.sh#header#header#header#header{translate:0 -110%}html.pan75 #dk74.on{transform:translateY(140%)}
 /* his back comes out of the dark, not out of a straight edge */
 #pan54 .q54pin:after{content:"";position:absolute;z-index:3;inset:0 0 auto;height:calc(var(--hh) + 120px);background:linear-gradient(180deg,#000 calc(var(--hh)*.75),rgba(0,0,0,0));opacity:0;transition:opacity .5s ease;pointer-events:none}html.pan75 #pan54 .q54pin:after{opacity:1}
 #shop75.uc75.uc75.uc75{padding-block:clamp(44px,5vw,90px)!important}
 /* everything black: a round card as it comes, the whole screen while it is read, a round card as it goes (the script cuts it) */
-html body section#pan54#pan54#pan54{overflow:clip!important;clip-path:inset(0 var(--sd) round var(--rr));background-color:#000}
+html body section#pan54#pan54#pan54{margin:0!important;overflow:clip!important;clip-path:inset(0 var(--sd) round var(--rr));background-color:#000}
 /* ---- what stays, as round cards on the white ---- */
 html body section#inside#inside,html body section#build#build,html body section#enquire#enquire,html body section#end#end{margin-inline:0!important;overflow:clip!important;background-color:#000;clip-path:inset(0 var(--sd) round var(--rr))}
-html body section#build#build{margin-top:var(--sd)!important}html body section#enquire#enquire{margin-top:0!important;padding-top:90px!important;clip-path:inset(0 var(--sd) round var(--rr) var(--rr) 0 0)}html body section#end#end{margin-bottom:var(--sd)!important;clip-path:inset(0 var(--sd) round 0 0 var(--rr) var(--rr))}
+html body section#build#build{margin-top:var(--sd)!important}/* the last one, the form and the foot, is never a card: straight, from edge to edge and down to the end */
+html body section#enquire#enquire{margin-top:0!important;padding-top:90px!important;clip-path:none!important}html body section#end#end{margin-bottom:0!important;clip-path:none!important}
 /* the studio opened over the whole page is not a card */
 html.play33on body section#build#build{clip-path:none!important}
 html body section#noir42#noir42{background:#fff!important;padding-block:clamp(40px,5vw,90px)!important}html body #noir42#noir42 .n42c{border-radius:var(--rr)!important;height:min(78svh,860px)}
@@ -137,18 +146,20 @@ html[lang=en] body :is(#enquire#enquire#enquire :is(.k,.chip,.btn span),#end#end
 @media(max-width:760px){html{--hh:60px;--sd:10px;--rr:30px}
 
 html{--gt:16px}.st75,html body .cs75 .h74{--H:calc(100svh - var(--hh) - 172px)}.st75{height:var(--H)}.cn75{font-size:46px;bottom:34px}.go75{width:46px;height:46px;margin-top:-23px}.st75 .go75{display:none}.wa75 .go75.pv{display:none}
+#spin75.uc75.uc75.uc75.uc75{height:calc(100svh - var(--hh) + 6*20svh)}.sp75{--B:min(66vw,42svh)}.sp75 ul{top:58%}.lb75{bottom:112px}.sp75 .go75{display:none}
 html body .cb75 .j74{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;height:88px;padding:0 6px;box-sizing:border-box}html body .cb75 .j74 a{flex-direction:column;justify-content:center;gap:9px;min-height:70px}html body .cb75 .j74 a b{font-size:12px;letter-spacing:.03em}.cb75 .j74 a svg{width:26px;height:26px}.cb75 .j74 a>i{left:14px;right:14px;bottom:0}
 html body .cs75 .ft74.ft74{z-index:2;inset:auto 0 0;width:auto;max-width:none;transform:none;justify-items:center;text-align:center;padding:0 16px 30px}html body .rg .cs75 .ft74>:is(h1,h2){font-size:46px}.pz75.w75{top:12px;right:auto;left:22px;bottom:auto}
-#pr75{height:62svh}html body section#pan54#pan54#pan54{height:363svh!important;margin-top:-62svh!important}.ey75 img{width:92vw;margin-bottom:20svh}
 .sh75{grid-template-columns:repeat(5,minmax(0,1fr))}.sh75 a{gap:8px;padding:12px 0}.sh75 svg{width:42px}html body .sh75 span{font-size:16px}html[lang=en] body .sh75 span{font-size:14.500px}
 .wa75 li{flex-basis:66vw}.wa75 .go75{top:36%}.wa75 .go75.nx{right:10px}html[dir=rtl] .wa75 .go75.nx{left:10px}
 .hd75{grid-template-columns:1fr auto;gap:18px 10px;padding-bottom:22px}.hd75 .au75{grid-column:1/-1;grid-row:2;background:#f3f2f0}.al75{min-height:46px;padding:0 20px;font-size:15.500px}.au75 button{min-height:50px;padding:0 4px;gap:7px;font-size:14.500px}.au75 button i{width:18px;height:18px}
 html body section#enquire#enquire{padding-top:20px!important}
+/* the soft glows of the form made the Safari engine fall now and then on a phone; there it does without them */
+html body #enquire#enquire :is(*,*:before,*:after){filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body #enquire#enquire :is(.egrid,.cbody,.cbody>div,.cf,.fields){grid-template-columns:minmax(0,1fr)!important}html[lang=ar] body #enquire#enquire .chan{flex-wrap:wrap!important}html[lang=ar] body #enquire#enquire .chan .k{flex:1 0 100%}html[lang=ar] #dk74#dk74 a{font-size:11.5px;line-height:1.1;text-align:center}
 html body #fab#fab#fab{display:none!important}#dk74{position:fixed;z-index:60;inset:auto 10px calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:26px;overflow:hidden;background:#0b0b0b;box-shadow:0 12px 34px rgba(0,0,0,.34),0 0 0 1px rgba(255,255,255,.12);transform:translateY(140%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}#dk74.on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 #dk74 a{display:grid;justify-items:center;align-content:center;gap:5px;min-height:62px;color:#fff;text-decoration:none;font:400 13px/1 Jost,Assistant,sans-serif;-webkit-tap-highlight-color:transparent}#dk74 a:active{background:rgba(255,255,255,.12)}#dk74 svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.300;stroke-linecap:round;stroke-linejoin:round}
 html body section#end#end{padding-bottom:96px!important}}
-@media(prefers-reduced-motion:reduce){#pr75,.ey75{display:none!important}html body section#pan54#pan54#pan54{margin-top:0!important}.uc75 *,.au75 em{transition:none!important}}`;
+@media(prefers-reduced-motion:reduce){.uc75 *,.au75 em{transition:none!important}}`;
 
 /* the row of pieces, the frame of the five collections, the panther's moment. The worlds themselves belong to js74, which answers "play74" */
 const JS = `(function(){"use strict";var A=function(s,r){return[].slice.call((r||document).querySelectorAll(s))},Q=function(s){return document.querySelector(s)},calm=matchMedia("(prefers-reduced-motion:reduce)").matches,HH=76,VW=0,VH=0;
@@ -171,20 +182,30 @@ row.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key===
 var wd=0;addEventListener("resize",function(){if(row.clientWidth!==wd){wd=row.clientWidth;if(at>-1)row.scrollTo({left:rtl*at*wd,behavior:"auto"})}});wd=row.clientWidth;
 if(window.IntersectionObserver)new IntersectionObserver(function(e,o){if(e[e.length-1].isIntersecting){o.disconnect();live(near());setTimeout(function(){A(".in75>picture img").forEach(function(i){i.loading="eager"})},900)}},{rootMargin:"200px 0px"}).observe(st);else live(0);
 if(wb)wb.addEventListener("click",function(){still=!still;press(wb,still);if(at>-1){C[at].h.classList.toggle("out74",still);dispatchEvent(new Event("scroll"))}});
-/* the panther: the dark first, then his eyes, then the ring, and then the old scene begins and he comes */
-var pan=document.getElementById("pan54"),pre=document.getElementById("pr75"),ey=Q(".ey75"),lid="";
-function night(){if(!pan||!ey||calm)return;var r=pan.getBoundingClientRect(),P=pre.offsetHeight||1,q=-r.top/P,on=r.top<VH*.10&&r.bottom>VH*.75&&!pan.classList.contains("lit");document.documentElement.classList.toggle("pan75",on);if(r.top>VH||r.bottom<0)return;
-var e=es(c1((q-.06)/.2))*(1-es(c1((q-.62)/.14))),k=1-es(c1((q-.74)/.26)),n=c1(q/.7),key=e.toFixed(2)+k.toFixed(2)+n.toFixed(2);if(key===lid)return;lid=key;ey.style.setProperty("--ey",e.toFixed(3));ey.style.setProperty("--dk",k.toFixed(3));ey.style.setProperty("--nr",n.toFixed(3))}
+/* the panther: the header steps aside until his words are there */
+var pan=document.getElementById("pan54");
+function night(){if(!pan||calm)return;var r=pan.getBoundingClientRect();document.documentElement.classList.toggle("pan75",r.top<VH*.10&&r.bottom>VH*.75&&!pan.classList.contains("lit"))}
 if(pan&&!calm&&window.MutationObserver)new MutationObserver(night).observe(pan,{attributes:true,attributeFilter:["class"]});
+/* the turntable: every piece stands on one circle. The scroll turns it, and at each piece it rests a moment */
+var sp=Q("#spin75"),sb=Q(".sp75"),I=A(".sp75 li"),LB=A(".lb75>div"),N=I.length,sc=0,sg=0,rs=0,st_=0,sn=-1,sw=0,PI2=Math.PI*2;
+function goal(){var r=sp.getBoundingClientRect();if(r.top>VH||r.bottom<0)return false;var p=c1((HH-r.top)/Math.max(1,r.height-sb.offsetHeight)),t=p*(N-1),a=Math.floor(t),f=t-a;sg=a+es(c1((f-.2)/.6));if(r.top>HH)sg-=c1((r.top-HH)/VH)*.55;return true}
+function set3(t){var RX=sw,k;for(k=0;k<N;k++){var a=(k-sc)/N*PI2+(calm?0:Math.sin(t/2600)*.035),z=Math.cos(a),x=Math.sin(a),d=(z+1)/2,s=.30+.70*Math.pow(d,1.25),e=I[k];e.style.transform="translate3d("+(x*RX).toFixed(1)+"px,"+((d-1)*VH*.17).toFixed(1)+"px,0) scale("+s.toFixed(4)+") rotateY("+(x*34).toFixed(1)+"deg)";e.style.opacity=c1((d-.07)/.58).toFixed(3);e.style.zIndex=Math.round(d*100)}
+var n=((Math.round(sc)%N)+N)%N;if(n!==sn){sn=n;LB.forEach(function(l,i){l.classList.toggle("on",i===n)});I.forEach(function(l,i){l.firstElementChild.tabIndex=i===n?0:-1})}}
+function turn_(t){rs=0;if(!goal()){st_=0;return}var dt=Math.min(50,st_?t-st_:16);st_=t;sc+=(sg-sc)*(calm?1:1-Math.exp(-dt/130));set3(t);if(!calm)rs=requestAnimationFrame(turn_)}
+function wheel(){if(sp&&!rs)rs=requestAnimationFrame(turn_)}
+function bring(n){n=Math.max(0,Math.min(N-1,n));var r=sp.getBoundingClientRect();scrollTo({top:r.top+scrollY-HH+(r.height-sb.offsetHeight)*n/(N-1),behavior:calm?"auto":"smooth"})}
+if(sp){sw=parseFloat(getComputedStyle(sb).width)*(innerWidth>760?.35:.54);addEventListener("resize",function(){sw=Math.min(sb.clientWidth*(innerWidth>760?.35:.54),innerHeight*.72)});sw=Math.min(sw,innerHeight*.72);
+I.forEach(function(l,i){l.firstElementChild.addEventListener("click",function(e){if(i===sn||e.metaKey||e.ctrlKey)return;e.preventDefault();bring(i)})});A(".go75",sb).forEach(function(b){b.addEventListener("click",function(){var d=b.classList.contains("nx")?1:-1;bring(sn+d<0?N-1:sn+d>=N?0:sn+d)})});
+var tx=0,ty=0;sb.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});sb.addEventListener("touchend",function(e){var q=e.changedTouches[0],dx=q.clientX-tx;if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(q.clientY-ty)*1.400)bring(sn+(dx<0?1:-1))},{passive:true})}
 /* everything black opens to the whole screen and is a round card again */
-var cut=[["film75"],["pan54"],["inside"],["build"],["enquire","end"]].map(function(g){return g.map(function(i){return document.getElementById(i)}).filter(Boolean)}).filter(function(g){return g.length}),was=[],raf0=0;
+var cut=[["film75"],["pan54"],["inside"],["build"]].map(function(g){return g.map(function(i){return document.getElementById(i)}).filter(Boolean)}).filter(function(g){return g.length}),was=[],raf0=0;
 function room(){var w=innerWidth,small=w<=760;if(w===VW&&small&&Math.abs(innerHeight-VH)<130)return;VW=w;VH=innerHeight;HH=small?60:76;was=[]}
 function paint(){raf0=0;var small=VW<=760;
 cut.forEach(function(q,i){var a=q[0].getBoundingClientRect(),b=q.length>1?q[q.length-1].getBoundingClientRect():a;if(b.bottom<-80||a.top>VH+80)return;var B=Math.min(VH,HH+b.bottom-a.top),k=c1((a.top-HH)/(VH*.62)),o=q.length>1?1-c1((document.documentElement.scrollHeight-VH-scrollY)/240):c1((B-b.bottom)/(B*.62));k=es(Math.max(k,o));
 var big=q[0].id==="pan54",X=Math.round(k*(big?(small?40:VW*.16):small?9:q.length>1?14:24)*10)/10,R=Math.round(k*(small?40:72)),key=X+"/"+R;if(was[i]===key)return;was[i]=key;var on=k>.002;
 if(q.length===1)q[0].style.clipPath=on?"inset(0 "+X+"px round "+R+"px)":"none";else{q[0].style.clipPath=on?"inset(0 "+X+"px round "+R+"px "+R+"px 0 0)":"none";q[1].style.clipPath=on?"inset(0 "+X+"px round 0 0 "+R+"px "+R+"px)":"none"}})}
-function ask(){night();if(!raf0)raf0=requestAnimationFrame(paint)}
-room();paint();night();addEventListener("scroll",ask,{passive:true});addEventListener("resize",function(){room();ask()});addEventListener("load",function(){VW=0;room();ask()});
+function ask(){night();wheel();if(!raf0)raf0=requestAnimationFrame(paint)}
+room();paint();night();wheel();addEventListener("scroll",ask,{passive:true});addEventListener("resize",function(){room();ask()});addEventListener("load",function(){VW=0;room();ask()});
 /* the gold: the new pictures are brought first, then the change runs over the wall from the hand outwards */
 var au=document.querySelector(".au75"),wall=Q(".wa75"),L=A("a[data-y]",wall),HS={w:"",y:"#yellow",r:"#rose"},turn=0;
 function set(im,u,a){var s=(a.getAttribute("data-s")||"640 900 1254").split(" ");im.srcset=s.map(function(n){return u+"-"+n+".webp "+n+"w"}).join(", ");im.src=u+"-"+s[1]+".webp"}
