@@ -7,7 +7,7 @@ import path from "node:path";
 import { CSS_PAGES, CSS_HOME } from "./css74.mjs";
 import { JS_F74 } from "./js74.mjs";
 import { home74 } from "./home74.mjs";
-import { up74 } from "./up74.mjs";
+import { home75 } from "./home75.mjs";
 
 const A = "test73", B = "test74";
 const COLS = [["icon", "ICON"], ["duet", "DUET"], ["tria", "TRIA"], ["sillage", "SILLAGE"], ["eclipse", "ÉCLIPSE"]];
@@ -88,7 +88,7 @@ export async function t74({ outDir }) {
   for (const [f, next] of pages) { const rel = path.relative(from, f).replace(/\\/g, "/"); if (!rel.endsWith(".html") || rel === "old.html") continue;
     let x = fs.readFileSync(f, "utf8");
     if (/^(?:he\/|ar\/)?jewellery\/index\.html$/.test(rel)) x = run(css(listing(x), CSS_PAGES));
-    else if (/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = css(next || process.env.HOME74 === "2" ? up74(x, listing(fs.readFileSync(path.join(from, rel.replace("index.html", "jewellery/index.html")), "utf8")), { COLS, src: (i, g, v) => `${new RegExp(`^${NEW74}$`).test(`${i}-${g}-${v}`) ? "p74" : "p73"}/g/${i}-${g}-${v}` }) : process.env.HOME74 ? home74(x, listing(fs.readFileSync(path.join(from, rel.replace("index.html", "jewellery/index.html")), "utf8")), { COLS, sym, src: (i, g, v) => `${new RegExp(`^${NEW74}$`).test(`${i}-${g}-${v}`) ? "p74" : "p73"}/g/${i}-${g}-${v}` }) : x, CSS_HOME).replace(/import\("(\.\/3d\/[^"]+)"\)/g, (m, u) => `import(new URL("${u}",document.baseURI).href)`); /* Safari looks for it beside the page, not at the base */
+    else if (/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = css(next || process.env.HOME74 === "2" ? home75(x, listing(fs.readFileSync(path.join(from, rel.replace("index.html", "jewellery/index.html")), "utf8")), { COLS, src: (i, g, v) => `${new RegExp(`^${NEW74}$`).test(`${i}-${g}-${v}`) ? "p74" : "p73"}/g/${i}-${g}-${v}` }) : process.env.HOME74 ? home74(x, listing(fs.readFileSync(path.join(from, rel.replace("index.html", "jewellery/index.html")), "utf8")), { COLS, sym, src: (i, g, v) => `${new RegExp(`^${NEW74}$`).test(`${i}-${g}-${v}`) ? "p74" : "p73"}/g/${i}-${g}-${v}` }) : x, CSS_HOME).replace(/import\("(\.\/3d\/[^"]+)"\)/g, (m, u) => `import(new URL("${u}",document.baseURI).href)`); /* Safari looks for it beside the page, not at the base */
     else if (x.includes('id="rg73js"')) x = css(x, CSS_PAGES).replace(/<section class="wn[^"]*"[\s\S]*?<\/section>/, "");
     x = photos(move(x));
     /* scripts that hold test73's own addresses are written again with test74's; the rest stay shared */
