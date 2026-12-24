@@ -60,7 +60,7 @@ var hand=[0,0,0],hot=0,K=0;
 /* a phone measures itself once, before anything moves, and then nothing changes under the finger: every world is compiled, drawn out of
    sight and timed; the sharpness that leaves room for sixty pictures a second is set for good */
 var FIX=1,FULL=false,set_=false;
-var base=0,ms_=0,mc_=0,strike=0,clk=0,sp_=1;if(small)(function(){var a=[],p=0;requestAnimationFrame(function f(t){if(p)a.push(t-p);p=t;if(a.length<16)requestAnimationFrame(f);else base=a.sort(function(x,y){return x-y})[7]})})();
+var warm_=0,base=0,ms_=0,mc_=0,strike=0,clk=0,sp_=1;if(small)(function(){var a=[],p=0;requestAnimationFrame(function f(t){if(p)a.push(t-p);p=t;if(a.length<16)requestAnimationFrame(f);else base=a.sort(function(x,y){return x-y})[7]})})();
 function tune(){var ks=["icon","duet","tria","sillage","eclipse"],q=S.filter(function(s){return s.l.offsetParent})[0]||H.filter(function(h){return h.h.offsetParent})[0],worst=0,t0=performance.now(),i=0;ks.forEach(function(k){R.make(k)});
 function end(){if(set_)return;FIX=worst>8?Math.max(worst>16?.55:.72,Math.sqrt(8/worst)):1;FULL=worst*FIX*FIX<7;set_=true;if(worst*FIX*FIX>14&&!/[?&]draw/.test(location.search))return lite("too heavy, "+worst.toFixed(0)+" ms");why("one picture costs "+worst.toFixed(1)+" ms at most, sharpness "+Math.round(FIX*100)+"%, "+(FULL?60:30)+" a second at rest, ready after "+Math.round(performance.now()-t0)+" ms");kick()}
 function measure(){if(dead||set_)return;if(i>=ks.length||performance.now()-t0>5000)return end();var k=ks[i];if(BAD[k]||!R.ready(k)||!q||!size(q)){i++;return measure()}
@@ -122,9 +122,9 @@ function tick(t){raf=0;/* a screen of 120 a second is drawn 60 times */if(small&
 /* a phone that was quick when cold can tire. While the page moves its true pace is watched against its own best; twice it is given a
    lighter picture, and if that is not enough, the pictures alone */
 if(small&&last&&dt<250&&!rs&&act&&set_&&!lt){ms_+=dt;if(++mc_>=22){var av_=ms_/mc_;ms_=mc_=0;if(av_>Math.max(23,(base||16.7)*1.45+2)){why("slow: "+av_.toFixed(0)+" ms");if((++strike>2||FIX*.8<.55)&&!/[?&]draw/.test(location.search))/* never a coarse picture: a sharp still one is better */lite("the scroll was not smooth");else FIX=Math.max(.55,FIX*.8)}else strike=Math.max(0,strike-.2)}}
-if(!small&&last&&dt<400&&!rs){sum+=dt;if(++cnt>=20){var av=sum/cnt;sum=cnt=0;if(Y_)why((act?act.k:"")+" "+Math.round(1000/av)+" fps, sharpness "+Math.round(Q*100)+"%");
+if(!small&&last&&dt<1600&&!rs&&act&&!lt){sum+=Math.min(dt,300);if(++cnt>=(warm_?20:8)||cnt>3&&sum>700){var av=sum/cnt;sum=cnt=0;warm_=1;if(av>34&&(Q<=.66||lock>1||av>70)&&!/[?&]draw/.test(location.search)){if((strike+=av>110?1.5:1)>2)lite("this computer draws slowly, "+av.toFixed(0)+" ms")}else strike=Math.max(0,strike-.5);if(Y_)why((act?act.k:"")+" "+Math.round(1000/av)+" fps, sharpness "+Math.round(Q*100)+"%");
 /* a slower picture that did not become faster with fewer points was never held up by them: the points come back */
-if(before){if(av>before*.9){if(++vain>1){Q=Z;lock=2}}else vain=0;before=0}if(av>21&&Q>.62&&lock<2){before=av;Q*=.84}}}last=t;dt=Math.min(60,dt);
+if(before){if(av>before*.9){if(++vain>1){Q=Z;lock=2}}else vain=0;before=0}if(av>21&&Q>.62&&lock<2){before=av;Q=Math.max(.62,Q*(av>42?.62:av>29?.74:.84))}}}last=t;dt=Math.min(60,dt);
 /* at rest nothing moves fast: thirty pictures a second look the same and spare the battery */
 rs=t-mv>260&&!H.some(function(h){return h.seen&&h.t<1})?1:0;if(rs!==was){if(Q!==Z)tg++;ld=0;sum=cnt=rc=before=0}
 if(rs&&ld){var g_=t-ld;if(g_<(hot||K>0||FULL&&!small?12:31)){raf=requestAnimationFrame(tick);return}if(!small&&g_<500&&!hot&&!K){rc=rc?rc*.9+g_*.1:g_;if(++cnt>=26){cnt=0;if(rc>46&&Z>.8){Z=Math.max(.8,Z>1?1:Z*.86);lock=lock||1}else if(rc<37&&Z<top_&&!lock)Z=Math.min(top_,Z+.2)}}}var el=ld?Math.min(80,t-ld):dt;ld=t;
