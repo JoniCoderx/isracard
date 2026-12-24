@@ -10,7 +10,7 @@ if T>0 and len(sys.argv)>5:
   k=int(h*.24);p=p.copy();a=np.linspace(1,0,k)[:,None,None];p[-k:]=p[-k:]*(a*a*(3-2*a))+np.float32([5,4,4])*(1-a*a*(3-2*a));p=np.concatenate([p,np.full((T,W,3),(5,4,4),np.float32)],0)
 elif T>0:
   k=int(h*.035);row=cv2.GaussianBlur(np.median(p[2:k],0)[None],(0,0),sigmaX=W*.03)[0];up=np.repeat(row[None],T,0)*(1-.05*np.linspace(1,0,T)[:,None,None]**1.5)
-  c=g[int(h*.06):int(h*.5),int(w*.05):int(w*.42)];t=c-cv2.GaussianBlur(c,(0,0),40);t=np.concatenate([t,t[::-1]],0);t=np.concatenate([t,t[:,::-1]],1);t=np.tile(t,(T//t.shape[0]+1,W//t.shape[1]+1,1))[:T,:W]
+  c=g[int(h*.06):int(h*.5),int(w*.05):int(w*.38)];t=c-cv2.GaussianBlur(c,(0,0),40);t=np.concatenate([t,t[::-1]],0);t=np.concatenate([t,t[:,::-1]],1);t=np.tile(t,(T//t.shape[0]+1,W//t.shape[1]+1,1))[:T,:W]
   up+=t*.9;a=np.linspace(0,1,k)[:,None,None];j=p.copy();j[:k]=(row[None]+t[:k]*.9)*(1-a)+p[:k]*a;p=np.concatenate([up,j],0)
 else:p=p[:W*2]
 save(p,n+'-m',1080);save(p,n+'-m-720',720);print(p.shape)
