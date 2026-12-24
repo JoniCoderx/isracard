@@ -1,4 +1,5 @@
 /* the worlds of the collections page drawn picture by picture, for films a phone only has to play.
+   (STEP=4 AT=0..3 node shoot.cjs: four at once share the work)
    node shoot.cjs <built site> <out folder> <world> <d|m> <width> <height> <list of "C,T,K" or a file with them> */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const [,, base, out, k, f, w, h, plan] = process.argv, L = (fs.existsSync(plan) ? fs.readFileSync(plan, 'utf8') : plan).trim().split(/[\s;]+/).map(x => x.split(',').map(Number));
@@ -7,5 +8,5 @@ const HOOK = `window.F74={load:function(i){raf=1;call(S[i])},ready:function(i){r
   await p.route('**/jewellery/', async r => { const x = await r.fetch(), t = await x.text(), at = 'addEventListener("play74"'; if (t.split(at).length !== 2) throw new Error('hook'); r.fulfill({ response: x, body: t.replace(at, () => HOOK + at).replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/i, '') }) });
   p.on('pageerror', e => console.log(e.message)); await p.goto(base + 'test74/jewellery/'); await p.waitForFunction(() => window.F74); const i = ['icon', 'duet', 'tria', 'sillage', 'eclipse'].indexOf(k);
   await p.evaluate(i => F74.load(i), i); await p.waitForFunction(i => F74.ready(i), i, { timeout: 90000, polling: 200 }); fs.mkdirSync(out, { recursive: true }); const t0 = Date.now(); let n = 0;
-  for (const [C, T, K] of L) { const file = path.join(out, String(n++).padStart(4, '0') + '.jpg'); if (fs.existsSync(file)) continue; const m = f === 'm' ? 1 : 0, H = m ? [0, .19, 0] : [-.16 * Math.min(w / h, 2.15), 0, 0], s = await p.evaluate(a => F74.draw(...a), [i, C, T, K || 0, +w, +h, m, H]); if (s.length < 99) throw new Error(s); fs.writeFileSync(file, Buffer.from(s.split(',')[1], 'base64')) }
+  for (const [C, T, K] of L) { const id = n++, file = path.join(out, String(id).padStart(4, '0') + '.jpg'); if (id % (+process.env.STEP || 1) !== (+process.env.AT || 0) || fs.existsSync(file)) continue; const m = f === 'm' ? 1 : 0, H = m ? [0, .19, 0] : [-.16 * Math.min(w / h, 2.15), 0, 0], s = await p.evaluate(a => F74.draw(...a), [i, C, T, K || 0, +w, +h, m, H]); if (s.length < 99) throw new Error(s); fs.writeFileSync(file, Buffer.from(s.split(',')[1], 'base64')) }
   console.log(k, f, n, 'pictures', Math.round((Date.now() - t0) / n), 'ms each'); await b.close() })();
