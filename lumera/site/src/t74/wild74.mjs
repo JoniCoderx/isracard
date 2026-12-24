@@ -1,39 +1,39 @@
 /* the five animals of the home page: one pinned stage, five photographs. Out of the dark first the eyes, then the light finds
    the edges, then the whole animal and the jewel; at the end the light closes in on the jewel, and its last spark is the way
    to the next pair of eyes. Every photograph has its depth, so the camera really moves in it (public/p74/h: <k>-plate,
-   -jewel, -depth). Without WebGL, with reduced motion or with the effects paused, the five cards (.fi74) stay instead. */
+   -jewel (where the jewel is in the plate, for the light), -depth). Without WebGL, with reduced motion or with the effects paused, the five cards (.fi74) stay instead. */
 import fs from "node:fs";
 const INFO = JSON.parse(fs.readFileSync(new URL("./wild74.json", import.meta.url), "utf8"));
 /* where the eye goes (x), the water's line, how large an eye is, the dust's colour */
 const MORE = {
-  icon: { x: .5, w: .6, e: [.036, .017], c: [1, .72, .34] }, duet: { x: .505, w: .455, e: [.03, .02], c: [.55, .76, 1] },
-  tria: { x: .57, w: 2, e: [.062, .042], c: [1, .3, .2] }, sillage: { x: .47, w: 2, e: [.048, .032], c: [.55, 1, .7] },
+  icon: { x: .53, w: .71, e: [.036, .017], c: [1, .72, .34] }, duet: { x: .505, w: .585, e: [.03, .02], c: [.55, .76, 1] },
+  tria: { x: .60, w: 2, e: [.062, .042], c: [1, .3, .2] }, sillage: { x: .55, w: 2, e: [.048, .032], c: [.55, 1, .7] },
   eclipse: { x: .505, w: 2, e: [.032, .018], c: [.82, .66, 1] } };
 const DATA = Object.keys(MORE).map(k => ({ k, ...INFO[k], ...MORE[k] }));
 
 const FS = `#version 300 es
 precision highp float;in vec2 v;out vec4 o;
-uniform sampler2D P,J,D;uniform vec4 V,B;uniform vec3 E[2],C;uniform vec2 S[3],ez,mv;uniform float t,open,rv,cl,zm,jd,wl,side,as;
+uniform sampler2D P,J,D;uniform vec4 V,B;uniform vec3 E[2],C;uniform vec2 S[3],ez,mv;uniform float t,open,rv,cl,zm,wl,side,as;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float dp(vec2 u){return texture(D,clamp(u,.002,.998)).r;}
 vec2 cam(vec2 u,float d){vec2 c=vec2(.5,.40);return c+(u-c)/(1.+zm*(.30+d))+mv*(d-.45);}
 void main(){
  vec2 u=(v-V.xy)/V.zw,q=u;
  q=cam(u,dp(u));q=cam(u,dp(q));
- float wa=smoothstep(wl,wl+.10,q.y);
+ vec2 je=q;float wa=smoothstep(wl,wl+.10,q.y);
  q.x+=wa*(sin(q.y*150.-t*1.7+3.*sin(q.x*9.+t*.4))*.0016+sin(q.y*61.+t*1.1)*.0013);
  vec3 c=texture(P,clamp(q,.001,.999)).rgb;
  vec3 bl=textureLod(P,clamp(q,.001,.999),1.8).rgb;float l=max(c.r,max(c.g,c.b)),a=sqrt(max(bl.r,max(bl.g,bl.b))),th=mix(1.12,-.32,rv),m=smoothstep(th,th+.30,a);
  vec3 col=c*m+c*exp(-pow((a-th-.10)/.085,2.))*1.5*step(.012,l)*smoothstep(0.,.12,rv)*smoothstep(1.,.75,rv);
  float eg=0.;for(int i=0;i<2;i++){if(E[i].z<.5)continue;vec2 e=(q-E[i].xy)/vec2(ez.x,ez.y*max(open,.04));eg+=exp(-pow(dot(e,e),2.));}
  eg*=smoothstep(0.,.2,open);col=max(col,c*eg*mix(1.75,1.06,rv));
- vec2 je=cam(u,jd),jc=B.xy+B.zw*.5;float r=length((je-jc)*vec2(1.,1.389));
+ vec2 jc=B.xy+B.zw*.5;float r=length((je-jc)*vec2(1.,1.389));
  float R=mix(1.5,.05,cl);col*=1.-smoothstep(R,R+.30,r)*step(.0001,cl);
- vec2 ju=(je-B.xy)/B.zw;vec4 j=vec4(0);
- if(ju.x>0.&&ju.x<1.&&ju.y>0.&&ju.y<1.)j=texture(J,ju);
+ vec2 ju=(je-B.xy)/B.zw;float j=0.;
+ if(ju.x>0.&&ju.x<1.&&ju.y>0.&&ju.y<1.)j=texture(J,ju).r;
  float li=smoothstep(.42,.86,rv),sw=dot(ju,vec2(.62,.38)),sh=exp(-pow((sw-mix(-.3,1.35,smoothstep(.45,1.,rv)))/.10,2.))+exp(-pow((sw-(fract(t*.105)*3.2-.6))/.085,2.))*.55*li;
- vec3 g=j.rgb*(.035*smoothstep(.05,.4,rv)+.965*li)+j.rgb*sh*1.25+j.rgb*cl*.35;
- col=mix(col,g,j.a);
+ vec3 g=c*(.035*smoothstep(.05,.4,rv)+.965*li)+c*sh*1.1+c*cl*.35;
+ col=mix(col,g,j);
  float f=0.;for(int i=0;i<3;i++){vec2 d=(je-S[i])*vec2(1.,1.389);float k=pow(max(0.,sin(t*(.9+.23*float(i))+float(i)*2.3)),14.)*li+pow(sin(3.1416*clamp(cl*1.25-.25,0.,1.)),2.)*(i==0?2.2:0.);
   f+=k*(exp(-abs(d.x)*70.-abs(d.y)*900.)+exp(-abs(d.y)*70.-abs(d.x)*900.)+.8*exp(-dot(d,d)*9000.));}
  col+=f*mix(C,vec3(1),.72);
@@ -78,7 +78,7 @@ export const WILD_JS = words => `(function(){var S=document.getElementById("coll
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var cv=document.createElement("canvas"),gl;try{gl=cv.getContext("webgl2",{alpha:true,antialias:false,depth:false,powerPreference:"high-performance"})}catch(e){}if(!gl)return;
 function sh(k,s){var x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);return x}var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,${JSON.stringify(VS)}));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,${JSON.stringify(FS)}));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){if(window.console)console.warn("wild74",gl.getProgramInfoLog(pr));return}
 gl.useProgram(pr);var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var lo=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(lo);gl.vertexAttribPointer(lo,2,gl.FLOAT,false,0,0);
-var U={};["P","J","D","V","B","E","C","S","ez","mv","t","open","rv","cl","zm","jd","wl","side","as"].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});gl.uniform1i(U.P,0);gl.uniform1i(U.J,1);gl.uniform1i(U.D,2);
+var U={};["P","J","D","V","B","E","C","S","ez","mv","t","open","rv","cl","zm","wl","side","as"].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});gl.uniform1i(U.P,0);gl.uniform1i(U.J,1);gl.uniform1i(U.D,2);
 function el(t,c,p){var e=document.createElement(t);if(c)e.className=c;if(p)p.appendChild(e);return e}
 var be=document.createElement("div");be.className="be74";var st=el("div","bs74",be),ps=el("img","",st);ps.alt="";ps.style.display="none";cv.setAttribute("aria-hidden","true");st.appendChild(cv);
 var L=[].slice.call(F.children),X=N.map(function(n,i){var a=L[i],d=el("div","bt74",st);d.appendChild(a.querySelector("svg").cloneNode(true));var b=el("b","",d),nm=a.querySelector("b").textContent;b.setAttribute("aria-label",nm);b.setAttribute("role","heading");b.setAttribute("aria-level","3");nm.split("").forEach(function(c,k){var s=el("i","",b);s.textContent=c;s.setAttribute("aria-hidden","true");s.style.setProperty("--i",k)});el("em","",d).textContent=a.querySelector("em").textContent;var l=el("a","",d);l.href=a.getAttribute("href");l.textContent=a.querySelector("u").textContent;l.setAttribute("aria-label",l.textContent+", "+nm);return d});
@@ -102,7 +102,7 @@ else{gl.viewport(0,0,cv.width,cv.height);for(var k=0;k<3;k++){gl.activeTexture(g
 var ih,iw,x,y;if(small){var jb=n.box[1]+n.box[3];y=Math.min(58,h*.07);ih=Math.max(h*.60,Math.min(h*.93,w*1.389*1.28,(h-X[i].offsetHeight-(h-X[i].offsetTop-X[i].offsetHeight)-6-y)/jb));iw=ih/1.389;x=w/2-iw*n.x;x=Math.min(0,Math.max(w-iw,x));if(iw<w)x=(w-iw)/2}else{ih=h*1.16;iw=ih/1.389;x=w*.37-iw*.5;y=h*.055}
 var rv=ss(.10,.44,f),cl=end?0:ss(.80,.985,f),op=n.eyes.length?ss(-.10,.05,i?f-.02:f+.05):0,bl=Math.max(0,1-Math.abs((t+i*1.7)%5.3-4.9)/.11);op*=1-bl*.95*(rv<.9?1:.9);
 gl.uniform4f(U.V,x/w,y/h,iw/w,ih/h);gl.uniform4fv(U.B,n.box);var e=n.eyes,E=[0,0,0,0,0,0];e.forEach(function(p,k){E[k*3]=p[0];E[k*3+1]=p[1];E[k*3+2]=1});gl.uniform3fv(U.E,E);gl.uniform3fv(U.C,n.c);gl.uniform2fv(U.S,n.sp[0].concat(n.sp[1],n.sp[2]));gl.uniform2fv(U.ez,n.e);
-gl.uniform2f(U.mv,tx*.030+Math.sin(t*.43)*.006,ty*.018+Math.sin(t*1.15)*.0028+(f-.5)*-.012);gl.uniform1f(U.t,t);gl.uniform1f(U.open,op);gl.uniform1f(U.rv,rv);gl.uniform1f(U.cl,cl);gl.uniform1f(U.zm,.02+.17*Math.max(0,Math.min(1,f)));gl.uniform1f(U.jd,n.k==="tria"?.62:n.jd);gl.uniform1f(U.wl,n.w);gl.uniform1f(U.side,small?(iw>w+2?0:.13):.20);gl.uniform1f(U.as,w/h);gl.drawArrays(gl.TRIANGLES,0,3);
+gl.uniform2f(U.mv,tx*.030+Math.sin(t*.43)*.006,ty*.018+Math.sin(t*1.15)*.0028+(f-.5)*-.012);gl.uniform1f(U.t,t);gl.uniform1f(U.open,op);gl.uniform1f(U.rv,rv);gl.uniform1f(U.cl,cl);gl.uniform1f(U.zm,.02+.17*Math.max(0,Math.min(1,f)));gl.uniform1f(U.wl,n.w);gl.uniform1f(U.side,small?(iw>w+2?0:.13):.20);gl.uniform1f(U.as,w/h);gl.drawArrays(gl.TRIANGLES,0,3);
 if(dt>30){if(++slow>40&&q>.6){q*=.8;slow=0;size()}}else if(slow>0)slow-=.5}
 kick()}
 function kick(){if(!raf&&live&&seen)raf=requestAnimationFrame(draw)}
