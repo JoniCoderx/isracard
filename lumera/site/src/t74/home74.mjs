@@ -1,10 +1,11 @@
 /* the home page of test74 in the language of the collections page: under the opening film a moving band of the five symbols,
    the five collections as five scenes, their pieces on white, and three worn photographs. Everything it says is taken from the
    finished pages (home and jewellery, each in its own language); nothing is written or invented here except W below. */
+import { WILD_CSS, WILD_JS } from "./wild74.mjs";
 const W = {
-  en: { col: "Collections", pcs: "The pieces", gold: "Gold", see: "Discover the collection", w: "White gold", y: "Yellow gold", r: "Rose gold", tabs: "Choose a collection" },
-  he: { col: "הקולקציות", pcs: "התכשיטים", gold: "זהב", see: "לגלות את הקולקציה", w: "זהב לבן", y: "זהב צהוב", r: "זהב ורוד", tabs: "בחירת קולקציה" },
-  ar: { col: "المجموعات", pcs: "المجوهرات", gold: "الذهب", see: "اكتشفوا المجموعة", w: "ذهب أبيض", y: "ذهب أصفر", r: "ذهب وردي", tabs: "اختيار مجموعة" },
+  en: { col: "Collections", pcs: "The pieces", gold: "Gold", see: "Discover the collection", w: "White gold", y: "Yellow gold", r: "Rose gold", tabs: "Choose a collection", pause: "Pause effects", play: "Play effects" },
+  he: { col: "הקולקציות", pcs: "התכשיטים", gold: "זהב", see: "לגלות את הקולקציה", w: "זהב לבן", y: "זהב צהוב", r: "זהב ורוד", tabs: "בחירת קולקציה", pause: "עצירת אפקטים", play: "הפעלת אפקטים" },
+  ar: { col: "المجموعات", pcs: "المجوهرات", gold: "الذهب", see: "اكتشفوا المجموعة", w: "ذهب أبيض", y: "ذهب أصفر", r: "ذهب وردي", tabs: "اختيار مجموعة", pause: "إيقاف المؤثرات", play: "تشغيل المؤثرات" },
 };
 const NAME = { w: "", y: "#yellow", r: "#rose" };
 const need = (m, what) => { if (!m) throw new Error("home74: " + what); return m; };
@@ -31,7 +32,7 @@ export function home74(x, list, { COLS, sym: sy, src }) {
   const band = COLS.map(([k, n]) => `<li>${sym(k)}<b dir="ltr">${n}</b></li>`).join("");
   const roll = `<div class="ro74" aria-hidden="true"><div class="rt74"><ul>${band.repeat(2)}</ul><ul>${band.repeat(2)}</ul></div></div>`;
 
-  const five = `<div class="fi74">${COLS.map(([k, n], i) => `<a href="${link[k]}" class="${i ? "" : "op"}" data-k="${k}"><img src="p74/h/${k}-720.webp" srcset="p74/h/${k}-720.webp 720w, p74/h/${k}-1080.webp 1080w" sizes="(min-width:901px) 42vw, 80vw" width="1080" height="1300" alt="" loading="lazy" decoding="async"><span class="tx74">${sym(k)}<b dir="ltr">${n}</b><em>${say[k]}</em><u>${T.see}</u></span></a>`).join("")}</div>`;
+  const five = `<div class="fi74">${COLS.map(([k, n], i) => `<a href="${link[k]}" class="${i ? "" : "op"}" data-k="${k}"><img src="p74/h/${k}-720.webp" srcset="p74/h/${k}-720.webp 720w, p74/h/${k}-1080.webp 1080w" sizes="(min-width:901px) 42vw, 80vw" width="1080" height="1500" alt="" loading="lazy" decoding="async"><span class="tx74">${sym(k)}<b dir="ltr">${n}</b><em>${say[k]}</em><u>${T.see}</u></span></a>`).join("")}</div>`;
 
   const tab = COLS.map(([k, n], i) => `<button type="button" role="tab" id="tb-${k}" aria-controls="pn-${k}" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-k="${k}"><span>${sym(k)}</span><b dir="ltr">${n}</b></button>`).join("");
   const panel = COLS.map(([k], i) => { const cs = cards.filter(c => c.col === k); if (cs.length !== 4) throw new Error("home74: pieces of " + k); const g = cs[0].g;
@@ -48,8 +49,8 @@ ${roll}<div class="hd74"><h2 id="h74t">${h2}</h2></div>${five}
 <div class="wo74"><p class="ln74">${hero.replace(/<br\s*\/?>/g, " ")}</p>${worn}</div></div></section>`;
   /* the floating button leaves while the pieces are on the screen */
   if (!x.includes("#collection .c73ctl',off")) throw new Error("home74: floating button");
-  x = x.replace("#collection .c73ctl',off", "#collection .fi74,#collection .pn74:not([hidden]),#collection .wo74',off");
-  return x.replace(sec, () => out).replace(/<\/head>/, () => `<style id="hcss74">${CSS}</style></head>`).replace(/<\/body>/, () => `<script id="hjs74">${JS}</script></body>`);
+  x = x.replace("#collection .c73ctl',off", "#collection .fi74,#collection .bs74,#collection .pn74:not([hidden]),#collection .wo74',off");
+  return x.replace(sec, () => out).replace(/<\/head>/, () => `<style id="hcss74">${CSS}${WILD_CSS}</style></head>`).replace(/<\/body>/, () => `<script id="hjs74">${JS}\n${WILD_JS({ tabs: T.tabs, pause: T.pause, play: T.play })}</script></body>`);
 }
 
 const H = "html body section#collection.h74";
@@ -100,7 +101,7 @@ ${H} .hd74{display:flex;align-items:center;justify-content:space-between;gap:20p
 html.w74 body#top#top header.sh#header.scrolled,html.w74 body header.sh#header#header#header#header{background:#070707!important}
 ${H} :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(hover:hover) and (pointer:fine){.fi74 a:hover img,.wo74 a:hover img{transform:scale(1.035)}.fi74 u{transition:background-color .15s ease,color .15s ease}.fi74 a:hover u{background:#fff;color:#0b0a0d}.ph74:hover .o,.pn74 a:hover .o{opacity:1}.tb74 button:hover{opacity:1}.al74 a:hover{background:#333}.ro74:hover .rt74{animation-play-state:paused}}
-@media(min-width:901px){.fi74 a:not(.op):is([data-k=tria],[data-k=sillage]) img{object-position:24% 0}.fi74 a:not(.op)[data-k=eclipse] img{object-position:36% 0}.fi74 a:not(.op) :is(em,u){position:absolute;opacity:0;visibility:hidden}.fi74 .op :is(em,u){transition:opacity .45s ease .25s}}
+@media(min-width:901px){.fi74 a:not(.op)[data-k=tria] img{object-position:66% 0}.fi74 a:not(.op)[data-k=sillage] img{object-position:46% 0}.fi74 a:not(.op) :is(em,u){position:absolute;opacity:0;visibility:hidden}.fi74 .op :is(em,u){transition:opacity .45s ease .25s}}
 @media(max-width:900px){
 .fi74{height:auto;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);scrollbar-width:none;overscroll-behavior-x:contain}.fi74::-webkit-scrollbar{display:none}
 .fi74 a,.fi74 a.op{flex:0 0 min(78vw,400px);aspect-ratio:.72;scroll-snap-align:start;border-radius:16px}

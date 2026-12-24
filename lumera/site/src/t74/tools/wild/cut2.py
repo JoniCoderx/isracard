@@ -1,6 +1,6 @@
 import cv2,numpy as np
 D='/home/user/isracard/lumera/site/public/p73/g/';E=lambda n:cv2.getStructuringElement(2,(n,n));G=lambda a,s:cv2.GaussianBlur(a.astype(np.float32),(0,0),s)
-J={'icon':('icon','34','y'),'duet':('dbangle','side','w'),'duet2':('dbangle','34','w'),'tria':('tear','front','r'),'sillage':('lear','front','y'),'eclipse':('eclipse','34','r'),'eclipse2':('ebrac','34','r')}
+J={'sring':('sillage','34','y'),'epend':('eneck','front','r')}
 KEEP={'icon':[(190,145),(150,355),(60,245),(285,265),(165,250),(265,430),(300,150)],'duet':[(300,300)],'duet2':[(300,90)],'tria':[],'sillage':[(158,176),(98,372),(438,172),(500,372)],'eclipse':[(150,115),(300,330)]}
 HULL={'duet':[(176,0,297,90),(302,0,422,90)]}
 out=[]
@@ -49,12 +49,20 @@ for k,(p,v,g) in J.items():
   n,l,t,_=cv2.connectedComponentsWithStats(b)
   for i in range(1,n):
     if t[i,4]<220:b[l==i]=0
+  ys,xs=np.where(b);X0,Y0=max(xs.min()-4,0),max(ys.min()-4,0);f=max(xs.max()+5-X0,ys.max()+5-Y0)/600
+  P=lambda x,y:(int(X0+x*f),int(Y0+y*f))
+  if k=='sring':
+    cv2.fillPoly(b,[np.int32([P(*q) for q in [(256,86),(270,108),(270,140),(252,172),(226,192),(210,188),(217,155),(236,112)]])],1);cv2.circle(b,P(196,236),int(19*f),1,-1)
+    (xa,ya),(xb,yb)=P(165,255),P(410,535);z=b*0;z[ya:yb,xa:xb]=b[ya:yb,xa:xb];z=cv2.morphologyEx(z,cv2.MORPH_CLOSE,E(95));z[:ya]=0;b|=z;b[P(0,580)[1]:]=0
+  else:
+    cv2.circle(b,P(287,522),int(34*f),1,-1);cv2.circle(b,P(181,342),int(13*f),1,-1);b[P(0,589)[1]:]=0
+  s=s*cv2.dilate(b,E(3))
   a=np.maximum(G(cv2.erode(b,E(3)),.8),s*cv2.dilate(b,E(3)));a=np.clip(a*1.15-.08,0,1)
-  ys,xs=np.where(a>.4);x0,x1,y0,y1=xs.min()-4,xs.max()+5,ys.min()-4,ys.max()+5
+  ys,xs=np.where(a>.4);x0,x1,y0,y1=max(xs.min()-4,0),xs.max()+5,max(ys.min()-4,0),ys.max()+5
   im=I[g]
   # edge colour from inside
   from scipy.ndimage import distance_transform_edt as DT
   ix=DT(a<.96,return_indices=True)[1];c=im[ix[0],ix[1]];im=np.where(a[...,None]>.96,im,c)
-  o=np.dstack([im,a*255]).clip(0,255).astype(np.uint8)[y0:y1,x0:x1];cv2.imwrite(f'wd/{k}.png',o);print(k,o.shape)
+  o=np.dstack([im,a*255]).clip(0,255).astype(np.uint8)[y0:y1,x0:x1];cv2.imwrite(f'wild/{k}.png',o);print(k,o.shape)
   A=o[...,3:]/255.;pv=(o[...,:3]*A+np.float32([60,30,20])*(1-A)).astype(np.uint8);f=600/max(pv.shape[:2]);pv=cv2.resize(pv,None,fx=f,fy=f);z=np.zeros((620,620,3),np.uint8);z[:pv.shape[0],:pv.shape[1]]=pv;out.append(z)
-out.append(out[0]*0);cv2.imwrite('vt/v.jpg',np.vstack([np.hstack(out[:4]),np.hstack(out[4:8])]))
+cv2.imwrite('vt/v.jpg',np.hstack(out))
