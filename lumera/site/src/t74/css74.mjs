@@ -46,6 +46,7 @@ html:is(.still74,.quiet74) body .rg .f74{height:var(--H)!important;margin-bottom
 .go74 .ft74>svg{opacity:0;transform:scale(1.12);transition:opacity .25s ease,transform .25s ease}.go74 .on74 .ft74>svg{opacity:1;transform:none;transition:opacity .7s ease,transform 1.3s cubic-bezier(.2,.8,.2,1)}
 .go74 .ft74>.k{clip-path:circle(0% at 50% 46%)}.go74 .on74 .ft74>.k{clip-path:circle(80% at 50% 46%);transition:opacity .5s ease,transform 1.3s cubic-bezier(.2,.8,.2,1),clip-path 1.2s cubic-bezier(.4,.1,.2,1)}
 .ft74>:is(h1,h2) span{display:inline-block}
+.go74 .ft74 .gem{fill-opacity:0;transition:stroke-dashoffset .3s ease,fill-opacity .2s ease}.go74 .on74 .ft74 .gem{fill-opacity:1;transition:stroke-dashoffset 1.5s cubic-bezier(.3,.6,.2,1) .05s,fill-opacity .5s ease 1.1s}
 /* the shade behind the words comes with the words: until then the scene has the whole card */
 .go74 .fr74:after{opacity:0;transition:opacity .5s ease}.go74 .on74 .fr74:after{opacity:1;transition:opacity 1s ease}
 .go74 .ft74>:is(h1,h2) span{opacity:0;transform:translate3d(0,.32em,0);transition:opacity .2s ease,transform .2s ease}.go74 .on74 .ft74>:is(h1,h2) span{opacity:1;transform:none;transition:opacity .5s ease calc(.35s + var(--i)*85ms),transform .8s cubic-bezier(.2,.8,.2,1) calc(.35s + var(--i)*85ms)}
@@ -75,16 +76,16 @@ html body .rg .ft74 p{font-weight:300;font-size:clamp(17px,1.5vw,34px);line-heig
 html body .rg .f74{--H:clamp(369px,calc(50svh + 50lvh - 320px),560px);--pk:max(0px,calc(100lvh - 131px - var(--H)));--pin:145svh;margin-top:14px;margin-inline:calc(50% - 50vw)}
 html body .rg .f74[data-k=duet]{--pin:230svh}html body .rg .f74:is([data-k=tria],[data-k=icon]){--pin:190svh}.pk74{padding:32px 16px 0}.pk74>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 /* on a phone a stage is a card, like the photographs under it: the same margin, the same corners */
-.sk74{top:131px}.st74{margin-inline:16px;background:#050407}.st74,.h74{--e:clamp(0px,calc((var(--H) - 369px)*.5),70px);--fb:calc(22px + var(--e)*.42)}
-/* the taller the card, the more air: between the symbol, the name, the line and the button, and under them */
+.sk74{top:131px}.st74{margin-inline:16px;background:#050407}.st74,.h74{--e:clamp(0px,calc((var(--H) - 369px)*.5),70px);--fb:calc(20px + var(--e)*.16)}
+/* symbol, name, line and button are one group that sits low, close together; on a taller card the group grows, not the gaps */
 .st74,.h74,.st74 .fr74,.h74 .fr74{border-radius:22px;overflow:hidden;overflow:clip}
-.rg .q74{left:12px;bottom:calc(var(--fb) + 1px);width:46px;height:46px;padding:0;justify-content:center;border-radius:50%}.q74 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rg .q74{left:10px;bottom:calc(var(--fb) + 3px);width:42px;height:42px;padding:0;justify-content:center;border-radius:50%}.q74 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .h74{--H:clamp(380px,calc(100svh - 270px),520px);background:#050407}
 .fr74:after{background:linear-gradient(rgba(5,4,7,0) 34%,rgba(5,4,7,.46) 60%,rgba(5,4,7,.78) 100%)}
 .ft74,[dir=rtl] .ft74{inset:auto 0 0;transform:none;max-width:none;justify-items:center;text-align:center;padding:0 16px var(--fb)}
-.ft74 svg{width:52px;height:52px;margin-bottom:calc(2px + var(--e)*.16)}.ft74 .k{width:38px;height:44px;margin-bottom:calc(9px + var(--e)*.16)}
-html body .rg .ft74>:is(h1,h2){font-size:38px;margin:0;padding-left:.12em}html[data-ns] body .rg .ft74>:is(h1,h2){padding:0}
-html body .rg .ft74 p{font-size:18px;margin-top:calc(5px + var(--e)*.12)}.rg .ft74 a{min-height:48px;margin-top:calc(12px + var(--e)*.30);padding-inline:32px}}
+.ft74 svg{width:calc(46px + var(--e)*.24);height:calc(46px + var(--e)*.24);margin-bottom:0}.ft74 .k{width:calc(33px + var(--e)*.17);height:calc(37.7px + var(--e)*.194);margin-bottom:calc(8px + var(--e)*.06)}
+html body .rg .ft74>:is(h1,h2){font-size:calc(37px + var(--e)*.12);margin:0;padding-left:.12em}html[data-ns] body .rg .ft74>:is(h1,h2){padding:0}
+html body .rg .ft74 p{font-size:calc(17.5px + var(--e)*.035);margin-top:calc(4px + var(--e)*.04)}.rg .ft74 a{min-height:48px;margin-top:calc(12px + var(--e)*.08);font-size:16.5px;padding-inline:clamp(18px,6.2vw,30px)}}
 /* a tablet held upright has a phone's proportions: the words go under the piece */
 @media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
 .fr74:after{background:linear-gradient(rgba(5,4,7,0) 46%,rgba(5,4,7,.45) 70%,rgba(5,4,7,.76) 100%)}
