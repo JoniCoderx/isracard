@@ -116,6 +116,8 @@ html body .cb75 .j74 a b{font:400 clamp(16px,1.25vw,22px)/1 Jost,sans-serif;lett
 #pr75{height:80svh;margin-bottom:0}html body section#pan54#pan54#pan54{height:328svh!important;margin:-80svh 0 0!important;position:relative;z-index:2}
 .ey75{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#000;pointer-events:none;opacity:var(--dk,1);transition:opacity .25s linear}.ey75 img{width:min(46vw,860px);height:auto;margin-bottom:16svh;clip-path:ellipse(60% calc(var(--ey,0)*60%) at 50% 48%);opacity:calc(var(--ey,0)*1.300);transform:scale(calc(1 + var(--nr,0)*.12));transition:clip-path .22s ease-out,opacity .22s ease-out}
 html body header.sh#header#header#header#header{transition:translate .5s cubic-bezier(.3,.7,.2,1)}html.pan75 body header.sh#header#header#header#header{translate:0 -110%}html.pan75 #dk74.on{transform:translateY(140%)}
+/* his back comes out of the dark, not out of a straight edge */
+#pan54 .q54pin:after{content:"";position:absolute;z-index:3;inset:0 0 auto;height:calc(var(--hh) + 120px);background:linear-gradient(180deg,#000 calc(var(--hh)*.75),rgba(0,0,0,0));opacity:0;transition:opacity .5s ease;pointer-events:none}html.pan75 #pan54 .q54pin:after{opacity:1}
 #shop75.uc75.uc75.uc75{padding-block:clamp(44px,5vw,90px)!important}
 /* everything black: a round card as it comes, the whole screen while it is read, a round card as it goes (the script cuts it) */
 html body section#pan54#pan54#pan54{overflow:clip!important;clip-path:inset(0 var(--sd) round var(--rr));background-color:#000}
