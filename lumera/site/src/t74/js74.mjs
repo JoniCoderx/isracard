@@ -77,6 +77,10 @@ if(!small&&!hush){var vh=innerHeight,p0=Math.min(TOP+vh*.34,r.y-6),p1=TOP-vh*.06
 var o=r.t+r.h<=TOP-8+s.sk.offsetHeight;if(s.pk&&o!==s.off){s.off=o;if(!o)peek(s);s.pk.classList.toggle("off",o)}return hush?1:Math.max(0,Math.min(1,(r.a-r.t)/(r.a-r.b)))}
 /* a symbol leads to the first moment of its stage and then plays it, by scrolling. A finger, a wheel or a key takes the page back */
 var trip=0;function halt(){trip++;hold=0}["wheel","touchstart","keydown","pointerdown"].forEach(function(n){addEventListener(n,halt,{passive:true})});
+/* a card whose straight sides flow into its corners with no visible joint: the curvature grows and falls evenly, unlike a quarter of a circle */
+function card(l,r,h,k){var F=function(v){return v.toFixed(2)},a=[1.52866,1.08849,.86841,.63149,.37282,.16906,.07491],m=Math.min(1,h/2/(1.53*k||1)),c=a.map(function(v){return v*k*m}),P=function(x,y){return F(x)+" "+F(y)},q=function(X,Y,u,v,w){/* one corner, from side to side; w: first along x */
+var p=function(i,j){return w?P(X+u*c[i],Y+v*(j<0?0:c[j])):P(X+u*(j<0?0:c[j]),Y+v*c[i])};return p(0,-1)+"C"+p(1,-1)+" "+p(2,-1)+" "+p(3,6)+"C"+p(4,5)+" "+p(5,4)+" "+p(6,3)+"C"+(w?P(X,Y+v*c[2])+" "+P(X,Y+v*c[1])+" "+P(X,Y+v*c[0]):P(X+u*c[2],Y)+" "+P(X+u*c[1],Y)+" "+P(X+u*c[0],Y))};
+/* half a point past the edge, so that the edge itself stays the element's own, sharp */h+=.5;return"M"+q(r,-.5,-1,1,1)+"L"+q(r,h,-1,-1,0)+"L"+q(l,h,1,-1,1)+"L"+q(l,-.5,1,1,0)+"Z"}
 function call(q){var b=q.f.getAttribute("data-b");R.make(q.k);photo(q.k,b);if(q.k==="duet")fluid(b)}
 var jump=ride;ride=calm?jump:function(l){var s=S.filter(function(q){return q.l===l})[0],id=++trip,E=function(t){return t<.5?2*t*t:1-Math.pow(2-2*t,2)/2};if(hush)return scrollTo({top:l.getBoundingClientRect().top+scrollY-TOP+8,behavior:"smooth"});call(s);hold=s.k;where();
 function go(to,ms,then){var y0=scrollY,t0=0;function f(t){if(id!==trip)return;t0=t0||t;var q=Math.min(1,(t-t0)/ms);scrollTo({top:y0+(to()-y0)*E(q),behavior:"instant"});q<1?requestAnimationFrame(f):then()}requestAnimationFrame(f)}
@@ -103,9 +107,9 @@ if(before){if(av>before*.9){if(++vain>1){Q=Z;lock=2}}else vain=0;before=0}if(av>
 rs=t-mv>260&&!H.some(function(h){return h.seen&&h.t<1})?1:0;if(rs!==was){if(Q!==Z)tg++;ld=0;sum=cnt=rc=before=0}
 if(rs&&ld){var g_=t-ld;if(g_<(hot||K>0||FULL?12:31)){raf=requestAnimationFrame(tick);return}if(!small&&g_<500&&!hot&&!K){rc=rc?rc*.9+g_*.1:g_;if(++cnt>=26){cnt=0;if(rc>46&&Z>.8){Z=Math.max(.8,Z>1?1:Z*.86);lock=lock||1}else if(rc<37&&Z<top_&&!lock)Z=Math.min(top_,Z+.2)}}}var el=ld?Math.min(80,t-ld):dt;ld=t;
 /* the reader's own light, and what a touch set off */
-if(K>0)K=Math.max(0,K-el/1700);hand[2]+=((hot?1:0)-hand[2])*(1-Math.exp(-el/180));if(hand[2]<.004&&!hot)hand[2]=0;if(K||hand[2])go=true;
+if(K>0)K=Math.max(0,K-el/(act&&act.k==="eclipse"?2500:1700));hand[2]+=((hot?1:0)-hand[2])*(1-Math.exp(-el/180));if(hand[2]<.004&&!hot)hand[2]=0;if(K||hand[2])go=true;
 var best=null;S.map(function(s){return s.near?goal(s):-1}).forEach(function(v,i){var s=S[i];if(v<0)return;if(s.cur<0)s.cur=hush?.80:v;else s.cur+=(v-s.cur)*(1-Math.exp(-dt/(hush?900:small?80:130)));if(Math.abs(v-s.cur)<.0004)s.cur=v;else{go=true;mv=t}
-if(!small&&!hush){if(s.o==null)s.o=s.go;else s.o+=(s.go-s.o)*(1-Math.exp(-dt/90));if(Math.abs(s.go-s.o)<.0008)s.o=s.go;else go=true;if(s.o!==s.oq){s.oq=s.o;if(!s.gut)s.gut=Math.max(innerWidth*.055,16);s.st.style.clipPath="inset(0 "+(s.gut*(1-s.o)).toFixed(2)+"px round "+(26*(1-s.o)).toFixed(2)+"px)"}}else if(s.oq!=null){s.oq=s.o=null;s.st.style.clipPath=""}
+if(!small){if(s.o==null||hush)s.o=s.go;else s.o+=(s.go-s.o)*(1-Math.exp(-dt/90));if(Math.abs(s.go-s.o)<.0008)s.o=s.go;else go=true;if(s.o!==s.oq||!s.gut){s.oq=s.o;var W=s.st.offsetWidth,H_=s.st.offsetHeight;if(W){s.gut=Math.max(innerWidth*.055,16);var x=s.gut*(1-s.o);s.st.style.clipPath='path("'+card(x,W-x,H_,Math.max(40,Math.min(84,innerWidth*.03))*Math.pow(1-s.o,.7))+'")'}}}else if(s.oq!=null){s.oq=s.o=null;s.st.style.clipPath=""}
 if(s.qv!==s.cur){s.qv=s.cur;say(s,s.st,s.cur);var b=(hush?1:s.cur).toFixed(3);if(J[i]&&b!==s.qb)J[i].lastElementChild.style.setProperty("--w",s.qb=b)}
 if(s.seen&&(!best||s.vis>best.vis))best=s});
 H.forEach(function(h){if(!h.seen)return;best=h;if(!can(h.k)){go=true;return}h.t=Math.min(1,h.t+el/9000);if(h.t<1)go=true;var x=h.t;h.cur=x*x*(3-2*x);say(h,h.h,h.cur)});

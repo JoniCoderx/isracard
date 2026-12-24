@@ -32,16 +32,16 @@ html body .rg .f74{margin-top:26px;margin-inline:calc(-1*var(--gut));text-align:
    true ones have arrived at exactly the same place */
 html body .rg .f74{margin-bottom:calc(-1*var(--pk))}.sk74{position:sticky;z-index:2;top:142px;height:calc(var(--H) + var(--pk))}.pk74{position:absolute;background:var(--bg,#fff);inset:var(--H) 0 0;overflow:hidden;overflow:clip;padding:44px var(--gut) 0;cursor:pointer}.pk74>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.pk74 *{pointer-events:none}.pk74.off{visibility:hidden}
 html:is(.still74,.quiet74) body .rg .f74{height:var(--H)!important;margin-bottom:0!important}html:is(.still74,.quiet74) .sk74{height:var(--H)}html:is(.still74,.quiet74) .pk74{display:none}
-.st74,.h74{position:relative;border-radius:26px;overflow:hidden;overflow:clip;background:#07060a;color:#fff;isolation:isolate}.st74{height:var(--H);border-radius:0}
+.st74,.h74{position:relative;border-radius:var(--rd);overflow:hidden;overflow:clip;background:#07060a;color:#fff;isolation:isolate}.st74{height:var(--H);border-radius:0}
 /* on a computer the film rests as a card, on the line of the pieces under it, with the same round corners. The scroll opens it to the whole
    width as it takes its place, and closes it again before the pieces come (js74: s.o). Only the clip moves, never the layout */
-@media(min-width:761px){.st74{clip-path:inset(0 var(--gut) round 26px)}}.h74{--H:clamp(400px,64svh,820px);margin-top:14px;height:var(--H)}.h74[hidden]{display:none!important}
-.fr74{position:absolute;inset:0}.fr74 picture{display:block;position:absolute;inset:0}
+@media(min-width:761px){.st74{clip-path:inset(0 var(--gut) round var(--rd))}}.h74{--H:clamp(400px,64svh,820px);margin-top:14px;height:var(--H)}.h74[hidden]{display:none!important}
+.fr74{position:absolute;inset:0 0 -1px}.fr74 picture{display:block;position:absolute;inset:0}
 .fr74 img,.fr74 canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;border-radius:0;margin:0}
 .fr74 canvas{opacity:0;transition:opacity .35s ease-out}.fr74.ok canvas{opacity:1}
 .fr74:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(7,6,10,.5),rgba(7,6,10,.5) calc(var(--rx) + 2%),rgba(7,6,10,.34) calc(var(--rx) + var(--H)*.36),rgba(7,6,10,0) calc(var(--rx) + var(--H)*.85))}
 /* the words stand by the piece, not by the edge: on a wide screen both stay together around the middle */
-.st74,.h74{--rx:max(5.5%,calc(50% - var(--H)*1.2));--ax:max(calc(5.5% + 2.8vw + min(11.8vw,330px)),calc(50% - var(--H)*1.02))}
+.st74,.h74{--rd:clamp(40px,3vw,84px);--rx:max(5.5%,calc(50% - var(--H)*1.2));--ax:max(calc(5.5% + 2.8vw + min(11.8vw,330px)),calc(50% - var(--H)*1.02))}
 /* symbol, name, line and button on one axis, the same axis in all five */
 .ft74{position:absolute;z-index:1;right:var(--ax);top:50%;width:max-content;transform:translate3d(50%,-50%,0);max-width:44%;display:grid;justify-items:center;text-align:center}
 .ft74 svg{overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;display:block}
@@ -63,6 +63,8 @@ html:is(.still74,.quiet74) body .rg .f74{height:var(--H)!important;margin-bottom
 .q74 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.q74 .p2,.quiet74 .q74 .p1{display:none}.quiet74 .q74 .p2{display:block}
 .rg .q74:active{transform:scale(.96)}.q74:focus-visible{outline:2px solid #fff;outline-offset:3px}@media(hover:hover) and (pointer:fine){.rg .q74:hover{background:rgba(8,7,11,.66)}}
 .still74 .q74{display:none!important}
+/* where the browser knows it, the corner of a resting header is the same continuous curve that js74 draws for the films */
+@supports(corner-shape:superellipse(1.5)){.h74,.st74,.st74 .fr74,.h74 .fr74{corner-shape:superellipse(1.5)}@media(max-width:760px){.st74,.h74,.st74 .fr74,.h74 .fr74{border-radius:38px}}}
 .st74,.h74{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 html body .rg .ft74>:is(h1,h2){font:300 clamp(38px,4.4vw,124px)/1 Jost,Assistant,sans-serif;letter-spacing:.12em;margin:0;padding-left:.12em;color:#fff;text-transform:none}
 html[data-ns] body .rg .ft74>:is(h1,h2){margin:0;padding:0}html[data-ns] .rg .ft74 a{letter-spacing:0}
@@ -84,7 +86,7 @@ html body .rg .f74[data-k=duet]{--pin:230svh}html body .rg .f74:is([data-k=tria]
 /* on a phone a stage is a card, like the photographs under it: the same margin, the same corners */
 .sk74{top:131px}.st74{margin-inline:16px;background:#050407}.st74,.h74{--e:clamp(0px,calc((var(--H) - 369px)*.5),70px);--fb:calc(20px + var(--e)*.16)}
 /* symbol, name, line and button are one group that sits low, close together; on a taller card the group grows, not the gaps */
-.st74,.h74,.st74 .fr74,.h74 .fr74{border-radius:22px;overflow:hidden;overflow:clip}
+.st74,.h74,.st74 .fr74,.h74 .fr74{--rd:30px;border-radius:30px;overflow:hidden;overflow:clip}
 .rg .q74{left:10px;bottom:calc(var(--fb) + 3px);width:42px;height:42px;padding:0;justify-content:center;border-radius:50%}.q74 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .h74{--H:clamp(380px,calc(100svh - 270px),520px);background:#050407}
 .fr74:after{background:linear-gradient(rgba(5,4,7,0) 34%,rgba(5,4,7,.46) 60%,rgba(5,4,7,.78) 100%)}

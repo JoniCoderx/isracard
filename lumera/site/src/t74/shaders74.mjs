@@ -146,11 +146,14 @@ float an=atan(d.y,d.x);vec2 v=d/max(r,1e-4);float x=r/rs,ex=max(x-1.,0.);
 float s1=fb(v*2.1+vec2(3.+T*.035,x*.30-T*.10)),s2=fb(v*7.+vec2(x*.34-T*.17,9.+T*.05)),s3=fb(v*23.+vec2(1.-T*.06,x*.40-T*.30));float pr=pow(n2(vec2(an*5.+T*.06,T*.13)),4.)*2.2,fl_=fb(vec2(an*16.-T*.12,ex*13.-T*.42)),tex=fb((q-mc)/rs*3.2+4.)*.6+fb((q-mc)/rs*9.)*.4;
 O=vec4((s1*1.25)*(.55+.9*s2)*(.72+.56*s3)*.6,s2,sqrt(sm(pr*.34+.012,0.,ex)*pow(fl_*1.55,3.)*.4),1);O1=vec4(tex);}
 #else
-vec4 b0=texture(B0,f/R);float s2=b0.g,tex=texture(B1,f/R).r;float lob=.62+.75*pow(abs(cos(an-.5)),1.6);
-float str=mix(1.,b0.r*3.3333,sm(1.,1.5,x))*lob*(1.+.4*K);float cr=(exp(-ex*9.)*1.9+exp(-ex*2.7)*.62+.10/(.35+ex*ex*2.2)*exp(-ex*.55))*mix(1.,str,.92)*(1.+.3*K*K);float mask=sm(rs*.988,rs*1.004,rm);
+vec4 b0=texture(B0,f/R);float s2=b0.g,tex=texture(B1,f/R).r;
+/* a touch is a cause and has its effect. t: since the touch. wv: the light that runs round the ring both ways, from the place where it was hit */
+float t=1.-K,wv=0.,wd_=0.,ans=0.,dm=0.,dd_=0.;vec2 hd=H.xy-sc;float ha=atan(hd.y,hd.x);if(K>0.){float fr_=mix(-.45,3.7,sm(.265,.72,t)),on=sm(.25,.30,t)*sm(0.,.20,K),da=abs(mod(an-ha+3.14159,6.28318)-3.14159);wv=(exp(-pow((da-fr_)/.24,2.))+.42*sm(.05,-.05,da-fr_)*exp(-max(fr_-da,0.)*1.3))*on;dm=sm(.02,.17,t)*(1.-sm(-.30,.10,fr_-da));
+ float dd=abs(mod(atan(dg.y,dg.x)-ha+3.14159,6.28318)-3.14159);wd_=(exp(-pow((dd-fr_)/.30,2.))+.5*sm(.05,-.05,dd-fr_)*exp(-max(fr_-dd,0.)*1.6))*on;dd_=sm(.02,.17,t)*(1.-sm(-.30,.10,fr_-dd));ans=sm(.25,.36,t)*pow(K,1.2);}float lob=.62+.75*pow(abs(cos(an-.5)),1.6);
+float str=mix(1.,b0.r*3.3333,sm(1.,1.5,x))*lob*(1.+.8*wv);float cr=(exp(-ex*9.)*1.9+exp(-ex*2.7)*.62+.10/(.35+ex*ex*2.2)*exp(-ex*.55))*mix(1.,str,.92)*(1.+.30*wv)*(1.-.62*dm);float mask=sm(rs*.988,rs*1.004,rm);
 col+=cr*vec3(1.,.93,.84)*pow(dk,11.)*mask*1.25;col+=vec3(1.,.28,.20)*exp(-ex*34.)*pow(dk,9.)*mask*.9*(.5+s2);
 /* tongues of fire that rise from the rim, lean over and sink */
-{float fk=sm(0.,.12,1.-K)*pow(K,1.2);col+=vec3(1.,.34+.22*fk,.16+.10*fk)*b0.b*b0.b*2.5*pow(dk,9.)*mask*(2.6+9.*fk)*sm(.0,.02,ex+.01);}
+{float fk=min(1.,wv*1.1);col+=vec3(1.,.34+.22*fk,.16+.10*fk)*b0.b*b0.b*2.5*pow(dk,9.)*mask*(2.6+13.*fk)*sm(.0,.02,ex+.01);}
 /* sparks carried away from it */
 if(dk>.7){for(int l=0;l<2;l++){float lk=float(l);vec2 pg=vec2((an+3.1416)*(14.+lk*10.)/6.28318,x*(3.2+lk*1.5)-T*(.34+.16*lk));vec2 pi_=floor(pg);pi_.x=mod(pi_.x,14.+lk*10.);float ph=h2(pi_+lk*37.+5.);if(ph>.70){vec2 po=fract(pg)-.5-(vec2(h2(pi_+11.),h2(pi_+23.))-.5)*.6;po*=vec2(6.28318*r/(14.+lk*10.),rs/(3.2+lk*1.5));col+=vec3(1.,.66,.36)*exp(-dot(po,po)*9.e4)*mask*pow(dk,8.)*exp(-ex*.55)*sm(1.02,1.25,x)*(1.1+.9*sin(T*2.4+ph*60.));}}}
 /* the sun itself */
@@ -162,12 +165,24 @@ vec2 u=uvj(q,c,A,S);vec4 j=jw(u,dof(q,F));float L=dot(j.rgb,vec3(.33));float amb
 vec3 li=vec3(amb)*mix(vec3(1.10,.96,.88),vec3(.94,.94,1.),dk)+rim*vec3(1.10,1.02,.96)*.85+out_*vec3(1.12,1.04,.96)*(.16+.50*exp(-ds*5.)+.42*exp(-pow((q.x*.8+q.y*.6-c.x*.8-c.y*.6-1.15*sin(T*.36))*3.4,2.)));
 vec2 bp=sc+dg*rs*.995;vec2 b=q-bp;float bl=out_;float br=length(b);
 col+=vec3(1.,.90,.74)*bl*.0011/(br*br+.0011);
+li*=1.-.42*dm;li+=vec3(1.45,1.08,.80)*wv*(.35+1.25*exp(-pow((r/rs-1.55)*2.6,2.)));
 col=lay(col,j,li,vec3(1.,.95,.88)*pow(L,6.)*(rim*.35+out_*.8*exp(-ds*4.))+fire(u,p*22.+T*1.15,.30+.45*out_+hand(q))+j.rgb*hand(q)*.12);
 /* the diamond ring */
-float ry=0.;float ba=atan(b.y,b.x)+.10*sin(T*.21);bl*=1.+.10*sin(T*1.3)*sin(T*.47)+.14*K;ry=pow(abs(sin(ba*3.+.6)),26.)+.55*pow(abs(sin(ba*4.+1.9)),44.)+.35*pow(abs(cos(ba*7.)),60.);
-col=scr(col,vec3(1.,.93,.82)*bl*(exp(-br*br*900.*(1.7-bl))*3.4+.0022/(br*br+.0022)*.95+ry*exp(-br*3.4)*.62*sm(0.,.05,br)));
-/* a touch: a breath of the corona leaves the rim, torn as smoke is, and thins out into the dark */
-if(K>0.){float t=1.-K,e2=pow(K,1.3)*sm(0.,.08,t),R1=1.+3.6*(1.-exp(-t*1.7)),wd=.16+1.1*t,z=(x-R1)/wd;float tn=pow(clamp(b0.r*1.9,0.,1.6),1.6)*(.45+.9*s2),sh_=exp(-z*z)*(z<0.?1.:exp(-z*2.));col+=mix(vec3(1.,.72,.46),vec3(1.,.34,.16),sm(0.,.5,t))*sh_*tn*e2*mask*1.15*(1.-.6*j.a);col+=fire(u,t*28.,1.6*e2);}
+float ry=0.;float ba=atan(b.y,b.x)+.10*sin(T*.21);bl*=1.+.10*sin(T*1.3)*sin(T*.47)+.38*wd_;bl*=1.-.62*dd_;ry=pow(abs(sin(ba*3.+.6)),26.)+.55*pow(abs(sin(ba*4.+1.9)),44.)+.35*pow(abs(cos(ba*7.)),60.);
+col=scr(col,vec3(1.,.93,.82)*bl*(exp(-br*br*900.*max(.42,1.7-bl))*3.4+.0022/(br*br+.0022)*.95+ry*exp(-br*3.4)*.62*sm(0.,.05,br)));
+if(K>0.){vec2 x=q0-H.xy;float rr=length(x),af_=atan(x.y,x.x);
+/* first, under the finger: a small eclipse of its own, a dark disc with its corona */
+ float g0=exp(-t*5.)*sm(0.,.012,t)*sm(.25,.13,t),r0=(.010+.034*(1.-exp(-t*16.)))*mix(.35,1.,sm(.25,.12,t)),ex0=max(rr-r0,0.)/r0,tn0=.55+.45*n2(vec2(af_*2.6+3.,rr*26.-T*2.4-t*22.))+.55*pow(n2(vec2(af_*5.+9.,rr*9.-t*14.)),3.);
+ col*=1.-.80*sm(r0*1.04,r0*.94,rr)*min(1.,g0*1.6);col=scr(col,(vec3(1.,.94,.84)*exp(-pow((rr-r0)/(r0*.10),2.))*1.7+mix(vec3(1.,.62,.30),vec3(1.,.90,.76),exp(-ex0*3.))*(exp(-ex0*2.1)*1.15+.16/(.4+ex0*ex0))*tn0*sm(r0*.93,r0*1.03,rr))*g0);
+/* then its light leaves for the ring: three strands that bow, meet at the rim and are gone */
+ vec2 hit=sc+normalize(hd+1e-5)*rs*1.55,D=hit-H.xy;float dl=max(length(D),.02),hh=sm(.045,.285,t)*1.06,gone=sm(.42,.27,t);vec2 dn=D/dl;float u_=dot(x,dn)/dl,w_=dot(x,vec2(-dn.y,dn.x));
+ if(gone>0.&&u_>-.1&&u_<1.1){vec3 st_=vec3(0);for(int i=0;i<3;i++){float k=float(i)-1.,bw_=(k*.17+.05*sin(t*9.+k*2.))*dl*sin(3.1416*clamp(u_,0.,1.))+.010*(n2(vec2(u_*7.+k*5.,T*2.5+t*9.))-.5)*sm(0.,.2,u_)*sm(1.,.8,u_),z=(w_-bw_)/(.0016+.0034*sm(1.,0.,abs(hh-u_)*2.2));float tr=sm(hh+.012,hh-.02,u_)*exp(-max(hh-u_,0.)*3.)*sm(r0*.92,r0*1.10,rr);st_+=(vec3(1.,.93,.82)*exp(-z*z)+vec3(1.,.50,.20)*.16*exp(-abs(z)*.42))*tr;}
+  col=scr(col,st_*gone*1.25);vec2 hx=x-dn*dl*min(hh,1.);col=scr(col,vec3(1.,.90,.74)*exp(-dot(hx,hx)*5200.)*1.1*gone*sm(.04,.08,t)*sm(r0*.9,r0*1.2,rr));}
+/* the place where it lands */
+ vec2 lx=q0-hit;float lg=sm(.255,.29,t)*exp(-max(t-.28,0.)*10.);col=scr(col,vec3(1.,.90,.76)*(exp(-dot(lx,lx)*1500.)*1.5+.0016/(dot(lx,lx)+.0016)*.55)*lg);
+/* and the ring's own breath: the corona torn away as smoke is, thinning out into the dark */
+ float t3=max(t-.30,0.)/.70,e2=pow(1.-t3,1.4)*sm(0.,.10,t3)*sm(.26,.30,t),R1=1.+3.4*(1.-exp(-t3*1.8)),wdt=.16+1.1*t3,z=(r/rs-R1)/wdt,tn=pow(clamp(b0.r*1.9,0.,1.6),1.6)*(.45+.9*s2),sh_=exp(-z*z)*(z<0.?1.:exp(-z*2.));
+ col+=mix(vec3(1.,.72,.46),vec3(1.,.34,.16),sm(0.,.5,t3))*sh_*tn*e2*mask*.95*(1.-.6*j.a);col+=fire(u,t*30.,(1.1*wv+.7*ans));}
 fin(col,f);}
 #endif
 `;
