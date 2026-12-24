@@ -222,7 +222,9 @@ if(n>-1){roll(VD[n],0);fetch_(VD[n+1])}clearTimeout(kt);kt=setTimeout(function()
 if(sk){sk.classList.add("rd");room();meas();deck();addEventListener("scroll",deck,{passive:true});addEventListener("resize",function(){meas();deck()});addEventListener("load",function(){meas();deck()});if(window.ResizeObserver)new ResizeObserver(function(){meas()}).observe(document.body);
 VD.forEach(function(v){v.addEventListener("ended",function(){if(!v.w_)return;v.currentTime=LOOP;v.play().catch(function(){})})});
 B.forEach(function(b){b.addEventListener("click",function(e){if(e.metaKey||e.ctrlKey)return;var i=CD.map(function(l){return l.getAttribute("data-k")}).indexOf(b.getAttribute("data-j"));if(i<0)return;e.preventDefault();e.stopImmediatePropagation();meas();scrollTo({top:k0+i*ks+2,behavior:calm?"auto":"smooth"})})});
-if(window.IntersectionObserver)new IntersectionObserver(function(e,o){if(!e[e.length-1].isIntersecting)return;o.disconnect();fetch_(VD[0]);A("img",sk).forEach(function(i){i.loading="eager"})},{rootMargin:"1100px 0px"}).observe(sk)}
+/* the first film is fetched when the reader begins to scroll: the opening itself stays light */
+addEventListener("scroll",function f(){if(scrollY<30)return;removeEventListener("scroll",f);fetch_(VD[0])},{passive:true});
+if(window.IntersectionObserver)new IntersectionObserver(function(e,o){if(!e[e.length-1].isIntersecting)return;o.disconnect();A("img",sk).forEach(function(i){i.loading="eager"})},{rootMargin:"1100px 0px"}).observe(sk)}
 /* the studio: it waits in the dark, and comes up once when the reader arrives */
 var bd=document.getElementById("build");if(bd&&!calm&&bd.animate&&window.IntersectionObserver&&bd.getBoundingClientRect().top>innerHeight*.6){var AN=[],hold=function(c){if(c.nodeType!==1||/^(SCRIPT|STYLE)$/.test(c.tagName))return;var cv=/^(CANVAS|IMG|PICTURE)$/.test(c.tagName),a=c.animate([{opacity:0,translate:cv?"0 70px":"0 24px"},{}],{duration:cv?1300:800,delay:cv?0:380,easing:"cubic-bezier(.16,.8,.24,1)",fill:"backwards"});a.pause();AN.push(a)};[].slice.call(bd.children).forEach(hold);
 /* some of its buttons are put in later by its own script: they wait with the rest */
