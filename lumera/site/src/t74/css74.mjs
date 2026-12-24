@@ -35,9 +35,9 @@ html:is(.still74,.quiet74) body .rg .f74{height:var(--H)!important;margin-bottom
 .fr74 canvas{opacity:0;transition:opacity .35s ease-out}.fr74.ok canvas{opacity:1}
 .fr74:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(7,6,10,.5),rgba(7,6,10,.5) calc(var(--rx) - 5.5%),rgba(7,6,10,.34) calc(var(--rx) + var(--H)*.36),rgba(7,6,10,0) calc(var(--rx) + var(--H)*.85))}
 /* the words stand by the piece, not by the edge: on a wide screen both stay together around the middle */
-.st74,.h74{--rx:max(5.5%,calc(50% - var(--H)*1.2))}
-.ft74{position:absolute;z-index:1;right:var(--rx);top:50%;transform:translate3d(0,-50%,0);max-width:44%;display:grid;justify-items:end;text-align:right}
-[dir=rtl] .ft74{justify-items:start}
+.st74,.h74{--rx:max(5.5%,calc(50% - var(--H)*1.2));--ax:max(calc(5.5% + min(11.8vw,330px)),calc(50% - var(--H)*.92))}
+/* symbol, name, line and button on one axis, the same axis in all five */
+.ft74{position:absolute;z-index:1;right:var(--ax);top:50%;width:max-content;transform:translate3d(50%,-50%,0);max-width:44%;display:grid;justify-items:center;text-align:center}
 .ft74 svg{overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;display:block}
 .ft74 svg{width:clamp(62px,3.8vw,112px);height:clamp(62px,3.8vw,112px);stroke-width:1.75;margin-bottom:10px}.ft74 .k{width:clamp(46px,2.8vw,82px);height:clamp(53px,3.2vw,94px);fill:currentColor;stroke:none;margin-bottom:16px}.ft74 .gem{fill:#0b0a0f}
 /* the name is written once the piece has been seen whole: the symbol draws itself, the letters arrive one after the other, the line is
@@ -58,8 +58,8 @@ html:is(.still74,.quiet74) body .rg .f74{height:var(--H)!important;margin-bottom
 .rg .q74:active{transform:scale(.96)}.q74:focus-visible{outline:2px solid #fff;outline-offset:3px}@media(hover:hover) and (pointer:fine){.rg .q74:hover{background:rgba(8,7,11,.66)}}
 .still74 .q74{display:none!important}
 .st74,.h74{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
-html body .rg .ft74>:is(h1,h2){font:300 clamp(38px,4.4vw,124px)/1 Jost,Assistant,sans-serif;letter-spacing:.12em;margin:0 -.12em 0 0;color:#fff;text-transform:none}
-html[data-ns] body .rg .ft74>:is(h1,h2){margin:0}html[data-ns] .rg .ft74 a{letter-spacing:0}
+html body .rg .ft74>:is(h1,h2){font:300 clamp(38px,4.4vw,124px)/1 Jost,Assistant,sans-serif;letter-spacing:.12em;margin:0;padding-left:.12em;color:#fff;text-transform:none}
+html[data-ns] body .rg .ft74>:is(h1,h2){margin:0;padding:0}html[data-ns] .rg .ft74 a{letter-spacing:0}
 html body .rg .ft74 p{font-weight:300;font-size:clamp(17px,1.5vw,34px);line-height:1.4;margin:10px 0 0;color:#fff;max-width:none}
 .rg .ft74 a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:6px 34px;margin-top:20px;border:1px solid rgba(255,255,255,.82);border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);font-size:16px;letter-spacing:.02em;white-space:nowrap;color:#fff;transition:background-color .15s ease,color .15s ease,transform .15s ease-out}
 .rg .ft74 a:active{transform:scale(.97)}.ft74 :focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -82,20 +82,20 @@ html body .rg .f74[data-k=duet]{--pin:230svh}html body .rg .f74:is([data-k=tria]
 .rg .q74{left:10px;bottom:calc(var(--fb) + 3px);width:42px;height:42px;padding:0;justify-content:center;border-radius:50%}.q74 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .h74{--H:clamp(380px,calc(100svh - 270px),520px);background:#050407}
 .fr74:after{background:linear-gradient(rgba(5,4,7,0) 34%,rgba(5,4,7,.46) 60%,rgba(5,4,7,.78) 100%)}
-.ft74,[dir=rtl] .ft74{inset:auto 0 0;transform:none;max-width:none;justify-items:center;text-align:center;padding:0 16px var(--fb)}
+.ft74,[dir=rtl] .ft74{inset:auto 0 0;width:auto;transform:none;max-width:none;justify-items:center;text-align:center;padding:0 16px var(--fb)}
 .ft74 svg{width:calc(46px + var(--e)*.24);height:calc(46px + var(--e)*.24);margin-bottom:0}.ft74 .k{width:calc(33px + var(--e)*.17);height:calc(37.7px + var(--e)*.194);margin-bottom:calc(8px + var(--e)*.06)}
 html body .rg .ft74>:is(h1,h2){font-size:calc(37px + var(--e)*.12);margin:0;padding-left:.12em}html[data-ns] body .rg .ft74>:is(h1,h2){padding:0}
 html body .rg .ft74 p{font-size:calc(17.5px + var(--e)*.035);margin-top:calc(4px + var(--e)*.04)}.rg .ft74 a{min-height:48px;margin-top:calc(12px + var(--e)*.08);font-size:16.5px;padding-inline:clamp(18px,6.2vw,30px)}}
 /* a tablet held upright has a phone's proportions: the words go under the piece */
 @media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
 .fr74:after{background:linear-gradient(rgba(5,4,7,0) 46%,rgba(5,4,7,.45) 70%,rgba(5,4,7,.76) 100%)}
-.ft74,[dir=rtl] .ft74{inset:auto 0 0;transform:none;max-width:none;justify-items:center;text-align:center;padding:0 24px 44px}
+.ft74,[dir=rtl] .ft74{inset:auto 0 0;width:auto;transform:none;max-width:none;justify-items:center;text-align:center;padding:0 24px 44px}
 .ft74 svg{width:88px;height:88px}.ft74 .k{width:66px;height:75px}html body .rg .ft74>:is(h1,h2){font-size:64px;margin:0;padding-left:.12em}html body .rg .ft74 p{font-size:24px}.rg .ft74 a{margin-top:20px}.rg .q74{bottom:44px}}
 /* a phone on its side: the whole stage fits, the words stand beside the piece */
 @media(max-height:520px) and (orientation:landscape){html body .rg .f74,.h74{--H:max(190px,calc(100svh - 152px))}
 .fr74:after{background:linear-gradient(to left,rgba(7,6,10,.5),rgba(7,6,10,.3) 24%,rgba(7,6,10,0) 48%)}
-.ft74,[dir=rtl] .ft74{inset:50% 6% auto auto;transform:translate3d(0,-50%,0);max-width:46%;justify-items:end;text-align:right;padding:0}[dir=rtl] .ft74{justify-items:start}
-.ft74>svg{display:none!important}html body .rg .ft74>:is(h1,h2){font-size:34px}html body .rg .ft74 p{font-size:16px;margin-top:4px}.rg .ft74 a{margin-top:8px;min-height:44px;padding-inline:26px}.rg .q74{bottom:12px}}
+.ft74,[dir=rtl] .ft74{inset:50% 6% auto auto;transform:translate3d(0,-50%,0);width:max-content;max-width:46%;justify-items:center;text-align:center;padding:0}
+.ft74>svg{display:none!important}html body .rg .ft74>:is(h1,h2){font-size:34px;margin:0}html body .rg .ft74 p{font-size:16px;margin-top:4px}.rg .ft74 a{margin-top:8px;min-height:44px;padding-inline:26px}.rg .q74{bottom:12px}}
 @media(max-height:520px) and (max-width:760px) and (orientation:landscape){html body .rg .f74{--H:max(180px,calc(100svh - 204px))}}
 /* hovers: the worn picture comes in calmly, and not for a mouse that is only passing */
 .ph .on{transition:opacity .22s ease}
