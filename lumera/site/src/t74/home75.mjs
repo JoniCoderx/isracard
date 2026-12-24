@@ -143,7 +143,7 @@ html body section#pan54#pan54#pan54{margin:0!important;overflow:clip!important;c
 /* ---- what stays, as round cards on the white ---- */
 html body section#inside#inside,html body section#build#build,html body section#enquire#enquire,html body section#end#end{margin-inline:0!important;overflow:clip!important;background-color:#000;clip-path:inset(0 var(--sd) round var(--rr))}
 /* the box and the studio are one dark room: no seam between them, and the bracelet comes up out of the black */
-html body section#inside#inside{margin-bottom:0!important}html body section#build#build{margin-top:0!important;clip-path:inset(0 round 0 0 var(--rr) var(--rr))}
+html body section#inside#inside{margin-bottom:0!important}html body section#build#build{margin-top:0!important;scroll-margin-top:var(--hh)!important;clip-path:inset(0 round 0 0 var(--rr) var(--rr))}
 /* the last one, the form and the foot, is never a card: straight, from edge to edge and down to the end */
 html body section#enquire#enquire{margin-top:0!important;padding-top:90px!important;clip-path:none!important}html body section#end#end{margin-bottom:0!important;clip-path:none!important}
 /* the studio opened over the whole page is not a card */
