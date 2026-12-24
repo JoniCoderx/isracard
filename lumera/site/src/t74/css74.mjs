@@ -58,13 +58,16 @@ html:is(.still74,.quiet74) body .rg .f74{height:var(--H)!important;margin-bottom
 .go74 .ft74>:is(h1,h2) span{opacity:0;transform:translate3d(0,.32em,0);transition:opacity .2s ease,transform .2s ease}.go74 .on74 .ft74>:is(h1,h2) span{opacity:1;transform:none;transition:opacity .5s ease calc(.35s + var(--i)*85ms),transform .8s cubic-bezier(.2,.8,.2,1) calc(.35s + var(--i)*85ms)}
 .go74 .ft74>p{opacity:0;clip-path:inset(-10% 100% -10% 0);transition:opacity .2s ease,clip-path 0s .2s}[dir=rtl] .ft74>p{--x:1}.go74[dir=rtl] .ft74>p,.go74 [dir=rtl] .ft74>p{clip-path:inset(-10% 0 -10% 100%)}.go74 .on74 .ft74>p,.go74[dir=rtl] .on74 .ft74>p,.go74 [dir=rtl] .on74 .ft74>p{opacity:1;clip-path:inset(-10% 0 -10% 0);transition:opacity .3s ease .85s,clip-path 1.1s cubic-bezier(.4,.1,.2,1) .85s}
 .go74 .ft74>a{opacity:0;pointer-events:none;transform:translate3d(0,14px,0)}.go74 .ft74>a:focus-visible,.go74 .on74 .ft74>a{opacity:1;pointer-events:auto;transform:none}.go74 .on74 .ft74>a{transition:opacity .5s ease 1.35s,transform .7s cubic-bezier(.2,.8,.2,1) 1.35s,background-color .15s ease,color .15s ease}
-/* the button that ends the scroll scenes */
-.rg .q74{position:absolute;z-index:2;left:calc(var(--gut) + 20px);bottom:20px;display:inline-flex;align-items:center;gap:9px;min-height:44px;min-width:44px;padding:0 19px 0 13px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:rgba(8,7,11,.34);color:#fff;font:400 14px/1 Jost,Assistant,sans-serif;cursor:pointer;transition:background-color .15s ease,transform .15s ease-out;-webkit-tap-highlight-color:transparent}
+/* the button that ends the scroll scenes. Its round end and the card's round corner share one centre */
+.rg .q74{position:absolute;z-index:2;left:calc(var(--gut) + var(--rd) - 22px);bottom:calc(var(--rd) - 22px);display:inline-flex;align-items:center;gap:9px;min-height:44px;min-width:44px;padding:0 19px 0 13px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:rgba(8,7,11,.34);color:#fff;font:400 14px/1 Jost,Assistant,sans-serif;cursor:pointer;transition:background-color .15s ease,transform .15s ease-out;-webkit-tap-highlight-color:transparent}
 .q74 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.q74 .p2,.quiet74 .q74 .p1{display:none}.quiet74 .q74 .p2{display:block}
-.rg .q74:active{transform:scale(.96)}.q74:focus-visible{outline:2px solid #fff;outline-offset:3px}@media(hover:hover) and (pointer:fine){.rg .q74:hover{background:rgba(8,7,11,.66)}}
+.rg .q74:active{scale:.96}.q74:focus-visible{outline:2px solid #fff;outline-offset:3px}@media(hover:hover) and (pointer:fine){.rg .q74:hover{background:rgba(8,7,11,.66)}}
 .still74 .q74{display:none!important}
 /* where the browser knows it, the corner of a resting header is the same continuous curve that js74 draws for the films */
 @supports(corner-shape:superellipse(1.5)){.h74,.st74,.st74 .fr74,.h74 .fr74{corner-shape:superellipse(1.5)}@media(max-width:760px){.st74,.h74,.st74 .fr74,.h74 .fr74{border-radius:38px}}}
+/* the hand that comes once, for whoever does not know yet that the picture answers a touch (js74: hint) */
+.hn74{position:absolute;z-index:3;width:0;height:0;pointer-events:none}.hn74 svg{position:absolute;left:-21.2px;top:-4.3px;width:48px;height:60px;overflow:visible;transform-origin:21.2px 4.3px;opacity:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.42))}.hn74 i{position:absolute;left:-34px;top:-34px;width:68px;height:68px;border:1.5px solid #fff;border-radius:50%;opacity:0}
+@media(min-width:761px){.hn74{scale:1.2}}
 .st74,.h74{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 html body .rg .ft74>:is(h1,h2){font:300 clamp(38px,4.4vw,124px)/1 Jost,Assistant,sans-serif;letter-spacing:.12em;margin:0;padding-left:.12em;color:#fff;text-transform:none}
 html[data-ns] body .rg .ft74>:is(h1,h2){margin:0;padding:0}html[data-ns] .rg .ft74 a{letter-spacing:0}
@@ -95,7 +98,8 @@ html body .rg .f74[data-k=duet]{--pin:230svh}html body .rg .f74:is([data-k=tria]
 .sk74{top:131px}.st74{margin-inline:16px;background:#050407}.st74,.h74{--e:clamp(0px,calc((var(--H) - 369px)*.5),70px);--fb:calc(20px + var(--e)*.16)}
 /* symbol, name, line and button are one group that sits low, close together; on a taller card the group grows, not the gaps */
 .st74,.h74,.st74 .fr74,.h74 .fr74{--rd:30px;border-radius:30px;overflow:hidden;overflow:clip}
-.rg .q74{left:10px;bottom:calc(var(--fb) + 3px);width:42px;height:42px;padding:0;justify-content:center;border-radius:50%}.q74 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* on a phone it is a pair with the button beside it: one height, one line, centred together. Until the words come it waits in the middle */
+.rg .q74{left:calc(50% - 24px);bottom:var(--fb);width:48px;height:48px;padding:0;justify-content:center;border-color:rgba(255,255,255,.62);transition:transform .8s cubic-bezier(.3,.7,.2,1),background-color .15s ease}.on74 .q74{transform:translate3d(calc(var(--cw,214px)/-2 - 5px),0,0)}.st74 .ft74>a{position:relative;left:29px}.q74 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .h74{--H:clamp(380px,calc(100svh - 270px),520px);background:#050407}
 .fr74:after{background:linear-gradient(rgba(5,4,7,0) 34%,rgba(5,4,7,.46) 60%,rgba(5,4,7,.78) 100%)}
 .ft74,[dir=rtl] .ft74{inset:auto 0 0;width:auto;transform:none;max-width:none;justify-items:center;text-align:center;padding:0 16px var(--fb)}
@@ -106,13 +110,13 @@ html body .rg .ft74 p{font-size:calc(17.5px + var(--e)*.035);margin-top:calc(4px
 @media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
 .fr74:after{background:linear-gradient(rgba(5,4,7,0) 46%,rgba(5,4,7,.45) 70%,rgba(5,4,7,.76) 100%)}
 .ft74,[dir=rtl] .ft74{inset:auto 0 0;width:auto;transform:none;max-width:none;justify-items:center;text-align:center;padding:0 24px 44px}
-.ft74 svg{width:88px;height:88px}.ft74 .k{width:66px;height:75px}html body .rg .ft74>:is(h1,h2){font-size:64px;margin:0;padding-left:.12em}html body .rg .ft74 p{font-size:24px}.rg .ft74 a{margin-top:20px}.rg .q74{bottom:44px}}
+.ft74 svg{width:88px;height:88px}.ft74 .k{width:66px;height:75px}html body .rg .ft74>:is(h1,h2){font-size:64px;margin:0;padding-left:.12em}html body .rg .ft74 p{font-size:24px}.rg .ft74 a{margin-top:20px}}
 /* a phone on its side: the whole stage fits, the words stand beside the piece */
 @media(max-height:520px) and (orientation:landscape){html body .rg .f74,.h74{--H:max(190px,calc(100svh - 152px))}
 .fr74:after{background:linear-gradient(to left,rgba(7,6,10,.5),rgba(7,6,10,.3) 24%,rgba(7,6,10,0) 48%)}
 .ft74,[dir=rtl] .ft74{inset:50% 9.5% auto auto;transform:translate3d(0,-50%,0);width:max-content;max-width:46%;justify-items:center;text-align:center;padding:0}
-.ft74>svg{display:none!important}html body .rg .ft74>:is(h1,h2){font-size:34px;margin:0}html body .rg .ft74 p{font-size:16px;margin-top:4px}.rg .ft74 a{margin-top:8px;min-height:44px;padding-inline:26px}.rg .q74{bottom:12px}}
-@media(max-height:520px) and (max-width:760px) and (orientation:landscape){html body .rg .f74{--H:max(180px,calc(100svh - 204px))}}
+.ft74>svg{display:none!important}html body .rg .ft74>:is(h1,h2){font-size:34px;margin:0}html body .rg .ft74 p{font-size:16px;margin-top:4px}.rg .ft74 a{margin-top:8px;min-height:44px;padding-inline:26px}}
+@media(max-height:520px) and (max-width:760px) and (orientation:landscape){.rg .q74,.on74 .q74{left:14px;bottom:14px;width:44px;height:44px;transform:none}.st74 .ft74>a{left:0}html body .rg .f74{--H:max(180px,calc(100svh - 204px))}}
 /* hovers: the worn picture comes in calmly, and not for a mouse that is only passing */
 .ph .on{transition:opacity .22s ease}
 @media(hover:hover) and (pointer:fine){.c:hover .ph .on.ok{opacity:1;transition:opacity .38s ease .07s}}
