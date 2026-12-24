@@ -47,8 +47,8 @@ send({k:"map",u:d+"flow.webp"},function(o){if(o.d){map=sheet(3,g.RGBA8,o.w,o.h);
 FL={at:function(f,o){var i=Math.min((W1-W0)/ST-1,Math.floor((f-W0)/ST)),k=W0+i*ST,x=F[k],y=F[k+ST];o.FW=map;if(x&&y&&map)o.fw=[(f-k)/ST,ST-1,i%8,Math.floor(i/8)];
 else{var z=null,e=1e9;for(var q in F)if(Math.abs(q-f)<e){e=Math.abs(q-f);z=F[q]}if(!z)return false;x=y=z;o.fw=[0,ST-1,0,0]}o.P=x[0];o.Q1=x[1];o.P2=y[0];o.Q2=y[1];return true}}}
 /* how sharply to draw. Q while the page moves, Z while it rests. Sharpness is given up only if that truly buys smoothness */
-var Q=1,Z=1,top_=(devicePixelRatio||1)<1.5&&!small&&innerWidth*innerHeight<2.3e6?1.4:1,sum=0,cnt=0,before=0,vain=0,mv=0,rs=0,rc=0,lock=0,ld=0,tg=0;
-function size(q){if(!q.w||q.sm!==small){q.w=q.f.clientWidth;q.h_=q.f.clientHeight;q.sm=small}var W=q.w,h=q.h_;if(!W||!h)return false;var d=Math.min(devicePixelRatio||1,small?2.6:2)*(small?FIX:rs?Z:Q),m=small?2.4e6:rs&&Z>1?8.8e6:4.6e6;d=Math.min(d,Math.sqrt(m/(W*h)));q.X=Math.round(W*d);q.Y=Math.round(h*d);return true}
+var top_=(devicePixelRatio||1)<1.5&&!small&&innerWidth*innerHeight<2.3e6?1.3:1,Q=top_,Z=top_,sum=0,cnt=0,before=0,vain=0,mv=0,rs=0,rc=0,lock=0,ld=0,tg=0;
+function size(q){if(!q.w||q.sm!==small){q.w=q.f.clientWidth;q.h_=q.f.clientHeight;q.sm=small}var W=q.w,h=q.h_;if(!W||!h)return false;var d=Math.min(devicePixelRatio||1,small?2.6:2)*(small?FIX:rs?Z:Q),m=small?2.4e6:4.6e6;d=Math.min(d,Math.sqrt(m/(W*h)));q.X=Math.round(W*d);q.Y=Math.round(h*d);return true}
 function can(k){return !dead&&(!small||set_)&&!BAD[k]&&PH[k]&&PH[k].ok&&R.ready(k)}
 var hand=[0,0,0],hot=0,K=0;
 /* a phone measures itself once, before anything moves, and then nothing changes under the finger: every world is compiled, drawn out of
@@ -67,12 +67,14 @@ if(G.width!==q.X||G.height!==q.Y){G.width=q.X;G.height=q.Y}if(!R.draw(q.k,o))ret
 var act=null,shown=0;
 /* a phone copies nothing: under the drawing lies the stage's own picture, of its first moment or of its last, already unpacked */
 function under(q){if(q.c.style.display!=="none")q.c.style.display="none";var e=q.cur>.55?"-s":"";if(q.un===e||q.un===undefined&&!e)return;q.un=e;var b=q.f.getAttribute("data-b");q.f.querySelector("source").srcset=b+"m"+e+".webp"}
-function keep(q){if(small)return under(q);var c=q.c;if(c.width!==q.X||c.height!==q.Y){c.width=q.X;c.height=q.Y}q.x.drawImage(G,0,0);q.f.classList.add("ok")}
+function keep(q){if(small)return under(q);var c=q.c;if(c.width!==q.X||c.height!==q.Y){c.width=q.X;c.height=q.Y}q.x.drawImage(G,0,0);q.kc=q.cur;q.f.classList.add("ok")}
 function stage(f,k){var c=f.querySelector("canvas");return{f:f,k:k,c:c,x:c.getContext("2d",{alpha:false}),near:false,seen:false,C:-1}}
 var S=A(".f74").map(function(l){var q=stage(l.querySelector(".fr74"),l.getAttribute("data-k"));q.l=l;q.st=l.querySelector(".st74");q.sk=l.querySelector(".sk74");q.cur=-1;return q}),H=A(".h74").map(function(h){var q=stage(h.querySelector(".fr74"),h.getAttribute("data-h"));q.t=0;q.h=h;return q}),all=S.concat(H);
 /* how far the scroll has brought each stage: it plays while its top goes from a to b */
 function span(s){var r=s.l.getBoundingClientRect();if(!r.height)return null;var a=TOP+(small?70:90),b=TOP-(r.height-s.sk.offsetHeight)*.88,y=r.top+scrollY;if(y<a)a=Math.max(y,TOP+20);return{a:a,b:b,t:r.top,y:y,h:r.height}}
-function goal(s){var r=span(s);if(!r)return-1;s.vis=Math.min(innerHeight,r.t+r.h)-Math.max(TOP,r.t);var o=r.t+r.h<=TOP-8+s.sk.offsetHeight;if(s.pk&&o!==s.off){s.off=o;if(!o)peek(s);s.pk.classList.toggle("off",o)}return hush?1:Math.max(0,Math.min(1,(r.a-r.t)/(r.a-r.b)))}
+function goal(s){var r=span(s);if(!r)return-1;s.vis=Math.min(innerHeight,r.t+r.h)-Math.max(TOP,r.t);/* how far the card is open: closed while it arrives, open while the film plays, closed again over the last of its stay */
+if(!small&&!hush){var vh=innerHeight,p0=Math.min(TOP+vh*.34,r.y-6),p1=TOP-vh*.06,left=r.t+r.h-TOP-s.sk.offsetHeight+8,k=Math.min(Math.max(0,Math.min(1,(p0-r.t)/(p0-p1))),Math.max(0,Math.min(1,left/(vh*.24))));s.go=k*k*(3-2*k)}else s.go=0;
+var o=r.t+r.h<=TOP-8+s.sk.offsetHeight;if(s.pk&&o!==s.off){s.off=o;if(!o)peek(s);s.pk.classList.toggle("off",o)}return hush?1:Math.max(0,Math.min(1,(r.a-r.t)/(r.a-r.b)))}
 /* a symbol leads to the first moment of its stage and then plays it, by scrolling. A finger, a wheel or a key takes the page back */
 var trip=0;function halt(){trip++;hold=0}["wheel","touchstart","keydown","pointerdown"].forEach(function(n){addEventListener(n,halt,{passive:true})});
 function call(q){var b=q.f.getAttribute("data-b");R.make(q.k);photo(q.k,b);if(q.k==="duet")fluid(b)}
@@ -96,21 +98,23 @@ var ST_={},tl=0;function note(k,d){var o=ST_[k]=ST_[k]||{n:0,ms:0,slow:0,max:0};
 function tick(t){raf=0;var dt=last?t-last:16,go=false,was=rs;if(Y_&&act&&!rs&&last&&dt<900)note(act.k,dt);
 if(!small&&last&&dt<400&&!rs){sum+=dt;if(++cnt>=20){var av=sum/cnt;sum=cnt=0;if(Y_)why((act?act.k:"")+" "+Math.round(1000/av)+" fps, sharpness "+Math.round(Q*100)+"%");
 /* a slower picture that did not become faster with fewer points was never held up by them: the points come back */
-if(before){if(av>before*.9){if(++vain>1){Q=1;lock=2}}else vain=0;before=0}if(av>21&&Q>.62&&lock<2){before=av;Q*=.84}}}last=t;dt=Math.min(60,dt);
+if(before){if(av>before*.9){if(++vain>1){Q=Z;lock=2}}else vain=0;before=0}if(av>21&&Q>.62&&lock<2){before=av;Q*=.84}}}last=t;dt=Math.min(60,dt);
 /* at rest nothing moves fast: thirty pictures a second look the same and spare the battery */
 rs=t-mv>260&&!H.some(function(h){return h.seen&&h.t<1})?1:0;if(rs!==was){if(Q!==Z)tg++;ld=0;sum=cnt=rc=before=0}
 if(rs&&ld){var g_=t-ld;if(g_<(hot||K>0||FULL?12:31)){raf=requestAnimationFrame(tick);return}if(!small&&g_<500&&!hot&&!K){rc=rc?rc*.9+g_*.1:g_;if(++cnt>=26){cnt=0;if(rc>46&&Z>.8){Z=Math.max(.8,Z>1?1:Z*.86);lock=lock||1}else if(rc<37&&Z<top_&&!lock)Z=Math.min(top_,Z+.2)}}}var el=ld?Math.min(80,t-ld):dt;ld=t;
 /* the reader's own light, and what a touch set off */
 if(K>0)K=Math.max(0,K-el/1700);hand[2]+=((hot?1:0)-hand[2])*(1-Math.exp(-el/180));if(hand[2]<.004&&!hot)hand[2]=0;if(K||hand[2])go=true;
 var best=null;S.map(function(s){return s.near?goal(s):-1}).forEach(function(v,i){var s=S[i];if(v<0)return;if(s.cur<0)s.cur=hush?.80:v;else s.cur+=(v-s.cur)*(1-Math.exp(-dt/(hush?900:small?80:130)));if(Math.abs(v-s.cur)<.0004)s.cur=v;else{go=true;mv=t}
+if(!small&&!hush){if(s.o==null)s.o=s.go;else s.o+=(s.go-s.o)*(1-Math.exp(-dt/90));if(Math.abs(s.go-s.o)<.0008)s.o=s.go;else go=true;if(s.o!==s.oq){s.oq=s.o;if(!s.gut)s.gut=Math.max(innerWidth*.055,16);s.st.style.clipPath="inset(0 "+(s.gut*(1-s.o)).toFixed(2)+"px round "+(26*(1-s.o)).toFixed(2)+"px)"}}else if(s.oq!=null){s.oq=s.o=null;s.st.style.clipPath=""}
 if(s.qv!==s.cur){s.qv=s.cur;say(s,s.st,s.cur);var b=(hush?1:s.cur).toFixed(3);if(J[i]&&b!==s.qb)J[i].lastElementChild.style.setProperty("--w",s.qb=b)}
 if(s.seen&&(!best||s.vis>best.vis))best=s});
 H.forEach(function(h){if(!h.seen)return;best=h;if(!can(h.k)){go=true;return}h.t=Math.min(1,h.t+el/9000);if(h.t<1)go=true;var x=h.t;h.cur=x*x*(3-2*x);say(h,h.h,h.cur)});
-if(!small)all.forEach(function(s){if((s.seen||s.near)&&s!==best&&s!==act&&s.cur>=0&&(s.C<0||s.seen&&Math.abs(s.C-s.cur)>.004)&&paint(s,s.cur,t))keep(s)});
-if(best&&best!==act){if(act&&act.on&&act.near&&(small||paint(act,act.cur,t)))keep(act);if(can(best.k)){act=best;K=0}}
-if(act&&act===best){if(small&&act.cur>=0)under(act);if(paint(act,act.cur,t)){if(G.parentNode!==act.f){keep(act);G.style.visibility="hidden";act.f.appendChild(G);shown=0}else if(++shown===3)G.style.visibility="";act.f.classList.add("ok")}if(!calm)go=true}else if(best&&!BAD[best.k])go=true;
+/* a still of a stage that waits off the screen is a large copy: it is made while the page rests, one at a time, never under a moving scroll */
+if(!small){var one=0;all.forEach(function(s){if(one&&!s.seen||!(s.seen||rs&&s.near)||s===best||s===act||s.cur<0)return;if((s.C<0||s.seen&&Math.abs(s.C-s.cur)>.004)&&paint(s,s.cur,t)){keep(s);one=1}else if(!s.seen&&s.C<0&&can(s.k))go=true})}
+if(best&&best!==act){if(act&&act.on&&act.near){if(small||act.seen&&paint(act,act.cur,t))keep(act);else act.C=-1}if(can(best.k)){act=best;K=0}}
+if(act&&act===best){if(small&&act.cur>=0)under(act);if(paint(act,act.cur,t)){if(G.parentNode!==act.f){if(small||act.kc==null||Math.abs(act.kc-act.cur)>.015)keep(act);G.style.visibility="hidden";act.f.appendChild(G);shown=0}else if(++shown===3)G.style.visibility="";act.f.classList.add("ok")}if(!calm)go=true}else if(best&&!BAD[best.k])go=true;
 if(go)raf=requestAnimationFrame(tick)}
-addEventListener("scroll",function(){mv=performance.now();rs=0;kick()},{passive:true});addEventListener("resize",function(){small=M("(max-width:760px)");all.forEach(function(q){q.w=0;if(q.sk&&q.near)peek(q)});kick()});if(window.ResizeObserver){var RO=new ResizeObserver(function(es){es.forEach(function(e){all.forEach(function(q){if(q.f===e.target)q.w=0})});kick()});all.forEach(function(q){RO.observe(q.f)})}
+addEventListener("scroll",function(){mv=performance.now();rs=0;kick()},{passive:true});addEventListener("resize",function(){small=M("(max-width:760px)");all.forEach(function(q){q.w=0;q.gut=0;if(q.sk&&q.near)peek(q)});kick()});if(window.ResizeObserver){var RO=new ResizeObserver(function(es){es.forEach(function(e){all.forEach(function(q){if(q.f===e.target)q.w=0})});kick()});all.forEach(function(q){RO.observe(q.f)})}
 /* the light of the pointer, and the touch */
 all.forEach(function(q){var at=function(e){if(K>0&&e.type!=="click")return;var r=q.f.getBoundingClientRect();hand[0]=(e.clientX-r.left-r.width/2)/r.height;hand[1]=-(e.clientY-r.top-r.height/2)/r.height},b=q.st||q.h;
 b.addEventListener("pointermove",function(e){if(q===act){at(e);hot=1;kick()}},{passive:true});b.addEventListener("pointerdown",function(e){if(q===act){at(e);hot=1;kick()}},{passive:true});["pointerleave","pointercancel","pointerup"].forEach(function(n){b.addEventListener(n,function(e){if(n!=="pointerup"||e.pointerType!=="mouse"){hot=0;kick()}},{passive:true})});

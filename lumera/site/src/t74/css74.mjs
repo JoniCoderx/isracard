@@ -22,20 +22,26 @@ html body#top#top#top.rgp :is(.sw1,.pp69bar a.btn,.pp69a a.btn,.pp69a .btn,.sh69
 .j74 [aria-current]{opacity:1}.j74 [aria-current] i{transform:scaleX(var(--w,0))}
 @media(hover:hover) and (pointer:fine){.j74 a:hover{opacity:1}}
 @media(max-width:1000px) and (min-width:761px){.j74 b{display:none}}
+/* Chrome leaves out of a drawing what an opaque bar covers, and counts it from the wrong end: a strip at its foot was missing. A bar
+   that is not wholly opaque is never counted. Safari has no such fault, and takes its own bar's colour from here, so it is left alone */
+@supports not (-webkit-touch-callout:none){.fbar:has(.j74),html body:before{opacity:.999}html body.rgp header#header#header.sh,html body.rgp header#header#header.sh.scrolled{background:rgba(0,0,0,.996)!important}}
 /* a collection's film. It has no clock of its own: the scroll moves it, down forward and up back */
 html body .rg .f74{margin-top:26px;margin-inline:calc(-1*var(--gut));text-align:start}html body .rg .gr>.f74:first-of-type{margin-top:0}
-.f74{--H:max(400px,calc((100svh - 142px)*.81));--pk:max(0px,calc(100svh - 142px - var(--H)));--pin:165svh;height:calc(var(--H) + var(--pk) + var(--pin))}.f74[data-k=duet]{--pin:265svh}.f74:is([data-k=tria],[data-k=icon]){--pin:215svh}
+.f74{--H:clamp(400px,calc((100svh - 142px)*.77),800px);--pk:max(0px,calc(100svh - 142px - var(--H)));--pin:150svh;height:calc(var(--H) + var(--pk) + var(--pin))}.f74[data-k=duet]{--pin:240svh}.f74:is([data-k=tria],[data-k=icon]){--pin:195svh}
 /* under the film the collection's first pieces are already seen. They are a likeness, held with the film (.pk74); when it ends the
    true ones have arrived at exactly the same place */
-html body .rg .f74{margin-bottom:calc(-1*var(--pk))}.sk74{position:sticky;top:142px;height:calc(var(--H) + var(--pk))}.pk74{position:absolute;inset:var(--H) 0 0;overflow:hidden;overflow:clip;padding:44px var(--gut) 0;cursor:pointer}.pk74>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.pk74 *{pointer-events:none}.pk74.off{visibility:hidden}
+html body .rg .f74{margin-bottom:calc(-1*var(--pk))}.sk74{position:sticky;z-index:2;top:142px;height:calc(var(--H) + var(--pk))}.pk74{position:absolute;background:var(--bg,#fff);inset:var(--H) 0 0;overflow:hidden;overflow:clip;padding:44px var(--gut) 0;cursor:pointer}.pk74>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.pk74 *{pointer-events:none}.pk74.off{visibility:hidden}
 html:is(.still74,.quiet74) body .rg .f74{height:var(--H)!important;margin-bottom:0!important}html:is(.still74,.quiet74) .sk74{height:var(--H)}html:is(.still74,.quiet74) .pk74{display:none}
-.st74,.h74{position:relative;border-radius:18px;overflow:hidden;overflow:clip;background:#07060a;color:#fff;isolation:isolate}.st74{height:var(--H);border-radius:0}.h74{--H:clamp(400px,64svh,820px);margin-top:14px;height:var(--H)}.h74[hidden]{display:none!important}
+.st74,.h74{position:relative;border-radius:26px;overflow:hidden;overflow:clip;background:#07060a;color:#fff;isolation:isolate}.st74{height:var(--H);border-radius:0}
+/* on a computer the film rests as a card, on the line of the pieces under it, with the same round corners. The scroll opens it to the whole
+   width as it takes its place, and closes it again before the pieces come (js74: s.o). Only the clip moves, never the layout */
+@media(min-width:761px){.st74{clip-path:inset(0 var(--gut) round 26px)}}.h74{--H:clamp(400px,64svh,820px);margin-top:14px;height:var(--H)}.h74[hidden]{display:none!important}
 .fr74{position:absolute;inset:0}.fr74 picture{display:block;position:absolute;inset:0}
 .fr74 img,.fr74 canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;border-radius:0;margin:0}
 .fr74 canvas{opacity:0;transition:opacity .35s ease-out}.fr74.ok canvas{opacity:1}
-.fr74:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(7,6,10,.5),rgba(7,6,10,.5) calc(var(--rx) - 5.5%),rgba(7,6,10,.34) calc(var(--rx) + var(--H)*.36),rgba(7,6,10,0) calc(var(--rx) + var(--H)*.85))}
+.fr74:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(7,6,10,.5),rgba(7,6,10,.5) calc(var(--rx) + 2%),rgba(7,6,10,.34) calc(var(--rx) + var(--H)*.36),rgba(7,6,10,0) calc(var(--rx) + var(--H)*.85))}
 /* the words stand by the piece, not by the edge: on a wide screen both stay together around the middle */
-.st74,.h74{--rx:max(5.5%,calc(50% - var(--H)*1.2));--ax:max(calc(5.5% + min(11.8vw,330px)),calc(50% - var(--H)*.92))}
+.st74,.h74{--rx:max(5.5%,calc(50% - var(--H)*1.2));--ax:max(calc(5.5% + 2.8vw + min(11.8vw,330px)),calc(50% - var(--H)*1.02))}
 /* symbol, name, line and button on one axis, the same axis in all five */
 .ft74{position:absolute;z-index:1;right:var(--ax);top:50%;width:max-content;transform:translate3d(50%,-50%,0);max-width:44%;display:grid;justify-items:center;text-align:center}
 .ft74 svg{overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;display:block}
@@ -53,7 +59,7 @@ html:is(.still74,.quiet74) body .rg .f74{height:var(--H)!important;margin-bottom
 .go74 .ft74>p{opacity:0;clip-path:inset(-10% 100% -10% 0);transition:opacity .2s ease,clip-path 0s .2s}[dir=rtl] .ft74>p{--x:1}.go74[dir=rtl] .ft74>p,.go74 [dir=rtl] .ft74>p{clip-path:inset(-10% 0 -10% 100%)}.go74 .on74 .ft74>p,.go74[dir=rtl] .on74 .ft74>p,.go74 [dir=rtl] .on74 .ft74>p{opacity:1;clip-path:inset(-10% 0 -10% 0);transition:opacity .3s ease .85s,clip-path 1.1s cubic-bezier(.4,.1,.2,1) .85s}
 .go74 .ft74>a{opacity:0;pointer-events:none;transform:translate3d(0,14px,0)}.go74 .ft74>a:focus-visible,.go74 .on74 .ft74>a{opacity:1;pointer-events:auto;transform:none}.go74 .on74 .ft74>a{transition:opacity .5s ease 1.35s,transform .7s cubic-bezier(.2,.8,.2,1) 1.35s,background-color .15s ease,color .15s ease}
 /* the button that ends the scroll scenes */
-.rg .q74{position:absolute;z-index:2;left:22px;bottom:20px;display:inline-flex;align-items:center;gap:9px;min-height:44px;min-width:44px;padding:0 19px 0 13px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:rgba(8,7,11,.34);color:#fff;font:400 14px/1 Jost,Assistant,sans-serif;cursor:pointer;transition:background-color .15s ease,transform .15s ease-out;-webkit-tap-highlight-color:transparent}
+.rg .q74{position:absolute;z-index:2;left:calc(var(--gut) + 20px);bottom:20px;display:inline-flex;align-items:center;gap:9px;min-height:44px;min-width:44px;padding:0 19px 0 13px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:rgba(8,7,11,.34);color:#fff;font:400 14px/1 Jost,Assistant,sans-serif;cursor:pointer;transition:background-color .15s ease,transform .15s ease-out;-webkit-tap-highlight-color:transparent}
 .q74 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.q74 .p2,.quiet74 .q74 .p1{display:none}.quiet74 .q74 .p2{display:block}
 .rg .q74:active{transform:scale(.96)}.q74:focus-visible{outline:2px solid #fff;outline-offset:3px}@media(hover:hover) and (pointer:fine){.rg .q74:hover{background:rgba(8,7,11,.66)}}
 .still74 .q74{display:none!important}
@@ -94,7 +100,7 @@ html body .rg .ft74 p{font-size:calc(17.5px + var(--e)*.035);margin-top:calc(4px
 /* a phone on its side: the whole stage fits, the words stand beside the piece */
 @media(max-height:520px) and (orientation:landscape){html body .rg .f74,.h74{--H:max(190px,calc(100svh - 152px))}
 .fr74:after{background:linear-gradient(to left,rgba(7,6,10,.5),rgba(7,6,10,.3) 24%,rgba(7,6,10,0) 48%)}
-.ft74,[dir=rtl] .ft74{inset:50% 6% auto auto;transform:translate3d(0,-50%,0);width:max-content;max-width:46%;justify-items:center;text-align:center;padding:0}
+.ft74,[dir=rtl] .ft74{inset:50% 9.5% auto auto;transform:translate3d(0,-50%,0);width:max-content;max-width:46%;justify-items:center;text-align:center;padding:0}
 .ft74>svg{display:none!important}html body .rg .ft74>:is(h1,h2){font-size:34px;margin:0}html body .rg .ft74 p{font-size:16px;margin-top:4px}.rg .ft74 a{margin-top:8px;min-height:44px;padding-inline:26px}.rg .q74{bottom:12px}}
 @media(max-height:520px) and (max-width:760px) and (orientation:landscape){html body .rg .f74{--H:max(180px,calc(100svh - 204px))}}
 /* hovers: the worn picture comes in calmly, and not for a mouse that is only passing */
