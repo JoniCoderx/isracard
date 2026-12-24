@@ -47,7 +47,7 @@ function listing(x) {
   const W = words(x), p = x.match(/srcset="((?:\.\.\/)+)p73\/art\//)[1] + "p74/", B_ = quiet(x);
   x = one(x, /<nav class="jump"[\s\S]*?<\/nav>/, "", "jump links");
   COLS.forEach(([k, n], i) => {
-    x = one(x, new RegExp(`<li class="art">(?:(?!</li>)[\\s\\S])*?<h2 id="art-${k}"[\\s\\S]*?</li>`), () => `<li class="oth f74" data-k="${k}"><div class="st74">${film(k, p, !i)}<div class="ft74">${sym(k)}${name(n, "h2", ` id="art-${k}"`)}${W[k].p}${W[k].a}${W[k].t}</a></div>${B_}</div></li>`, "banner " + k);
+    x = one(x, new RegExp(`<li class="art">(?:(?!</li>)[\\s\\S])*?<h2 id="art-${k}"[\\s\\S]*?</li>`), () => `<li class="oth f74" data-k="${k}"><div class="sk74"><div class="st74">${film(k, p, !i)}<div class="ft74">${sym(k)}${name(n, "h2", ` id="art-${k}"`)}${W[k].p}${W[k].a}${W[k].t}</a></div>${B_}</div></div></li>`, "banner " + k);
     x = one(x, new RegExp(`<div data-h="${k}" class="art" hidden>[\\s\\S]*?</figure></div>`), () => `<div data-h="${k}" class="h74" hidden>${film(k, p, 0)}<div class="ft74">${sym(k)}${name(n, "h1", "")}${W[k].p}</div></div>`, "header " + k); });
   if (/class="art"/.test(x)) throw new Error("test74: a banner is left");
   return one(x, /(<div class="fbar g"><div>[\s\S]*?<\/button>)(<div class="be">)/, (m, b, e) => b + symbols(W) + e, "the bar");

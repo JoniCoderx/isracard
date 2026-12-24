@@ -16,14 +16,20 @@ export const CSS_PAGES = `
 @media(hover:hover) and (pointer:fine){.j74 a:hover{opacity:1}}
 @media(max-width:1000px) and (min-width:761px){.j74 b{display:none}}
 /* a collection's film. It has no clock of its own: the scroll moves it, down forward and up back */
-html body .rg .f74{margin:26px calc(-1*var(--gut)) 0;text-align:start}html body .rg .gr>.f74:first-of-type{margin-top:0}
-.f74{--H:max(420px,calc((100svh - 142px)*.92));height:calc(var(--H) + 165svh)}.f74[data-k=duet]{height:calc(var(--H) + 265svh)}.f74:is([data-k=tria],[data-k=icon]){height:calc(var(--H) + 215svh)}.still74 .f74{height:var(--H)}
-.st74,.h74{position:relative;border-radius:18px;overflow:hidden;overflow:clip;background:#07060a;color:#fff;isolation:isolate}.st74{position:sticky;top:142px;height:var(--H);border-radius:0}.h74{margin-top:14px;height:clamp(400px,64svh,820px)}.h74[hidden]{display:none!important}
+html body .rg .f74{margin-top:26px;margin-inline:calc(-1*var(--gut));text-align:start}html body .rg .gr>.f74:first-of-type{margin-top:0}
+.f74{--H:max(400px,calc((100svh - 142px)*.81));--pk:max(0px,calc(100svh - 142px - var(--H)));--pin:165svh;height:calc(var(--H) + var(--pk) + var(--pin))}.f74[data-k=duet]{--pin:265svh}.f74:is([data-k=tria],[data-k=icon]){--pin:215svh}
+/* under the film the collection's first pieces are already seen. They are a likeness, held with the film (.pk74); when it ends the
+   true ones have arrived at exactly the same place */
+html body .rg .f74{margin-bottom:calc(-1*var(--pk))}.sk74{position:sticky;top:142px;height:calc(var(--H) + var(--pk))}.pk74{position:absolute;inset:var(--H) 0 0;overflow:hidden;overflow:clip;padding:44px var(--gut) 0;cursor:pointer}.pk74>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.pk74 *{pointer-events:none}.pk74.off{visibility:hidden}
+html:is(.still74,.quiet74) body .rg .f74{height:var(--H)!important;margin-bottom:0!important}html:is(.still74,.quiet74) .sk74{height:var(--H)}html:is(.still74,.quiet74) .pk74{display:none}
+.st74,.h74{position:relative;border-radius:18px;overflow:hidden;overflow:clip;background:#07060a;color:#fff;isolation:isolate}.st74{height:var(--H);border-radius:0}.h74{--H:clamp(400px,64svh,820px);margin-top:14px;height:var(--H)}.h74[hidden]{display:none!important}
 .fr74{position:absolute;inset:0}.fr74 picture{display:block;position:absolute;inset:0}
 .fr74 img,.fr74 canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;border-radius:0;margin:0}
 .fr74 canvas{opacity:0;transition:opacity .35s ease-out}.fr74.ok canvas{opacity:1}
-.fr74:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(7,6,10,.5),rgba(7,6,10,.34) 22%,rgba(7,6,10,0) 46%)}
-.ft74{position:absolute;z-index:1;right:5.5%;top:50%;transform:translate3d(0,-50%,0);max-width:44%;display:grid;justify-items:end;text-align:right}
+.fr74:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(7,6,10,.5),rgba(7,6,10,.5) calc(var(--rx) - 5.5%),rgba(7,6,10,.34) calc(var(--rx) + var(--H)*.36),rgba(7,6,10,0) calc(var(--rx) + var(--H)*.85))}
+/* the words stand by the piece, not by the edge: on a wide screen both stay together around the middle */
+.st74,.h74{--rx:max(5.5%,calc(50% - var(--H)*1.2))}
+.ft74{position:absolute;z-index:1;right:var(--rx);top:50%;transform:translate3d(0,-50%,0);max-width:44%;display:grid;justify-items:end;text-align:right}
 [dir=rtl] .ft74{justify-items:start}
 .ft74 svg{overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;display:block}
 .ft74 svg{width:clamp(62px,3.8vw,112px);height:clamp(62px,3.8vw,112px);stroke-width:1.75;margin-bottom:10px}.ft74 .k{width:clamp(46px,2.8vw,82px);height:clamp(53px,3.2vw,94px);fill:currentColor;stroke:none;margin-bottom:16px}.ft74 .gem{fill:#0b0a0f}
@@ -43,7 +49,6 @@ html body .rg .f74{margin:26px calc(-1*var(--gut)) 0;text-align:start}html body 
 .q74 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.q74 .p2,.quiet74 .q74 .p1{display:none}.quiet74 .q74 .p2{display:block}
 .rg .q74:active{transform:scale(.96)}.q74:focus-visible{outline:2px solid #fff;outline-offset:3px}@media(hover:hover) and (pointer:fine){.rg .q74:hover{background:rgba(8,7,11,.66)}}
 .still74 .q74{display:none!important}
-html.quiet74 body .rg .f74{height:var(--H)!important;margin-bottom:0}
 .st74,.h74{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 html body .rg .ft74>:is(h1,h2){font:300 clamp(38px,4.4vw,124px)/1 Jost,Assistant,sans-serif;letter-spacing:.12em;margin:0 -.12em 0 0;color:#fff;text-transform:none}
 html[data-ns] body .rg .ft74>:is(h1,h2){margin:0}
@@ -60,24 +65,24 @@ html body .rg .ft74 p{font-weight:300;font-size:clamp(17px,1.5vw,34px);line-heig
 .j74{gap:0;width:100%;justify-content:center}.j74 a{flex:1 1 0;max-width:58px;min-width:0;flex-direction:column;gap:3px;padding:0;min-height:56px;opacity:.55}.j74 span{width:28px;height:28px}.j74 svg{width:28px;height:28px}.j74 .k{width:19px;height:22px}
 .j74 b{font-size:9.5px;letter-spacing:.05em}.j74 i{left:6px;right:6px}
 /* the film fills the screen between the bars and stays there while it plays under the finger */
-html body .rg .f74{--H:clamp(430px,calc(50svh + 50lvh - 222px),640px);height:calc(var(--H) + var(--pin,145svh));margin:14px calc(50% - 50vw) 0}
-html body .rg .f74[data-k=duet]{--pin:230svh}html body .rg .f74:is([data-k=tria],[data-k=icon]){--pin:190svh}.still74 .f74{height:var(--H)!important}
+html body .rg .f74{--H:clamp(350px,calc(50svh + 50lvh - 290px),560px);--pk:max(0px,calc(100lvh - 131px - var(--H)));--pin:145svh;margin-top:14px;margin-inline:calc(50% - 50vw)}
+html body .rg .f74[data-k=duet]{--pin:230svh}html body .rg .f74:is([data-k=tria],[data-k=icon]){--pin:190svh}.pk74{padding:32px 16px 0}.pk74>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 /* on a phone a stage is a card, like the photographs under it: the same margin, the same corners */
-.st74{top:131px;margin-inline:16px;border-radius:16px;background:#050407}.h74{border-radius:16px}
-.rg .q74{left:12px;bottom:26px;width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}.q74 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.h74{height:clamp(440px,calc(100svh - 210px),560px);background:#050407}
+.sk74{top:131px}.st74{margin-inline:16px;background:#050407}.st74,.h74,.st74 .fr74,.h74 .fr74{border-radius:22px;overflow:hidden;overflow:clip}
+.rg .q74{left:12px;bottom:21px;width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}.q74 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.h74{--H:clamp(380px,calc(100svh - 270px),520px);background:#050407}
 .fr74:after{background:linear-gradient(rgba(5,4,7,0) 40%,rgba(5,4,7,.50) 66%,rgba(5,4,7,.78) 100%)}
-.ft74,[dir=rtl] .ft74{inset:auto 0 0;transform:none;max-width:none;justify-items:center;text-align:center;padding:0 16px 24px}
-.ft74 svg{width:66px;height:66px;margin-bottom:4px}.ft74 .k{width:48px;height:55px;margin-bottom:12px}
-html body .rg .ft74>:is(h1,h2){font-size:42px;margin:0;padding-left:.12em}html[data-ns] body .rg .ft74>:is(h1,h2){padding:0}
-html body .rg .ft74 p{font-size:19px;margin-top:7px}.rg .ft74 a{min-height:48px;margin-top:15px;padding-inline:30px}}
+.ft74,[dir=rtl] .ft74{inset:auto 0 0;transform:none;max-width:none;justify-items:center;text-align:center;padding:0 16px 20px}
+.ft74 svg{width:52px;height:52px;margin-bottom:2px}.ft74 .k{width:38px;height:44px;margin-bottom:9px}
+html body .rg .ft74>:is(h1,h2){font-size:38px;margin:0;padding-left:.12em}html[data-ns] body .rg .ft74>:is(h1,h2){padding:0}
+html body .rg .ft74 p{font-size:18px;margin-top:5px}.rg .ft74 a{min-height:46px;margin-top:12px;padding-inline:30px}}
 /* a tablet held upright has a phone's proportions: the words go under the piece */
 @media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
 .fr74:after{background:linear-gradient(rgba(5,4,7,0) 46%,rgba(5,4,7,.45) 70%,rgba(5,4,7,.76) 100%)}
 .ft74,[dir=rtl] .ft74{inset:auto 0 0;transform:none;max-width:none;justify-items:center;text-align:center;padding:0 24px 44px}
 .ft74 svg{width:88px;height:88px}.ft74 .k{width:66px;height:75px}html body .rg .ft74>:is(h1,h2){font-size:64px;margin:0;padding-left:.12em}html body .rg .ft74 p{font-size:24px}.rg .ft74 a{margin-top:20px}.rg .q74{bottom:44px}}
 /* a phone on its side: the whole stage fits, the words stand beside the piece */
-@media(max-height:520px) and (orientation:landscape){html body .rg .f74{--H:max(190px,calc(100svh - 152px))}
+@media(max-height:520px) and (orientation:landscape){html body .rg .f74,.h74{--H:max(190px,calc(100svh - 152px))}
 .fr74:after{background:linear-gradient(to left,rgba(7,6,10,.5),rgba(7,6,10,.3) 24%,rgba(7,6,10,0) 48%)}
 .ft74,[dir=rtl] .ft74{inset:50% 6% auto auto;transform:translate3d(0,-50%,0);max-width:46%;justify-items:end;text-align:right;padding:0}[dir=rtl] .ft74{justify-items:start}
 .ft74>svg{display:none!important}html body .rg .ft74>:is(h1,h2){font-size:34px}html body .rg .ft74 p{font-size:16px;margin-top:4px}.rg .ft74 a{margin-top:8px;min-height:44px}.rg .q74{bottom:12px}}
