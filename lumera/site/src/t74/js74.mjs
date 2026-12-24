@@ -9,6 +9,8 @@ Y_=/[?&]why/.test(location.search)?document.body.appendChild(document.createElem
 /* which collection is on the screen */
 var at="",where=function(){var v=innerHeight,k="";A(".h74").forEach(function(h){if(h.offsetParent)k=h.getAttribute("data-h")});if(!k)A(".gr>.oth").forEach(function(l){if(l.offsetParent&&l.getBoundingClientRect().top<v*.55)k=l.getAttribute("data-k")||""});if(hold)k=hold;if(k===at)return;at=k;J.forEach(function(a){a.getAttribute("data-j")===k?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")})};
 where();addEventListener("scroll",where,{passive:true});document.addEventListener("click",function(){setTimeout(where,60)});
+/* where the pointer comes into a button and where it leaves it */
+A(".ft74 a").forEach(function(a){var t=function(){a.setAttribute("data-t",a.textContent.trim())};t();a.addEventListener("pointerenter",t);["pointerenter","pointerleave"].forEach(function(n){a.addEventListener(n,function(e){if(e.pointerType==="touch")return;var on=n==="pointerenter";if(on)a.classList.add("z74");var r=a.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;a.style.setProperty("--mx",x+"px");a.style.setProperty("--my",y+"px");a.style.setProperty("--md",Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y))+4+"px");if(on){getComputedStyle(a,":after").clipPath;a.classList.remove("z74")}a.classList.toggle("lit",on)},{passive:true})})});
 /* banners only, for whoever asks: remembered on this device */
 var hush=false;try{hush=localStorage.getItem("fx74")==="0"}catch(e){}
 var ride=function(l){scrollTo({top:l.getBoundingClientRect().top+scrollY-TOP,behavior:"auto"})};

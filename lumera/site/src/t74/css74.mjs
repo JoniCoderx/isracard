@@ -13,10 +13,10 @@ html body#top#top#top.rgp :is(.sw1,.pp69bar a.btn,.pp69a a.btn,.pp69a .btn,.sh69
 .fbar>div:has(.j74){display:grid;grid-template-columns:1fr auto 1fr}.fbar>div:has(.j74) .fb{justify-self:start}.fbar>div:has(.j74) .be{justify-self:end}
 /* one order in every language, ICON first, from left to right */
 .j74{direction:ltr;display:flex;align-self:stretch;gap:clamp(4px,1.2vw,22px)}
-.j74 a{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;direction:ltr;min-height:56px;padding-inline:10px;color:var(--ink);opacity:.5;transition:opacity .2s ease}
-.j74 span{display:grid;place-items:center;width:32px;height:32px}
-.j74 svg{width:32px;height:32px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
-.j74 .k{width:21px;height:24px;fill:currentColor;stroke:none}.j74 .gem{fill:var(--bg)}
+.j74 a{position:relative;display:flex;align-items:center;justify-content:center;gap:11px;direction:ltr;min-height:56px;padding-inline:10px;color:var(--ink);opacity:.62;transition:opacity .2s ease}
+.j74 span{display:grid;place-items:center;height:32px}
+.j74 svg{overflow:visible;fill:none;stroke:currentColor;stroke-width:1.35px;stroke-linecap:round;stroke-linejoin:round;display:block}
+.j74 [data-j=duet] svg{width:37px;height:23.21px}.j74 [data-j=tria] svg{width:43px;height:14.31px}.j74 [data-j=sillage] svg{width:43px;height:16.10px}.j74 [data-j=eclipse] svg{width:27px;height:27.00px}.j74 .k{width:25px;height:28.57px;fill:currentColor;stroke:none}.j74 .gem{fill:var(--bg)}
 .j74 b{font:400 13px/1 Jost,sans-serif;letter-spacing:.12em}
 .j74 i{position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%}
 .j74 [aria-current]{opacity:1}.j74 [aria-current] i{transform:scaleX(var(--w,0))}
@@ -71,14 +71,22 @@ html[data-ns] body .rg .ft74>:is(h1,h2){margin:0;padding:0}html[data-ns] .rg .ft
 html body .rg .ft74 p{font-weight:300;font-size:clamp(17px,1.5vw,34px);line-height:1.4;margin:10px 0 0;color:#fff;max-width:none}
 .rg .ft74 a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:6px 34px;margin-top:20px;border:1px solid rgba(255,255,255,.82);border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);font-size:16px;letter-spacing:.02em;white-space:nowrap;color:#fff;transition:background-color .15s ease,color .15s ease,transform .15s ease-out}
 .rg .ft74 a:active{transform:scale(.97)}.ft74 :focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(hover:hover) and (pointer:fine){.rg .ft74 a:hover{background:#fff;color:#0b0a0d}}
+.f74[data-k=icon]{--lt:#fbeccb}.f74[data-k=duet]{--lt:#e3f1fc}.f74[data-k=tria]{--lt:#fde3da}.f74[data-k=sillage]{--lt:#e9f5e3}.f74[data-k=eclipse]{--lt:#fbe8da}
+/* under the pointer the button fills with the light of its own world, from the very point where the pointer came in, and the light goes
+   out where it leaves (--mx, --my: js74). The lit button is a second face over the first, uncovered by a circle, so that every letter turns
+   dark exactly on the edge of the light and none is ever lost in it */
+@media(hover:hover) and (pointer:fine){.rg .ft74 a{position:relative}
+.rg .ft74 a[data-t]:after{content:attr(data-t)/"";position:absolute;inset:-1px;display:grid;place-items:center;border-radius:inherit;color:#14100b;background:radial-gradient(circle calc(var(--md,300px)*.62) at var(--mx,50%) var(--my,50%),#fff 14%,var(--lt,#fff) 100%);clip-path:circle(0px at var(--mx,50%) var(--my,50%));transition:clip-path .42s cubic-bezier(.4,0,.2,1)}
+.rg .ft74 a.z74:after{transition:none!important}.rg .ft74 a[data-t]:is(.lit,:focus-visible):after{clip-path:circle(var(--md,300px) at var(--mx,50%) var(--my,50%));transition:clip-path .78s cubic-bezier(.33,.6,.2,1)}
+.go74 .on74 .ft74>a:is(:hover,:focus-visible),.rg .ft74 a:is(:hover,:focus-visible){box-shadow:0 12px 36px -14px var(--lt,#fff);transition:box-shadow .6s ease,transform .15s ease-out}}
+@media(prefers-reduced-motion:reduce){.rg .ft74 a[data-t]:after{transition:none!important}}
 @media(max-width:760px){
 .rg .in{padding-block:22px 8px}
 .fbar:has(.j74){box-shadow:0 -7px 0 var(--bg)}
 /* the bar on phones: symbols, and the name of the one you are in */
 .fbar>div:has(.j74){grid-template-columns:44px minmax(0,1fr) 44px;gap:0}.fbar>div:has(.j74) :is(.ct,.th .tb,.th .tw,.fb>span){position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .fbar>div:has(.j74) :is(.fb,.th){min-width:44px;justify-content:center}.fbar>div:has(.j74) .be{gap:0}
-.j74{gap:0;width:100%;justify-content:center}.j74 a{flex:1 1 0;max-width:58px;min-width:0;flex-direction:column;gap:3px;padding:0;min-height:56px;opacity:.55}.j74 span{width:28px;height:28px}.j74 svg{width:28px;height:28px}.j74 .k{width:19px;height:22px}
+.j74{gap:0;width:100%;justify-content:center}.j74 a{flex:1 1 0;max-width:58px;min-width:0;flex-direction:column;gap:3px;padding:0;min-height:56px;opacity:.62}.j74 span{height:28px}.j74 svg{stroke-width:1.25px}.j74 [data-j=duet] svg{width:31px;height:19.44px}.j74 [data-j=tria] svg{width:36px;height:11.98px}.j74 [data-j=sillage] svg{width:36px;height:13.48px}.j74 [data-j=eclipse] svg{width:23.5px;height:23.50px}.j74 .k{width:22px;height:25.14px}
 .j74 b{font-size:9.5px;letter-spacing:.05em}.j74 i{left:6px;right:6px}
 /* the film fills the screen between the bars and stays there while it plays under the finger */
 html body .rg .f74{--H:clamp(369px,calc(50svh + 50lvh - 320px),560px);--pk:max(0px,calc(100lvh - 131px - var(--H)));--pin:145svh;margin-top:14px;margin-inline:calc(50% - 50vw)}

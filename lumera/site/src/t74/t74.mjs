@@ -21,6 +21,10 @@ const SYM = {
   eclipse: line('<circle cx="32" cy="32" r="22"/><path d="M36.5 10.6a19 19 0 0 0 .3 42.4"/><circle class="gem" cx="43" cy="43" r="6"/><circle cx="43" cy="43" r="2.5"/>'),
 };
 const sym = k => k === "icon" ? '<svg class="k" viewBox="0 0 875 1000" aria-hidden="true" focusable="false"><use href="#symb"/></svg>' : `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">${SYM[k]}</svg>`;
+/* in the bar each symbol is cut to its own outline, so that all five can be given the same weight to the eye: the long ones run wider,
+   the round ones stand lower, and one line, of one thickness on the screen, draws them all (css: .j74 svg) */
+const BOX = {"duet": "1.68 12.24 60.97 38.24", "tria": "3.70 22.40 57.70 19.20", "sillage": "2.60 21.10 58.80 22.02", "eclipse": "8.60 8.60 46.80 46.80"};
+const small = k => k === "icon" ? sym(k) : `<svg viewBox="${BOX[k]}" aria-hidden="true" focusable="false">${SYM[k].replace(/<(path|circle) /g, '<$1 vector-effect="non-scaling-stroke" ').replace(/ pathLength="1"/g, "")}</svg>`;
 /* the film's place: a still of its first moment, and the canvas the scroll draws on. The piece's photograph is <k>-p.webp */
 const film = (k, p, eager) => `<div class="fr74" data-b="${p}${k}-"><picture><source media="(max-width:760px),(max-width:1100px) and (orientation:portrait)" srcset="${p}${k}-m.webp" width="1080" height="1300"><img src="${p}${k}-d.webp" width="2400" height="1180" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture><canvas aria-hidden="true"></canvas></div>`;
 
@@ -39,7 +43,7 @@ function words(x) { const W = {};
   W.nav = x.match(/<nav class="jump"[^>]*?(aria-label="[^"]*" data-he-label="[^"]*")/)[1]; return W; }
 
 /* the five symbols live in the bar that stays on the screen: they say which collection the reader is in, and lead to each */
-const symbols = W => `<nav class="j74" ${W.nav}>${COLS.map(([k, n]) => `${W[k].a.replace(/ (?:id|aria-labelledby|data-en|data-he)="[^"]*"/g, "").replace(">", ` data-j="${k}" aria-label="${n}">`)}<span>${sym(k)}</span><b dir="ltr" aria-hidden="true">${n}</b><i></i></a>`).join("")}</nav>`;
+const symbols = W => `<nav class="j74" ${W.nav}>${COLS.map(([k, n]) => `${W[k].a.replace(/ (?:id|aria-labelledby|data-en|data-he)="[^"]*"/g, "").replace(">", ` data-j="${k}" aria-label="${n}">`)}<span>${small(k)}</span><b dir="ltr" aria-hidden="true">${n}</b><i></i></a>`).join("")}</nav>`;
 
 /* the jewellery page: above each collection its film, which moves only with the scroll; on the film the collection's symbol,
    name and line; under it the pieces */
