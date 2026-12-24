@@ -100,10 +100,12 @@ ${H} .hd74{display:flex;align-items:center;justify-content:space-between;gap:20p
 html.w74 body#top#top header.sh#header.scrolled,html.w74 body header.sh#header#header#header#header{background:#070707!important}
 ${H} :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(hover:hover) and (pointer:fine){.fi74 a:hover img,.wo74 a:hover img{transform:scale(1.035)}.fi74 u{transition:background-color .15s ease,color .15s ease}.fi74 a:hover u{background:#fff;color:#0b0a0d}.ph74:hover .o,.pn74 a:hover .o{opacity:1}.tb74 button:hover{opacity:1}.al74 a:hover{background:#333}.ro74:hover .rt74{animation-play-state:paused}}
-@media(min-width:901px){.fi74 a:not(.op):is([data-k=tria],[data-k=sillage]) img{object-position:24% 0}.fi74 a:not(.op) :is(em,u){position:absolute;opacity:0;visibility:hidden}.fi74 .op :is(em,u){transition:opacity .45s ease .25s}}
+@media(min-width:901px){.fi74 a:not(.op):is([data-k=tria],[data-k=sillage]) img{object-position:24% 0}.fi74 a:not(.op)[data-k=eclipse] img{object-position:36% 0}.fi74 a:not(.op) :is(em,u){position:absolute;opacity:0;visibility:hidden}.fi74 .op :is(em,u){transition:opacity .45s ease .25s}}
 @media(max-width:900px){
 .fi74{height:auto;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);scrollbar-width:none;overscroll-behavior-x:contain}.fi74::-webkit-scrollbar{display:none}
-.fi74 a,.fi74 a.op{flex:0 0 min(78vw,400px);aspect-ratio:.79;scroll-snap-align:start;border-radius:16px}
+.fi74 a,.fi74 a.op{flex:0 0 min(78vw,400px);aspect-ratio:.72;scroll-snap-align:start;border-radius:16px}
+.tx74{padding:0 14px 20px}.tx74 svg{width:38px;height:38px;margin-bottom:6px}.tx74 svg.kn{width:27px;height:31px;margin-block:3px 9px}.tx74 em{margin-top:5px}.tx74 u{margin-top:11px}
+.fi74 a:after{background:linear-gradient(0deg,rgba(6,5,8,.86) 0%,rgba(6,5,8,.58) 30%,rgba(6,5,8,0) 56%)}
 .tb74{gap:0;padding:0 8px}.tb74 button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:4px;min-height:66px;padding:0}.tb74 b{font-size:10.5px;letter-spacing:.05em}.tb74 span,.tb74 svg{width:30px;height:30px}.tb74 svg.kn{width:20px;height:23px}
 .pn74 ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}.ph74{margin-bottom:10px}.pn74 b{font-size:16px}
 .ca74{padding:0 8px}.ca74 a{font-size:14px;gap:6px}.ca74 svg{width:30px;height:30px}
