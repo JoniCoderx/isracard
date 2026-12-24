@@ -48,9 +48,10 @@ void main(){vec2 q=(gl_FragCoord.xy-.5*R)/R.y/Z,u=at(q),uv=gl_FragCoord.xy/R;flo
  c*=1.-smoothstep(.45,1.30,length((q*Z)*vec2(.60,.95)))*.62;
  c=1.-exp(-c*1.55);c=sqrt(clamp(c,0.,1.));c+=(h1(gl_FragCoord.xy+fract(T)*61.)-.5)/190.;O=vec4(c,1);}`;
 export const JS_P74 = '(function(){"use strict";var LS=' + JSON.stringify(LOWP).replace(/</g, "\\x3c") + ',MS=' + JSON.stringify(MAINP).replace(/</g, "\\x3c") + `;
-var $=function(q){return document.querySelector(q)},sec=$("#pn74");if(!sec)return;var box=sec.querySelector(".pb74"),G=sec.querySelector("canvas"),pic=sec.querySelector("img"),txt=sec.querySelector(".pt74"),base=sec.getAttribute("data-b"),
+var $=function(q){return document.querySelector(q)},sec=$("#pn74");if(!sec)return;var box=sec.querySelector(".pb74"),G=sec.querySelector("canvas"),pic=sec.querySelector("img"),txt=sec.querySelector(".pt74"),ttl=sec.querySelector(".mt74"),ps=sec.querySelector("#mq74"),still=false,base=sec.getAttribute("data-b"),
 small=matchMedia("(max-width:760px)").matches,calm=matchMedia("(prefers-reduced-motion:reduce)").matches,Z_=small?"m":"d",g=null,ok=false,V1,V2,P1,P2,vt,lo={w:0,h:0},near=false,seen=false,raf=0,last=0,T=0,t=0,K=0,Hp=[9,9],lp=[0,.1],lt=[0,.1],hot=0,Q=1,sum=0,cnt=0,bad=0,lay=0,drawn=false,cam=0,fix=/[?&]q74/.test(location.search);
-function flat(){ok=false;[V1,V2].forEach(function(v){if(v){v.pause();v.removeAttribute("src");v.load()}});G.style.display="none";pic.style.opacity=1;txt.classList.add("on");try{var x=g&&g.getExtension("WEBGL_lose_context");x&&x.loseContext()}catch(e){}}
+function flat(){ok=false;[V1,V2].forEach(function(v){if(v){v.pause();v.removeAttribute("src");v.load()}});G.style.display="none";pic.style.opacity=1;words(true);try{var x=g&&g.getExtension("WEBGL_lose_context");x&&x.loseContext()}catch(e){}}
+function words(on){txt.classList.toggle("on",on);if(ttl)ttl.classList.toggle("gone",on)}
 function vid(n,loop){var v=document.createElement("video");v.muted=v.playsInline=true;v.loop=loop;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="auto";v.src=base+n+"-"+Z_+".mp4";v.style.cssText="position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none;left:0;top:0";box.appendChild(v);return v}
 function mk(fs){var p=g.createProgram(),u={};[[g.VERTEX_SHADER,"#version 300 es\\nvoid main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}"],[g.FRAGMENT_SHADER,fs]].forEach(function(z){var s=g.createShader(z[0]);g.shaderSource(s,z[1]);g.compileShader(s);g.attachShader(p,s);p.s=s});g.linkProgram(p);return{p:p,u:function(n){return n in u?u[n]:u[n]=g.getUniformLocation(p,n)}}}
 function prep(){if(g||calm)return;g=G.getContext("webgl2",{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:"high-performance"});if(!g)return flat();ok=true;P1=mk(LS);P2=mk(MS);V1=vid("walk",false);V2=vid("panther",true);vt=tx();G.addEventListener("webglcontextlost",function(e){e.preventDefault();flat()});[V1,V2].forEach(function(v){v.addEventListener("loadeddata",function(){/* the ring already stands there, in the dark, before he comes */if(ok&&v===V1&&!t)draw(V1);kick()})});kick()}
@@ -66,15 +67,16 @@ var z=1+cam*.10+.05*(1-E3(t/6));g.disable(g.BLEND);g.bindFramebuffer(g.FRAMEBUFF
 if(!drawn){drawn=true;var er=g.getProgramParameter(P2.p,g.LINK_STATUS)&&g.getProgramParameter(P1.p,g.LINK_STATUS);if(!er){console.error("p74 "+g.getShaderInfoLog(P1.p.s)+g.getShaderInfoLog(P2.p.s));flat();return false}pic.style.opacity=0}return true}
 function play(v){var q=v.play();if(q&&q.catch)q.catch(function(){v.no=(v.no||0)+1;if(v.no>2)flat()})}
 function kick(){if(!raf&&ok)raf=requestAnimationFrame(tick)}
-function tick(now){raf=0;if(!ok)return;if(!seen||document.hidden){last=0;V1.pause();V2.pause();return}var dt=last?Math.min(60,now-last):16,real=last?now-last:16;last=now;
+function tick(now){raf=0;if(!ok)return;if(!seen||still||document.hidden){last=0;V1.pause();V2.pause();return}var dt=last?Math.min(60,now-last):16,real=last?now-last:16;last=now;
 if(!lay){if(V1.readyState<2)return kick();if(V1.paused&&!V1.ended&&!fix)play(V1);t=V1.currentTime;if(V1.ended||t>5.83&&V2.readyState>=2){lay=1;play(V2)}}else{t+=dt/1000;if(V2.paused&&!fix)play(V2)}
 T+=dt/1000;if(K>0)K=Math.max(0,K-dt/1900);for(var i=0;i<2;i++){var to=hot?lt[i]:[.30*Math.sin(T*.3),.10+.12*Math.cos(T*.23)][i];lp[i]+=(to-lp[i])*(1-Math.exp(-dt/(hot?160:700)))}
-var r=sec.getBoundingClientRect(),run=Math.max(1,r.height-innerHeight),to2=Math.max(0,Math.min(1,-r.top/run));cam+=(to2-cam)*(1-Math.exp(-dt/160));
-if(!draw(lay&&V2.readyState>=2?V2:V1))return;txt.classList.toggle("on",t>4.6);
+var r=sec.getBoundingClientRect(),run=Math.max(innerHeight*.8,r.height-innerHeight),to2=Math.max(0,Math.min(1,-r.top/run));cam+=(to2-cam)*(1-Math.exp(-dt/160));
+if(!draw(lay&&V2.readyState>=2?V2:V1))return;words(t>4.6);
 if(!fix&&real<1500){sum+=Math.min(real,300);if(++cnt>=14){var av=sum/cnt;sum=cnt=0;if(av>23&&Q>.62)Q=Math.max(.62,Q*(av>45?.7:.84));else if(av>36&&++bad>1)return flat()}}kick()}
 function pt(e){var r=G.getBoundingClientRect();return[(e.clientX-r.left-r.width/2)/r.height,(r.top+r.height/2-e.clientY)/r.height]}
 box.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;lt=pt(e);hot=1},{passive:true});box.addEventListener("pointerleave",function(){hot=0});box.addEventListener("click",function(e){if(e.target.closest("a"))return;Hp=pt(e);lt=Hp.slice();K=1;if(small){hot=1;setTimeout(function(){hot=0},1500)}kick()});
-if(calm){pic.style.opacity=1;txt.classList.add("on");return}
+if(ps)ps.addEventListener("click",function(){still=!still;ps.setAttribute("aria-pressed",String(still));ps.setAttribute("aria-label",ps.getAttribute(still?"data-b":"data-a"));last=0;kick()});
+if(calm){pic.style.opacity=1;words(true);if(ps)ps.hidden=true;return}
 /* it is brought a screen and a half before it is needed; he sets out only when the reader is there, and once */
 new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){prep()}},{rootMargin:"150% 0px"}).observe(sec);
 new IntersectionObserver(function(e){var z=e[e.length-1];seen=z.isIntersecting&&(seen||z.intersectionRatio>=.42);last=0;kick()},{threshold:[0,.1,.42,.6]}).observe(box);
