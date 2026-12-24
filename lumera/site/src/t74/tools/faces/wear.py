@@ -2,7 +2,7 @@
 # usage: python wear.py <folder with f1..f6.jpg> ; writes w1..w6.png at twice the size
 import cv2,numpy as np,sys,os
 D='/home/user/isracard/lumera/site/public/p73/g/';F=sys.argv[1]+'/';K=2
-def src(n,view):
+def src(n,view,all3=0):
   I=[cv2.imread(D+f'{n}-{v}-{view}-1254.webp').astype(np.float32) for v in 'ywr'];y,w,r=I
   bg=np.median(y[:30].reshape(-1,3),0);d=np.abs(y-bg).max(2)
   metal=(np.maximum(np.abs(w-y).max(2),np.abs(w-r).max(2))>11).astype(np.uint8)
@@ -24,7 +24,7 @@ def src(n,view):
   if n=='lear':cv2.fillConvexPoly(a,np.int32((np.float64([(1156,186),(1171,191),(1186,214),(1187,246),(1170,240),(1155,214)])-[895,3])*u),1)
   if n=='tear':a[int(338.5*u):]=0
   a=cv2.GaussianBlur(cv2.erode(a,np.ones((2,2),np.uint8)).astype(np.float32),(0,0),.8)
-  return y,a
+  return (I,a) if all3 else (y,a)
 def lay(base,rgb,al,M,tone,sh,skin=None):
   h,w=base.shape[:2];z=np.sqrt(abs(np.linalg.det(M[:,:2])));p=np.dstack([rgb*al[...,None],al*255])
   if z<1:p=cv2.GaussianBlur(p,(0,0),.42/z)
@@ -87,4 +87,4 @@ def save():   # cut to the four by five of the page; the two open jackets end ab
   for i,n,(x,y,w) in[(1,'tria',(80,0,800)),(2,'icon',(78,0,740)),(3,'aura',(96,0,800)),(4,'duet',(76,0,744)),(5,'sillage',(60,0,836)),(6,'eclipse',(0,0,896))]:
     g=cv2.imread(F+f'w{i}.png')[y*K:int(y+w*1.25)*K,x*K:(x+w)*K]
     for s in(480,800,1200):cv2.imwrite(f'{O}{n}-{s}.webp',cv2.resize(g,(s,int(s*1.25)),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_WEBP_QUALITY,{480:82,800:80,1200:78}[s]])
-run();save()
+if __name__=='__main__':run();save()
