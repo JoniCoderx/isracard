@@ -161,6 +161,8 @@ function ask(b){if(!Z)mk();zb=b;Z.hidden=false;zo=true;H.classList.add("vwon");Z
 function hide(popped){if(!zo)return;zo=false;if(popped!==true)pop();H.classList.remove("vwon");Z.classList.remove("in");if(zb)zb.focus({preventScroll:true});setTimeout(function(){if(!zo)Z.hidden=true},280)}
 
 window.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var b=t.closest(".rg .sl button"),h=!b&&t.closest(".sh69b"),f=!b&&!h&&t.closest(".rg .sl.film");if(!b&&!h&&!f)return;e.preventDefault();e.stopImmediatePropagation();if(h)ask(h);else show((b||f).closest(".sl"))},true);
+/* a ring size measured in the guide is remembered here */
+var rs=M.querySelector(".rs73");if(rs)try{var z=JSON.parse(localStorage.getItem("silavu.size75.ring")||"null");if(z&&z.eu)rs.textContent={en:"Your size: US "+z.us,he:"המידה שלכם: "+z.il,ar:"مقاسكم: "+z.eu+" (EU)"}[LANG]}catch(e){}
 /* what the enlarged view will need first is fetched when the hand comes near */
 gal.addEventListener("pointerover",function(e){var q=e.target.closest(".sl");if(!q||q.film75||!q.querySelector("button"))return;q.film75=1;var i=new Image;i.src=stem(q)+"-1254.webp"},{passive:true});
 })();

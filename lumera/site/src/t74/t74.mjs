@@ -9,6 +9,7 @@ import { CSS_PAGES, CSS_HOME } from "./css74.mjs";
 import { JS_F74 } from "./js74.mjs";
 import { home74 } from "./home74.mjs";
 import { home75 } from "./home75.mjs";
+import { guide75, toGuide } from "./guide75.mjs";
 
 const A = "test73", B = "test74";
 const COLS = [["icon", "ICON"], ["duet", "DUET"], ["tria", "TRIA"], ["sillage", "SILLAGE"], ["eclipse", "ÉCLIPSE"]];
@@ -111,6 +112,9 @@ export async function t74({ outDir }) {
     /* scripts that hold test73's own addresses are written again with test74's; the rest stay shared */
     x = x.replace(/test73\/((?:[\w-]+\/)*[\w.-]+\.js)\b/g, (m, r) => { if (!js.has(r)) { const s = path.join(from, r); js.set(r, fs.existsSync(s) && fs.readFileSync(s, "utf8").includes(A) ? 1 : 0); } return js.get(r) ? `${B}/${r}` : m; });
     if (next) x = x.replace(/test74\/((?:he|ar)\/)?(?=["#])/g, "test75/$1");
+    if (next || !/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = toGuide(x);
+    const gd = rel.match(/^((?:he|ar)\/)?jewellery\/duet-pear-diamond-ring\/index\.html$/);
+    if (gd) for (const [r, h] of guide75(x, (gd[1] || "en").slice(0, 2), HOST)) { const d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, h); bytes += Buffer.byteLength(h); }
     if (/<main class="rg"[^>]*\bdata-p="/.test(x)) for (const [r, h] of shared(x, rel)) { const d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, h); bytes += Buffer.byteLength(h); }
     const d = path.join(next ? path.join(outDir, "test75") : to, rel); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, x); n++; bytes += Buffer.byteLength(x); }
   for (const [r, own] of js) if (own) { const d = path.join(to, r), x = move(fs.readFileSync(path.join(from, r), "utf8")); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, x); bytes += Buffer.byteLength(x); }
