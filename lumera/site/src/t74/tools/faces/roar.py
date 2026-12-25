@@ -1,10 +1,11 @@
-# the opening's film: the two before the wall, with the house's knot raised out of it behind them. The end melts into the beginning
+# the opening's film: the two before the red wall (KNOT=1: with the house's knot raised out of it behind them). The end melts into the beginning
 # usage: python roar.py <folder of frames 0000.png ..> <d|m> <symb.png> [frame number: one picture into preview.png]
-import sys,subprocess;from PIL import Image
+import sys,subprocess,os,glob;from PIL import Image
 from wallknot import *
 d,kind,sy=sys.argv[1:4];P='/home/user/isracard/lumera/site/public/p74/';sym=cv2.imread(sy,0).astype(np.float32)/255
 A,B,cx,cy,hh=(0,236,270,330,540) if kind=='d' else (0,208,352,292,560);Q=12;base=1280 if kind=='d' else 720
 def one(g,i):
+  if not os.environ.get('KNOT'):return g
   k=g.shape[1]/base;z=1+(.0002 if kind=='d' else .0007)*i;H,W=g.shape[:2];x=cx*k+(cx*k-W/2)*(z-1)*.25;y=cy*k-(H*.5-cy*k)*(z-1)*.5
   x,y=W/2+(x-W/2)/z,H/2+(y-H/2)/z;return knot(g,matte(g),sym,x,y,hh*k,z,'relief')
 def big(g):                                # half as large again, and as crisp as it was
@@ -13,15 +14,20 @@ def big(g):                                # half as large again, and as crisp a
 # the wall as it is when no patch of light jumps over it: such patches (they come with a film made by a machine) are painted out of the wall alone
 MED=None
 if kind=='d':
-  F=[cv2.imread(f'{d}/{i:04d}.png') for i in range(A,B,8)];K=np.stack([cv2.erode(matte(f),np.ones((9,9)))>.95 for f in F]);V=np.stack(F).astype(np.float32);V[~K]=np.nan
+  F=[cv2.imread(glob.glob(f'{d}/{i:04d}.*')[0]) for i in range(A,B,8)];K=np.stack([cv2.erode(matte(f),np.ones((9,9)))>.95 for f in F]);V=np.stack(F).astype(np.float32);V[~K]=np.nan
   import warnings;warnings.simplefilter('ignore');MED=np.nan_to_num(np.nanmedian(V,0));OK=cv2.GaussianBlur((K.mean(0)>.6).astype(np.float32),(0,0),3)  # only where the wall is nearly always seen
 def calm(g):
   if MED is None:return g
   f=g.astype(np.float32);m=matte(g);e=cv2.GaussianBlur(np.clip((np.abs(f-MED).max(2)-9)/12,0,1),(0,0),6);k=(np.clip(e*2,0,1)*m*np.clip(OK*2-1,0,1))[...,None];return (f*(1-k)+MED*k).clip(0,255).astype(np.uint8)
-rd=lambda i:one(big(calm(cv2.imread(f'{d}/{i:04d}.png'))),i)
+# BIG=<folder>: the same frames enlarged to 4K beforehand; what is calmed on the small one is carried over to the large one
+BIG=os.environ.get('BIG')
+def rd(i):
+  g=cv2.imread(glob.glob(f'{d}/{i:04d}.*')[0]);c=calm(g)
+  if not BIG:return one(big(c),i)
+  b=cv2.imread(glob.glob(f'{BIG}/{i:04d}.*')[0]).astype(np.float32);e=cv2.resize(cv2.GaussianBlur(c.astype(np.float32)-g,(0,0),2),(b.shape[1],b.shape[0]),interpolation=cv2.INTER_CUBIC);return one((b+e).clip(0,255).astype(np.uint8),i)
 if len(sys.argv)>4:cv2.imwrite('preview.png',rd(int(sys.argv[4])));sys.exit()
 h,w=rd(A).shape[:2]
-p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{w}x{h}','-r','24','-i','-','-c:v','libx264','-preset','slower','-crf','24' if kind=='d' else '27','-maxrate','5M','-bufsize','8M','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart','-an',P+f'v/a-roar-{kind}.mp4'],stdin=subprocess.PIPE)
+p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{w}x{h}','-r','24','-i','-','-c:v','libx264','-preset','slower','-crf','25' if BIG else '24' if kind=='d' else '27','-maxrate','11M' if BIG else '5M','-bufsize','18M' if BIG else '8M','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart','-an',P+f'v/a-roar-{"4k" if BIG else kind}.mp4'],stdin=subprocess.PIPE)
 n=0;first=None
 for i in range(A+Q,B):
   f=rd(i);j=i-(B-Q)
@@ -30,4 +36,4 @@ for i in range(A+Q,B):
   p.stdin.write(f.tobytes());n+=1
 p.stdin.close();p.wait();print(kind,n/24,'s')
 g=Image.fromarray(cv2.cvtColor(first,cv2.COLOR_BGR2RGB))
-for s,m in((w,''),(720 if kind=='m' else 1440,'-720' if kind=='m' else '-1440')):g.resize((s,round(h*s/w)),Image.LANCZOS).save(P+f'f/roar-{kind}{m}.webp',quality=84,method=6)
+for s,m in((w if not BIG else 2560,''),(720 if kind=='m' else 1440,'-720' if kind=='m' else '-1440')):g.resize((s,round(h*s/w)),Image.LANCZOS).save(P+f'f/roar-{kind}{m}.webp',quality=84,method=6)
