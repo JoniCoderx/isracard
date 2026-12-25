@@ -7,6 +7,9 @@ P='/home/user/isracard/lumera/site/public/p74/f/';g=cv2.imread(sys.argv[1]).asty
 bg=np.float32([246,246,246]);med=np.median(g[1800:1900,1500:2200].reshape(-1,3),0);print('ground',med);g=np.minimum(g*(bg/med),255);g=np.where(np.abs(g-bg).max(2,keepdims=True)<2.2,bg,g)
 mn,mx=g.min(2),g.max(2);dk0=((246-mn)/246);dk0=(dk0*np.clip((dk0-.004)/.02,0,1)).clip(0,1);J=cv2.GaussianBlur(cv2.erode(cv2.morphologyEx((dk0>.16).astype(np.uint8),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(31,31))),np.ones((3,3))).astype(np.float32),(0,0),1.2)
 a=np.maximum(dk0,(mx-246)/9.*J).clip(0,1);F=np.where(a[...,None]>.004,(g-bg*(1-a[...,None]))/np.maximum(a[...,None],.004),0).clip(0,255)
+el=lambda n:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n));sd=np.sqrt(np.maximum(cv2.GaussianBlur(mx*mx,(0,0),2.2)-cv2.GaussianBlur(mx,(0,0),2.2)**2,0));so=cv2.erode(cv2.morphologyEx(((sd>10)|(dk0>.36)).astype(np.uint8),cv2.MORPH_CLOSE,el(7)),el(7))
+sp=np.zeros_like(so);nn,ll,st,_=cv2.connectedComponentsWithStats(cv2.morphologyEx(so,cv2.MORPH_CLOSE,el(41))[1950:2700,1200:2560]);sp[1950:2700,1200:2560]=(ll==1+st[1:,4].argmax())
+so=cv2.GaussianBlur(np.maximum(so,cv2.erode(sp,el(5))).astype(np.float32),(0,0),1.1);F=F*(1-so[...,None])+g*so[...,None];a=np.maximum(a*(1-so),so)   # metal and stones are not glass: no shadow shows through them
 L,R=np.float32([1275,2005]),np.float32([2495,2085]);dl,dr=np.float32([.62,.785]),np.float32([-.55,.835])
 kl=np.clip(((X-L[0])*dl[0]+(Y-L[1])*dl[1])/14+.5,0,1);kr=np.clip(((X-R[0])*dr[0]+(Y-R[1])*dr[1])/14+.5,0,1)
 left=(X<S/2);cl=(1-kl)*left;cr=(1-kr)*~left;w=lambda q,d:np.clip(((X-q[0])*d[0]+(Y-q[1])*d[1])/260+.35,0,1);sm=lambda v:v*v*(3-2*v);Js=cv2.GaussianBlur(J,(0,0),5);pe=np.where(left,kl*Js+(1-Js)*sm(w(L,dl)),kr*Js+(1-Js)*sm(w(R,dr)))
