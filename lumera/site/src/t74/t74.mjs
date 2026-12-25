@@ -12,6 +12,7 @@ import { home75 } from "./home75.mjs";
 import { guide75, toGuide } from "./guide75.mjs";
 import { menu75 } from "./menu75.mjs";
 import { about75 } from "./about75.mjs";
+import { seo75, landings, toLandings, catalog, hygiene } from "./seo75.mjs";
 
 const A = "test73", B = "test74";
 const COLS = [["icon", "ICON"], ["duet", "DUET"], ["tria", "TRIA"], ["sillage", "SILLAGE"], ["eclipse", "ÉCLIPSE"]];
@@ -101,7 +102,8 @@ export async function t74({ outDir }) {
   const move = x => x.split(A + "\\/").join(B + "\\/").replace(/test73\/(?![\w\/.-]+\.(?:css|js)\b)/g, B + "/");
   const js = new Map(), css = (x, c) => x.replace(/<\/head>/, () => `<style id="css74">${c}</style></head>`);
   const run = x => x.replace(/<\/body>/, () => `<script id="js74">${JS_F74}</script></body>`);
-  let n = 0, bytes = 0; const hub = new Set();
+  let n = 0, bytes = 0; const hub = new Set(), C = catalog(from), src = (i, g, v) => `${new RegExp(`^${NEW74}$`).test(`${i}-${g}-${v}`) ? "p74" : "p73"}/g/${i}-${g}-${v}`, seo = (x, rel, more) => seo75(toLandings(x), { rel, C, HOST, src, ...more });
+  const DEEPER = { "chrome692.js": "chrome693.js", "chrome693he.js": "chrome694he.js", "chrome693.js": "chrome694.js" }; /* the menu's script of a page one folder deeper */
   const pages = walk(from).map(f => [f, 0]);
   /* test75: only the new home page, in its three languages; everything it leads to is test74 */
   for (const h of ["index.html", "he/index.html", "ar/index.html"]) if (fs.existsSync(path.join(from, h))) pages.push([path.join(from, h), 1]);
@@ -117,12 +119,15 @@ export async function t74({ outDir }) {
     if (next || !/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = toGuide(x);
     { const m = rel.match(/^(?:(he|ar)\/)?about\/index\.html$/); if (m) x = about75(x, m[1] || "en"); }
     const gd = rel.match(/^((?:he|ar)\/)?jewellery\/duet-pear-diamond-ring\/index\.html$/);
-    if (gd) for (let [r, h] of guide75(x, (gd[1] || "en").slice(0, 2), HOST, (slug, pic) => { const f = path.join(from, gd[1] || "", "jewellery", slug, "index.html"); return { slug, pic, name: fs.readFileSync(f, "utf8").match(/<h1 id="pn"(?:\s[\w-]+="[^"]*")*>([\s\S]*?)<\/h1>/)[1] }; })) { const d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); h = menu75(h, { COLS, sym }); fs.writeFileSync(d, /guide\/index\.html$/.test(r) ? h.replace(/test74\/((?:he\/|ar\/)?)(chrome\w+\.js)/, (m, a, b) => (hub.add([a, b]), `test74/${a}guide/${b}`)) : h); bytes += Buffer.byteLength(h); }
+    if (gd) for (let [r, h] of guide75(x, (gd[1] || "en").slice(0, 2), HOST, (slug, pic) => { const f = path.join(from, gd[1] || "", "jewellery", slug, "index.html"); return { slug, pic, name: fs.readFileSync(f, "utf8").match(/<h1 id="pn"(?:\s[\w-]+="[^"]*")*>([\s\S]*?)<\/h1>/)[1] }; })) { const d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); h = seo(menu75(h, { COLS, sym }), r); fs.writeFileSync(d, /guide\/index\.html$/.test(r) ? h.replace(/test74\/((?:he\/|ar\/)?)(chrome\w+\.js)/, (m, a, b) => (hub.add([a, b]), `test74/${a}guide/${b}`)) : h); bytes += Buffer.byteLength(h); }
     if (/<main class="rg"[^>]*\bdata-p="/.test(x)) for (const [r, h] of shared(x, rel)) { const d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, h); bytes += Buffer.byteLength(h); }
-    if (next || !/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = menu75(x, { COLS, sym });
+    if (next || !/^(?:he\/|ar\/)?index\.html$/.test(rel)) { x = toLandings(menu75(x, { COLS, sym }));
+      if (/^(?:he\/|ar\/)?jewellery\/index\.html$/.test(rel)) { const l = (rel.match(/^(he|ar)\//) || [, "en"])[1], was = x.match(/<script src="[^"]*\/(chrome\w+\.js)"/)[1]; for (const [k, y, land] of landings(x, l, DEEPER[was])) { const r = rel.replace("index.html", `${k}/index.html`), h = seo(y, r, { land }), d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, h); n++; bytes += Buffer.byteLength(h); } }
+      x = seo(x, rel, { next }); }
     const d = path.join(next ? path.join(outDir, "test75") : to, rel); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, x); n++; bytes += Buffer.byteLength(x); }
   for (const [r, own] of js) if (own) { const d = path.join(to, r), x = move(fs.readFileSync(path.join(from, r), "utf8")); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, x); bytes += Buffer.byteLength(x); }
   /* the guide's first page stands one folder higher than a piece, and the menu's script counts folders */
   for (const [a, b] of hub) fs.writeFileSync(path.join(to, a, "guide", b), fs.readFileSync(path.join(to, a, b), "utf8").replace(/(["'(])\.\.\/((?:\.\.\/)+)/g, "$1$2"));
+  const quietened = hygiene(outDir); if (quietened) console.log(`preview: ${quietened} older pages closed to search`);
   console.log(`test74: ${n} pages, ${[...js.values()].filter(Boolean).length} scripts, ${(bytes / 1048576).toFixed(1)} MB`);
 }

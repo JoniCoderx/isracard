@@ -4,7 +4,7 @@ var M=document.querySelector(".g75[data-tool]");if(!M)return;var A=function(s,r)
 var ring=M.getAttribute("data-tool")==="ring",KEY=ring?"silavu.size75.ring":"silavu.size75.wrist",way=[],now="0",C=54.3,W=16,SC=A(".sc"),bar=A(".pr i"),bk=Q(".bk button:not(.tn)"),ba=Q(".bk a"),qs=new URLSearchParams(location.search);
 var get=function(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},put=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 var DEPTH={"0":1,card:2,lay:3,how:2,mm:3,end:9};
-function show(n,back){if(!back)way.push(now);now=n;SC.forEach(function(s){s.hidden=s.getAttribute("data-s")!==n});bar.forEach(function(i,k){i.classList.toggle("on",k<DEPTH[n])});bk.hidden=n==="0";ba.hidden=n!=="0";scrollTo({top:0,behavior:"instant"});paint();var h=SC.filter(function(s){return!s.hidden})[0].querySelector("h1");if(way.length||back)h.focus({preventScroll:true});h.style.outline="none"}
+function show(n,back){if(!back)way.push(now);now=n;SC.forEach(function(s){s.hidden=s.getAttribute("data-s")!==n});bar.forEach(function(i,k){i.classList.toggle("on",k<DEPTH[n])});bk.hidden=n==="0";ba.hidden=n!=="0";scrollTo({top:0,behavior:"instant"});paint();var h=SC.filter(function(s){return!s.hidden})[0].querySelector("h1,h2");if(way.length||back)h.focus({preventScroll:true});h.style.outline="none"}
 function go(n){if(n==="0"){way=[];show("0",true);return}show(n);try{history.pushState({g75:n},"")}catch(e){}}
 bk.addEventListener("click",function(){history.state&&history.state.g75?history.back():show(way.pop()||"0",true)});
 addEventListener("popstate",function(e){show(e.state&&e.state.g75||"0",true)});
