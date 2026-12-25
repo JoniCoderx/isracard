@@ -9,7 +9,7 @@ const need = (m, what) => { if (!m) throw new Error("home75: " + what); return m
 const W = { en: { pcs: "The pieces", gold: "Gold", w: "White gold", y: "Yellow gold", r: "Rose gold" }, he: { pcs: "התכשיטים", gold: "זהב", w: "זהב לבן", y: "זהב צהוב", r: "זהב ורוד" }, ar: { pcs: "المجوهرات", gold: "الذهب", w: "ذهب أبيض", y: "ذهب أصفر", r: "ذهب وردي" } };
 const HASH = { w: "", y: "#yellow", r: "#rose" };
 /* the row of pieces: the piece and the view that shows it best */
-const ROW = [["vow", "34"], ["blush", "34"], ["arc", "34"], ["promise", "34"], ["muse", "34"]];   // what the five collections below do not hold: there is more to this house than they
+const ROW = [["vow", "34"], ["muse", "34"], ["arc", "34"], ["promise", "34"], ["blush", "34"]];   // what the five collections below do not hold: there is more to this house than they
 /* which piece stands in the world of each collection */
 const STAR = { icon: ["icon", "y"], duet: ["dbangle", "w"], tria: ["tear", "r"], sillage: ["lneck", "y"], eclipse: ["eclipse", "r"] };
 
