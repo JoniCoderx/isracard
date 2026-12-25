@@ -152,10 +152,26 @@ ${C} .tx75 p{font:300 clamp(17px,1.2vw,24px)/1.35 Jost,Assistant,sans-serif;colo
 #her75.uc75.uc75.uc75.uc75{padding:clamp(20px,2vw,40px) var(--sd)!important;background:#fff}
 .hr75{display:grid;grid-template-columns:1.12fr 1fr;gap:var(--sd);height:clamp(560px,calc(100svh - var(--hh) - var(--sd)*2),1080px)}
 .hw75,.hp75{position:relative;overflow:hidden;overflow:clip;border-radius:var(--rr);min-width:0;min-height:0}.hw75{display:block;background:#e3e1dd}${C} .hw75 :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 40%}.hw75 video{opacity:0;transition:opacity .9s ease}.hw75 video.go{opacity:1}
-.hp75{background:#f5f5f5;color:#17120c;display:grid;grid-template-rows:minmax(0,1fr) auto auto auto auto;justify-items:center;text-align:center;padding:0 24px clamp(28px,4.6svh,60px)}.hi_75{position:relative;display:block;width:100%;min-height:0}${C} .hi_75 img{position:absolute;left:50%;top:50%;width:min(100%,86svh);height:100%;object-fit:contain;transform:translate(-50%,-50%) scale(1.12);transition:transform .9s cubic-bezier(.2,.8,.2,1)}@media(hover:hover){${C} .hi_75:hover img{transform:translate(-50%,-50%) scale(1.18)}}
+.hp75{background:#f6f6f6;color:#17120c;display:grid;grid-template-rows:minmax(0,1fr) auto auto auto auto;justify-items:center;text-align:center;padding:0 24px clamp(28px,4.6svh,60px)}.hi_75{position:relative;display:block;width:100%;min-height:0}${C} .hi_75 img{position:absolute;left:50%;top:50%;width:min(100%,86svh);height:100%;object-fit:contain;transform:translate(-50%,-50%) scale(1.12);transition:transform .9s cubic-bezier(.2,.8,.2,1)}@media(hover:hover){${C} .hi_75:hover img{transform:translate(-50%,-50%) scale(1.18)}}
 ${C} .hp75 h2{font:300 clamp(40px,3.7vw,78px)/1.05 Jost,Assistant,sans-serif;letter-spacing:.02em;color:#17120c;text-transform:none;position:relative}${C} .hp75 p{font:400 clamp(18px,1.3vw,25px)/1.4 Jost,Assistant,sans-serif;color:#5a5148;margin-top:12px}.hp75 small{font-size:clamp(16px,1.05vw,20px);color:#8a6a2c;margin-top:6px}
 html body .hp75 .ln75{min-height:62px;margin-top:clamp(18px,2.8svh,32px);gap:20px;padding:0;padding-inline:30px 7px;background:#14100c;color:#fff!important}.hp75 .ci75{width:48px;height:48px;background:#f8f4ec;color:#14100c}@media(hover:hover){.hp75 .ln75:hover .ci75 svg{transform:translateX(3px)}html[dir=rtl] .hp75 .ln75:hover .ci75 svg{transform:scaleX(-1) translateX(3px)}}
-@media(max-width:1000px) and (max-aspect-ratio:1/1){.hr75{grid-template-columns:1fr;height:auto}.hw75{aspect-ratio:.86}${C} .hw75 :is(img,video){object-position:50% 45%}.hp75{padding-bottom:26px;grid-template-rows:auto}.hi_75{aspect-ratio:1/.86}${C} .hi_75 img{width:100%}}
+@media(max-width:1000px) and (max-aspect-ratio:1/1){${C} .hw75 :is(img,video){object-position:50% 45%}}
+/* the two cards fill the whole screen while one is here and are round cards again when one leaves; the necklace comes down on its chain and swings to rest */
+@media(prefers-reduced-motion:no-preference){
+.mv75 .hw75,.mv75 .hp75{border-radius:0;clip-path:var(--cp,none)}
+.mv75 .hi_75{transform-origin:50% -70%;transform:translateY(-125%) rotate(-7deg)}.mv75 .hp75>:not(.hi_75){opacity:0;transform:translateY(34px)}
+.mv75.in75 .hi_75{animation:sw75 1.9s linear both}@keyframes sw75{0%{transform:translateY(-125%) rotate(-7deg);animation-timing-function:cubic-bezier(.25,.6,.35,1)}38%{transform:translateY(2.500%) rotate(3.600deg);animation-timing-function:ease-in-out}58%{transform:translateY(-.8%) rotate(-2.300deg);animation-timing-function:ease-in-out}75%{transform:translateY(0) rotate(1.200deg);animation-timing-function:ease-in-out}89%{transform:rotate(-.5deg);animation-timing-function:ease-in-out}to{transform:none}}
+.mv75.in75 .hp75>:not(.hi_75){opacity:1;transform:none;transition:opacity .7s ease .45s,transform .9s cubic-bezier(.2,.8,.2,1) .45s}.mv75.in75 .hp75>p{transition-delay:.55s}.mv75.in75 .hp75>small{transition-delay:.63s}.mv75.in75 .hp75>.ln75{transition-delay:.72s}
+}
+@media(prefers-reduced-motion:no-preference) and (min-width:1001px),(prefers-reduced-motion:no-preference) and (min-aspect-ratio:1/1){
+#her75.uc75.uc75.uc75.uc75.mv75{padding:0!important;height:calc(100svh - var(--hh) + 62svh);min-height:900px}.mv75 .hr75{position:sticky;top:var(--hh);height:calc(100svh - var(--hh));min-height:540px;max-height:none;gap:0}
+}
+/* a phone: she fills the screen and stays; the piece she wears slides over her as a sheet */
+@media(max-width:1000px) and (max-aspect-ratio:1/1){
+#her75.uc75.uc75.uc75.uc75{padding:0 0 18px!important}.hr75{display:block;height:auto}.hw75{position:sticky;top:var(--hh);aspect-ratio:auto;height:calc(100svh - var(--hh));border-radius:0}
+.hp75{z-index:2;margin-top:-9svh;border-radius:38px;padding:0 20px 34px;box-shadow:0 -26px 60px -24px rgba(30,22,14,.4);grid-template-rows:auto}.mv75 .hp75{border-radius:38px;clip-path:none}
+.hi_75{aspect-ratio:1/.8}${C} .hi_75 img{width:100%;transform:translate(-50%,-50%) scale(1.2)}${C} .hp75 h2{font-size:clamp(46px,13vw,64px)}${C} .hp75 p{font-size:20px;margin-top:8px}.hp75 small{font-size:18px}html body #her75 .hp75 .ln75.ln75{width:100%;max-width:420px;justify-content:space-between;margin-top:24px;font-size:19px}
+}
 /* the buttons, one family: liquid glass. What lies behind is bent at the edge (on a computer the script adds the lens), the rim catches light at two corners, and a glow follows the pointer */
 @property --a75{syntax:"<angle>";inherits:false;initial-value:-52deg}
 html body :is(.hi75 .sd75>li .ht75,#her75#her75,section#collection#collection) :is(.ln75.ln75,.al75.al75){--mx:30%;--my:0%;gap:18px;min-height:64px;padding:0 34px;color:#fff!important;font-weight:400;background:radial-gradient(120px 90px at var(--mx) var(--my),rgba(255,255,255,.34),rgba(255,255,255,0) 72%),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 44%,rgba(255,255,255,.13));-webkit-backdrop-filter:blur(7px) saturate(1.7) brightness(1.14);backdrop-filter:var(--lens,) blur(var(--bl,7px)) saturate(1.7) brightness(1.14);box-shadow:inset 0 2px 5px -1px rgba(255,255,255,.62),inset 0 -9px 16px -9px rgba(255,255,255,.5),inset 9px 0 16px -11px rgba(255,255,255,.4),inset -9px 0 16px -11px rgba(255,255,255,.4),0 18px 38px -16px rgba(0,0,0,.65),0 2px 8px rgba(0,0,0,.18);text-shadow:0 1px 10px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.2,.8,.2,1),color .2s ease}
@@ -274,6 +290,16 @@ function night(){if(!pan||calm)return;var r=pan.getBoundingClientRect();document
 if(pan&&!calm&&window.MutationObserver)new MutationObserver(night).observe(pan,{attributes:true,attributeFilter:["class"]});
 /* she moves only while she is in sight */
 var hv=Q(".hw75 video");if(hv&&window.IntersectionObserver)new IntersectionObserver(function(e){e[e.length-1].isIntersecting?roll(hv):rest_(hv)},{rootMargin:"-12% 0px -12% 0px"}).observe(hv.parentNode);
+/* she in white: the pictures are ready before one gets there; the cards open and close with the scroll; the necklace comes when its card is in sight, once each time one comes from above */
+var hs=Q("#her75"),hr=Q(".hr75"),hpc=Q(".hp75"),hwc=Q(".hw75"),hk="",hin=false;
+if(hs&&window.IntersectionObserver)new IntersectionObserver(function(e,o){if(!e[e.length-1].isIntersecting)return;o.disconnect();A("img",hs).forEach(function(i){i.loading="eager"});if(hv)fetch_(hv)},{rootMargin:"180% 0px"}).observe(hs);
+if(hs&&!calm){hs.classList.add("mv75");var her_=function(){var r=hs.getBoundingClientRect(),H=innerHeight,W=innerWidth,tall=W<=1000&&W<=H,T=W<=760?60:76;if(r.bottom<-60||r.top>H+60){if(r.top>H&&hin){hin=false;hs.classList.remove("in75")}return}
+var a=c1((r.top-T)/(H*.6)),b=tall?0:c1((H-r.bottom)/(H*.5)),k=Math.max(a,b);k=k*k*(3-2*k);
+var y=(tall?hpc.getBoundingClientRect().top<H*.66:a<.42);if(y&&!hin){hin=true;hs.classList.add("in75")}
+var g=Math.round(k*(tall?14:26)*10)/10,R=Math.round(k*(tall?44:64)),key=g+"/"+R+tall;if(key===hk)return;hk=key;
+if(tall){hwc.style.setProperty("--cp",k<.002?"none":"inset("+g+"px "+g+"px 0 round "+R+"px "+R+"px 0 0)")}
+else{var s=g/2,rt=getComputedStyle(hr).direction==="rtl",v=k<.002?["none","none"]:["inset("+g+"px "+s+"px "+g+"px "+g+"px round "+R+"px)","inset("+g+"px "+g+"px "+g+"px "+s+"px round "+R+"px)"];hwc.style.setProperty("--cp",v[rt?1:0]);hpc.style.setProperty("--cp",v[rt?0:1])}},hq=0;
+var hask=function(){if(!hq)hq=requestAnimationFrame(function(){hq=0;her_()})};addEventListener("scroll",hask,{passive:true});addEventListener("resize",hask);her_()}
 /* everything black opens to the whole screen and is a round card again */
 var cut=[["open75"],["pan54"],["inside"]].map(function(g){return g.map(function(i){return document.getElementById(i)}).filter(Boolean)}).filter(function(g){return g.length}),was=[],raf0=0;
 function room(){var w=innerWidth,small=w<=760;if(w===VW&&small&&Math.abs(innerHeight-VH)<130)return;VW=w;VH=innerHeight;HH=small?60:76;was=[]}
