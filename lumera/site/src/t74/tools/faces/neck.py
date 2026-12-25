@@ -4,7 +4,7 @@ import cv2,numpy as np,sys,json
 B=lambda a,q:cv2.GaussianBlur(a,(0,0),q)
 g=cv2.imread(sys.argv[1]).astype(np.float32);b=cv2.imread(sys.argv[2]).astype(np.float32);A=np.float64(json.load(open(sys.argv[3])))*3;k=np.hypot(A[0,0],A[1,0]);to=lambda p:A[:,:2]@np.float64(p)+A[:,2]
 # a window around the necklace, all the work is there
-q0,q1=to((335,560)),to((580,800));x0,y0=np.floor(q0).astype(int);x1,y1=np.ceil(q1).astype(int);im=b[y0:y1,x0:x1].copy();H,W=im.shape[:2];w2=lambda p:to(p)-[x0,y0]
+q0,q1=to((325,530)),to((580,800));x0,y0=np.floor(q0).astype(int);x1,y1=np.ceil(q1).astype(int);im=b[y0:y1,x0:x1].copy();H,W=im.shape[:2];w2=lambda p:to(p)-[x0,y0]
 # her skin, not the cloth: warm against neutral, dark shade counts as skin
 c=B(im,k*.5);sat=(c.max(2)-c.min(2))/(c.max(2)+8);sk=((sat>.33)|(c.max(2)<95)).astype(np.uint8);r=int(k*5)|1;E=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(r,r));sk=cv2.morphologyEx(cv2.morphologyEx(sk,cv2.MORPH_OPEN,E),cv2.MORPH_CLOSE,E)
 n,l,s,_=cv2.connectedComponentsWithStats(sk);sk=(l==1+s[1:,4].argmax()).astype(np.float32);sk=np.clip((B(sk,k*.45)-.5)/.5+.5,0,1)
@@ -16,7 +16,7 @@ hard=np.sqrt(np.maximum(B(mx*mx,3)-B(mx,3)**2,0));solid=((hard>5)&(d>.03)).astyp
 for q in pol:cv2.fillPoly(solid,[np.int32(np.float32(q)*[1,1]+o)],1)
 n,l,s,_=cv2.connectedComponentsWithStats(solid[1980:2700,1200:2560]);keep=np.zeros_like(solid);keep[1980:2700,1200:2560]=(l==1+s[1:,4].argmax());keep=B(cv2.erode(keep,np.ones((7,7))).astype(np.float32),1.2)
 # where the three parts hang, in her photograph's px
-u=56/400/3*k;Lp,Rp=np.float64([1311,2058]),np.float64([2445,2136]);mid=(Lp+Rp)/2;at=w2((457,744));M=np.hstack([np.eye(2)*u,(at-u*mid)[:,None]]);J=lambda p:u*(np.float64(p)-mid)+at
+u=56/400/3*k;Lp,Rp=np.float64([1311,2058]),np.float64([2445,2136]);mid=(Lp+Rp)/2;at=w2((456.5,701));M=np.hstack([np.eye(2)*u,(at-u*mid)[:,None]]);J=lambda p:u*(np.float64(p)-mid)+at
 def warp(rgb,al):
     p=np.dstack([rgb*al[...,None],al]);p=B(p,max(.42/u,.3)) if u<1 else p;p=cv2.warpAffine(p,M,(W,H),flags=cv2.INTER_LINEAR);return p
 P=warp(g,keep)
@@ -33,7 +33,7 @@ def chain(ln_,path):
     X_,Y_,TT,LL=ln_;z=(sl/u)%(2*LL[-1]);z=np.where(z>LL[-1],2*LL[-1]-z,z);n_=np.interp(z,LL,np.arange(len(LL)));f=lambda c:np.interp(n_,np.arange(len(LL)),c);q=np.stack([f(X_)+v/u*-f(TT[:,1]),f(Y_)+v/u*f(TT[:,0])],1)
     p=B(np.dstack([g*chn[...,None],chn]),max(.36/u,.3));mxs,mys=np.zeros((H,W),np.float32)-9,np.zeros((H,W),np.float32)-9;mxs[ii],mys[ii]=q[:,0],q[:,1];r_=cv2.remap(p,mxs,mys,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT);vv=np.full((H,W),99.);vv[ii]=np.abs(v)/u;r_[vv>30]=0;return r_
 Lj,Rj=J((1262,1975)),J((2500,2050))
-cl=chain(line(100,1300,120,1950),[w2((345,585)),w2((362,640)),w2((394,694)),Lj]);cr=chain(line(2500,3720,120,2030),[w2((571,585)),w2((555,642)),w2((521,694)),Rj])
+cl=chain(line(100,1300,120,1950),[w2((348,576)),w2((371,617)),w2((397,653)),Lj]);cr=chain(line(2500,3720,120,2030),[w2((569,564)),w2((546,609)),w2((517,650)),Rj])
 p=cl+cr*(1-cl[...,3:]);p=P+p*(1-P[...,3:]);a=p[...,3].clip(0,1)*sk
 rgb=(p[...,:3]/np.maximum(p[...,3:],1e-3)).clip(0,255)/255
 # the light: hard and warm; in the shade of the lapel it goes down with the skin
