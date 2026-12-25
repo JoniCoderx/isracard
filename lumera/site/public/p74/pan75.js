@@ -54,7 +54,7 @@
   function kick() { if (!raf) raf = requestAnimationFrame(loop); }
   function scroll() { var r = sec.getBoundingClientRect(); if (r.top > innerHeight * 1.5 || r.bottom < -innerHeight * .5) return; var m = Math.max(0, -parseFloat(getComputedStyle(sec).marginTop) || 0), span = r.height - innerHeight - m;
     target = reduce ? 1 : span > 0 ? Math.min(1, Math.max(0, (-r.top - m) / span)) : 1; if (phone && !reduce) target = target < .0324 ? target / .0324 * .164 : .164 + (target - .0324) * .836 / .9676; if (r.top < innerHeight && r.bottom > 0) kick(); }
-  new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: "240% 0px" }).observe(sec);
+  new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: phone ? "200% 0px" : "130% 0px" }).observe(sec);
   new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (seen) kick(); }).observe(sec);
   /* far away it holds nothing decoded */
   new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) return ensure(); bms.forEach(function (b) { b.close(); }); bms.clear(); }, { rootMargin: "150% 0px" }).observe(sec);
