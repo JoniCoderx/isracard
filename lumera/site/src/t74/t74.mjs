@@ -12,7 +12,8 @@ import { home75 } from "./home75.mjs";
 import { guide75, toGuide } from "./guide75.mjs";
 import { menu75 } from "./menu75.mjs";
 import { about75 } from "./about75.mjs";
-import { seo75, landings, toLandings, catalog, hygiene } from "./seo75.mjs";
+import { lighten } from "./purge75.mjs";
+import { seo75, landings, toLandings, catalog, chapters, hygiene } from "./seo75.mjs";
 
 const A = "test73", B = "test74";
 const COLS = [["icon", "ICON"], ["duet", "DUET"], ["tria", "TRIA"], ["sillage", "SILLAGE"], ["eclipse", "ÉCLIPSE"]];
@@ -128,6 +129,8 @@ export async function t74({ outDir }) {
   for (const [r, own] of js) if (own) { const d = path.join(to, r), x = move(fs.readFileSync(path.join(from, r), "utf8")); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, x); bytes += Buffer.byteLength(x); }
   /* the guide's first page stands one folder higher than a piece, and the menu's script counts folders */
   for (const [a, b] of hub) fs.writeFileSync(path.join(to, a, "guide", b), fs.readFileSync(path.join(to, a, b), "utf8").replace(/(["'(])\.\.\/((?:\.\.\/)+)/g, "$1$2"));
+  console.log(`home: ${lighten(outDir).join(", ")}`);
+  console.log(`guide: ${chapters(path.join(outDir, "guide73"))} chapters lead to the present home`);
   const quietened = hygiene(outDir); if (quietened) console.log(`preview: ${quietened} older pages closed to search`);
   console.log(`test74: ${n} pages, ${[...js.values()].filter(Boolean).length} scripts, ${(bytes / 1048576).toFixed(1)} MB`);
 }

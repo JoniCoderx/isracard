@@ -192,6 +192,9 @@ export function seo75(x, { rel, next, C, HOST, src, land }) {
       /* the home page's addresses are counted from its <base>, so there the line stands after it */
       x = next ? x.replace(/<link rel="preload" as="font"/, q => `${w}\n${q}`) : x.replace(/<meta name="viewport"[^>]*>/, q => `${q}\n${w}`); } }
 
+  /* the letters' code comes first of all, before any script */
+  x = x.replace(/<meta charset="utf-8">\s*/i, "").replace(/<head>/, () => '<head><meta charset="utf-8">');
+
   /* 5. structured data */
   const LD = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, page = { "@type": "WebPage", "@id": url, url, name: m.title, description: m.desc, inLanguage: LOC[n], isPartOf: WEB, publisher: ORG };
   const graph = g => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`, set = g => { x = x.replace(LD, ""); x = x.replace(/<\/head>/, () => graph(g) + "</head>"); };
@@ -216,6 +219,12 @@ const OTHER = { "(max-width:760px),(max-aspect-ratio:1/1)": "(min-width:760.02px
 /* the path a reader sees on the page is the one that is described */
 function trail(x, l, L, home, shop, name, url) { const nav = need(x.match(/<nav class="cr"[\s\S]*?<\/nav>/), "the path")[0], mid = [...nav.matchAll(/<a [^>]*href="[^"]*jewellery\/([\w-]*)\/?"[^>]*>([\s\S]*?)<\/a>/g)].filter(q => q[1]).map(q => [text(q[2]), `${SITE}${L}jewellery/${q[1]}/`]); return [home, shop, ...mid, [name, url]]; }
 const ALT = (l, P) => { const W = [["white gold", "yellow gold", "rose gold"], ["בזהב לבן", "בזהב צהוב", "בזהב ורוד"], ["الذهب الأبيض", "الذهب الأصفر", "الذهب الوردي"]][I[l]], K = P.plain ? [low(P.kind, l), low(PLAIN[I[l]], l)] : 0; return `function alt75(t,g,s){var W=${JSON.stringify(W)},K=${JSON.stringify(K)},n=W["wyr".indexOf(g)];for(var i=0;i<3;i++)if(t.indexOf(W[i])>-1){t=t.replace(W[i],n);break}if(K)t=s==="p"?t.replace(K[0],K[1]):t.replace(K[1],K[0]);return t}`; };
+
+/* ---------- the deeper chapters of the guide ---------- */
+/* they were written beside the earlier home: their ways out lead to the present one, and their addresses are written the way the whole site writes them (/he/guide/…) */
+export function chapters(dir) { let n = 0; const go = d => { if (fs.existsSync(d)) for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) go(p); else if (e.name.endsWith(".html")) { const x = fs.readFileSync(p, "utf8"), y = toLandings(x.replace(/https:\/\/silavu\.com\/guide\/(he|ar)\//g, SITE + "$1/guide/").replace(/((?:\.\.\/)+)test73\/((?:he|ar)\/)?(?=["'#?])/g, "$1test75/$2").replace(/((?:\.\.\/)+)test73\/((?:[\w-]+\/)+)(?=["'#?])/g, "$1test74/$2"))
+    /* and the guide's front page and its main chapters are the new ones */
+    .replace(/(<a\b[^>]*\shref=")((?:\.\.\/)*(?:[\w-]+\/)*)(?=["#])/g, (m, a, u) => { const at = path.relative(dir, path.resolve(path.dirname(p), u || ".")).replace(/\\/g, "/"), q = u && at.match(/^((?:he|ar)?)\/?(|ring-size|bracelet-size|gold|gold-price|gold-calculator|diamonds|gemstones|jewellery-care)$/); return q ? `${a}${path.relative(path.dirname(p), path.join(dir, "..")).replace(/\\/g, "/")}/test74/${q[1] ? q[1] + "/" : ""}guide/${q[2] ? q[2].replace(/^gold-\w+/, "gold") + "/" : ""}` : m; }); if (y !== x) { fs.writeFileSync(p, y); n++; } } } }; go(dir); return n; }
 
 /* ---------- the preview host ---------- */
 /* the pages at the root are an older version of the house's site; on the preview host they must not stand in a search result beside silavu.com */
