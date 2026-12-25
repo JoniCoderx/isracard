@@ -4,6 +4,7 @@
    shared with test73 and not copied (the site is close to the host's size limit). */
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { CSS_PAGES, CSS_HOME } from "./css74.mjs";
 import { JS_F74 } from "./js74.mjs";
 import { home74 } from "./home74.mjs";
@@ -74,6 +75,22 @@ function photos(x) {
   return x.replace(/<\/head>/, () => `<script>${G74}</script></head>`);
 }
 
+/* the enlarged view and the sharing (public/p74/view75.*), on every page of a piece; the address carries the files' own mark, so no reader is left with an old copy */
+const V75 = createHash("md5").update(["css", "js"].map(k => fs.readFileSync(new URL(`../../public/p74/view75.${k}`, import.meta.url))).join("")).digest("hex").slice(0, 8);
+const UP = x => x.match(/<main class="rg"[^>]*\bdata-p="((?:\.\.\/)+)/)[1];
+
+/* a shared link (…/s/<piece>-<gold>/): a page of its own for each piece in each gold, so that the message shows that very piece; it leads on
+   to the piece in that gold and carries along where it was sent from. Its picture is made by tools/cards.cjs */
+const SHARE = { en: ["White gold", "Yellow gold", "Rose gold"], he: ["זהב לבן", "זהב צהוב", "זהב ורוד"], ar: ["ذهب أبيض", "ذهب أصفر", "ذهب وردي"] };
+const HOST = "https://jonicoderx.github.io/isracard/";
+function shared(x, rel) {
+  const m = rel.match(/^((?:he|ar)\/)?jewellery\/([^/]+)\/index\.html$/); if (!m) return [];
+  const l = (m[1] || "en").slice(0, 2), got = re => (x.match(re) || [])[1] || "", name = got(/<h1 id="pn"(?:\s[\w-]+="[^"]*")*>([\s\S]*?)<\/h1>/).replace(/<[^>]+>/g, "").trim(), words = got(/<meta property="og:description" content="([^"]*)"/), loc = got(/<meta property="og:locale" content="([^"]*)"/), kinds = /<main class="rg"[^>]*\bdata-s=/.test(x) ? ["", "plain-"] : [""];
+  return kinds.flatMap(k => ["white", "yellow", "rose"].map((g, i) => { const id = `${m[2]}-${k}${g}`, desc = k ? words.match(/[^.]+\.?\s*$/)[0].trim() : words, /* the one without diamonds is not described by its diamonds */ img = `${HOST}p74/s/${id}.jpg`, t = `SILAVU ${name.replace(/^SILAVU\s+/, "")}, ${SHARE[l][i]}`, hash = k ? `#plain${g === "white" ? "" : "-" + g}` : g === "white" ? "" : "#" + g, to = `../../jewellery/${m[2]}/`;
+    if (!fs.existsSync(new URL(`../../public/p74/s/${id}.jpg`, import.meta.url))) throw new Error("test74: no picture for the shared link " + id);
+    return [`${m[1] || ""}s/${id}/index.html`, `<!doctype html><html lang="${l}" dir="${l === "en" ? "ltr" : "rtl"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t}</title><meta name="description" content="${desc}"><meta name="robots" content="noindex,nofollow"><meta property="og:type" content="website"><meta property="og:site_name" content="SILAVU"><meta property="og:locale" content="${loc}"><meta property="og:title" content="${t}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${HOST}${B}/${m[1] || ""}s/${id}/"><meta property="og:image" content="${img}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${t}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${t}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${img}"><script>location.replace("${to}"+location.search+"${hash}")</script><noscript><meta http-equiv="refresh" content="0;url=${to}${hash}"></noscript><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f6f6;font:300 20px Jost,sans-serif}a{color:#111}</style></head><body><a href="${to}${hash}">${t}</a></body></html>`]; }));
+}
+
 export async function t74({ outDir }) {
   new Function(JS_F74); /* a script that does not parse stops the build here, not the page there */
   const from = path.join(outDir, A), to = path.join(outDir, B);
@@ -89,11 +106,12 @@ export async function t74({ outDir }) {
     let x = fs.readFileSync(f, "utf8");
     if (/^(?:he\/|ar\/)?jewellery\/index\.html$/.test(rel)) x = run(css(listing(x), CSS_PAGES));
     else if (/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = css(next || process.env.HOME74 === "2" ? home75(x, listing(fs.readFileSync(path.join(from, rel.replace("index.html", "jewellery/index.html")), "utf8")), { COLS, src: (i, g, v) => `${new RegExp(`^${NEW74}$`).test(`${i}-${g}-${v}`) ? "p74" : "p73"}/g/${i}-${g}-${v}` }) : process.env.HOME74 ? home74(x, listing(fs.readFileSync(path.join(from, rel.replace("index.html", "jewellery/index.html")), "utf8")), { COLS, sym, src: (i, g, v) => `${new RegExp(`^${NEW74}$`).test(`${i}-${g}-${v}`) ? "p74" : "p73"}/g/${i}-${g}-${v}` }) : x, CSS_HOME).replace(/import\("(\.\/3d\/[^"]+)"\)/g, (m, u) => `import(new URL("${u}",document.baseURI).href)`); /* Safari looks for it beside the page, not at the base */
-    else if (x.includes('id="rg73js"')) x = css(x, CSS_PAGES).replace(/<section class="wn[^"]*"[\s\S]*?<\/section>/, "");
+    else if (x.includes('id="rg73js"')) x = css(x, CSS_PAGES).replace(/<section class="wn[^"]*"[\s\S]*?<\/section>/, "").replace(/<\/head>/, () => /<main class="rg"[^>]*\bdata-p="/.test(x) ? `<link rel="stylesheet" href="${UP(x)}p74/view75.css?v=${V75}"></head>` : "</head>").replace(/<\/body>/, () => /<main class="rg"[^>]*\bdata-p="/.test(x) ? `<script src="${UP(x)}p74/view75.js?v=${V75}" defer></script></body>` : "</body>");
     x = photos(move(x));
     /* scripts that hold test73's own addresses are written again with test74's; the rest stay shared */
     x = x.replace(/test73\/((?:[\w-]+\/)*[\w.-]+\.js)\b/g, (m, r) => { if (!js.has(r)) { const s = path.join(from, r); js.set(r, fs.existsSync(s) && fs.readFileSync(s, "utf8").includes(A) ? 1 : 0); } return js.get(r) ? `${B}/${r}` : m; });
     if (next) x = x.replace(/test74\/((?:he|ar)\/)?(?=["#])/g, "test75/$1");
+    if (/<main class="rg"[^>]*\bdata-p="/.test(x)) for (const [r, h] of shared(x, rel)) { const d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, h); bytes += Buffer.byteLength(h); }
     const d = path.join(next ? path.join(outDir, "test75") : to, rel); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, x); n++; bytes += Buffer.byteLength(x); }
   for (const [r, own] of js) if (own) { const d = path.join(to, r), x = move(fs.readFileSync(path.join(from, r), "utf8")); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, x); bytes += Buffer.byteLength(x); }
   console.log(`test74: ${n} pages, ${[...js.values()].filter(Boolean).length} scripts, ${(bytes / 1048576).toFixed(1)} MB`);
