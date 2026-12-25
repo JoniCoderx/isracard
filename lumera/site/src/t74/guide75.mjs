@@ -4,6 +4,7 @@
    The sizes are worked out as in guide73/js/sizing.js (ISO 8653, US, BS 6820). */
 import fs from "node:fs";
 import { createHash } from "node:crypto";
+import { chapter, CH } from "./chap75.mjs";
 
 const AR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>', BK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>';
 const plus = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>', minus = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
@@ -27,8 +28,8 @@ const HUB = or => ({
 const L = {
   en: { or: "or", s1: "Find my size", s2: "Good to know", tone: ["Black", "White"], dir: "ltr", hub: "The Jewelry Guide", sub: "What would you like to know?",
     big: [["Find my ring size", "With a ring you own, or a strip of paper."], ["Find my bracelet size", "One measurement around the wrist."]],
-    four: [["Diamonds", "Shapes, carats and the 4Cs, simply.", "diamonds/"], ["Gemstones", "Color, hardness and care.", "gemstones/"], ["Gold", "Karats and colors, side by side.", "gold/"], ["Care", "Short steps for every material.", "jewellery-care/"]],
-    qh: "Common questions", qs: [["How big does a one-carat diamond actually look?", "diamonds/carat-size/"], ["Which of the 4Cs matters most for the money?", "diamonds/4cs/"], ["What is gold worth today, by karat?", "gold-price/"], ["Can I clean an emerald, a pearl or an opal at home?", "jewellery-care/#finder"], ["Can my ring be made smaller or larger?", "ring-resizing/"]],
+    four: [["Diamonds", "Shapes, carats and the 4Cs, simply.", "diamonds/"], ["Gemstones", "Color, hardness and care.", "gemstones/"], ["Gold", "What yours is worth today, and what the stamp means.", "gold/"], ["Care", "Short steps for every material.", "jewellery-care/"]],
+    qh: "Common questions", qs: [["How big does a one-carat diamond actually look?", "diamonds/#size"], ["Which of the 4Cs matters most for the money?", "diamonds/#4cs"], ["What is my gold worth today?", "gold/"], ["Can I clean an emerald, a pearl or an opal at home?", "jewellery-care/"], ["Can my ring be made smaller or larger?", "@ring-resizing/"]],
     back: "Back", guide: "The guide", less: "Less", more: "More",
     q0: "Do you have a ring that fits?", yes: "Yes, I have a ring", yesT: "Lay it on the screen and we read its size.", no: "No, I will measure my finger", noT: "A strip of paper around the finger is enough.", tip: "Is it a surprise? Borrow a ring worn on the same finger.",
     a1: "First, any bank card", a1T: "Screens differ in size. Lay a card on the screen, and slide until the drawing is exactly as wide as your card.", a1B: "It is the same width", safe: "Nothing is read from the card.",
@@ -39,8 +40,8 @@ const L = {
     w1: "Measure around the wrist", w1T: "A soft tape just above the wrist bone, snug and not tight. No tape? A strip of paper and a ruler.", w1Q: "How many centimeters?", wr: "Your wrist", wl: "Comfortable length", chain: "Chain bracelet", tennis: "Tennis bracelet", des: "Design my tennis bracelet", seeB: "See the bracelets", wt: "Lengths follow common sizing guidance. Measuring at home gives an estimate." },
   he: { or: "או", s1: "למצוא את המידה", s2: "טוב לדעת", tone: ["שחור", "לבן"], dir: "rtl", hub: "המדריך לתכשיטים", sub: "מה תרצו לדעת?",
     big: [["מה מידת הטבעת שלי", "עם טבעת שיש לכם, או עם רצועת נייר."], ["מה מידת הצמיד שלי", "מדידה אחת סביב פרק היד."]],
-    four: [["יהלומים", "צורות, קראטים וארבעת ה־C, בפשטות.", "diamonds/"], ["אבני חן", "צבע, קשיות וטיפול.", "gemstones/"], ["זהב", "קראטים וצבעים, זה לצד זה.", "gold/"], ["טיפול", "צעדים קצרים לכל חומר.", "jewellery-care/"]],
-    qh: "שאלות נפוצות", qs: [["כמה גדול נראה יהלום של קראט אחד באמת?", "diamonds/carat-size/"], ["איזה מארבעת ה־C הכי משפיע על המחיר?", "diamonds/4cs/"], ["כמה שווה זהב היום, לפי קראט?", "gold-price/"], ["אפשר לנקות אמרלד, פנינה או אופל בבית?", "jewellery-care/#finder"], ["אפשר להקטין או להגדיל את הטבעת שלי?", "ring-resizing/"]],
+    four: [["יהלומים", "צורות, קראטים וארבעת ה־C, בפשטות.", "diamonds/"], ["אבני חן", "צבע, קשיות וטיפול.", "gemstones/"], ["זהב", "כמה שלכם שווה היום, ומה אומרת החותמת.", "gold/"], ["טיפול", "צעדים קצרים לכל חומר.", "jewellery-care/"]],
+    qh: "שאלות נפוצות", qs: [["כמה גדול נראה יהלום של קראט אחד באמת?", "diamonds/#size"], ["איזה מארבעת ה־C הכי משפיע על המחיר?", "diamonds/#4cs"], ["כמה שווה הזהב שלי היום?", "gold/"], ["אפשר לנקות אמרלד, פנינה או אופל בבית?", "jewellery-care/"], ["אפשר להקטין או להגדיל את הטבעת שלי?", "@ring-resizing/"]],
     back: "חזרה", guide: "למדריך", less: "פחות", more: "יותר",
     q0: "יש לכם טבעת שמתאימה?", yes: "כן, יש לי טבעת", yesT: "מניחים אותה על המסך וקוראים את המידה.", no: "לא, אמדוד את האצבע", noT: "מספיקה רצועת נייר סביב האצבע.", tip: "זו הפתעה? קחו בהשאלה טבעת שנענדת על אותה אצבע.",
     a1: "קודם, כרטיס אשראי כלשהו", a1T: "כל מסך בגודל אחר. הניחו כרטיס על המסך, והזיזו עד שהציור רחב בדיוק כמו הכרטיס.", a1B: "הרוחב זהה", safe: "שום דבר לא נקרא מהכרטיס.",
@@ -51,8 +52,8 @@ const L = {
     w1: "מודדים סביב פרק היד", w1T: "סרט מדידה רך, ממש מעל עצם פרק היד, צמוד ולא לוחץ. אין סרט? רצועת נייר וסרגל.", w1Q: "כמה סנטימטרים?", wr: "פרק היד שלכם", wl: "אורך נוח", chain: "צמיד שרשרת", tennis: "צמיד טניס", des: "לעצב את צמיד הטניס שלי", seeB: "לכל הצמידים", wt: "האורכים לפי הנחיות מידה מקובלות. מדידה בבית היא הערכה." },
   ar: { or: "أو", s1: "اعرفوا المقاس", s2: "من المفيد أن تعرفوا", tone: ["أسود", "أبيض"], dir: "rtl", hub: "دليل المجوهرات", sub: "ماذا تودّون أن تعرفوا؟",
     big: [["ما مقاس خاتمي", "بخاتم تملكونه، أو بشريط من الورق."], ["ما مقاس سواري", "قياس واحد حول المعصم."]],
-    four: [["الألماس", "الأشكال والقيراط والمعايير الأربعة، ببساطة.", "diamonds/"], ["الأحجار الكريمة", "اللون والصلادة والعناية.", "gemstones/"], ["الذهب", "العيارات والألوان، جنبًا إلى جنب.", "gold/"], ["العناية", "خطوات قصيرة لكل مادة.", "jewellery-care/"]],
-    qh: "أسئلة شائعة", qs: [["كم يبدو حجم ألماسة بوزن قيراط واحد في الواقع؟", "diamonds/carat-size/"], ["أيّ المعايير الأربعة أهم مقابل المال؟", "diamonds/4cs/"], ["كم يساوي الذهب اليوم، بحسب العيار؟", "gold-price/"], ["هل يمكنني تنظيف الزمرّد أو اللؤلؤ أو الأوبال في المنزل؟", "jewellery-care/#finder"], ["هل يمكن تصغير خاتمي أو تكبيره؟", "ring-resizing/"]],
+    four: [["الألماس", "الأشكال والقيراط والمعايير الأربعة، ببساطة.", "diamonds/"], ["الأحجار الكريمة", "اللون والصلادة والعناية.", "gemstones/"], ["الذهب", "كم يساوي ذهبكم اليوم، وماذا يعني الختم.", "gold/"], ["العناية", "خطوات قصيرة لكل مادة.", "jewellery-care/"]],
+    qh: "أسئلة شائعة", qs: [["كم يبدو حجم ألماسة بوزن قيراط واحد في الواقع؟", "diamonds/#size"], ["أيّ المعايير الأربعة أهم مقابل المال؟", "diamonds/#4cs"], ["كم يساوي ذهبي اليوم؟", "gold/"], ["هل يمكنني تنظيف الزمرّد أو اللؤلؤ أو الأوبال في المنزل؟", "jewellery-care/"], ["هل يمكن تصغير خاتمي أو تكبيره؟", "@ring-resizing/"]],
     back: "رجوع", guide: "الدليل", less: "أقل", more: "أكثر",
     q0: "هل لديكم خاتم يناسبكم؟", yes: "نعم، لديّ خاتم", yesT: "ضعوه على الشاشة ونقرأ مقاسه.", no: "لا، سأقيس إصبعي", noT: "يكفي شريط من الورق حول الإصبع.", tip: "هل هي مفاجأة؟ استعيروا خاتمًا يُلبس في الإصبع نفسه.",
     a1: "أولًا، أي بطاقة مصرفية", a1T: "تختلف الشاشات في حجمها. ضعوا بطاقة على الشاشة، وحرّكوا حتى يصبح الرسم بعرض البطاقة تمامًا.", a1B: "العرض متطابق", safe: "لا يُقرأ أي شيء من البطاقة.",
@@ -74,7 +75,7 @@ const bar = (t, n) => `<div class="bk"><a href="../">${BK}<span>${t.guide}</span
 
 function body(l, page, up) { const t = L[l], g73 = `${up}guide73/${l === "en" ? "" : l + "/"}`, shop = `${up}test74/${l === "en" ? "" : l + "/"}`;
   if (!page) { const HB = HUB(t.or), P = [0, ["p73/g/vow-w-macro", "p73/g/blush-w-macro", "p73/g/icon-plain-y-34", "p73/g/duet-w-macro"]];
-    return `<main class="g75" id="main">${tone(t)}<h1>${t.hub}</h1><p class="sub">${t.sub}</p><h2 class="hh">${t.s1}</h2><ul class="big">${t.big.map(([b, e], i) => `<li><a href="${["ring-size/", "bracelet-size/"][i]}"><span class="dw">${[HB.ring, HB.wrist][i]}</span><span class="w"><span><b>${b}</b><em>${e}</em></span><i class="ar">${AR}</i></span></a></li>`).join("")}</ul><h2 class="hh">${t.s2}</h2><ul class="four">${t.four.map(([b, e, h], i) => `<li><a href="${g73}${h}"><span class="ph">${pic(up, P[1][i], "")}</span><b>${b}</b><em>${e}</em></a></li>`).join("")}</ul><section class="qs"><h2>${t.qh}</h2><ul>${t.qs.map(([q, h]) => `<li><a href="${g73}${h}"><span>${q}</span>${AR}</a></li>`).join("")}</ul></section></main>`; }
+    return `<main class="g75" id="main">${tone(t)}<h1>${t.hub}</h1><p class="sub">${t.sub}</p><h2 class="hh">${t.s1}</h2><ul class="big">${t.big.map(([b, e], i) => `<li><a href="${["ring-size/", "bracelet-size/"][i]}"><span class="dw">${[HB.ring, HB.wrist][i]}</span><span class="w"><span><b>${b}</b><em>${e}</em></span><i class="ar">${AR}</i></span></a></li>`).join("")}</ul><h2 class="hh">${t.s2}</h2><ul class="four">${t.four.map(([b, e, h], i) => `<li><a href="${h}"><span class="ph">${pic(up, P[1][i], "")}</span><b>${b}</b><em>${e}</em></a></li>`).join("")}</ul><section class="qs"><h2>${t.qh}</h2><ul>${t.qs.map(([q, h]) => `<li><a href="${h[0] === "@" ? g73 + h.slice(1) : h}"><span>${q}</span>${AR}</a></li>`).join("")}</ul></section></main>`; }
   const wa = s => `https://wa.me/972534308866?text=`;
   if (page === "ring-size/") return `<main class="g75 tl" id="main" data-tool="ring">${bar(t, 3)}
 <section class="sc" data-s="0"><h1 tabindex="-1">${t.q0}</h1><ul class="two"><li><button type="button" data-to="card">${D.ring}<span class="w"><span><b>${t.yes}</b><em>${t.yesT}</em></span><i class="ar">${AR}</i></span></button></li><li><button type="button" data-to="how">${D.paper}<span class="w"><span><b>${t.no}</b><em>${t.noT}</em></span><i class="ar">${AR}</i></span></button></li></ul><p class="tip">${t.tip}</p></section>
@@ -87,16 +88,16 @@ function body(l, page, up) { const t = L[l], g73 = `${up}guide73/${l === "en" ? 
 <section class="sc" data-s="0"><h1 tabindex="-1">${t.w1}</h1><p class="sub">${t.w1T}</p><div style="max-width:440px;margin:18px auto 0">${D.wrist}</div><p class="of" style="margin-top:10px">${t.w1Q}</p><p class="nb"><output for="w"></output><small>${t.cm}</small></p>${slide(t, "w", 12, 24, 0.1, 16, t.w1Q)}<button type="button" class="go" data-to="end">${t.show}</button></section>
 <section class="sc" data-s="end" hidden><h1 tabindex="-1">${t.wr}</h1><p class="an"><span data-o="w"></span><small>${t.cm}</small></p><p class="of" style="margin-top:22px">${t.wl}</p><ul class="rs" style="margin-top:12px"><li><b data-o="ch"></b>${t.chain}</li><li><b data-o="tn"></b>${t.tennis}</li></ul><a class="go" data-des="${up}" href="${up}test75/${l === "en" ? "" : l + "/"}#build">${t.des}</a><a class="go l" href="${shop}jewellery/?c=bracelets">${t.seeB}</a><p class="tip">${t.wt}</p><button type="button" class="tx" data-to="0">${t.again}</button></section></main>`; }
 
-const V = createHash("md5").update(["css", "js"].map(k => fs.readFileSync(new URL(`../../public/p74/guide75.${k}`, import.meta.url))).join("")).digest("hex").slice(0, 8);
+const V = createHash("md5").update(["guide75.css", "guide75.js", "chap75.css", "chap75.js"].map(k => fs.readFileSync(new URL(`../../public/p74/${k}`, import.meta.url))).join("")).digest("hex").slice(0, 8);
 /* the frame of a page of a piece, with the guide in it */
-export function guide75(x, l, HOST) { const cut = (re, to = "") => { const y = x.replace(re, to); if (y === x) throw new Error("guide75: " + re); x = y; };
+export function guide75(x, l, HOST, house) { const cut = (re, to = "") => { const y = x.replace(re, to); if (y === x) throw new Error("guide75: " + re); x = y; };
   const up0 = x.match(/<main class="rg"[^>]*\bdata-p="((?:\.\.\/)+)/)[1], slug = x.match(/<link rel="canonical" href="[^"]*\/(jewellery\/[^"]+)"/)[1];
   cut(/<main[\s\S]*?<\/main>/, "<!--g75-->"); cut(/<div class="ppbox"[\s\S]*?<\/div>/); cut(/<div class="pp69bar"[\s\S]*?<\/div>/); cut(/<script id="rg73js">[\s\S]*?<\/script>/); cut(/<script type="application\/ld\+json">[\s\S]*?<\/script>/); cut(/<link rel="stylesheet" href="[^"]*view75\.css[^"]*">/); cut(/<script src="[^"]*view75\.js[^>]*><\/script>/);
   cut(/(<meta (?:property|name)="(?:og:image|twitter:image)" content=")[^"]*"/g, (m, a) => `${a}${HOST}og.jpg"`); cut(/<meta property="og:image:(?:width|height|alt)"[^>]*>/g); cut(/(<meta property="og:type" content=")product"/, '$1website"');
-  return ["", "ring-size/", "bracelet-size/"].map(page => { const [title, desc] = HEAD[page][l], up = page ? up0 : up0.slice(3);
+  return ["", "ring-size/", "bracelet-size/", ...Object.keys(CH)].map(page => { const c = CH[page] && CH[page][l], [title, desc] = c ? [c.title, c.desc] : HEAD[page][l], up = page ? up0 : up0.slice(3);
     let y = x.split(slug).join("guide/" + page).replace(/<title>[^<]*<\/title>/, () => `<title>${title} | SILAVU</title>`).replace(/(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*"/g, (m, a) => `${a}${title}"`).replace(/(<meta (?:property|name)="(?:description|og:description|twitter:description)" content=")[^"]*"/g, (m, a) => `${a}${desc}"`);
     if (!page) y = y.replace(/(["'(])\.\.\/((?:\.\.\/)+)/g, "$1$2");
-    y = y.replace("<!--g75-->", () => body(l, page, up)).replace(/<\/head>/, () => `<link rel="stylesheet" href="${up}p74/guide75.css?v=${V}"></head>`); if (page) y = y.replace(/<\/body>/, () => `<script src="${up}p74/guide75.js?v=${V}" defer></script></body>`);
+    y = y.replace("<!--g75-->", () => c ? chapter(l, page, up, tone(L[l]), HOST, house) : body(l, page, up)).replace(/<\/head>/, () => `<link rel="stylesheet" href="${up}p74/guide75.css?v=${V}">${c ? `<link rel="stylesheet" href="${up}p74/chap75.css?v=${V}">` : ""}</head>`); if (page) y = y.replace(/<\/body>/, () => `<script src="${up}p74/${c ? "chap75" : "guide75"}.js?v=${V}" defer></script></body>`);
     return [`${l === "en" ? "" : l + "/"}guide/${page}index.html`, y]; }); }
-/* every way into the guide's first page and its two tools leads to the new ones */
-export const toGuide = x => x.replace(/guide73\/((?:he|ar)\/)?((?:ring-size|bracelet-size)\/)?(?=["#?])/g, (m, l, p) => `test74/${l || ""}guide/${p || ""}`);
+/* every way into the guide's first page, its two tools and its four chapters leads to the new ones */
+export const toGuide = x => x.replace(/guide73\/((?:he|ar)\/)?((?:ring-size|bracelet-size|gold|gold-price|gold-calculator|diamonds|gemstones|jewellery-care)\/)?(?=["#?])/g, (m, l, p) => `test74/${l || ""}guide/${(p || "").replace(/^gold-\w+/, "gold")}`);
