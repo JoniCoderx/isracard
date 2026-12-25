@@ -9,7 +9,9 @@ const need = (m, what) => { if (!m) throw new Error("home75: " + what); return m
 const W = { en: { pcs: "The pieces", gold: "Gold", w: "White gold", y: "Yellow gold", r: "Rose gold" }, he: { pcs: "התכשיטים", gold: "זהב", w: "זהב לבן", y: "זהב צהוב", r: "זהב ורוד" }, ar: { pcs: "المجوهرات", gold: "الذهب", w: "ذهب أبيض", y: "ذهب أصفر", r: "ذهب وردي" } };
 const HASH = { w: "", y: "#yellow", r: "#rose" };
 /* the row of pieces: the piece and the view that shows it best */
-const ROW = [["vow", "34"], ["icon", "34"], ["tear", "front"], ["dneck", "front"], ["cadence", "side"], ["eclipse", "34"], ["sillage", "34"], ["tbangle", "34"], ["aura", "pair"], ["lear", "front"]];
+const ROW = [["vow", "34"], ["blush", "34"], ["cadence", "side"], ["arc", "34"], ["promise", "34"], ["muse", "34"]];   // what the five collections below do not hold: there is more to this house than they
+/* which piece stands in the world of each collection */
+const STAR = { icon: "soul", duet: "duet", tria: "tear", sillage: "lbangle", eclipse: "eclipse" };
 
 export function home75(x, list, { COLS, src }) {
   const ar = /<html[^>]*lang="ar"/.test(x), T = W[need(x.match(/<html[^>]*?\blang="(\w\w)/), "lang")[1]] || W.en, O = COLS.map(c => c[0]), NM = Object.fromEntries(COLS);
@@ -23,11 +25,13 @@ export function home75(x, list, { COLS, src }) {
   const see = need(list.match(/<a id="go-duet"[^>]*?((?: data-(?:en|he)="[^"]*")+)[^>]*>([\s\S]*?)<\/a>/), "discover");
   const CI = '<i class="ci75"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.500 10h13M11.500 5l5 5-5 5"/></svg></i>';
   const ARR = '<svg class="ar75" viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6h31M27 1l5 5-5 5"/></svg>';
+  /* what the piece is; where its own line does not say "ring", its name does */
+  const what = k => { const c = card(STAR[k]), t = plain(c.name).replace(/\b(DUET)\b/, "").trim(), d = plain(c.kind); return k === "duet" ? `${t}${ar ? "،" : ","} ${d[0].toLowerCase()}${d.slice(1)}` : d; };
   const link = {}, stages = COLS.map(([k], i) => { const li = need(list.match(new RegExp(`<li class="oth f74" data-k="${k}">[\\s\\S]*?</li>`)), "stage " + k)[0];
     const w = up(need(li.match(/<div class="ft74">[\s\S]*?<\/a><\/div>/), "words " + k)[0]); link[k] = need(w.match(/<a [^>]*href="([^"]*)"/), "link " + k)[1];
     const p = need(w.match(/<p(?=[\s>])[^>]*>[\s\S]*?<\/p>/), "sentence " + k)[0];
-    const big = k === "icon", q = big ? [1200, 1088, "(min-width:761px) 50vw, 100vw"] : [800, 725, "(min-width:761px) 25vw, 50vw"];
-    return `<li data-k="${k}"${big ? ' class="big"' : ""}><a class="pn75" href="${link[k]}"><img src="p74/f/q-${k}-bw.webp" width="${q[0]}" height="${q[1]}" alt="" loading="lazy" decoding="async"><img class="co75" src="p74/f/q-${k}.webp" width="${q[0]}" height="${q[1]}" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-v="p74/v/q-${k}${big ? "-d" : ""}.mp4"${big ? ` data-m="p74/v/q-${k}-m.mp4"` : ""}></video><div class="tx75"><h3 dir="ltr">${sym(k)}<span>${NM[k]}</span></h3>${p}<em><span${see[1]}>${see[2]}</span>${ARR}</em></div></a></li>`; }).join("");
+    const big = k === "icon", q = big ? [1200, 1088, "(min-width:761px) 50vw, 100vw"] : [1000, 906, "(min-width:761px) 25vw, 50vw"];
+    return `<li data-k="${k}"${big ? ' class="big"' : ""}><a class="pn75" href="${link[k]}"><img class="co75" src="p74/f/${big ? "q" : "w"}-${k}.webp" width="${q[0]}" height="${q[1]}" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-v="p74/v/${big ? "q-icon-d" : "w-" + k}.mp4"${big ? ` data-m="p74/v/q-${k}-m.mp4"` : ""}></video><div class="tx75"><h3 dir="ltr">${sym(k)}<span>${NM[k]}</span></h3>${big ? p : ""}<span class="kd75">${what(k)}</span><em><span${see[1]}>${see[2]}</span>${ARR}</em></div></a></li>`; }).join("");
   const h1 = need(hero.match(/<h1 class="h sp[^"]*"([^>]*)>([\s\S]*?)<\/h1>/), "h1");
   const q = need(list.match(/<button class="q74"[^>]*data-a="([^"]*)" data-b="([^"]*)"/), "pause");
   const her = card("dneck");
@@ -174,6 +178,26 @@ ${C} .ch75.ch75{font:300 clamp(58px,7vw,150px)/1.02 Jost,Assistant,sans-serif;le
 .wa75 ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px;overflow:visible;padding:0 10px!important}.wa75 li:nth-child(n+9),.wa75 .go75.go75{display:none}.wa75 li i{margin-bottom:9px}.wa75 li a{gap:3px;justify-items:center;text-align:center}.wa75 li b{font-size:20px}.wa75 li small{font-size:15.500px;line-height:1.3}.wa75 li em{font-size:15px}
 .wa75 li.nt75{opacity:0;transform:translateY(46px) scale(.965)}.wa75 li{transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.wa75 li:nth-child(even){transition-delay:.09s}
 .fo75{padding:30px 16px 0}html body section#collection#collection .fo75 .ln75.ln75{width:100%;max-width:420px;justify-content:space-between;font-size:19px}}
+/* ---- the five collections in their colours, each with another piece, and what it is is written on it ---- */
+.pn75{clip-path:inset(0 round var(--br))}${C} .pn75 .co75{opacity:1}
+.pn75:after{inset:48% 0 0;background:linear-gradient(0deg,rgba(4,2,6,.62),rgba(4,2,6,.26) 52%,rgba(4,2,6,0))}
+${C} .st75>li:not(.big) :is(.co75,video){object-position:50% 100%}
+.tx75 .kd75{display:block;font:400 clamp(16px,1.15vw,22px)/1.3 Jost,Assistant,sans-serif;color:rgba(255,255,255,.88);margin-top:9px}.big .tx75 .kd75{font-size:clamp(18px,1.3vw,25px);margin-top:12px}
+@media(hover:hover) and (pointer:fine) and (min-width:761px){.st75>li:not(.big) .tx75 :is(h3,.kd75){transition:transform .5s cubic-bezier(.2,.8,.2,1)}.st75>li:not(.big) .pn75.pn75:is(:hover,:focus-visible) h3{transform:none}.st75>li:not(.big) .kd75{transition:opacity .25s ease,transform .5s cubic-bezier(.2,.8,.2,1)}.st75>li:not(.big) .pn75:is(:hover,:focus-visible) .kd75{opacity:0;transform:translateY(-8px)}.st75>li:not(.big) .tx75 em{bottom:3px;transform:translateY(10px);transition:opacity .3s ease,transform .5s cubic-bezier(.2,.8,.2,1)}.st75>li:not(.big) .pn75:is(:hover,:focus-visible) em{transform:none}
+.pn75 :is(.co75,video){transition:opacity .7s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}.pn75:hover :is(.co75,video){transform:scale(1.045)}}
+@media(max-width:1000px) and (max-aspect-ratio:1/1){.st75>li:not(.big){aspect-ratio:.715}.st75>li:not(.big) .kd75{font-size:15px;margin-top:7px;padding:0 4px}.st75>li:not(.big) .tx75{left:6px;right:6px;bottom:14px}}
+/* what is drawn draws itself: the signs of what one can shop for, the signs of the collections, and the titles are written */
+@media(prefers-reduced-motion:no-preference){
+.dr75 [pathLength]{stroke-dasharray:1 1.02;animation:dr75 1.7s cubic-bezier(.5,.1,.2,1) both}.dr75 [pathLength]:nth-child(2){animation-delay:.28s}.dr75 [pathLength]:nth-child(n+3){animation-delay:.5s}@keyframes dr75{from{stroke-dashoffset:1.01;opacity:0}8%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+.wt75:not(.dr75) [pathLength]{opacity:0}
+.tl75{-webkit-mask:linear-gradient(100deg,#000 0 40%,rgba(0,0,0,0) 60%) 100% 0/300% 100%;mask:linear-gradient(100deg,#000 0 40%,rgba(0,0,0,0) 60%) 100% 0/300% 100%}html[dir=rtl] .tl75{-webkit-mask-image:linear-gradient(-100deg,#000 0 40%,rgba(0,0,0,0) 60%);mask-image:linear-gradient(-100deg,#000 0 40%,rgba(0,0,0,0) 60%);-webkit-mask-position:0 0;mask-position:0 0}
+.tl75.go75t{-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position 1.7s cubic-bezier(.45,.1,.3,1),mask-position 1.7s cubic-bezier(.45,.1,.3,1),background-position 1.4s cubic-bezier(.3,.6,.2,1)}html[dir=rtl] .tl75.go75t{-webkit-mask-position:100% 0;mask-position:100% 0}
+}
+/* the five signs: under the pointer the line is drawn anew in gold, a light goes round it and the word is underlined */
+${C} .sh75 a{position:relative;isolation:isolate;padding:26px 6px 24px}.sh75 svg{transition:transform .5s cubic-bezier(.2,.8,.2,1),color .3s ease}.sh75 a:before{content:"";position:absolute;z-index:-1;left:50%;top:calc(26px + clamp(48px,4.2vw,76px)/2);width:clamp(110px,9vw,168px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:radial-gradient(circle,rgba(231,193,108,.36),rgba(231,193,108,.10) 46%,rgba(231,193,108,0) 68%);opacity:0;transform:scale(.6);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.sh75 a span{position:relative;padding-bottom:7px}.sh75 a span:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.500px;background:linear-gradient(90deg,#94691f,#e6c06a 50%,#94691f);transform:scaleX(0);transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+@media(hover:hover){${C} .sh75 a:hover{color:#8a6019!important}.sh75 a:hover svg{transform:translateY(-7px) scale(1.1)}.sh75 a:hover:before{opacity:1;transform:none}.sh75 a:hover span:after{transform:none}}.sh75 a:active svg{transform:scale(.94)}
+@media(max-width:760px){${C} .sh75 a{padding:14px 0 12px}.sh75 a:before{top:35px;width:84px}}
 /* the two cards fill the whole screen while one is here and are round cards again when one leaves; the necklace comes down on its chain and swings to rest */
 @media(prefers-reduced-motion:no-preference){
 .mv75 .hw75,.mv75 .hp75{border-radius:0;clip-path:var(--cp,none)}
@@ -283,7 +307,7 @@ var sk=Q(".st75"),CD=A(".st75>li"),VD=CD.map(function(l){return l.querySelector(
 function dim(){var v=VD[ka];if(ka<0)return;CD[ka].classList.remove("on");v.classList.remove("go");ka=-1;setTimeout(function(){if(VD[ka]!==v)rest_(v)},700)}
 function show1(n){clearTimeout(kt);if(ka===n&&VD[n].w_&&!VD[n].ended)return;if(ka!==n)dim();ka=n;CD[n].classList.add("on");VD[n].classList.remove("go");roll(VD[n],0);if(!hov&&!mouse)fetch_(VD[(n+1)%VD.length]);if(lean&&!hov)kt=setTimeout(next_,3600)}
 function next_(){if(!vis||hov)return;if(mouse){if(asked)return dim();asked=true;return show1(0)}for(var i=1;i<=CD.length;i++){var n=(ka+i+CD.length)%CD.length,b=CD[n].getBoundingClientRect(),h=Math.min(b.bottom,innerHeight)-Math.max(b.top,HH);if(h>b.height*.6)return show1(n)}kt=setTimeout(next_,700)}
-if(sk){if(lean)sk.classList.add("lean75");VD.forEach(function(v,i){v.addEventListener("ended",function(){if(i===ka&&!hov)kt=setTimeout(next_,mouse?1200:900)});v.addEventListener("error",function(){if(i===ka&&!hov)kt=setTimeout(next_,2600)});var a=v.closest("a");
+if(sk){if(lean)sk.classList.add("lean75");VD.forEach(function(v,i){v.addEventListener("ended",function(){if(i===ka&&hov)return roll(v,0);if(i===ka)kt=setTimeout(next_,mouse?1200:900)});v.addEventListener("error",function(){if(i===ka&&!hov)kt=setTimeout(next_,2600)});var a=v.closest("a");
 a.addEventListener("pointerenter",function(e){if(e.pointerType!=="mouse")return;hov=true;show1(i)});a.addEventListener("focus",function(){if(!a.matches(":focus-visible"))return;hov=true;show1(i)});a.addEventListener("blur",function(){hov=false;if(mouse)dim()});
 a.addEventListener("pointerleave",function(e){if(e.pointerType!=="mouse")return;hov=false;asked=true;if(ka===i)dim()})});
 if(window.IntersectionObserver){new IntersectionObserver(function(e){var on=e[e.length-1].isIntersecting;if(on===vis)return;vis=on;clearTimeout(kt);if(on){if(!hov)next_()}else dim()},{rootMargin:"-22% 0px -22% 0px"}).observe(sk);
@@ -308,6 +332,11 @@ function night(){if(!pan||calm)return;var r=pan.getBoundingClientRect();document
 if(pan&&!calm&&window.MutationObserver)new MutationObserver(night).observe(pan,{attributes:true,attributeFilter:["class"]});
 /* she moves only while she is in sight */
 var hv=Q(".hw75 video");if(hv&&window.IntersectionObserver)new IntersectionObserver(function(e){e[e.length-1].isIntersecting?roll(hv):rest_(hv)},{rootMargin:"-12% 0px -12% 0px"}).observe(hv.parentNode);
+/* the signs draw themselves when they come into sight, and again under the pointer; the titles are written once */
+if(!calm&&window.IntersectionObserver){var pen=function(s){s.classList.remove("dr75");void s.getBoundingClientRect();s.classList.add("dr75")},DS=A(".sh75 svg,.tx75 h3 svg");
+DS.forEach(function(s){A("path,circle,ellipse,rect,line,polyline,polygon",s).forEach(function(e){if(!/^(k|gem)$/.test(e.getAttribute("class")||"")&&!e.closest(".k"))e.setAttribute("pathLength","1")});var a=s.closest("a");a.addEventListener("pointerenter",function(e){if(e.pointerType!=="touch")pen(s)})});
+var io=new IntersectionObserver(function(l){l.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);var t=x.target;if(t.tagName.toLowerCase()==="svg"){var i=[].indexOf.call(t.closest("ul,ol").querySelectorAll("svg.wt75"),t);setTimeout(pen,Math.max(0,i)*110,t)}else t.classList.add("go75t")})},{rootMargin:"0px 0px -10% 0px"});
+DS.concat(A(".hd75 h2,.ch75 span")).forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.9)return;s.classList.add(s.tagName.toLowerCase()==="svg"?"wt75":"tl75");io.observe(s)})}
 /* on a phone the pieces come in two by two */
 if(innerWidth<=760&&!calm&&window.IntersectionObserver){var nt=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){nt.unobserve(x.target);x.target.classList.remove("nt75")}})},{rootMargin:"0px 0px -7% 0px"});A(".wa75 li").slice(0,8).forEach(function(l){if(l.getBoundingClientRect().top>innerHeight){l.classList.add("nt75");nt.observe(l)}})}
 /* she in white: the pictures are ready before one gets there; the cards open and close with the scroll; the necklace comes when its card is in sight, once each time one comes from above */
