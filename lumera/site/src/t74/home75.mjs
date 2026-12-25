@@ -9,9 +9,9 @@ const need = (m, what) => { if (!m) throw new Error("home75: " + what); return m
 const W = { en: { pcs: "The pieces", gold: "Gold", w: "White gold", y: "Yellow gold", r: "Rose gold" }, he: { pcs: "התכשיטים", gold: "זהב", w: "זהב לבן", y: "זהב צהוב", r: "זהב ורוד" }, ar: { pcs: "المجوهرات", gold: "الذهب", w: "ذهب أبيض", y: "ذهب أصفر", r: "ذهب وردي" } };
 const HASH = { w: "", y: "#yellow", r: "#rose" };
 /* the row of pieces: the piece and the view that shows it best */
-const ROW = [["vow", "34"], ["blush", "34"], ["cadence", "side"], ["arc", "34"], ["promise", "34"], ["muse", "34"]];   // what the five collections below do not hold: there is more to this house than they
+const ROW = [["vow", "34"], ["blush", "34"], ["arc", "34"], ["promise", "34"], ["muse", "34"]];   // what the five collections below do not hold: there is more to this house than they
 /* which piece stands in the world of each collection */
-const STAR = { icon: "soul", duet: "duet", tria: "tear", sillage: "lbangle", eclipse: "eclipse" };
+const STAR = { icon: ["icon", "y"], duet: ["dbangle", "w"], tria: ["tear", "r"], sillage: ["lneck", "y"], eclipse: ["eclipse", "r"] };
 
 export function home75(x, list, { COLS, src }) {
   const ar = /<html[^>]*lang="ar"/.test(x), T = W[need(x.match(/<html[^>]*?\blang="(\w\w)/), "lang")[1]] || W.en, O = COLS.map(c => c[0]), NM = Object.fromEntries(COLS);
@@ -25,13 +25,12 @@ export function home75(x, list, { COLS, src }) {
   const see = need(list.match(/<a id="go-duet"[^>]*?((?: data-(?:en|he)="[^"]*")+)[^>]*>([\s\S]*?)<\/a>/), "discover");
   const CI = '<i class="ci75"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.500 10h13M11.500 5l5 5-5 5"/></svg></i>';
   const ARR = '<svg class="ar75" viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6h31M27 1l5 5-5 5"/></svg>';
-  /* what the piece is; where its own line does not say "ring", its name does */
-  const what = k => { const c = card(STAR[k]), t = plain(c.name).replace(/\b(DUET)\b/, "").trim(), d = plain(c.kind); return k === "duet" ? `${t}${ar ? "،" : ","} ${d[0].toLowerCase()}${d.slice(1)}` : d; };
   const link = {}, stages = COLS.map(([k], i) => { const li = need(list.match(new RegExp(`<li class="oth f74" data-k="${k}">[\\s\\S]*?</li>`)), "stage " + k)[0];
     const w = up(need(li.match(/<div class="ft74">[\s\S]*?<\/a><\/div>/), "words " + k)[0]); link[k] = need(w.match(/<a [^>]*href="([^"]*)"/), "link " + k)[1];
     const p = need(w.match(/<p(?=[\s>])[^>]*>[\s\S]*?<\/p>/), "sentence " + k)[0];
-    const big = k === "icon", q = big ? [1200, 1088, "(min-width:761px) 50vw, 100vw"] : [1000, 906, "(min-width:761px) 25vw, 50vw"];
-    return `<li data-k="${k}"${big ? ' class="big"' : ""}><a class="pn75" href="${link[k]}"><img class="co75" src="p74/f/${big ? "q" : "w"}-${k}.webp" width="${q[0]}" height="${q[1]}" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-v="p74/v/${big ? "q-icon-d" : "w-" + k}.mp4"${big ? ` data-m="p74/v/q-${k}-m.mp4"` : ""}></video><div class="tx75"><h3 dir="ltr">${sym(k)}<span>${NM[k]}</span></h3>${big ? p : ""}<span class="kd75">${what(k)}</span><em><span${see[1]}>${see[2]}</span>${ARR}</em></div></a></li>`; }).join("");
+    const big = k === "icon", [id, g] = STAR[k], u = v => src(id, g, v), S = "(min-width:761px) 34vw, 66vw";
+    const ph = (v, c) => big ? `<img class="${c}" src="p74/f/x-icon-${v}-1500.webp" srcset="p74/f/x-icon-${v}-900.webp 900w, p74/f/x-icon-${v}-1500.webp 1500w, p74/f/x-icon-${v}-2200.webp 2200w" sizes="(min-width:761px) 50vw, 130vw" width="2200" height="2200" alt="" loading="lazy" decoding="async">` : `<img class="${c}" src="${u(v)}-900.webp" srcset="${u(v)}-640.webp 640w, ${u(v)}-900.webp 900w, ${u(v)}-1254.webp 1254w" sizes="${S}" width="1254" height="1254" alt="" loading="lazy" decoding="async">`;
+    return `<li data-k="${k}"${big ? ' class="big"' : ""}><a class="pn75" href="${link[k]}">${ph("worn", "ph75")}<span class="mc75" aria-hidden="true">${ph("macro", "")}</span><div class="tx75"><h3 dir="ltr">${sym(k)}<span>${NM[k]}</span></h3>${big ? p : ""}<span class="kd75">${card(id).kind}</span><em><span${see[1]}>${see[2]}</span>${ARR}</em></div></a></li>`; }).join("");
   const h1 = need(hero.match(/<h1 class="h sp[^"]*"([^>]*)>([\s\S]*?)<\/h1>/), "h1");
   const q = need(list.match(/<button class="q74"[^>]*data-a="([^"]*)" data-b="([^"]*)"/), "pause");
   const her = card("dneck");
@@ -54,7 +53,10 @@ export function home75(x, list, { COLS, src }) {
 
   /* the wall */
   const set = (id, v, g) => `${src(id, g, v)}`, im = (id, v, cl) => { const u = set(id, v, "y"); return `<img${cl} src="${u}-640.webp" srcset="${u}-640.webp 640w, ${u}-900.webp 900w, ${u}-1254.webp 1254w" sizes="(min-width:761px) 28vw, 58vw" width="1254" height="1254" alt="" loading="lazy" decoding="async">`; };
-  const item = ([id, v]) => { const c = card(id); return `<li><a href="${c.href}#yellow" data-h="${c.href}" ${["w", "y", "r"].map(g => `data-${g}="${set(id, v, g)}" data-n${g}="${set(id, "worn", g)}"`).join(" ")}><i>${im(id, v, "")}</i><u aria-hidden="true">${im(id, "worn", "")}</u><b>${c.name}</b><small>${c.kind}</small><em>${c.price}</em></a></li>`; };
+  const item = ([id, v], n) => { const c = card(id);
+    if (!n) { const big = g => `p74/f/x-${id}-${g}`, S = "(min-width:761px) 48vw, 100vw";   // the first one is worn, and twice as wide; under the pointer the ring itself
+      return `<li class="wd75"><a href="${c.href}#yellow" data-h="${c.href}" data-s="900 1500 2200" data-sn="640 900 1254" ${["w", "y", "r"].map(g => `data-${g}="${big(g)}" data-n${g}="${set(id, v, g)}"`).join(" ")}><i><img src="${big("y")}-1500.webp" srcset="${[900, 1500, 2200].map(w => `${big("y")}-${w}.webp ${w}w`).join(", ")}" sizes="${S}" width="2200" height="2200" alt="" loading="lazy" decoding="async"></i><u aria-hidden="true">${im(id, v, "")}</u><b>${c.name}</b><small>${c.kind}</small><em>${c.price}</em></a></li>`; }
+    return `<li><a href="${c.href}#yellow" data-h="${c.href}" ${["w", "y", "r"].map(g => `data-${g}="${set(id, v, g)}" data-n${g}="${set(id, "worn", g)}"`).join(" ")}><i>${im(id, v, "")}</i><u aria-hidden="true">${im(id, "worn", "")}</u><b>${c.name}</b><small>${c.kind}</small><em>${c.price}</em></a></li>`; };
   const go = d => `<button type="button" class="go75 ${d}" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
   const gold = `<div class="au75" role="group" aria-label="${T.gold}">${["y", "w", "r"].map(g => `<button type="button" data-m="${g}" aria-pressed="${g === "y"}"><i class="m${g}"></i><span>${T[g]}</span></button>`).join("")}<em aria-hidden="true"></em></div>`;
   const wall = `<div class="hd75"><h2>${T.pcs}</h2>${gold}</div><div class="wa75 sl75" data-g="y"><ul>${ROW.map(item).join("")}</ul>${go("pv")}${go("nx")}</div><div class="fo75"><a class="ln75" href="${all[1]}"><span${all[2]}>${all[3]}</span>${CI}</a></div>${shop}`;
@@ -178,14 +180,24 @@ ${C} .ch75.ch75{font:300 clamp(58px,7vw,150px)/1.02 Jost,Assistant,sans-serif;le
 .wa75 ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px;overflow:visible;padding:0 10px!important}.wa75 li:nth-child(n+9),.wa75 .go75.go75{display:none}.wa75 li i{margin-bottom:9px}.wa75 li a{gap:3px;justify-items:center;text-align:center}.wa75 li b{font-size:20px}.wa75 li small{font-size:15.500px;line-height:1.3}.wa75 li em{font-size:15px}
 .wa75 li.nt75{opacity:0;transform:translateY(46px) scale(.965)}.wa75 li{transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.wa75 li:nth-child(even){transition-delay:.09s}
 .fo75{padding:30px 16px 0}html body section#collection#collection .fo75 .ln75.ln75{width:100%;max-width:420px;justify-content:space-between;font-size:19px}}
-/* ---- the five collections in their colours, each with another piece, and what it is is written on it ---- */
-.pn75{clip-path:inset(0 round var(--br))}${C} .pn75 .co75{opacity:1}
-.pn75:after{inset:48% 0 0;background:linear-gradient(0deg,rgba(4,2,6,.62),rgba(4,2,6,.26) 52%,rgba(4,2,6,0))}
-${C} .st75>li:not(.big) :is(.co75,video){object-position:50% 100%}
-.tx75 .kd75{display:block;font:400 clamp(16px,1.15vw,22px)/1.3 Jost,Assistant,sans-serif;color:rgba(255,255,255,.88);margin-top:9px}.big .tx75 .kd75{font-size:clamp(18px,1.3vw,25px);margin-top:12px}
-@media(hover:hover) and (pointer:fine) and (min-width:761px){.st75>li:not(.big) .tx75 :is(h3,.kd75){transition:transform .5s cubic-bezier(.2,.8,.2,1)}.st75>li:not(.big) .pn75.pn75:is(:hover,:focus-visible) h3{transform:none}.st75>li:not(.big) .kd75{transition:opacity .25s ease,transform .5s cubic-bezier(.2,.8,.2,1)}.st75>li:not(.big) .pn75:is(:hover,:focus-visible) .kd75{opacity:0;transform:translateY(-8px)}.st75>li:not(.big) .tx75 em{bottom:3px;transform:translateY(10px);transition:opacity .3s ease,transform .5s cubic-bezier(.2,.8,.2,1)}.st75>li:not(.big) .pn75:is(:hover,:focus-visible) em{transform:none}
-.pn75 :is(.co75,video){transition:opacity .7s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}.pn75:hover :is(.co75,video){transform:scale(1.045)}}
-@media(max-width:1000px) and (max-aspect-ratio:1/1){.st75>li:not(.big){aspect-ratio:.715}.st75>li:not(.big) .kd75{font-size:15px;margin-top:7px;padding:0 4px}.st75>li:not(.big) .tx75{left:6px;right:6px;bottom:14px}}
+/* ---- the five collections: photographs of the house. Under the pointer (on a phone one after the other) the piece itself opens out of the picture, on paper of the collection's colour ---- */
+.pn75{clip-path:inset(0 round var(--br));background:#1a1614}
+${C} .pn75 .ph75{object-position:var(--op,50% 45%);transition:transform 1.5s cubic-bezier(.2,.7,.2,1)}
+li[data-k=icon]{--tn:#f1e7d2;--op:50% 38%;--mp:50% 40%}li[data-k=duet]{--tn:#d2e0f1;--op:50% 74%;--mp:50% 78%}li[data-k=tria]{--tn:#f2dada;--op:50% 0;--mp:50% 0}li[data-k=sillage]{--tn:#d5e6da;--op:50% 100%;--mp:50% 92%}li[data-k=eclipse]{--tn:#e0d9f1;--op:50% 100%;--mp:50% 78%}
+.pn75:after{inset:38% 0 0;background:linear-gradient(0deg,rgba(6,4,3,.80),rgba(6,4,3,.46) 42%,rgba(6,4,3,0))}
+.mc75{position:absolute;inset:0;z-index:2;background:var(--tn);clip-path:circle(0 at var(--px,50%) var(--py,38%));transition:clip-path .7s cubic-bezier(.4,.1,.2,1);isolation:isolate}${C} .mc75 img{mix-blend-mode:multiply;object-position:var(--mp,50% 50%);transform:scale(1.12);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}.mc75:after{content:"";position:absolute;inset:46% 0 0;background:linear-gradient(0deg,var(--tn) 34%,rgba(255,255,255,0))}
+.on .mc75{clip-path:circle(150% at var(--px,50%) var(--py,38%));transition-duration:1s}${C} .on .mc75 img{transform:none}${C} .on .ph75{transform:scale(1.06)}
+.tx75{z-index:3}${C} .tx75 :is(h3,p,.kd75,em){transition:color .45s ease,opacity .3s ease,transform .5s cubic-bezier(.2,.8,.2,1)}${C} .on .tx75 :is(h3,p,.kd75,em){color:#17120c}${C} .on .tx75 .gem{fill:var(--tn)}
+.tx75 .kd75{display:block;font:400 clamp(16px,1.15vw,22px)/1.3 Jost,Assistant,sans-serif;color:rgba(255,255,255,.92);margin-top:9px}.big .tx75 .kd75{font-size:clamp(18px,1.3vw,25px);margin-top:12px}.big.on .tx75.tx75{animation:none}
+@media(hover:hover) and (pointer:fine) and (min-width:761px){.st75>li:not(.big) .pn75.pn75:is(:hover,:focus-visible) h3{transform:none}.st75>li:not(.big) .pn75:is(:hover,:focus-visible) .kd75{opacity:0;transform:translateY(-8px)}.st75>li:not(.big) .tx75 em{bottom:3px;transform:translateY(10px)}.st75>li:not(.big) .pn75:is(:hover,:focus-visible) em{transform:none}}
+@media(max-width:1000px) and (max-aspect-ratio:1/1){li[data-k=icon]{--op:26% 40%}li[data-k=duet]{--op:50% 50%}li[data-k=tria]{--op:14% 0}li[data-k=eclipse]{--op:42% 50%;--mp:20% 40%}li[data-k=sillage]{--op:50% 50%;--mp:64% 50%}.mc75:after{inset:26% 0 0;background:linear-gradient(0deg,var(--tn) 50%,rgba(255,255,255,0) 82%)}.big .mc75:after{inset:46% 0 0}.st75>li:not(.big){aspect-ratio:.78}.st75>li:not(.big) .kd75{font-size:15px;margin-top:7px;padding:0 4px}.st75>li:not(.big) .tx75{left:6px;right:6px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){.mc75{transition:none}}
+/* the first of the pieces: worn, and twice as wide */
+.wa75 .wd75{flex-basis:calc((100vw - var(--gt)*2 - clamp(10px,1vw,20px)*3)/2 + clamp(10px,1vw,20px))}.wa75 .wd75.wd75 :is(i,u){aspect-ratio:auto;height:calc((100vw - var(--gt)*2 - clamp(10px,1vw,20px)*3)/4*1.16)}.wa75 .wd75 i img{object-position:50% 62%}.wa75 .wd75.wd75 u img{object-fit:contain;transform:scale(1.25)}
+@media(max-width:760px){.wa75 .wd75{grid-column:1/-1}.wa75 .wd75.wd75 :is(i,u){height:auto;aspect-ratio:1/1.02}.wa75 .wd75 i img{object-position:50% 50%}.wa75 .wd75 b{font-size:28px}.wa75 .wd75 small{font-size:18px}.wa75 .wd75 em{font-size:16px}}
+/* words that are written: letter after letter in gold, and the ink darkens as it dries */
+@media(prefers-reduced-motion:no-preference){.wr75 s{all:unset;opacity:0}.wr75.wo75 s{animation:wr75 1.15s ease both;animation-delay:calc(var(--i)*var(--sp,46ms) + var(--d0,0ms))}@keyframes wr75{0%{opacity:0;color:#f0d79a;text-shadow:0 0 18px rgba(222,178,84,.95)}28%{opacity:1;color:#c8983c;text-shadow:0 0 12px rgba(222,178,84,.65)}100%{opacity:1;text-shadow:0 0 0 rgba(222,178,84,0)}}
+.mv75.in75 .hp75>.wr75{transition:none}}
 /* what is drawn draws itself: the signs of what one can shop for, the signs of the collections, and the titles are written */
 @media(prefers-reduced-motion:no-preference){
 .dr75 [pathLength]{stroke-dasharray:1 1.02;animation:dr75 1.7s cubic-bezier(.5,.1,.2,1) both}.dr75 [pathLength]:nth-child(2){animation-delay:.28s}.dr75 [pathLength]:nth-child(n+3){animation-delay:.5s}@keyframes dr75{from{stroke-dashoffset:1.01;opacity:0}8%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
@@ -206,13 +218,21 @@ ${C} .sh75 a{position:relative;isolation:isolate;padding:26px 6px 24px}.sh75 svg
 .mv75.in75 .hp75>:not(.hi_75){opacity:1;transform:none;transition:opacity .7s ease .45s,transform .9s cubic-bezier(.2,.8,.2,1) .45s}.mv75.in75 .hp75>p{transition-delay:.55s}.mv75.in75 .hp75>small{transition-delay:.63s}.mv75.in75 .hp75>.ln75{transition-delay:.72s}
 }
 @media(prefers-reduced-motion:no-preference) and (min-width:1001px),(prefers-reduced-motion:no-preference) and (min-aspect-ratio:1/1){
-#her75.uc75.uc75.uc75.uc75.mv75{padding:0!important;height:calc(100svh - var(--hh) + 62svh);min-height:900px}.mv75 .hr75{position:sticky;top:var(--hh);height:calc(100svh - var(--hh));min-height:540px;max-height:none;gap:0}
+#her75.uc75.uc75.uc75.uc75.mv75{padding:0!important;height:calc(100svh - var(--hh) + 12svh);min-height:600px}.mv75 .hr75{position:sticky;top:var(--hh);height:calc(100svh - var(--hh));min-height:540px;max-height:none;gap:0}
 }
-/* a phone: she fills the screen and stays; the piece she wears slides over her as a sheet */
+/* a phone: she fills the screen; the camera goes to the necklace on her, and out of its diamonds the piece itself opens over the whole screen */
 @media(max-width:1000px) and (max-aspect-ratio:1/1){
-#her75.uc75.uc75.uc75.uc75{padding:0 0 18px!important}.hr75{display:block;height:auto}.hw75{position:sticky;top:var(--hh);aspect-ratio:auto;height:calc(100svh - var(--hh));border-radius:0}
-.hp75{z-index:2;margin-top:-9svh;border-radius:38px;padding:0 20px 34px;box-shadow:0 -26px 60px -24px rgba(30,22,14,.4);grid-template-rows:auto}.mv75 .hp75{border-radius:38px;clip-path:none}
-.hi_75{aspect-ratio:1/.8}${C} .hi_75 img{width:100%;transform:translate(-50%,-50%) scale(1.2)}${C} .hp75 h2{font-size:clamp(46px,13vw,64px)}${C} .hp75 p{font-size:20px;margin-top:8px}.hp75 small{font-size:18px}html body #her75 .hp75 .ln75.ln75{width:100%;max-width:420px;justify-content:space-between;margin-top:24px;font-size:19px}
+#her75.uc75.uc75.uc75.uc75{padding:0 0 14px!important}.hr75{display:block;height:auto}.hw75{aspect-ratio:auto;height:calc(100svh - var(--hh));border-radius:0}
+.hp75{border-radius:0;padding:0 20px 34px;grid-template-rows:auto}.hi_75{aspect-ratio:1/.8}${C} .hi_75 img{width:100%;transform:translate(-50%,-50%) scale(1.2)}
+${C} .hp75 h2{font-size:clamp(46px,13vw,64px)}${C} .hp75 p{font-size:20px;margin-top:8px}.hp75 small{font-size:18px}html body #her75 .hp75 .ln75.ln75{width:100%;max-width:420px;justify-content:space-between;margin-top:24px;font-size:19px}
+}
+@media(max-width:1000px) and (max-aspect-ratio:1/1) and (prefers-reduced-motion:no-preference){
+#her75.uc75.uc75.uc75.uc75.mv75{padding:0!important;height:calc(100svh - var(--hh) + 78svh)}
+.mv75 .hr75{position:sticky;top:var(--hh);height:calc(100svh - var(--hh));overflow:hidden;overflow:clip;clip-path:var(--st,none);background:#e3e1dd}
+.mv75 .hw75{position:absolute;inset:0;height:auto;clip-path:none;transform-origin:0 0;transform:var(--zm,none);will-change:transform}
+.mv75 .hp75{position:absolute;inset:0;margin:0;clip-path:var(--cr,circle(0 at 50% 36%));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px max(104px,14svh);background:#f6f6f6}
+${C} .hp75 h2{font-size:clamp(38px,min(12.500vw,6.800svh),76px);white-space:nowrap}
+.mv75 .hi_75,.mv75.in75 .hi_75{position:absolute;inset:0;aspect-ratio:auto;transform:none;animation:none}html body #her75#her75.mv75 .hi_75 img{--pd:.605;left:50%;top:0;width:calc(var(--sz)*1px);height:calc(var(--sz)*1px);max-width:none;transform-origin:50% calc(var(--pd)*100%);transform:translate(-50%,calc(var(--py)*1px - var(--pd)*var(--sz)*1px)) scale(var(--gs,1));transition:none}
 }
 /* the buttons, one family: liquid glass. What lies behind is bent at the edge (on a computer the script adds the lens), the rim catches light at two corners, and a glow follows the pointer */
 @property --a75{syntax:"<angle>";inherits:false;initial-value:-52deg}
@@ -243,7 +263,7 @@ html body section#inside#inside{margin-bottom:0!important}html body section#buil
 html body section#enquire#enquire{margin-top:0!important;padding-top:90px!important;clip-path:none!important;box-shadow:0 -14px 0 #000}html body section#end#end{margin-bottom:0!important;clip-path:none!important}
 /* the studio opened over the whole page is not a card */
 html.play33on body section#build#build{clip-path:none!important}
-html body section#noir42#noir42{background:#fff!important;padding-block:clamp(40px,5vw,90px)!important}html body #noir42#noir42 .n42c{border-radius:var(--rr)!important;height:min(78svh,860px)}
+html body section#noir42#noir42{background:#fff!important;padding-block:clamp(40px,5vw,90px)!important}html body #noir42#noir42 .n42c{border-radius:clamp(22px,2.2vw,40px)!important;height:min(50svh,540px);box-shadow:none!important}@media(max-width:760px){html body #noir42#noir42 .n42c{width:62vw!important;height:77.500vw}}
 html[lang=ar] body #enquire#enquire .fine :is(bdi,span){direction:rtl}html[lang=ar] body #enquire#enquire h2 .clpc:is([data-c=Inquire])::before,html[lang=ar] body #enquire#enquire h2 .clpc:is([data-c=Inquire])::after{content:"استفسار"!important}
 /* on a computer nothing is written smaller than one reads with ease */
 @media(min-width:1000px){html body #enquire#enquire#enquire .fine{font-size:18px!important;line-height:1.55!important}html body #enquire#enquire#enquire :is(.k,.chip,.btn span,.egrid p span){font-size:15px!important}html body #enquire#enquire#enquire :is(label,input,textarea){font-size:17px!important}
@@ -273,7 +293,7 @@ function press(b,v){b.setAttribute("aria-pressed",String(v));b.setAttribute("ari
 var rtl=document.documentElement.dir==="rtl"?-1:1;
 /* the opening: one picture gives way to the next. What is not seen yet is brought after the page has loaded */
 var dn_=function(){document.documentElement.classList.toggle("dn75",scrollY>24)};dn_();addEventListener("scroll",dn_,{passive:true});
-var op=Q("#open75"),SL=A(".sd75>li"),DT=A(".dt75"),pv=Q(".v75"),cu=0,sto=false,far=false,tk=0,LONG=7000,len_=function(){var l=SL[cu].getAttribute("data-l");return l&&!calm?(innerWidth>760?l:8.17)*1000:LONG};
+var op=Q("#open75"),SL=A(".sd75>li"),DT=A(".dt75"),pv=Q(".v75"),cu=0,sto=false,far=false,tk=0,LONG=7000,len_=function(){var l=SL[cu].getAttribute("data-l");return l&&!calm?l*1000:LONG};
 function bring_(l){A("[data-srcset],[data-src]",l).forEach(function(e){["srcset","src"].forEach(function(n){var v=e.getAttribute("data-"+n);if(v){e.setAttribute(n,v);e.removeAttribute("data-"+n)}})})}
 function idle_(){var w=calm||sto||far||document.hidden;op.classList.toggle("st",w);var v_=SL[cu].querySelector("video");if(document.readyState==="complete"){w?rest_(v_):roll(v_)}clearTimeout(tk);if(!w)tk=setTimeout(function(){show_(cu+1)},len_())}
 function show_(n){n=(n+SL.length)%SL.length;var l=SL[n],im=l.querySelector("img");bring_(l);var go=function(){cu=n;SL.forEach(function(s,i){s.classList.toggle("on",i===n);var v=s.querySelector("video");i===n?far||sto||roll(v,s.hasAttribute("data-l")?0:null):setTimeout(function(){i!==cu&&rest_(v)},1400);i===n?s.removeAttribute("aria-hidden"):s.setAttribute("aria-hidden","true")});DT.forEach(function(d,i){d.classList.remove("go","dn");i===n?d.setAttribute("aria-current","true"):d.removeAttribute("aria-current");if(i===n){d.style.setProperty("--dt",len_()+"ms");void d.offsetWidth;d.classList.add(calm?"dn":"go")}});idle_()};clearTimeout(tk);if(im.complete&&im.naturalWidth)go();else(im.decode?im.decode():Promise.resolve()).then(go,go)}
@@ -295,7 +315,7 @@ function off(e){if(!on)return;on=false;w.classList.remove("dg");if(mv&&!calm&&e.
 u.addEventListener("click",function(e){if(mv){e.preventDefault();e.stopPropagation();mv=false}},true)});
 /* films. Each lies over a picture of its own end, so whoever cannot or does not want to play it misses nothing. Only what is before the reader plays */
 var lean=calm||!!(navigator.connection&&navigator.connection.saveData),EN=innerWidth<=760?"-m.mp4":"-d.mp4";
-function fetch_(v){if(!lean&&v&&!v.src){v.muted=true;v.preload="auto";var u=v.getAttribute("data-v");v.src=/mp4$/.test(u)?innerWidth<=760&&v.getAttribute("data-m")||u:u+(v===hv&&innerWidth<=1000&&innerWidth<=innerHeight?"-m.mp4":EN)}}
+function fetch_(v){if(!lean&&v&&!v.src){v.muted=true;v.preload="auto";var u=v.getAttribute("data-v");v.src=/mp4$/.test(u)?innerWidth<=760&&v.getAttribute("data-m")||u:u+(v===hv&&innerWidth<=1000&&innerWidth<=innerHeight?"-m.mp4":/roar$/.test(u)&&innerWidth>1000&&innerWidth*(window.devicePixelRatio||1)>2100?"-4k.mp4":EN)}}
 function roll(v,t){if(lean||!v)return;fetch_(v);v.w_=true;if(t!=null&&v.readyState)try{v.currentTime=t}catch(e){}var q=v.play();if(q&&q.catch)q.catch(function(){})}
 function rest_(v){if(v&&v.src){v.w_=false;v.pause()}}
 A(".pn75 video,.sd75 video,.hw75 video").forEach(function(v){v.addEventListener("playing",function(){if(!v.w_)return v.pause();
@@ -303,16 +323,16 @@ A(".pn75 video,.sd75 video,.hw75 video").forEach(function(v){v.addEventListener(
 var l=v.closest("[data-l]");if(l&&!v.k_&&l===SL[cu]){v.k_=1;var d=DT[cu];d.style.setProperty("--dt",len_()-v.currentTime*1000+"ms");d.classList.remove("go");void d.offsetWidth;d.classList.add("go");clearTimeout(tk);if(!sto&&!far)tk=setTimeout(function(){show_(cu+1)},len_()-v.currentTime*1000)}requestAnimationFrame(function(){v.classList.add("go")})})});
 /* the collections: silver until they are looked at. Under a pointer the one that is looked at takes colour and plays; the knot does so once by itself,
    as an invitation. Where there is no pointer they light up one after the other, only those in sight */
-var sk=Q(".st75"),CD=A(".st75>li"),VD=CD.map(function(l){return l.querySelector("video")}),ka=-1,hov=false,vis=false,kt=0,mouse=matchMedia("(hover:hover) and (pointer:fine)").matches,asked=false;
-function dim(){var v=VD[ka];if(ka<0)return;CD[ka].classList.remove("on");v.classList.remove("go");ka=-1;setTimeout(function(){if(VD[ka]!==v)rest_(v)},700)}
-function show1(n){clearTimeout(kt);if(ka===n&&VD[n].w_&&!VD[n].ended)return;if(ka!==n)dim();ka=n;CD[n].classList.add("on");VD[n].classList.remove("go");roll(VD[n],0);if(!hov&&!mouse)fetch_(VD[(n+1)%VD.length]);if(lean&&!hov)kt=setTimeout(next_,3600)}
-function next_(){if(!vis||hov)return;if(mouse){if(asked)return dim();asked=true;return show1(0)}for(var i=1;i<=CD.length;i++){var n=(ka+i+CD.length)%CD.length,b=CD[n].getBoundingClientRect(),h=Math.min(b.bottom,innerHeight)-Math.max(b.top,HH);if(h>b.height*.6)return show1(n)}kt=setTimeout(next_,700)}
-if(sk){if(lean)sk.classList.add("lean75");VD.forEach(function(v,i){v.addEventListener("ended",function(){if(i===ka&&hov)return roll(v,0);if(i===ka)kt=setTimeout(next_,mouse?1200:900)});v.addEventListener("error",function(){if(i===ka&&!hov)kt=setTimeout(next_,2600)});var a=v.closest("a");
-a.addEventListener("pointerenter",function(e){if(e.pointerType!=="mouse")return;hov=true;show1(i)});a.addEventListener("focus",function(){if(!a.matches(":focus-visible"))return;hov=true;show1(i)});a.addEventListener("blur",function(){hov=false;if(mouse)dim()});
-a.addEventListener("pointerleave",function(e){if(e.pointerType!=="mouse")return;hov=false;asked=true;if(ka===i)dim()})});
-if(window.IntersectionObserver){new IntersectionObserver(function(e){var on=e[e.length-1].isIntersecting;if(on===vis)return;vis=on;clearTimeout(kt);if(on){if(!hov)next_()}else dim()},{rootMargin:"-22% 0px -22% 0px"}).observe(sk);
-/* on a computer all five are at hand before the pointer can ask for them; a phone brings them one by one */
-new IntersectionObserver(function(e,o){if(!e[e.length-1].isIntersecting)return;o.disconnect();A("img",sk).forEach(function(i){i.loading="eager"});if(innerWidth>1000)VD.forEach(function(v,i){setTimeout(fetch_,i*250,v)});else fetch_(VD[0])},{rootMargin:"300px 0px"}).observe(sk)}}
+var sk=Q(".st75"),CD=A(".st75>li"),ka=-1,kt=0,mouse=matchMedia("(hover:hover) and (pointer:fine)").matches;
+function dim(){if(ka>=0)CD[ka].classList.remove("on");ka=-1}
+function next_(){clearTimeout(kt);for(var i=1,ok=false;i<=CD.length;i++){var n=(ka+i+CD.length)%CD.length,b=CD[n].getBoundingClientRect(),h=Math.min(b.bottom,innerHeight)-Math.max(b.top,HH);if(h>b.height*.6){var o=ka;dim();if(o!==n){ka=n;CD[n].classList.add("on")}ok=true;break}}kt=setTimeout(next_,ok&&ka>=0?2600:900)}
+if(sk){CD.forEach(function(l,i){var a=l.querySelector("a"),at=function(e){var r=a.getBoundingClientRect();a.style.setProperty("--px",e.clientX-r.left+"px");a.style.setProperty("--py",e.clientY-r.top+"px")};
+a.addEventListener("pointerenter",function(e){if(e.pointerType!=="mouse")return;at(e);dim();ka=i;l.classList.add("on")});a.addEventListener("pointerleave",function(e){if(e.pointerType!=="mouse")return;at(e);if(ka===i)dim()});
+a.addEventListener("focus",function(){if(!a.matches(":focus-visible"))return;dim();ka=i;l.classList.add("on")});a.addEventListener("blur",function(){if(ka===i)dim()})});
+if(window.IntersectionObserver){if(!mouse&&!calm)new IntersectionObserver(function(e){clearTimeout(kt);if(e[e.length-1].isIntersecting)kt=setTimeout(next_,1300);else dim()},{rootMargin:"-22% 0px -22% 0px"}).observe(sk);
+new IntersectionObserver(function(e,o){if(!e[e.length-1].isIntersecting)return;o.disconnect();A("img",sk).forEach(function(i){i.loading="eager"})},{rootMargin:"600px 0px"}).observe(sk)}}
+/* the words by the necklace are written; Arabic letters hold hands, so there whole words are */
+if(!calm)A(".hp75 h2,.hp75>p,.hp75>small").forEach(function(h,k){var t=h.textContent.trim(),w=document.documentElement.lang==="ar";h.setAttribute("aria-label",t);if(!/^H/.test(h.tagName))h.setAttribute("role","text");h.textContent="";(w?t.split(/(\\s+)/):Array.from(t)).forEach(function(c,i){var e=document.createElement("s");e.setAttribute("aria-hidden","true");e.style.setProperty("--i",i);e.textContent=c;h.appendChild(e)});h.style.setProperty("--sp",w?"190ms":k?"22ms":"62ms");h.style.setProperty("--d0",(innerWidth>1000?[500,1250,1750]:[60,700,1050])[k]+"ms");h.classList.add("wr75")});
 /* the studio: it waits in the dark, and comes up once when the reader arrives */
 var bd=document.getElementById("build");if(bd&&!calm&&bd.animate&&window.IntersectionObserver&&bd.getBoundingClientRect().top>innerHeight*.6){var AN=[],hold=function(c){if(c.nodeType!==1||/^(SCRIPT|STYLE)$/.test(c.tagName))return;var cv=/^(CANVAS|IMG|PICTURE)$/.test(c.tagName),a=c.animate([{opacity:0,translate:cv?"0 70px":"0 24px"},{}],{duration:cv?1300:800,delay:cv?0:380,easing:"cubic-bezier(.16,.8,.24,1)",fill:"backwards"});a.pause();AN.push(a)};[].slice.call(bd.children).forEach(hold);
 /* some of its buttons are put in later by its own script: they wait with the rest */
@@ -342,11 +362,16 @@ if(innerWidth<=760&&!calm&&window.IntersectionObserver){var nt=new IntersectionO
 /* she in white: the pictures are ready before one gets there; the cards open and close with the scroll; the necklace comes when its card is in sight, once each time one comes from above */
 var hs=Q("#her75"),hr=Q(".hr75"),hpc=Q(".hp75"),hwc=Q(".hw75"),hk="",hin=false;
 if(hs&&window.IntersectionObserver)new IntersectionObserver(function(e,o){if(!e[e.length-1].isIntersecting)return;o.disconnect();A("img",hs).forEach(function(i){i.loading="eager"});if(hv)fetch_(hv)},{rootMargin:"180% 0px"}).observe(hs);
-if(hs&&!calm){hs.classList.add("mv75");var her_=function(){var r=hs.getBoundingClientRect(),H=innerHeight,W=innerWidth,tall=W<=1000&&W<=H,T=W<=760?60:76;if(r.bottom<-60||r.top>H+60){if(r.top>H&&hin){hin=false;hs.classList.remove("in75")}return}
-var a=c1((r.top-T)/(H*.6)),b=tall?0:c1((H-r.bottom)/(H*.5)),k=Math.max(a,b);k=k*k*(3-2*k);
-var y=(tall?hpc.getBoundingClientRect().top<H*.66:a<.42);if(y&&!hin){hin=true;hs.classList.add("in75")}
+if(hs&&!calm){hs.classList.add("mv75");var her_=function(){var r=hs.getBoundingClientRect(),H=innerHeight,W=innerWidth,tall=W<=1000&&W<=H,T=W<=760?60:76;if(r.bottom<-60||r.top>H+60){if(r.top>H&&hin){hin=false;hs.classList.remove("in75");A(".wr75",hs).forEach(function(h){h.classList.remove("wo75")})}return}
+var a=c1((r.top-T)/(H*.6)),b=c1((H-r.bottom)/(H*.42)),k=Math.max(a,b);k=k*k*(3-2*k);
+var q=0;if(tall){   /* the way of the camera: to the diamonds on her, and through them */
+var W_=hr.clientWidth,H_=hr.clientHeight,sc=Math.max(W_/1080,H_/2160),px=(W_-1080*sc)*.5+.53*1080*sc,py=(H_-2160*sc)*.45+.73*2160*sc,ty=H_*(H_<640?.27:.34);q=c1((T-r.top)/Math.max(1,r.height-H_-H*.10));
+var e=es(c1(q/.78)),z=1+1.75*e,cx=px+(W_/2-px)*e,cy=Math.max(py+(ty-py)*e,H_-z*(H_-py)),o=es(c1((q-.40)/.42)),sz=Math.min(W_*1.16,H_*.86);
+hr.style.setProperty("--zm","translate("+(cx-z*px).toFixed(1)+"px,"+(cy-z*py).toFixed(1)+"px) scale("+z.toFixed(4)+")");hr.style.setProperty("--cr",o>.999?"none":"circle("+(o*o*H_*.95).toFixed(1)+"px at "+cx.toFixed(1)+"px "+cy.toFixed(1)+"px)");
+hr.style.setProperty("--sz",sz.toFixed(0));hr.style.setProperty("--py",(cy+(ty-cy)*o*o*o).toFixed(1));hr.style.setProperty("--gs",(.56+.44*Math.min(1,o*1.7)).toFixed(4))}
+var y=tall?q>.62:a<.42;if(tall&&hin&&q<.3){hin=false;hs.classList.remove("in75");A(".wr75",hs).forEach(function(h){h.classList.remove("wo75")})}y=y;if(y&&!hin){hin=true;hs.classList.add("in75");A(".wr75",hs).forEach(function(h){h.classList.add("wo75")})}
 var g=Math.round(k*(tall?14:26)*10)/10,R=Math.round(k*(tall?44:64)),key=g+"/"+R+tall;if(key===hk)return;hk=key;
-if(tall){hwc.style.setProperty("--cp",k<.002?"none":"inset("+g+"px "+g+"px 0 round "+R+"px "+R+"px 0 0)")}
+if(tall){hr.style.setProperty("--st",k<.002?"none":"inset("+g+"px "+g+"px round "+R+"px)")}
 else{var s=g/2,rt=getComputedStyle(hr).direction==="rtl",v=k<.002?["none","none"]:["inset("+g+"px "+s+"px "+g+"px "+g+"px round "+R+"px)","inset("+g+"px "+g+"px "+g+"px "+s+"px round "+R+"px)"];hwc.style.setProperty("--cp",v[rt?1:0]);hpc.style.setProperty("--cp",v[rt?0:1])}},hq=0;
 var hask=function(){if(!hq)hq=requestAnimationFrame(function(){hq=0;her_()})};addEventListener("scroll",hask,{passive:true});addEventListener("resize",hask);her_()}
 /* everything black opens to the whole screen and is a round card again */
@@ -360,9 +385,9 @@ function ask(){night();if(!raf0)raf0=requestAnimationFrame(paint)}
 room();paint();night();addEventListener("scroll",ask,{passive:true});addEventListener("resize",function(){room();ask()});addEventListener("load",function(){VW=0;room();ask()});
 /* the gold: the new pictures are brought first, then the change runs over the wall from the hand outwards */
 var au=document.querySelector(".au75"),wall=Q(".wa75"),L=A("a[data-y]",wall),HS={w:"",y:"#yellow",r:"#rose"},turn=0;
-function set(im,u,a){var s=(a.getAttribute("data-s")||"640 900 1254").split(" ");im.srcset=s.map(function(n){return u+"-"+n+".webp "+n+"w"}).join(", ");im.src=u+"-"+s[1]+".webp"}
+function set(im,u,a,nx){var s=(a.getAttribute(nx?"data-sn":"data-s")||"640 900 1254").split(" ");im.srcset=s.map(function(n){return u+"-"+n+".webp "+n+"w"}).join(", ");im.src=u+"-"+s[1]+".webp"}
 function pour(g,ox,oy){if(wall.getAttribute("data-g")===g)return;var me=++turn;wall.setAttribute("data-g",g);A("button",au).forEach(function(b,i){var on=b.getAttribute("data-m")===g;b.setAttribute("aria-pressed",String(on));if(on)au.style.setProperty("--n",getComputedStyle(au).direction==="rtl"?-i:i)});
-L.forEach(function(a){a.href=a.getAttribute("data-h")+HS[g];var wn=a.querySelector("u img");if(wn)set(wn,a.getAttribute("data-n"+g),a);var h=a.firstElementChild,o=h.lastElementChild,n=o.cloneNode();n.loading="eager";n.alt=o.alt;var r=a.getBoundingClientRect(),far=r.bottom<-innerHeight||r.top>innerHeight*2,d=Math.hypot(r.left+r.width/2-ox,r.top+r.height/2-oy);if(far){n.loading="lazy"}set(n,a.getAttribute("data-"+g),a);
+L.forEach(function(a){a.href=a.getAttribute("data-h")+HS[g];var wn=a.querySelector("u img");if(wn)set(wn,a.getAttribute("data-n"+g),a,1);var h=a.firstElementChild,o=h.lastElementChild,n=o.cloneNode();n.loading="eager";n.alt=o.alt;var r=a.getBoundingClientRect(),far=r.bottom<-innerHeight||r.top>innerHeight*2,d=Math.hypot(r.left+r.width/2-ox,r.top+r.height/2-oy);if(far){n.loading="lazy"}set(n,a.getAttribute("data-"+g),a);
 var put=function(){if(me!==turn){return}h.appendChild(n);var end=function(){A("img",h).forEach(function(i){if(i!==h.lastElementChild)i.remove()});h.lastElementChild.alt=o.alt||n.alt};if(far||calm||!n.animate)return end();n.animate([{clipPath:"circle(0% at 50% 50%)"},{clipPath:"circle(75% at 50% 50%)"}],{duration:620,delay:Math.min(700,d*.42),easing:"cubic-bezier(.45,0,.2,1)",fill:"backwards"}).onfinish=end};
 if(far)put();else(n.decode?n.decode():Promise.resolve()).then(put,put)})}
 if(wall&&au){au.style.setProperty("--n",0);A("button",au).forEach(function(b){b.addEventListener("click",function(){var r=b.getBoundingClientRect();pour(b.getAttribute("data-m"),r.left+r.width/2,r.bottom)});

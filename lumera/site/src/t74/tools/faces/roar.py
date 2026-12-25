@@ -20,11 +20,24 @@ def calm(g):
   if MED is None:return g
   f=g.astype(np.float32);m=matte(g);e=cv2.GaussianBlur(np.clip((np.abs(f-MED).max(2)-9)/12,0,1),(0,0),6);k=(np.clip(e*2,0,1)*m*np.clip(OK*2-1,0,1))[...,None];return (f*(1-k)+MED*k).clip(0,255).astype(np.uint8)
 # BIG=<folder>: the same frames enlarged to 4K beforehand; what is calmed on the small one is carried over to the large one
+# a flare of the lens (pictures 120 to 168 of the wide film) lays a pale patch over the wall and a brown veil over her sweater: the wall is taken from the clean pictures on both sides, the veil is only light, so only its softness is taken away
+f0_,f1_=119,169;FR=None;WIDE=kind=='d'   # the upright film is cut out of the wide one, so it is cleaned as well
+def flare(g,i):
+  global FR
+  if not WIDE or not f0_<i<f1_ or not os.path.exists(f'{d}/{f1_:04d}.png'):return g,None,None
+  if FR is None:
+    a,b=[cv2.imread(f'{d}/{j:04d}.png').astype(np.float32) for j in(f0_,f1_)];h,w=a.shape[:2];Y,X=np.mgrid[0:h,0:w].astype(np.float32);X/=w;Y/=h
+    ramp=lambda x,u,v:np.clip((x-u)/(v-u),0,1);w_=(cv2.erode(np.minimum(matte(a.astype(np.uint8)),matte(b.astype(np.uint8))),np.ones((7,7)))>.93).astype(np.float32);W_=cv2.GaussianBlur(w_,(0,0),1.6)*ramp(X,.70,.76)
+    V_=np.maximum(np.maximum(ramp(X,.595,.65)*ramp(Y,.50,.60),ramp(X,.565,.61)*ramp(Y,.66,.74)),ramp(X,.80,.86));FR=(a,b,W_,V_)
+  a,b,W_,V_=FR;t=(i-f0_)/(f1_-f0_);q=a+(b-a)*t;f=g.astype(np.float32)
+  e=cv2.GaussianBlur(f,(0,0),6)-cv2.GaussianBlur(q,(0,0),6);e=np.clip(e,0,None);f=np.clip(f-e*V_[...,None],0,255);k=W_[...,None];return (f*(1-k)+q*k).clip(0,255).astype(np.uint8),W_,q
 BIG=os.environ.get('BIG');K4=BIG and not os.environ.get('UP')
 def rd(i):
-  g=cv2.imread(glob.glob(f'{d}/{i:04d}.*')[0]);c=calm(g)
+  g=cv2.imread(glob.glob(f'{d}/{i:04d}.*')[0]);g0=g;g,kw,q=flare(g,i);c=calm(g)
   if not BIG:return one(big(c),i)
-  b=cv2.imread(glob.glob(f'{BIG}/{i:04d}.*')[0]).astype(np.float32);e=cv2.resize(cv2.GaussianBlur(c.astype(np.float32)-g,(0,0),2),(b.shape[1],b.shape[0]),interpolation=cv2.INTER_CUBIC);return one((b+e).clip(0,255).astype(np.uint8),i)
+  b=cv2.imread(glob.glob(f'{BIG}/{i:04d}.*')[0]).astype(np.float32);u=lambda z:cv2.resize(z,(b.shape[1],b.shape[0]),interpolation=cv2.INTER_CUBIC);e=u(cv2.GaussianBlur(c.astype(np.float32)-g0,(0,0),2))
+  if kw is not None:k=np.clip(u(kw),0,1)[...,None];return one(((b+e)*(1-k)+u(c.astype(np.float32))*k).clip(0,255).astype(np.uint8),i)
+  return one((b+e).clip(0,255).astype(np.uint8),i)
 # UP=<left edge 0..1>: the upright film for a phone, out of the wide one: the two of them, and the plain wall goes on above their heads
 if os.environ.get('UP'):
   wide=rd;X0=float(os.environ['UP']);f0=wide(A);h_,w_=f0.shape[:2];x0=int(X0*w_);cw=int(w_*.5);sc=1080/cw;hh_=round(h_*sc);T=1920-hh_
