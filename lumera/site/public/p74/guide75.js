@@ -1,7 +1,7 @@
 /* the two measuring tools of the guide: one step at a time */
 (function(){"use strict";
 var M=document.querySelector(".g75[data-tool]");if(!M)return;var A=function(s,r){return[].slice.call((r||M).querySelectorAll(s))},Q=function(s){return M.querySelector(s)};
-var ring=M.getAttribute("data-tool")==="ring",KEY=ring?"silavu.size75.ring":"silavu.size75.wrist",way=[],now="0",C=54.3,W=16,SC=A(".sc"),bar=A(".pr i"),bk=Q(".bk button"),ba=Q(".bk a"),qs=new URLSearchParams(location.search);
+var ring=M.getAttribute("data-tool")==="ring",KEY=ring?"silavu.size75.ring":"silavu.size75.wrist",way=[],now="0",C=54.3,W=16,SC=A(".sc"),bar=A(".pr i"),bk=Q(".bk button:not(.tn)"),ba=Q(".bk a"),qs=new URLSearchParams(location.search);
 var get=function(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},put=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 var DEPTH={"0":1,card:2,lay:3,how:2,mm:3,end:9};
 function show(n,back){if(!back)way.push(now);now=n;SC.forEach(function(s){s.hidden=s.getAttribute("data-s")!==n});bar.forEach(function(i,k){i.classList.toggle("on",k<DEPTH[n])});bk.hidden=n==="0";ba.hidden=n!=="0";scrollTo({top:0,behavior:"instant"});paint();var h=SC.filter(function(s){return!s.hidden})[0].querySelector("h1");if(way.length||back)h.focus({preventScroll:true});h.style.outline="none"}
@@ -23,7 +23,7 @@ function uk(i){if(i<0)return"–";var w=Math.floor(i),h=i-w?"½":"";return w<=25
 function sizes(c){var eu=Math.round(c);return{eu:eu,il:eu-40,us:frac(Math.round((c/Math.PI-11.63)/.8128*4)/4),uk:uk(Math.round((c-37.5)/1.25*2)/2)}}
 function fill(i){i.style.setProperty("--v",((i.value-i.min)/(i.max-i.min)*100).toFixed(2)+"%")}
 /* the strip on its ruler: what is under the thumb and what is read agree */
-function ruler(){var s=Q(".ru"),x0=26,k=8.2,h="",i;for(i=0;i<=80;i++){h+='<path class="'+(i%5?"t":"")+'" d="M'+(x0+i*k).toFixed(1)+" 86v"+(i%10?i%5?11:17:25)+'"/>'+(i%10?"":'<text x="'+(x0+i*k)+'" y="134" text-anchor="middle" style="font:300 17px Jost,sans-serif;fill:#111;stroke:none">'+i+"</text>")}
+function ruler(){var s=Q(".ru"),x0=26,k=8.2,h="",i;for(i=0;i<=80;i++){h+='<path class="'+(i%5?"t":"")+'" d="M'+(x0+i*k).toFixed(1)+" 86v"+(i%10?i%5?11:17:25)+'"/>'+(i%10?"":'<text x="'+(x0+i*k)+'" y="134" text-anchor="middle" style="font:300 17px Jost,sans-serif;fill:currentColor;stroke:none">'+i+"</text>")}
 var e=x0+C*k;s.innerHTML='<rect class="w" x="6" y="86" width="688" height="60" rx="2"/>'+h+'<rect class="p" x="'+x0+'" y="46" width="'+Math.min(660,C*k+46)+'" height="32"/><path d="M'+x0+" 46v32M"+x0+" 46H"+Math.min(686,e+46)+"M"+x0+" 78H"+Math.min(686,e+46)+'"/><path d="M'+e+' 36v52" stroke-width="3"/><path class="g" d="M'+x0+" 24H"+e+"M"+x0+" 17v14M"+e+' 17v14"/>'}
 function paint(){A(".sl input").forEach(function(i){var v=i.id==="k"?(P-PX0)/(PX1-PX0)*1000:i.id==="d"?C/Math.PI:i.id==="c"?C:W;if(document.activeElement!==i||Math.abs(i.value-v)>+i.step)i.value=v;fill(i)});
 if(ring){if(now==="card"){var c=Q(".cd"),w=Q(".cw");c.style.width=CW*P+"px";c.style.height=CH*P+"px";w.classList.toggle("pt",CH*P>w.clientHeight)}

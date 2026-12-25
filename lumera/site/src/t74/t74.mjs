@@ -100,7 +100,7 @@ export async function t74({ outDir }) {
   const move = x => x.split(A + "\\/").join(B + "\\/").replace(/test73\/(?![\w\/.-]+\.(?:css|js)\b)/g, B + "/");
   const js = new Map(), css = (x, c) => x.replace(/<\/head>/, () => `<style id="css74">${c}</style></head>`);
   const run = x => x.replace(/<\/body>/, () => `<script id="js74">${JS_F74}</script></body>`);
-  let n = 0, bytes = 0;
+  let n = 0, bytes = 0; const hub = new Set();
   const pages = walk(from).map(f => [f, 0]);
   /* test75: only the new home page, in its three languages; everything it leads to is test74 */
   for (const h of ["index.html", "he/index.html", "ar/index.html"]) if (fs.existsSync(path.join(from, h))) pages.push([path.join(from, h), 1]);
@@ -116,9 +116,11 @@ export async function t74({ outDir }) {
     if (next || !/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = toGuide(x);
     { const m = rel.match(/^(?:(he|ar)\/)?about\/index\.html$/); if (m) x = about75(x, m[1] || "en"); }
     const gd = rel.match(/^((?:he|ar)\/)?jewellery\/duet-pear-diamond-ring\/index\.html$/);
-    if (gd) for (const [r, h] of guide75(x, (gd[1] || "en").slice(0, 2), HOST)) { const d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, h); bytes += Buffer.byteLength(h); }
+    if (gd) for (const [r, h] of guide75(x, (gd[1] || "en").slice(0, 2), HOST)) { const d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, /guide\/index\.html$/.test(r) ? h.replace(/test74\/((?:he\/|ar\/)?)(chrome\w+\.js)/, (m, a, b) => (hub.add([a, b]), `test74/${a}guide/${b}`)) : h); bytes += Buffer.byteLength(h); }
     if (/<main class="rg"[^>]*\bdata-p="/.test(x)) for (const [r, h] of shared(x, rel)) { const d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, h); bytes += Buffer.byteLength(h); }
     const d = path.join(next ? path.join(outDir, "test75") : to, rel); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, x); n++; bytes += Buffer.byteLength(x); }
   for (const [r, own] of js) if (own) { const d = path.join(to, r), x = move(fs.readFileSync(path.join(from, r), "utf8")); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, x); bytes += Buffer.byteLength(x); }
+  /* the guide's first page stands one folder higher than a piece, and the menu's script counts folders */
+  for (const [a, b] of hub) fs.writeFileSync(path.join(to, a, "guide", b), fs.readFileSync(path.join(to, a, b), "utf8").replace(/(["'(])\.\.\/((?:\.\.\/)+)/g, "$1$2"));
   console.log(`test74: ${n} pages, ${[...js.values()].filter(Boolean).length} scripts, ${(bytes / 1048576).toFixed(1)} MB`);
 }
