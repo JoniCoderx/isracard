@@ -56,6 +56,8 @@
     var d = target - cur; cur = Math.abs(d) < .0004 ? target : cur + d * (1 - Math.pow(phone ? .88 : .86, dt / 16.667));
     var there = draw(now); if (cur !== target || (there && seen && !reduce && !document.hidden)) kick(); else last = 0; }
   function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+  /* while the camera goes to his eyes he is drawn with the scroll itself, in the same frame as the line that crosses him */
+  window.__pan75 = function () { if (target === 1 && cur > .9) cur = 1; var n = performance.now(); lastRest = n; draw(n); kick(); };
   function scroll() { var r = sec.getBoundingClientRect(); if (r.top > innerHeight * 1.5 || r.bottom < -innerHeight * .5) return; var m = Math.max(0, -parseFloat(getComputedStyle(sec).marginTop) || 0), span = r.height - innerHeight - m - Math.max(0, r.height - cv.clientHeight * (phone ? 3.01 : 2.48)); kickCam = !!window.__cam75;
     target = reduce ? 1 : span > 0 ? Math.min(1, Math.max(0, (-r.top - m) / span)) : 1; if (phone && !reduce) target = target < .0324 ? target / .0324 * .164 : .164 + (target - .0324) * .836 / .9676; if (r.top < innerHeight && r.bottom > 0) kick(); }
   new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: phone ? "200% 0px" : "130% 0px" }).observe(sec);
