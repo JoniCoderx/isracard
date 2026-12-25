@@ -10,6 +10,7 @@ import { JS_F74 } from "./js74.mjs";
 import { home74 } from "./home74.mjs";
 import { home75 } from "./home75.mjs";
 import { guide75, toGuide } from "./guide75.mjs";
+import { menu75 } from "./menu75.mjs";
 import { about75 } from "./about75.mjs";
 
 const A = "test73", B = "test74";
@@ -112,12 +113,13 @@ export async function t74({ outDir }) {
     x = photos(move(x));
     /* scripts that hold test73's own addresses are written again with test74's; the rest stay shared */
     x = x.replace(/test73\/((?:[\w-]+\/)*[\w.-]+\.js)\b/g, (m, r) => { if (!js.has(r)) { const s = path.join(from, r); js.set(r, fs.existsSync(s) && fs.readFileSync(s, "utf8").includes(A) ? 1 : 0); } return js.get(r) ? `${B}/${r}` : m; });
-    if (next) x = x.replace(/test74\/((?:he|ar)\/)?(?=["#])/g, "test75/$1");
+    if (next || !/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = x.replace(/test74\/((?:he|ar)\/)?(?=["#]|\?for=)/g, "test75/$1");
     if (next || !/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = toGuide(x);
     { const m = rel.match(/^(?:(he|ar)\/)?about\/index\.html$/); if (m) x = about75(x, m[1] || "en"); }
     const gd = rel.match(/^((?:he|ar)\/)?jewellery\/duet-pear-diamond-ring\/index\.html$/);
-    if (gd) for (const [r, h] of guide75(x, (gd[1] || "en").slice(0, 2), HOST, (slug, pic) => { const f = path.join(from, gd[1] || "", "jewellery", slug, "index.html"); return { slug, pic, name: fs.readFileSync(f, "utf8").match(/<h1 id="pn"(?:\s[\w-]+="[^"]*")*>([\s\S]*?)<\/h1>/)[1] }; })) { const d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, /guide\/index\.html$/.test(r) ? h.replace(/test74\/((?:he\/|ar\/)?)(chrome\w+\.js)/, (m, a, b) => (hub.add([a, b]), `test74/${a}guide/${b}`)) : h); bytes += Buffer.byteLength(h); }
+    if (gd) for (let [r, h] of guide75(x, (gd[1] || "en").slice(0, 2), HOST, (slug, pic) => { const f = path.join(from, gd[1] || "", "jewellery", slug, "index.html"); return { slug, pic, name: fs.readFileSync(f, "utf8").match(/<h1 id="pn"(?:\s[\w-]+="[^"]*")*>([\s\S]*?)<\/h1>/)[1] }; })) { const d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); h = menu75(h, { COLS, sym }); fs.writeFileSync(d, /guide\/index\.html$/.test(r) ? h.replace(/test74\/((?:he\/|ar\/)?)(chrome\w+\.js)/, (m, a, b) => (hub.add([a, b]), `test74/${a}guide/${b}`)) : h); bytes += Buffer.byteLength(h); }
     if (/<main class="rg"[^>]*\bdata-p="/.test(x)) for (const [r, h] of shared(x, rel)) { const d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, h); bytes += Buffer.byteLength(h); }
+    if (next || !/^(?:he\/|ar\/)?index\.html$/.test(rel)) x = menu75(x, { COLS, sym });
     const d = path.join(next ? path.join(outDir, "test75") : to, rel); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, x); n++; bytes += Buffer.byteLength(x); }
   for (const [r, own] of js) if (own) { const d = path.join(to, r), x = move(fs.readFileSync(path.join(from, r), "utf8")); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, x); bytes += Buffer.byteLength(x); }
   /* the guide's first page stands one folder higher than a piece, and the menu's script counts folders */
