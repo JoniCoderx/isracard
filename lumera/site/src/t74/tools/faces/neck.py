@@ -1,10 +1,11 @@
 # the DUET necklace on her, laid anew at full sharpness: it comes out from under the lapels, takes the light and the shade of her skin and throws its shadow on it
+# a picture that is turned round (its affine has a negative x) gets the same necklace, which is never mirrored
 # usage: python neck.py <the product photograph x3> <clean frame x3> <affine json: her photograph -> frame> <out.png>
 import cv2,numpy as np,sys,json
 B=lambda a,q:cv2.GaussianBlur(a,(0,0),q)
-g=cv2.imread(sys.argv[1]).astype(np.float32);b=cv2.imread(sys.argv[2]).astype(np.float32);A=np.float64(json.load(open(sys.argv[3])))*3;k=np.hypot(A[0,0],A[1,0]);to=lambda p:A[:,:2]@np.float64(p)+A[:,2]
+g=cv2.imread(sys.argv[1]).astype(np.float32);b=cv2.imread(sys.argv[2]).astype(np.float32);A=np.float64(json.load(open(sys.argv[3])))*3;k=np.hypot(A[0,0],A[1,0]);fl=A[0,0]<0;to=lambda p:A[:,:2]@np.float64(p)+A[:,2]
 # a window around the necklace, all the work is there
-q0,q1=to((325,530)),to((580,800));x0,y0=np.floor(q0).astype(int);x1,y1=np.ceil(q1).astype(int);im=b[y0:y1,x0:x1].copy();H,W=im.shape[:2];w2=lambda p:to(p)-[x0,y0]
+q0,q1=to((325,530)),to((580,800));q0,q1=np.minimum(q0,q1),np.maximum(q0,q1);x0,y0=np.floor(q0).astype(int);x1,y1=np.ceil(q1).astype(int);im=b[y0:y1,x0:x1].copy();H,W=im.shape[:2];w2=lambda p:to(p)-[x0,y0]
 # her skin, not the cloth: warm against neutral, dark shade counts as skin
 c=B(im,k*.5);sat=(c.max(2)-c.min(2))/(c.max(2)+8);sk=((sat>.33)|(c.max(2)<95)).astype(np.uint8);r=int(k*5)|1;E=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(r,r));sk=cv2.morphologyEx(cv2.morphologyEx(sk,cv2.MORPH_OPEN,E),cv2.MORPH_CLOSE,E)
 n,l,s,_=cv2.connectedComponentsWithStats(sk);sk=(l==1+s[1:,4].argmax()).astype(np.float32);sk=np.clip((B(sk,k*.45)-.5)/.5+.5,0,1)
@@ -33,14 +34,14 @@ def chain(ln_,path):
     X_,Y_,TT,LL=ln_;z=(sl/u)%(2*LL[-1]);z=np.where(z>LL[-1],2*LL[-1]-z,z);n_=np.interp(z,LL,np.arange(len(LL)));f=lambda c:np.interp(n_,np.arange(len(LL)),c);q=np.stack([f(X_)+v/u*-f(TT[:,1]),f(Y_)+v/u*f(TT[:,0])],1)
     p=B(np.dstack([g*chn[...,None],chn]),max(.36/u,.3));mxs,mys=np.zeros((H,W),np.float32)-9,np.zeros((H,W),np.float32)-9;mxs[ii],mys[ii]=q[:,0],q[:,1];r_=cv2.remap(p,mxs,mys,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT);vv=np.full((H,W),99.);vv[ii]=np.abs(v)/u;r_[vv>30]=0;return r_
 Lj,Rj=J((1262,1975)),J((2500,2050))
-cl=chain(line(100,1300,120,1950),[w2((348,576)),w2((371,617)),w2((397,653)),Lj]);cr=chain(line(2500,3720,120,2030),[w2((569,564)),w2((546,609)),w2((517,650)),Rj])
+cl=chain(line(100,1300,120,1950),([w2((569,564)),w2((546,609)),w2((517,650)),Lj] if fl else [w2((348,576)),w2((371,617)),w2((397,653)),Lj]));cr=chain(line(2500,3720,120,2030),[w2((348,576)),w2((371,617)),w2((397,653)),Rj] if fl else [w2((569,564)),w2((546,609)),w2((517,650)),Rj])
 p=cl+cr*(1-cl[...,3:]);p=P+p*(1-P[...,3:]);a=p[...,3].clip(0,1)*sk
 rgb=(p[...,:3]/np.maximum(p[...,3:],1e-3)).clip(0,255)/255
 # the light: hard and warm; in the shade of the lapel it goes down with the skin
 skin=B(im*sk[...,None],k*5)/np.maximum(B(sk,k*5),.05)[...,None];lit=(skin.max(2)/140).clip(.30,1.10)[...,None];hot=np.clip((rgb.min(2,keepdims=True)-.80)/.17,0,1)
 tone=rgb**1.42*np.float32([.965,.985,1.0]);tone=tone*(1-.07)+tone*(skin/255/.5)*.07;tone=np.clip(tone*lit*1.04+hot*lit*.12,0,1)*255
 # its shadow: near and dark where it touches, softer away from the sun
-sh=lambda dx,dy,q,o_:B(cv2.warpAffine(a,np.float32([[1,0,dx*k],[0,1,dy*k]]),(W,H)),q*k)*o_
+sh=lambda dx,dy,q,o_:B(cv2.warpAffine(a,np.float32([[1,0,(-dx if fl else dx)*k],[0,1,dy*k]]),(W,H)),q*k)*o_
 S_=1-(1-sh(-.5,.9,.45,.50))*(1-sh(-2.0,3.0,1.3,.42));S_=(S_*sk).clip(0,.8)
 und=(1-np.clip((B(sk,k*1.6)-.5)/.42,0,1))*sk   # under the edge of the lapel it is darker
 r_=im*(1-S_[...,None]*np.float32([.96,.92,.86]));t2=tone*(1-.5*und[...,None]);r_=r_*(1-a[...,None])+t2*a[...,None]

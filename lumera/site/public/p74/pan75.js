@@ -44,6 +44,7 @@
         if (cam && cam.t > .12) nextBlink = Math.max(nextBlink, now + 900);
         if (eyes && now >= nextBlink) { var n = Math.floor((now - nextBlink) / 41.7); if (n > 17) nextBlink = now + 4800 + Math.random() * 3600; else { var ew = eyes.width / 3, eh = eyes.height / 6; r.drawImage(eyes, n % 3 * ew, Math.floor(n / 3) * eh, ew, eh, X + Z * 780 / 1920, Y + H * 160 / 1080, Z * 370 / 1920, H * 150 / 1080); } } }
       if (pan > 0) { var ex = g.x + g.w, fw = cw * .16; r.fillStyle = "#000"; r.fillRect(ex - 1, 0, cw - ex + 2, ch); ed(ex, 0, ex - fw, 0, ex - fw, 0, fw + 1, ch); }
+      if (!g.capped && g.x > 1 && !phone) { var lw = g.w * .07; r.fillStyle = "#000"; r.fillRect(0, 0, g.x + 1, ch); ed(g.x, 0, g.x + lw, 0, g.x - 1, 0, lw + 1, ch); }
       if (g.capped) { var fx = g.w * .08; ed(g.x, 0, g.x + fx, 0, g.x - 1, 0, fx + 1, ch); ed(g.x + g.w, 0, g.x + g.w - fx, 0, g.x + g.w - fx, 0, fx + 1, ch); }
       var fb = Math.min(g.h * .26, ch * .32), by = g.y + g.h; if (by <= ch + 1) { r.fillStyle = "#000"; r.fillRect(0, by - 1, cw, ch - by + 2); ed(0, by, 0, by - fb, 0, by - fb, cw, fb + 1); }
       if (g.y > g.hb + 2) { var ft = g.h * (phone ? .07 : .05); r.fillStyle = "#000"; r.fillRect(0, 0, cw, g.y); ed(0, g.y, 0, g.y + ft, 0, g.y - 1, cw, ft + 1); } }

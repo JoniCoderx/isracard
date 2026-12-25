@@ -4,14 +4,14 @@ import cv2,numpy as np,sys,json
 from PIL import Image
 m,W=sys.argv[1:3];O='/home/user/isracard/lumera/site/public/p74/f/';B=lambda a,q:cv2.GaussianBlur(a,(0,0),q);K=3840/1344
 if m=='base':
-    g=cv2.resize(cv2.imread(W+'/go/0000.jpg'),(3840,2160),interpolation=cv2.INTER_AREA).astype(np.float32);A=np.float64(json.load(open(W+'/a.json')))*K;json.dump((A/3).tolist(),open(W+'/w.json','w'))
+    g=cv2.resize(cv2.imread(W+'/go/0000.jpg'),(3840,2160),interpolation=cv2.INTER_AREA).astype(np.float32);A=np.float64(json.load(open(W+'/a.json')))*K;Z=A.copy();Z[0]=[-A[0,0],-A[0,1],3840-A[0,2]];json.dump((Z/3).tolist(),open(W+'/w.json','w'))   # turned round: he lies on the left before it, so she stands on the right, and the sun comes from the left
     M=A.copy();M[:,:2]/=3;M[:,2]+=(1/3-1)*0;f=cv2.imread(W+'/fo/0000.jpg');w=cv2.warpAffine(f,M,(3840,2160),flags=cv2.INTER_AREA).astype(np.float32)
     a=np.zeros((1120,896),np.float32);a[0:1120,34:862]=1;a=cv2.warpAffine(a,A,(3840,2160),flags=cv2.INTER_LINEAR);a=B(a,26);a=np.clip((a-.5)*2,0,1);a=a*a*(3-2*a);a[:8]=0;a=a[...,None]
-    lo=lambda i:B(i,60);w=w+(lo(g*a+w*(1-a))-lo(w))*.9;cv2.imwrite(W+'/base.png',np.clip(g*(1-a)+w*a,0,255).astype(np.uint8))
+    lo=lambda i:B(i,60);w=w+(lo(g*a+w*(1-a))-lo(w))*.9;cv2.imwrite(W+'/base.png',np.clip(g*(1-a)+w*a,0,255).astype(np.uint8)[:,::-1])
 if m=='grade':
     b=cv2.imread(W+'/neck.png').astype(np.float32)/255;mx,mn=b.max(2),b.min(2);sat=(mx-mn)/(mx+.01);cl=np.clip((.30-sat)/.10,0,1)*np.clip((mx-.12)/.2,0,1);cl=B(cl,3)[...,None];l=b.mean(2,keepdims=True)
     n=l+(b-l)*np.float32([.34,.4,.4]);n=np.clip(n,0,1)**.86*1.015;s=np.clip(b,0,1)**.95;o=np.clip(s*(1-cl)+n*cl,0,1);o=(o*255+np.random.default_rng(3).normal(0,.8,o.shape[:2])[...,None]).clip(0,255).astype(np.uint8);im=Image.fromarray(o[...,::-1]);im.save(W+'/final.png')
-    for w,q in((1600,84),(2560,82),(3840,76)):im.resize((w,w*9//16),Image.LANCZOS).save(O+f'duet-w-{w}.webp',quality=q,method=6)
+    for w,q in((1600,84),(2560,82),(3840,76)):im.resize((w,w*9//16),Image.LANCZOS).save(O+f'duet-r-{w}.webp',quality=q,method=6)
     print('wall',o[900,3000],o[300,3500],'shade',o[600,420])
 if m=='shadow':
     g=cv2.imread(sys.argv[3]).astype(np.float32);mx=g.max(2);d=(252-g.min(2))/252;e=lambda n:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n));sd=np.sqrt(np.maximum(B(mx*mx,2.2)-B(mx,2.2)**2,0));c=cv2.erode(cv2.morphologyEx(((sd>11)|(d>.36)).astype(np.uint8),cv2.MORPH_CLOSE,e(7)),e(7))
