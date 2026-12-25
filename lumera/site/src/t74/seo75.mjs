@@ -143,7 +143,9 @@ export const toLandings = x => x.replace(/jewellery\/\?collection=(icon|duet|tri
 
 /* ---------- structured data ---------- */
 const ORG = { "@id": SITE + "#organization" }, WEB = { "@id": SITE + "#website" };
-const orgMini = { "@type": "Organization", ...ORG, name: "SILAVU", url: SITE, logo: { "@type": "ImageObject", url: SITE + "logo-1024.png", width: 1024, height: 1024 } };
+/* the knot, as the house's own icon file has it */
+const LOGO = { "@type": "ImageObject", url: SITE + "icon-512.png", width: 512, height: 512 };
+const orgMini = { "@type": "Organization", ...ORG, name: "SILAVU", url: SITE, logo: LOGO };
 const crumbs = (url, list) => ({ "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: list.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
 const list = (ps, L) => ({ "@type": "ItemList", numberOfItems: ps.length, itemListElement: ps.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}${L}jewellery/${p.slug}/`, name: `${p.name} · ${p.kind}` })) });
 
@@ -200,7 +202,7 @@ export function seo75(x, { rel, next, C, HOST, src, land }) {
   const graph = g => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`, set = g => { x = x.replace(LD, ""); x = x.replace(/<\/head>/, () => graph(g) + "</head>"); };
   const was = [...x.matchAll(LD)].flatMap(q => { const j = JSON.parse(q[1]); return j["@graph"] || [j]; }), pick = t => was.find(o => o["@type"] === t), home = ["SILAVU", SITE + L], shop = [JEWELRY[n], `${SITE}${L}jewellery/`];
   if (next) { const ps = [...new Set([...x.slice(x.indexOf("<main")).split("</main>")[0].matchAll(/jewellery\/([\w-]+)\/["#]/g)].map(q => q[1]))].map(s => Object.values(all).find(p => p.slug === s)).filter(Boolean), o = need(pick("Organization"), "organization");
-    set([{ ...o, "@id": ORG["@id"], image: og("home"), description: HOME[0][1], email: "concierge@silavu.com", founder: { "@type": "Person", name: "Ariel Silas" }, contactPoint: { "@type": "ContactPoint", contactType: "customer service", telephone: "+972534308866", email: "concierge@silavu.com", availableLanguage: ["English", "Hebrew", "Arabic"] } },
+    set([{ ...o, "@id": ORG["@id"], logo: LOGO, image: og("home"), description: HOME[0][1], email: "concierge@silavu.com", founder: { "@type": "Person", name: "Ariel Silas" }, contactPoint: { "@type": "ContactPoint", contactType: "customer service", telephone: "+972534308866", email: "concierge@silavu.com", availableLanguage: ["English", "Hebrew", "Arabic"] } },
       { ...need(pick("WebSite"), "website"), inLanguage: ["en", "he", "ar"] }, { ...page, about: ORG, primaryImageOfPage: { "@type": "ImageObject", url: og("home"), width: 1200, height: 630 } }, { ...list(ps, L), "@id": url + "#jewellery", name: "SILAVU" }]); }
   else if (P) { const o = need(pick("Product"), "product"), dl = need(x.match(/<dl class="sp">[\s\S]*?<\/dl>/), "the piece's facts")[0], facts = [...dl.matchAll(/<div([^>]*)><dt[^>]*>([\s\S]*?)<\/dt><dd[^>]*>([\s\S]*?)<\/dd>/g)].filter(q => !/class="vp"/.test(q[1])).map(q => [text(q[2]), text(q[3]), q[3]]), ref = facts.find(f => /^SLV·/.test(f[1])), views = (o.image || []).map(i => i.match(/-w-(\w+)-1254\.webp$/)).filter(Boolean).map(q => q[1]), pics = g => views.map(v => `${HOST}${src(P.id, g, v)}-1254.webp`);
     const gold = g => METAL[g][n].replace(/^ (?:in |من )?/, "").replace(/^ב(?=זהב)/, ""), name = o.name;
@@ -222,7 +224,7 @@ const ALT = (l, P) => { const W = [["white gold", "yellow gold", "rose gold"], [
 
 /* ---------- the deeper chapters of the guide ---------- */
 /* they were written beside the earlier home: their ways out lead to the present one, and their addresses are written the way the whole site writes them (/he/guide/…) */
-export function chapters(dir) { let n = 0; const go = d => { if (fs.existsSync(d)) for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) go(p); else if (e.name.endsWith(".html")) { const x = fs.readFileSync(p, "utf8"), y = toLandings(x.replace(/https:\/\/silavu\.com\/guide\/(he|ar)\//g, SITE + "$1/guide/").replace(/((?:\.\.\/)+)test73\/((?:he|ar)\/)?(?=["'#?])/g, "$1test75/$2").replace(/((?:\.\.\/)+)test73\/((?:[\w-]+\/)+)(?=["'#?])/g, "$1test74/$2"))
+export function chapters(dir, HOST) { let n = 0; const go = d => { if (fs.existsSync(d)) for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) go(p); else if (e.name.endsWith(".html")) { const x = fs.readFileSync(p, "utf8"), y = toLandings(x./* their pictures were named through a folder that is not there */replace(/https:\/\/silavu\.com\/guide(?:01)?\/\.\.\/(guide01\/)?/g, (m, g) => HOST + (g ? "guide73/" : "")).replace(/https:\/\/silavu\.com\/guide\/(he|ar)\//g, SITE + "$1/guide/").replace(/((?:\.\.\/)+)test73\/((?:he|ar)\/)?(?=["'#?])/g, "$1test75/$2").replace(/((?:\.\.\/)+)test73\/((?:[\w-]+\/)+)(?=["'#?])/g, "$1test74/$2"))
     /* and the guide's front page and its main chapters are the new ones */
     .replace(/(<a\b[^>]*\shref=")((?:\.\.\/)*(?:[\w-]+\/)*)(?=["#])/g, (m, a, u) => { const at = path.relative(dir, path.resolve(path.dirname(p), u || ".")).replace(/\\/g, "/"), q = u && at.match(/^((?:he|ar)?)\/?(|ring-size|bracelet-size|gold|gold-price|gold-calculator|diamonds|gemstones|jewellery-care)$/); return q ? `${a}${path.relative(path.dirname(p), path.join(dir, "..")).replace(/\\/g, "/")}/test74/${q[1] ? q[1] + "/" : ""}guide/${q[2] ? q[2].replace(/^gold-\w+/, "gold") + "/" : ""}` : m; }); if (y !== x) { fs.writeFileSync(p, y); n++; } } } }; go(dir); return n; }
 

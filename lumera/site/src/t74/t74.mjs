@@ -130,7 +130,8 @@ export async function t74({ outDir }) {
   /* the guide's first page stands one folder higher than a piece, and the menu's script counts folders */
   for (const [a, b] of hub) fs.writeFileSync(path.join(to, a, "guide", b), fs.readFileSync(path.join(to, a, b), "utf8").replace(/(["'(])\.\.\/((?:\.\.\/)+)/g, "$1$2"));
   console.log(`home: ${lighten(outDir).join(", ")}`);
-  console.log(`guide: ${chapters(path.join(outDir, "guide73"))} chapters lead to the present home`);
-  const quietened = hygiene(outDir); if (quietened) console.log(`preview: ${quietened} older pages closed to search`);
+  console.log(`guide: ${chapters(path.join(outDir, "guide73"), HOST)} chapters lead to the present home`);
+  /* the pages at the root are written after this one: they are closed to search when everything is on the disk */
+  process.once("exit", () => { const n = hygiene(outDir); if (n) console.log(`preview: ${n} older pages closed to search (test74)`); });
   console.log(`test74: ${n} pages, ${[...js.values()].filter(Boolean).length} scripts, ${(bytes / 1048576).toFixed(1)} MB`);
 }
