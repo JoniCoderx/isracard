@@ -14,7 +14,7 @@ export function words(texts) { const w = new Set(), made = new Set(); for (const
 export function purge(css, { w, made }) { const known = new Map(), has = t => { if (!known.has(t)) known.set(t, w.has(t) || made.some(p => t.replace("#", "").startsWith(p) && t.length - p.length < (p.endsWith("-") ? 30 : 6))); return known.get(t); }, root = postcss.parse(css);
   root.walkRules(r => { if (r.parent.type === "atrule" && /keyframes$/.test(r.parent.name)) return; const s = r.selectors.filter(q => needs(q).every(has)); if (!s.length) r.remove(); else if (s.length < r.selectors.length) r.selectors = s; });
   /* films of movement nobody plays any more, and empty shells */
-  const text = root.toString(); root.walkAtRules(/keyframes$/, a => { const n = a.params.replace(/["']/g, ""); if (!w.has(n) && !new RegExp(`animation[\\w-]*:[^;}]*(?:^|[\\s,:])${n.replace(/[$.]/g, "\\$&")}(?:[\\s,;}!]|$)`).test(text)) a.remove(); });
+  const text = root.toString(); root.walkAtRules(/keyframes$/, a => { const n = a.params.replace(/["']/g, ""); if (!w.has(n) && !new RegExp(`animation[\\w-]*:(?:[^;}]*[\\s,])?${n.replace(/[$.]/g, "\\$&")}(?:[\\s,;}!]|$)`).test(text)) a.remove(); });
   let again = 1; while (again) { again = 0; root.walkAtRules(a => { if (a.nodes && !a.nodes.length && !/^layer$/.test(a.name)) { a.remove(); again = 1; } }); }
   root.walkComments(c => c.remove()); return root.toString(); }
 
