@@ -28,7 +28,7 @@ for c in CUTS:
     o, m, q = base(c); print(c, round(q, 2), end=' | ')
     for k in ('white', 'yellow', 'rose', 'platinum'):
         p = metal(o, k)
-        for w, sig, qq in ((1500, 1, 84), (900, .8, 84)):
+        for w, sig, qq in ((1500, 1, 84), (1200, .9, 82), (900, .8, 84)):
             r = np.clip(p if w == W else cv2.resize(p, (w, round(H * w / W)), interpolation=cv2.INTER_AREA), 0, 255).astype(np.uint8); r = cv2.addWeighted(r, 1.2, cv2.GaussianBlur(r, (0, 0), sig), -.2, 0); cv2.imwrite(f'{P}p74/ow/{c}-{k}-{w}.webp', r, [cv2.IMWRITE_WEBP_QUALITY, qq])
         T.append(cv2.resize(r, (480, 262), interpolation=cv2.INTER_AREA))
 if len(sys.argv) > 1: cv2.imwrite(sys.argv[1], np.vstack([np.hstack([T[c * 4 + k] for c in range(8)]) for k in range(4)]))

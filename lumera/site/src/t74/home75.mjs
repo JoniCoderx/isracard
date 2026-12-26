@@ -600,7 +600,7 @@ function lit(){s.classList.add("lit75")}if(lean||!window.IntersectionObserver){e
 function get(){if(!v.src){v.muted=true;v.preload="auto";v.src=v.getAttribute(innerWidth<=760?"data-m":"data-d")}}
 function play(){get();lit();var q=v.play();if(q&&q.catch)q.catch(function(){if(v.paused&&!v.currentTime)end()})}
 v.addEventListener("playing",function(){requestAnimationFrame(function(){b.classList.add("on")})});v.addEventListener("error",function(){end();lit()});
-new IntersectionObserver(function(l,o){if(!l[l.length-1].isIntersecting)return;o.disconnect();get()},{rootMargin:"120% 0px"}).observe(b);
+new IntersectionObserver(function(l,o){if(!l[l.length-1].isIntersecting)return;o.disconnect();get()},{rootMargin:"90% 0px"}).observe(b);
 new IntersectionObserver(function(l){var e=l[l.length-1];if(e.isIntersecting&&!seen){seen=true;play()}else if(!e.isIntersecting&&seen&&!v.ended&&!v.paused)v.pause();else if(e.isIntersecting&&seen&&v.paused&&!v.ended&&v.currentTime)play()},{threshold:.45}).observe(b);
 b.addEventListener("click",function(){if(!v.paused)return;try{v.currentTime=0}catch(e){}play()})})();
 /* films. Each lies over a picture of its own end, so whoever cannot or does not want to play it misses nothing. Only what is before the reader plays */
