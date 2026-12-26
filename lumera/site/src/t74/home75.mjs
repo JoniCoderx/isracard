@@ -4,6 +4,7 @@
    large and the other four beside it: each plays its film under the pointer, or one after the other, and the whole of it is the way in. After what one can shop for, the panther, for whom the header steps aside; then she in white before a white wall,
    and beside her, large, the necklace she wears; then the box that opens, the studio, the gallery, and the form and the foot, which run to the
    edges. The words come from the finished pages */
+import { own75, OWCSS, ENQCSS, OWV } from "./ow75.mjs";
 import fs from "node:fs";
 import { CSS_PAGES } from "./css74.mjs";
 import { createHash } from "node:crypto";
@@ -116,6 +117,12 @@ export function home75(x, list, { COLS, src }) {
   /* the panther, sharp all the way: see p74/pan75.js */
   { const f = 'test73/x71.3c1195be9e.js"'; if (x.split(f).length !== 2) throw new Error("home75: the panther's script"); x = x.replace(f, 'p74/pan75.js"'); }   // that file holds his old engine and nothing else
   if (x.split('t68/s6.js"').length !== 2) throw new Error("home75: the box"); x = x.replace(/<script src="[^"]*t68\/s6\.js"[^>]*><\/script>/, ""); if (x.includes("t68/s6.js")) throw new Error("home75: the box, its script");
+  /* the designer: a band that opens on photographs (ow75.mjs). Its old engine, and the ten scripts that dressed it, stay away from the home */
+  x = x.replace(need(x.match(/<section id="build"[^>]*>[\s\S]*?<\/section>/), "designer")[0], () => own75(T === W.he ? 1 : T === W.ar ? 2 : 0));
+  { const gone = (re, n, what) => { let k = 0; x = x.replace(re, () => { k++; return ""; }); if (k !== n) throw new Error(`home75: the designer, ${what}: ${k}`); };
+    gone(/<script src="[^"]*x71\.(?:2f3fa4f09b|d5e85a1a7f|4338e5421c|aa82c421aa)\.js"[^>]*><\/script>/g, 3, "its files"); gone(/<script type="module" src="[^"]*design21\.js"><\/script>/g, 1, "its engine"); gone(/<script>window\.__d21NoShow = true;<\/script>/g, 1, "its flag");
+    let k = 0; const MARK = ['l.rel = "modulepreload"', '"#build .b32fs"', 'querySelectorAll(".b32b[inert]', '"#build .b32stage"', '"#build .b32acc"', 'q.get("custom") !== "1"', 'closest(".w72a")'];
+    x = x.replace(/<script>((?:(?!<\/script>)[\s\S])*)<\/script>/g, (m, s) => MARK.some(y => s.includes(y)) ? (k++, "") : m); if (k !== 8) throw new Error("home75: the designer, its helpers: " + k); }   // the gallery's script is one of them: it also dressed the old stage
   /* the owner, 26 Dec: the box was stretched over the screen and dragged along with the scroll. Now it is a film that plays once, never wider than it was filmed, beside its three sentences; it rests on its last picture (public/p74/bx) */
   { const b = need(x.match(/<section id="inside"[^>]*>[\s\S]*?<\/section>/), "box")[0], L = [...b.matchAll(/<h2 class="h2 bt"([^>]*)>([\s\S]*?)<\/h2>/g)], a = need(b.match(/<a class="btn" href="#build"([^>]*)>([\s\S]*?)<\/a>/), "box, its button"), cv = need(b.match(/<canvas id="boxcv"[^>]*aria-label="([^"]*)"/), "box, what it shows")[1];
     if (L.length !== 3) throw new Error("home75: the box, " + L.length + " sentences");
@@ -134,7 +141,7 @@ export function home75(x, list, { COLS, src }) {
   x = x.replace('<div class="hr">', () => `<div class="hr"><button type="button" class="bw75" aria-pressed="false"${th[1]}>${th[2].replace(/<span[\s\S]*$/, "")}</button>`).replace(/<\/head>/, () => `<script>try{if(localStorage.getItem("silavu-rings-bg")==="dark")document.documentElement.setAttribute("data-rg","dark")}catch(e){}</script></head>`);
   /* the inquiry: its two sentences, each on its own line */
   { const f = need(x.match(/(<p class="fine rv d3"[^>]*data-en="Tell us what you envision[^>]*>)([^<]*)<\/p>/), "inquiry, its sentence"), two = f[2].replace(/&#10;/g, "\n").match(/^\s*([\s\S]*?[.!?؟])\s+([\s\S]+?)\s*$/); need(two, "inquiry, two sentences"); x = x.replace(f[0], () => `${f[1]}<span class="s1">${two[1]}</span> <span class="s2">${two[2]}</span></p>`); }
-  return x.replace(/<\/head>/, () => `<style id="ucss75">${css}${CSS}</style></head>`).replace(/<\/body>/, () => `${SHOW.dock ? dock : ""}<script id="ujs75">${JS}</script><script src="p74/neck75.js?v=${NV}" defer></script></body>`);
+  return x.replace(/<\/head>/, () => `<style id="ucss75">${css}${CSS}${OWCSS}${ENQCSS}</style></head>`).replace(/<\/body>/, () => `${SHOW.dock ? dock : ""}<script id="ujs75">${JS}</script><script src="p74/ow75.js?v=${OWV}" defer></script><script src="p74/neck75.js?v=${NV}" defer></script></body>`);
 }
 
 const U = "html body section#hero#hero#hero", C = "html body section:is(#collection,#worn75,#her75).uc75";
@@ -715,9 +722,6 @@ function set(im,u){im.srcset=[640,900,1254].map(function(n){return u+"-"+n+".web
 A(".nw75 li").forEach(function(li){var a=li.querySelector("a"),B_=A(".ng75 button",li),now="y",me=0;function turn_(box,u){var o=box.lastElementChild,n=o.cloneNode(),k=me;n.loading="eager";set(n,u);var put=function(){if(k!==me)return;box.appendChild(n);var end=function(){A("img",box).forEach(function(i){if(i!==box.lastElementChild)i.remove()})};if(calm||!n.animate)return end();n.animate([{opacity:0},{opacity:1}],{duration:420,easing:"ease-out"}).onfinish=end};(n.decode?n.decode():Promise.resolve()).then(put,put)}
 B_.forEach(function(b){var g=b.getAttribute("data-m");b.addEventListener("click",function(){if(g===now)return;now=g;me++;B_.forEach(function(c){c.setAttribute("aria-pressed",String(c===b))});a.href=a.getAttribute("data-h")+HS[g];turn_(a.querySelector("i"),a.getAttribute("data-"+g));turn_(a.querySelector("u"),a.getAttribute("data-n"+g))});
 b.addEventListener("pointerenter",function(){if(b.w)return;b.w=1;var i=new Image;i.sizes=a.querySelector("img").sizes;set(i,a.getAttribute("data-"+g))},{passive:true})})});
-/* the designer is made ready while the opening is being looked at, not when one arrives at it: as soon as the page rests for a moment */
-(function(){var last=0,t0=0;addEventListener("scroll",function(){last=performance.now()},{passive:true});function ripe(){var n=performance.now();if(!window.__d21Wake){if(n-t0<15000)setTimeout(ripe,150);return}if(n-t0<700||n-last<260)return setTimeout(ripe,90);/* on a phone building it takes half a second: it waits until one is on the way to it */if(innerWidth<=760){var B_=document.getElementById("build");if(B_&&B_.getBoundingClientRect().top>innerHeight*5.5)return setTimeout(ripe,250)}var go=function(){if(performance.now()-last<120)return setTimeout(ripe,90);window.__d21Wake()};window.requestIdleCallback?requestIdleCallback(go,{timeout:600}):setTimeout(go,60)}
-var on=function(){t0=performance.now();if(!(navigator.connection&&navigator.connection.saveData))ripe()};document.readyState==="complete"?on():addEventListener("load",on,{once:true})})();
 /* the dock comes when the opening has been left, and steps aside while someone writes */
 var d=document.getElementById("dk74"),h=document.getElementById("hero"),f=document.getElementById("concierge"),upw=true,form=false;if(!d||!h)return;
 function show(){d.classList.toggle("on",!upw&&!form)}function look(){var u=scrollY<h.offsetHeight*.7;if(u!==upw){upw=u;show()}}addEventListener("scroll",look,{passive:true});look();if(f){f.addEventListener("focusin",function(){form=true;show()});f.addEventListener("focusout",function(){form=false;show()})}
