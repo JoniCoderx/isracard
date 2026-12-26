@@ -21,6 +21,7 @@ function move(x, dir, keep) {
   if (!keep) x = x.replace(/(^|[^\w./])((?:\.\.\/)+)([\w][\w./-]*)?/g, (m, a, up, rest) => { const at = path.posix.join("/", dir, up).replace(/\/?$/, "/"); return a + "/" + map(at.slice(1) + (rest || "")); });
   x = x.replace(/(["'=])\/isracard\//g, "$1/").split('href*="guide73"').join('href*="/guide/"');
   x = x.replace(/(["'(,\s])((?:test7[345]|guide73)\/[\w./-]*)/g, (m, a, r) => a + "/" + map(r));
+  x = x.replace(/ret=test75%2F/g, "ret=%2F");
   return x; }
 const out = new Map(), put = (r, x) => out.set(r, x);
 const page = (f, dir, r) => { let x = fs.readFileSync(f, "utf8"); if (/http-equiv="refresh"/.test(x) && !/\/s\//.test("/" + r)) return; x = x.replace(/<base href="[^"]*">/, '<base href="/">'); x = move(x, /<base /.test(x) ? "" : dir);
