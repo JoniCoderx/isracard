@@ -1,5 +1,9 @@
 /* SILAVU: the enlarged view of a piece (full screen, zoom, drag, swipe, pinch) and the sharing of it.
    Runs on every page of a piece. It listens before the page's own scripts, so the older window and menu never open. */
+/* the size one has measured before stands in the line of the size; the way there takes the gold along, so the way back finds it */
+(function(){"use strict";var a=document.querySelector(".sz75");if(!a)return;var ring=a.getAttribute("data-k")==="ring",z=null,l=(document.documentElement.lang||"en").slice(0,2);
+function say(){try{z=JSON.parse(localStorage.getItem(ring?"silavu.size75.ring":"silavu.size75.wrist")||"null")}catch(e){}if(!z)return;var v=ring?(l==="he"?z.il+" \u00b7 EU "+z.eu:l==="ar"?"EU "+z.eu:"US "+z.us+" \u00b7 EU "+z.eu):z.w>=12&&z.w<=24?(+z.w).toFixed(1)+" "+a.getAttribute("data-cm"):"";if(!v||/undefined|NaN/.test(v))return;var s=a.querySelector("small"),d=document.createElement("bdi");s.textContent=a.getAttribute("data-has")+": ";d.textContent=v;s.appendChild(d)}say();addEventListener("pageshow",say);
+a.addEventListener("click",function(){var g=document.querySelector(".g3 [aria-pressed=true]"),m=g&&{y:"#yellow",r:"#rose"}[g.getAttribute("data-m")];a.href=a.href.split("#")[0]+(m||"")})})();
 (function(){"use strict";
 var D=document,H=D.documentElement,M=D.querySelector(".rg[data-p]"),gal=M&&M.querySelector(".gal");if(!gal)return;
 var LANG=(H.lang||"en").slice(0,2),RTL=H.dir==="rtl",reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;

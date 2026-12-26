@@ -51,11 +51,6 @@ html[data-ns=ar] .g75 :is(h1,h2,button,.go,b){font-family:inherit}
 .g75 .sl input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--g-ink) var(--v,50%),rgba(var(--g-i),.2) var(--v,50%))}.g75 .sl input::-moz-range-track{height:2px;background:rgba(var(--g-i),.3)}
 .g75 .sl input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-15px;border-radius:50%;background:var(--g-bg);border:1.5px solid var(--g-ink);box-shadow:0 2px 8px rgba(0,0,0,.14)}.g75 .sl input::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--g-bg);border:1.5px solid var(--g-ink)}
 /* the bank card, at its own width */
-.g75 .cw{position:relative;margin:24px auto 0;max-width:900px;height:clamp(200px,34vh,300px);overflow:hidden;direction:ltr;touch-action:pan-y}
-.g75 .cd{position:absolute;left:50%;top:0;transform:translateX(-50%);border:1.5px solid var(--g-ink);border-radius:14px;background:var(--g-pa)}
-.g75 .cd::before{content:"";position:absolute;left:12%;top:22px;width:44px;height:34px;border-radius:7px;border:1.2px solid var(--gold);background:linear-gradient(90deg,transparent 46%,var(--gold) 46% 49%,transparent 49%),linear-gradient(transparent 46%,var(--gold) 46% 50%,transparent 50%)}
-.g75 .cd .aw{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(var(--g-i),.4)}.g75 .cd .aw::before,.g75 .cd .aw::after{content:"";position:absolute;top:-5px;width:10px;height:10px;border:solid var(--g-ink);border-width:0 0 1.3px 1.3px;transform:rotate(45deg);left:4px}.g75 .cd .aw::after{left:auto;right:4px;transform:rotate(225deg)}
-.g75 .cw.pt::after{content:"";position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(transparent,var(--g-bg));pointer-events:none}
 /* the ring, laid on its circle */
 .g75 .rw{position:relative;margin:22px auto 0;height:clamp(210px,36vh,290px);max-width:520px;background:var(--g-pa);display:grid;place-items:center;overflow:hidden;touch-action:none;cursor:ew-resize}
 .g75 .rw i{display:block;border-radius:50%;background:var(--g-ink);box-shadow:0 0 0 1px var(--g-ink);position:relative}
@@ -83,6 +78,13 @@ html[data-ns=ar] .g75 :is(h1,h2,button,.go,b){font-family:inherit}
 .g75 .two{grid-template-columns:1fr;gap:12px;margin-top:22px}.g75 .two button{padding:14px 18px 18px}.g75 .two svg.dr{max-width:200px;margin-bottom:10px}.g75 .two b{font-size:21px}
 .g75 .sub{font-size:17px;margin-top:10px;line-height:1.42}.g75 .sc h1,.g75 .sc h2{font-size:28px}
 .g75 .th{grid-template-columns:1fr;gap:10px;margin-top:20px}.g75 .th li{display:grid;grid-template-columns:122px 1fr;align-items:center;gap:14px;text-align:start;padding:8px 16px 8px 10px;font-size:17px;text-wrap:wrap}.g75 .th svg{margin:0}
-.g75 .go{width:100%;margin-top:18px}.g75 .cw{margin-top:18px;margin-inline:-20px}.g75 .an{margin-top:16px;font-size:108px}.g75 .nb{margin-top:12px;font-size:50px}.g75[data-tool=wrist] .sc>div:not(.sl){max-width:290px!important;margin-top:4px!important}}
+.g75 .go{width:100%;margin-top:18px}.g75 .an{margin-top:16px;font-size:108px}.g75 .nb{margin-top:12px;font-size:50px}.g75[data-tool=wrist] .sc>div:not(.sl){max-width:290px!important;margin-top:4px!important}}
 
 html body main.g75{padding-top:clamp(116px,17vh,160px)!important}html body main.g75.tl{padding-top:clamp(92px,12vh,118px)!important}@media(max-width:860px){html body main.g75{padding-top:104px!important}html body main.g75.tl{padding-top:78px!important}.g75 .tn{top:74px;inset-inline-end:8px}.g75 .bk .tn{top:-1px}}
+
+/* which phone is this: the likely ones large, the whole list under them */
+.g75 .dv{list-style:none;margin:16px auto 0;padding:0;max-width:640px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.g75 .dv[hidden]{display:none}
+.g75 .dv button{width:100%;min-height:60px;padding:0 10px;border:1px solid transparent;background:var(--g-pa);color:var(--g-ink);font:400 17px/1.2 Jost,sans-serif;cursor:pointer;transition:border-color .15s ease;-webkit-tap-highlight-color:transparent}.g75 .dv button:active{border-color:var(--g-ink)}@media(hover:hover){.g75 .dv button:hover{border-color:var(--g-ink)}}
+.g75 .dvs{margin-top:26px}.g75 .dvs .of{margin:0}.g75 .dvs .dv button{min-height:76px;font-size:20px}.g75 .dvs .dv li:last-child:nth-child(odd){grid-column:1/-1}.g75 .dvs.open [data-all]{display:none}
+.g75 .cs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 0}.g75 .cs button{min-height:46px;padding:0 18px;border:1px solid rgba(var(--g-i),.2);border-radius:23px;background:none;color:var(--g-ink);font:400 16px/1 Jost,Heebo,sans-serif;cursor:pointer}.g75 .cs [aria-pressed=true]{border-color:var(--g-ink);background:var(--g-ink);color:var(--g-bg)}
+.g75 .rw.co{cursor:default;touch-action:pan-y}.g75 .dn{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px 0 0;font-size:16px;color:rgba(var(--g-i),.62)}.g75 .dn[hidden]{display:none}.g75 .dn button{min-height:44px;background:none;border:0;padding:0;font:inherit;color:var(--g-ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}

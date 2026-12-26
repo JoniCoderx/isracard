@@ -14,6 +14,7 @@ import { menu75 } from "./menu75.mjs";
 import { about75 } from "./about75.mjs";
 import { lighten } from "./purge75.mjs";
 import { seo75, landings, toLandings, catalog, chapters, hygiene } from "./seo75.mjs";
+import { size75 } from "./size75.mjs";
 
 const A = "test73", B = "test74";
 const COLS = [["icon", "ICON"], ["duet", "DUET"], ["tria", "TRIA"], ["sillage", "SILLAGE"], ["eclipse", "ÉCLIPSE"]];
@@ -121,6 +122,7 @@ export async function t74({ outDir }) {
     { const m = rel.match(/^(?:(he|ar)\/)?about\/index\.html$/); if (m) x = about75(x, m[1] || "en"); }
     const gd = rel.match(/^((?:he|ar)\/)?jewellery\/duet-pear-diamond-ring\/index\.html$/);
     if (gd) for (let [r, h] of guide75(x, (gd[1] || "en").slice(0, 2), HOST, (slug, pic) => { const f = path.join(from, gd[1] || "", "jewellery", slug, "index.html"); return { slug, pic, name: fs.readFileSync(f, "utf8").match(/<h1 id="pn"(?:\s[\w-]+="[^"]*")*>([\s\S]*?)<\/h1>/)[1] }; })) { const d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); h = seo(menu75(h, { COLS, sym }), r); fs.writeFileSync(d, /guide\/index\.html$/.test(r) ? h.replace(/test74\/((?:he\/|ar\/)?)(chrome\w+\.js)/, (m, a, b) => (hub.add([a, b]), `test74/${a}guide/${b}`)) : h); bytes += Buffer.byteLength(h); }
+    x = size75(x, rel);
     if (/<main class="rg"[^>]*\bdata-p="/.test(x)) for (const [r, h] of shared(x, rel)) { const d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, h); bytes += Buffer.byteLength(h); }
     if (next || !/^(?:he\/|ar\/)?index\.html$/.test(rel)) { x = toLandings(menu75(x, { COLS, sym }));
       if (/^(?:he\/|ar\/)?jewellery\/index\.html$/.test(rel)) { const l = (rel.match(/^(he|ar)\//) || [, "en"])[1], was = x.match(/<script src="[^"]*\/(chrome\w+\.js)"/)[1]; for (const [k, y, land] of landings(x, l, DEEPER[was])) { const r = rel.replace("index.html", `${k}/index.html`), h = seo(y, r, { land }), d = path.join(to, r); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, h); n++; bytes += Buffer.byteLength(h); } }
