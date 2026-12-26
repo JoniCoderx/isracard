@@ -1,17 +1,18 @@
 /* the home page of test75. White, quiet, classic. The opening is one picture that gives way to the next: a woman and a black panther in one
-   flash of light, then a woman in black silk with her tennis bracelets. Below, she wears VOW and one changes its diamond, its size and its gold
-   on her hand, and the same with the tennis bracelet on her wrist (hand75.mjs). Then the five collections together on one screen, the house's own knot
+   flash of light, then a woman in black silk with her tennis bracelets. Below, four pieces as in the collection itself: photograph and name, in the gold
+   one chooses. Then the five collections together on one screen, the house's own knot
    large and the other four beside it: each plays its film under the pointer, or one after the other, and the whole of it is the way in. After what one can shop for, the panther, for whom the header steps aside; then she in white before a white wall,
    and beside her, large, the necklace she wears; then the box that opens, the studio, the gallery, and the form and the foot, which run to the
    edges. The words come from the finished pages */
 import fs from "node:fs";
 import { CSS_PAGES } from "./css74.mjs";
 import { createHash } from "node:crypto";
-import { hand75 } from "./hand75.mjs";
 const NV = createHash("md5").update(fs.readFileSync(new URL("../../public/p74/neck75.js", import.meta.url))).digest("hex").slice(0, 8);
 const need = (m, what) => { if (!m) throw new Error("home75: " + what); return m; };
 const W = { en: { pcs: "The pieces", gold: "Gold", w: "White gold", y: "Yellow gold", r: "Rose gold" }, he: { pcs: "התכשיטים", gold: "זהב", w: "זהב לבן", y: "זהב צהוב", r: "זהב ורוד" }, ar: { pcs: "المجوهرات", gold: "الذهب", w: "ذهب أبيض", y: "ذهب أصفر", r: "ذهب وردي" } };
 const HASH = { w: "", y: "#yellow", r: "#rose" };
+/* the four pieces: the piece and the view that shows it best */
+const ROW = [["muse", "34"], ["arc", "34"], ["promise", "34"], ["blush", "34"]];   // what the five collections below do not hold: there is more to this house than they
 /* which piece stands in the world of each collection */
 const STAR = { icon: ["icon", "y"], duet: ["dbangle", "w"], tria: ["tear", "r"], sillage: ["lneck", "y"], eclipse: ["eclipse", "r"] };
 
@@ -73,14 +74,16 @@ export function home75(x, list, { COLS, src }) {
 
   /* the wall */
   const set = (id, v, g) => `${src(id, g, v)}`, im = (id, v, cl) => { const u = set(id, v, "y"); return `<img${cl} src="${u}-640.webp" srcset="${u}-640.webp 640w, ${u}-900.webp 900w, ${u}-1254.webp 1254w" sizes="(min-width:761px) 28vw, 58vw" width="1254" height="1254" alt="" loading="lazy" decoding="async">`; };
+  const item = ([id, v]) => { const c = card(id);
+    const sw = `<div class="sw75" role="group" aria-label="${c.name}: ${T.gold}">${["w", "y", "r"].map(g => `<button type="button" data-m="${g}" aria-pressed="${g === "y"}" aria-label="${T[g]}" title="${T[g]}"><i class="m${g}"></i></button>`).join("")}</div>`;
+    return `<li><a href="${c.href}#yellow" data-h="${c.href}" ${["w", "y", "r"].map(g => `data-${g}="${set(id, v, g)}" data-n${g}="${set(id, "worn", g)}"`).join(" ")}><i>${im(id, v, "")}</i><u aria-hidden="true">${im(id, "worn", "")}</u><b>${c.name}</b><small>${c.kind}</small></a>${sw}</li>`; };
   const go = d => `<button type="button" class="go75 ${d}" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
   /* under the pieces, instead of a second way to all the jewelry (the bar of the phone has one): the guide */
   const GD = [["Before you choose", "Size, diamonds and gold, explained in plain words.", "Find my ring size", "Find my bracelet size", "The Jewelry Guide"], ["לפני שבוחרים", "מידה, יהלומים וזהב, מוסברים בשפה פשוטה.", "מה מידת הטבעת שלי", "מה מידת הצמיד שלי", "המדריך לתכשיטים"], ["قبل أن تختاروا", "المقاس والألماس والذهب، بكلمات بسيطة.", "ما مقاس خاتمي", "ما مقاس سواري", "دليل المجوهرات"]][lg], gl = ["", "he/", "ar/"][lg],
     gi = ['<circle cx="24" cy="28" r="14"/><path d="M12.500 28h23M15 25.500 12.500 28l2.500 2.500M33 25.500l2.500 2.500-2.500 2.500"/><path d="M20 8.500h8l3 3.500-7 7-7-7z"/>', '<path d="M3 17c8-.5 15 0 21 1.500C29 17 33 15.500 37 16c4 .5 7 2.500 8 5M3 33c7 .5 13 0 19-1.500 4-1 7 0 10 2.500 2 1.500 4 .5 3-1.500-1-2.500-3-4-5-5.500 5 0 9 .5 12 0 3-.5 4-2.500 3-5"/><path d="M19 17c-2.500 4-2.500 11 0 15M24 18.500c-2.500 4-2.500 9 0 12.500"/>', '<path d="M24 13c-4-3-10-4-17-3.500v27C14 36 20 37 24 40c4-3 10-4 17-3.500v-27C34 9 28 10 24 13zM24 13v27"/>'],
     guide_ = `<div class="gd75"><div><h3>${GD[0]}</h3><p>${GD[1]}</p></div><ul>${["ring-size/", "bracelet-size/", ""].map((h, i) => `<li><a href="test74/${gl}guide/${h}"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">${gi[i]}</svg><span>${GD[2 + i]}</span><svg class="aw" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>`).join("")}</ul></div>`;
-  /* the owner, 25 Dec: she wears it, and one changes the diamond and its size on her; the same with the tennis bracelet; and then on to the collections */
-  const jw = `test73/${gl}jewellery/`, on = hand75(["en", "he", "ar"][lg], { vow: jw + "vow-oval-diamond-ring/", tennis: jw + "?c=tennis", form: `test73/${gl}?for=piece&amp;piece=vow#concierge`, build: `test73/${gl}#build` });
-  const wall = `${shop}${on.html}${guide_}`;
+  /* the owner, 26 Dec: not the ring built on her hand but the four pieces themselves */
+  const wall = `${shop}<div class="hd75"><h2>${T.pcs}</h2><a class="all75" href="${all[1]}"><span${all[2]}>${all[3]}</span></a></div><div class="wa75 sl75"><ul>${ROW.map(item).join("")}</ul>${go("pv")}${go("nx")}</div>${guide_}`;
 
   const mid = col.slice(0, col.indexOf(">") + 1).replace(/class="[^"]*"/, 'class="uc75"').replace(/aria-labelledby="[^"]*"/, `aria-label="${need(col.match(/<span class="c73d"[^>]*>([\s\S]*?)<\/span>/), "heading")[1]}"`) + `${wall}</section><section id="worn75" class="uc75" aria-label="${plain(co[2])}"><h2 class="ch75"><span${co[1] ? " " + co[1] : ""}>${co[2]}</span></h2><ol class="st75">${stages}</ol></section>${pan}<section id="her75" class="uc75" aria-label="${plain(her.name)}"><div class="hr75"><a class="hw75" href="${her.href}" tabindex="-1" aria-hidden="true"><picture><source media="(min-width:761px) and (min-aspect-ratio:14/10)" srcset="p74/f/duet-r-1600.webp 1600w, p74/f/duet-r-2560.webp 2560w, p74/f/duet-r-3840.webp 3840w" sizes="104vw" width="3840" height="2160"><source media="(max-width:1000px) and (max-aspect-ratio:1/1)" srcset="p74/f/neck-m-720.webp 720w, p74/f/neck-m-1080.webp 1080w, p74/f/neck-m-1620.webp 1620w" sizes="max(100vw,50svh)" width="1080" height="2160"><img src="p74/f/neck-d-2560.webp" srcset="p74/f/neck-d-1440.webp 1440w, p74/f/neck-d-2560.webp 2560w, p74/f/neck-d-3200.webp 3200w" sizes="100vw" width="2560" height="1440" alt="" loading="lazy" decoding="async"></picture><img class="nk75" data-n="p74/f/neck-near.webp" alt="" decoding="async"></a><div class="hp75"><a class="hi_75" href="${her.href}" aria-label="${plain(her.name)}"><span class="rg75">${pic(set("dneck", "front", "w"), "(min-width:761px) 50vw, 100vw")}</span></a><h2 dir="ltr">DUET</h2><p>${duo}</p><small>${her.kind}</small><a class="ln75" href="${link.duet}"><span${see[1]}>${see[2]}</span>${CI}</a></div></div></section><section id="duo75" aria-label="DUET"><ul>${["duet", "dneck", "dear", "dbangle"].map(k => { const c = card(k); return `<li data-k="${k}"><a href="${c.href}"><span class="df75"><img src="p74/m/${k}-900.webp" srcset="p74/m/${k}-640.webp 640w, p74/m/${k}-900.webp 900w, p74/m/${k}-1254.webp 1254w, p74/m/${k}-1800.webp 1800w" sizes="(min-width:761px) 32vw, 66vw" width="1254" height="1254" alt="" loading="lazy" decoding="async"></span><b dir="ltr">${c.name}</b><small>${c.kind}</small></a></li>`; }).join("")}</ul></section>`;
   x = x.replace(pan, "").replace(hero, () => top).replace(col, () => mid).replace(/<link rel="preload" as="image"[^>]*lumiere[^>]*>/g, "");
@@ -110,7 +113,7 @@ export function home75(x, list, { COLS, src }) {
   x = x.replace('<div class="hr">', () => `<div class="hr"><button type="button" class="bw75" aria-pressed="false"${th[1]}>${th[2].replace(/<span[\s\S]*$/, "")}</button>`).replace(/<\/head>/, () => `<script>try{if(localStorage.getItem("silavu-rings-bg")==="dark")document.documentElement.setAttribute("data-rg","dark")}catch(e){}</script></head>`);
   /* the inquiry: its two sentences, each on its own line */
   { const f = need(x.match(/(<p class="fine rv d3"[^>]*data-en="Tell us what you envision[^>]*>)([^<]*)<\/p>/), "inquiry, its sentence"), two = f[2].replace(/&#10;/g, "\n").match(/^\s*([\s\S]*?[.!?؟])\s+([\s\S]+?)\s*$/); need(two, "inquiry, two sentences"); x = x.replace(f[0], () => `${f[1]}<span class="s1">${two[1]}</span> <span class="s2">${two[2]}</span></p>`); }
-  return x.replace(/<\/head>/, () => `${on.head}<style id="ucss75">${css}${CSS}</style></head>`).replace(/<\/body>/, () => `${dock}<script id="ujs75">${JS}</script><script src="p74/neck75.js?v=${NV}" defer></script>${on.foot}</body>`);
+  return x.replace(/<\/head>/, () => `<style id="ucss75">${css}${CSS}</style></head>`).replace(/<\/body>/, () => `${dock}<script id="ujs75">${JS}</script><script src="p74/neck75.js?v=${NV}" defer></script></body>`);
 }
 
 const U = "html body section#hero#hero#hero", C = "html body section:is(#collection,#worn75,#her75).uc75";
